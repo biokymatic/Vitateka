@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "description": "Реестр происхождения и проверки научных источников. Ссылки из кода импортированы без утверждения, что проверены или подтверждают конкретный тезис. Runtime-реестр window.ATLAS.sources остаётся действующим; не заменять его этим файлом автоматически.",
+  "baseline_commit": "eb436adf1e41d27357390b67aced864e90827c79",
+  "status_values": [
+    "imported_unverified",
+    "candidate",
+    "discovered",
+    "verified",
+    "rejected",
+    "superseded"
+  ],
+  "sources": {
+    "fdc": {
+      "title": "USDA FoodData Central · SR Legacy, выпуск апреля 2018 г.",
+      "url": "https://fdc.nal.usda.gov/download-datasets/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "csv": {
+      "title": "USDA · исходный архив SR Legacy, CSV",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "kz": {
+      "title": "МЗ РК · нормы физиологических потребностей, приказ № 69-НҚ от 09.06.2023, таблицы 26 и 27",
+      "url": "https://www.gov.kz/org/ksek/documents/details/485484?lang=ru",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "week": {
+      "title": "БНС РК · средние цены на 25.11.2026, выпуск 27.11, лист 5",
+      "url": "https://stat.gov.kz/api/iblock/element/355098/file/ru/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "month": {
+      "title": "БНС РК · розничные цены за октябрь 2026, выпуск 09.11, лист 1",
+      "url": "https://stat.gov.kz/api/iblock/element/355086/file/ru/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "who": {
+      "title": "ВОЗ · здоровое питание",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "vit": {
+      "title": "MedlinePlus · функции витаминов",
+      "url": "https://medlineplus.gov/ency/article/002399.htm",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "a": {
+      "title": "NIH ODS · витамин A и каротиноиды",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "fat": {
+      "title": "Yao и соавт. · пищевые жиры и доступность каротиноидов, систематический обзор и метаанализ",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34897461/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "iron": {
+      "title": "NIH ODS · железо, его формы и усвоение",
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "zinc": {
+      "title": "Christian и West · цинк и витамин A, механизмы и границы выводов у человека",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9701158/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "rxr": {
+      "title": "Исследование клеток · рецепторы витамина D и ретиноидный X-рецептор",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11001945/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "fe-a": {
+      "title": "Реестр ЕС · участие витамина A и рибофлавина в обмене железа",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02012R0432-20250820",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "d": {
+      "title": "NIH ODS · витамин D и всасывание кальция",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "b7": {
+      "title": "NIH ODS · биотин, в том числе отдельная таблица продуктов",
+      "url": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "b9": {
+      "title": "NIH ODS · фолаты и фолиевая кислота",
+      "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "b12": {
+      "title": "NIH ODS · витамин B12 и работа нервной системы",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "plan": {
+      "title": "ВОЗ · фолиевая кислота в период зачатия",
+      "url": "https://www.who.int/tools/elena/interventions/folate-periconceptional/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "preg": {
+      "title": "NHS · выбор продуктов во время беременности, раздел Meat and poultry",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "milk": {
+      "title": "CDC · питание при грудном вскармливании",
+      "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/maternal-diet.html",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "pcos": {
+      "title": "Международное руководство по СПКЯ 2023 · раздел 3.3",
+      "url": "https://academic.oup.com/ejendo/article/189/2/G43/7242362",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "endo": {
+      "title": "ESHRE · эндометриоз, 2022, немедикаментозные подходы",
+      "url": "https://academic.oup.com/hropen/article/2022/2/hoac009/6537540",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "hmb": {
+      "title": "NICE NG88 · обильные менструации, пункт 1.2.6",
+      "url": "https://www.nice.org.uk/guidance/ng88/chapter/recommendations",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "fha": {
+      "title": "Endocrine Society · функциональная гипоталамическая аменорея, пункт 3.2",
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/hypothalamic-amenorrhea",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "bone": {
+      "title": "NHS · питание для костей, в том числе после менопаузы",
+      "url": "https://www.nhs.uk/live-well/bone-health/food-for-strong-bones/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "soy": {
+      "title": "Систематический обзор рандомизированных исследований · изофлавоны и четыре маркера эстрогенного действия в постменопаузе",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39433088/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "dash": {
+      "title": "NHLBI · рацион DASH",
+      "url": "https://www.nhlbi.nih.gov/health/dash-eating-plan",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "tlc": {
+      "title": "NHLBI · питание при повышенном холестерине, TLC",
+      "url": "https://www.nhlbi.nih.gov/files/docs/public/heart/chol_tlc.pdf",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "ckd": {
+      "title": "NIDDK · питание при хронической болезни почек",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "bowel": {
+      "title": "NIDDK · питание при запорах",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "t2d": {
+      "title": "NIDDK · питание и жизнь с диабетом",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "liver": {
+      "title": "NIDDK · питание при жировой болезни печени",
+      "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/eating-diet-nutrition",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "fao": {
+      "title": "FAO/INFOODS · пересчёт ретиноловых эквивалентов",
+      "url": "https://www.fao.org/4/i3089e/i3089e.pdf",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "vitc": {
+      "title": "NIH ODS · витамин C и обмен в организме",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "eda": {
+      "title": "Еда+ · энциклопедия продуктов и витаминов",
+      "url": "https://edaplus.info/",
+      "status": "imported_unverified",
+      "origin": "assets/data.js",
+      "accessed_at": null
+    },
+    "ulcer": {
+      "title": "NIDDK · питание при язве желудка",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/eating-diet-nutrition",
+      "status": "imported_unverified",
+      "origin": "assets/topics.js",
+      "accessed_at": null
+    },
+    "reflux": {
+      "title": "NIDDK · питание при рефлюксе",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition",
+      "status": "imported_unverified",
+      "origin": "assets/topics.js",
+      "accessed_at": null
+    },
+    "spleen": {
+      "title": "NHS · селезёнка и жизнь после её удаления",
+      "url": "https://www.nhs.uk/tests-and-treatments/spleen-problems-and-spleen-removal/",
+      "status": "imported_unverified",
+      "origin": "assets/topics.js",
+      "accessed_at": null
+    },
+    "iodine": {
+      "title": "NIH ODS · йод в продуктах",
+      "url": "https://ods.od.nih.gov/factsheets/Iodine-Consumer/",
+      "status": "imported_unverified",
+      "origin": "assets/topics.js",
+      "accessed_at": null
+    },
+    "sugars": {
+      "title": "ВОЗ · свободные сахара и кариес",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries/",
+      "status": "imported_unverified",
+      "origin": "assets/topics.js",
+      "accessed_at": null
+    },
+    "hair": {
+      "title": "Американская академия дерматологии · выпадение волос",
+      "url": "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat",
+      "status": "imported_unverified",
+      "origin": "assets/topics.js",
+      "accessed_at": null
+    },
+    "gdm": {
+      "title": "NHS · гестационный диабет",
+      "url": "https://www.nhs.uk/conditions/gestational-diabetes/treatment/",
+      "status": "imported_unverified",
+      "origin": "assets/topics.js",
+      "accessed_at": null
+    },
+    "nausea": {
+      "title": "NHS · тошнота и рвота при беременности",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/",
+      "status": "imported_unverified",
+      "origin": "assets/topics.js",
+      "accessed_at": null
+    },
+    "osteoporosis": {
+      "title": "NHS · лечение остеопороза",
+      "url": "https://www.nhs.uk/conditions/osteoporosis/treatment/",
+      "status": "imported_unverified",
+      "origin": "assets/topics.js",
+      "accessed_at": null
+    },
+    "mininfo": {
+      "title": "MedlinePlus · пищевые минералы",
+      "url": "https://medlineplus.gov/healthdefinitions/mineralsdefinitions.html",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "vitk": {
+      "title": "NIH ODS · витамин K",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminK-Consumer/",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "edafats": {
+      "title": "Еда+ · жиры",
+      "url": "https://edaplus.info/fats.html",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "edaoleic": {
+      "title": "Журнал Еда+ · мононенасыщенные жиры",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/680/1913/1898",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "edasugar": {
+      "title": "Журнал Еда+ · сахароза",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/597/1387/1386",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "omega": {
+      "title": "NIH ODS · формы омега-3",
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-Consumer/",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "mgD": {
+      "title": "Магний и обмен витамина D · рандомизированное исследование",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30541089/",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "fibroids": {
+      "title": "NHS · миома и обильные кровотечения",
+      "url": "https://www.nhs.uk/conditions/fibroids/",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "pms": {
+      "title": "NHS · предменструальный синдром",
+      "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "meatrisk": {
+      "title": "ВОЗ и МАИР · переработанное мясо",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/cancer-carcinogenicity-of-the-consumption-of-red-meat-and-processed-meat/",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "salt": {
+      "title": "ВОЗ · натрий и артериальное давление",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
+      "status": "imported_unverified",
+      "origin": "assets/reading.js",
+      "accessed_at": null
+    },
+    "dadali": {
+      "title": "Лекторий ГЦОЗ · В. А. Дадали о витаминах и микроэлементах",
+      "url": "https://gcmp.ru/doc_vitamins/",
+      "status": "imported_unverified",
+      "origin": "assets/editorial.js",
+      "accessed_at": null
+    },
+    "adhesions": {
+      "title": "NIDDK · спайки после воспаления или операции",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/abdominal-adhesions",
+      "status": "imported_unverified",
+      "origin": "assets/editorial.js",
+      "accessed_at": null
+    },
+    "insulin": {
+      "title": "NIDDK · инсулинорезистентность и предиабет",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance",
+      "status": "imported_unverified",
+      "origin": "assets/editorial.js",
+      "accessed_at": null
+    },
+    "adrenal": {
+      "title": "Endocrine Society · надпочечники",
+      "url": "https://www.endocrine.org/patient-engagement/endocrine-library/adrenal-insufficiency",
+      "status": "imported_unverified",
+      "origin": "assets/editorial.js",
+      "accessed_at": null
+    },
+    "digestion": {
+      "title": "NIDDK · как работает пищеварение",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works",
+      "status": "imported_unverified",
+      "origin": "assets/editorial.js",
+      "accessed_at": null
+    },
+    "method-fdc": {
+      "title": "USDA FoodData Central · Data Documentation",
+      "url": "https://fdc.nal.usda.gov/data-documentation/",
+      "scope": "Типы данных и происхождение показателей состава",
+      "status": "discovered",
+      "origin": "Подготовка методологии; найден официальный источник, полный текст и применимость к конкретным тезисам требуют проверки",
+      "accessed_at": null
+    },
+    "method-cochrane": {
+      "title": "Cochrane Handbook · Chapter 14",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14",
+      "scope": "Оценка уверенности в совокупности доказательств, не отдельных продуктов",
+      "status": "discovered",
+      "origin": "Подготовка методологии; найден официальный источник, полный текст и применимость к конкретным тезисам требуют проверки",
+      "accessed_at": null
+    },
+    "method-ema": {
+      "title": "EMA · Herbal medicinal products",
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products",
+      "scope": "Различение традиционного применения и клинических данных",
+      "status": "discovered",
+      "origin": "Подготовка методологии; найден официальный источник, полный текст и применимость к конкретным тезисам требуют проверки",
+      "accessed_at": null
+    }
+  },
+  "pending": [
+    "Проверить динамические регистрации источников и ссылки в остальных модулях.",
+    "Установить соответствие каждого клинического тезиса конкретному источнику.",
+    "Проверить актуальность норм РК, условия лицензирования и соответствие источников форме/дозе."
+  ],
+  "id_conflicts_to_review": []
+}

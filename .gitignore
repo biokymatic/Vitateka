@@ -1,0 +1,38 @@
+# Личные данные и секреты — никогда не публиковать
+signing/
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+local.properties
+secrets/
+private/
+user-data/
+# Сборки и кэши
+*.apk
+*.aab
+*.idsig
+build/
+dist/
+.gradle/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+coverage/
+*.log
+# Локальные редакторы и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+# Временные исследовательские выгрузки; проверенные материалы research/ сохранять
+tmp/
+scratch/
+# Важно: native/classes.dex и native/resources.arsc — обязательные компоненты базы; не игнорировать.
