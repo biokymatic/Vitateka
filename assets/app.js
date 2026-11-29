@@ -1,0 +1,304 @@
+'use strict';
+const D=window.ATLAS, F=D.food_cards, V=D.food_variants, T=D.diet_topics, vitamins=D.vitamins;
+const byName=Object.values(F).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+const $=s=>document.querySelector(s);
+const safe=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const numberFormats=new Map();
+function num(x,places=1){
+ if(x==null)return 'нет данных';
+ if(!numberFormats.has(places))numberFormats.set(places,new Intl.NumberFormat('ru-RU',{maximumFractionDigits:places}));
+ return numberFormats.get(places).format(x);
+}
+const norm=s=>String(s).toLowerCase().replace(/ё/g,'е').trim();
+const localDay=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const clock=()=>new Date().toTimeString().slice(0,5);
+const stamp=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const val=(v,n)=>Object.prototype.hasOwnProperty.call(v.values,n)?v.values[n]:null;
+const unit={G:'г',MG:'мг',UG:'мкг',KCAL:'ккал',KJ:'кДж',IU:'МЕ'};
+const translations={1003:'Белки',1004:'Жиры',1005:'Углеводы',1008:'Энергия',1051:'Вода',1079:'Клетчатка',1087:'Кальций',1089:'Железо',1090:'Магний',1091:'Фосфор',1092:'Калий',1093:'Натрий',1095:'Цинк',1098:'Медь',1100:'Йод',1101:'Марганец',1102:'Молибден',1103:'Селен',1105:'Ретинол',1106:'Витамин A',1107:'Бета-каротин',1108:'Альфа-каротин',1109:'Витамин E · альфа-токоферол',1114:'Витамин D',1120:'Бета-криптоксантин',1122:'Ликопин',1123:'Лютеин и зеаксантин',1162:'Витамин C',1165:'Витамин B1',1166:'Витамин B2',1167:'Ниацин',1170:'Витамин B5',1175:'Витамин B6',1176:'Биотин',1177:'Фолаты',1178:'Витамин B12',1180:'Холин',1185:'Витамин K1',1186:'Фолиевая кислота',1187:'Пищевые фолаты',1190:'Фолат, DFE',1210:'Триптофан',1253:'Холестерин',1258:'Насыщенные жирные кислоты',1292:'Мононенасыщенные жирные кислоты',1293:'Полиненасыщенные жирные кислоты',2000:'Сахара, всего'};
+const mineralIds=[1087,1090,1092,1091,1093,1088,1089,1095,1100,1103,1098,1101,1102];
+translations[1088]='Хлорид';
+const minerals={1087:'Ca',1090:'Mg',1092:'K',1091:'P',1093:'Na',1088:'Cl',1089:'Fe',1095:'Zn',1100:'I',1103:'Se',1098:'Cu',1101:'Mn',1102:'Mo'};
+const core=[1003,1004,1005,1079,1051];
+const extraNutrients=[1009,1010,1011,1012,1013,1404,1278,1272,1316,1180,1107,1122,1123,1258,1292,1293,1210,1213,1214,1219];
+Object.assign(translations,{1009:'Крахмал',1010:'Сахароза',1011:'Глюкоза',1012:'Фруктоза',1013:'Лактоза',1404:'АЛК · омега-3',1278:'ЭПК · омега-3',1272:'ДГК · омега-3',1316:'Линолевая кислота · омега-6',1213:'Лейцин',1214:'Лизин',1219:'Валин'});
+const vitFor={};Object.keys(vitamins).forEach(k=>vitFor[vitamins[k].fdc_nutrient_id]=k);
+
+const empty=()=>({journal:[],shop:[],prices:{},stars:{},cycle:{},profile:'',notes:{},goals:{},targets:{}});
+const storageKey='list.nutrition.v1';
+let state=empty(),loadError=false,stateRevision=0;
+try{let raw=localStorage.getItem(storageKey);if(raw)state=Object.assign(empty(),JSON.parse(raw))}catch(e){loadError=true}
+function write(fn){const next=JSON.parse(JSON.stringify(state));fn(next);try{localStorage.setItem(storageKey,JSON.stringify(next));state=next;stateRevision++;return true}catch(e){notify('Не удалось сохранить на устройстве.');return false}}
+let current={p:'home',id:'',scroll:0},stack=[],modal=null,timer,previousFocus;
+let day=localDay(),portion='100',foodQuery='',foodGroup='',shopFilter='plan',detailScope='all',balanceRange='day';
+const icons={
+ home:'<path class="house" d="m2.4 10 9.6-8 9.6 8-1.8 1.8-1.1-.9v10H14v-6.4h-4v6.4H5.3v-10l-1.1.9z"/>',
+ catalog:'<path d="M12 7.7C8.1 5.3 3.8 6.6 3.8 12c0 4.2 2.8 9 5.8 9 1.1 0 1.5-.6 2.4-.6s1.4.6 2.5.6c3 0 5.8-4.8 5.8-9 0-5.2-4-6.8-8.3-4.3Zm0 0c.4-2.9 2.4-5.5 5.4-5.6-.2 2.8-2.2 4.5-5.4 4.6m-.4.7c0-1.9-.7-3.3-2.2-4.2"/>',
+ diets:'<path d="M2.3 10.6h19.4c-.4 4.5-3.4 8.5-8.2 8.7v1.4h-3v-1.4c-4.5-.5-7.8-3.9-8.2-8.7ZM15 10.4l5-7.6c.6-.9 1.9.1 1.3 1l-4.4 6.6"/>',
+ diary:'<rect x="5.3" y="2.5" width="15" height="19" rx="2"/><path d="M3 6h4M3 10h4m-4 4h4m-4 4h4m3-11h7m-7 4h7m-7 4h5"/>',
+ shop:'<path d="M4.7 7.8h14.6l1.3 12.4a1.4 1.4 0 0 1-1.4 1.4H4.9a1.4 1.4 0 0 1-1.4-1.4zM8.7 9V5.8a3.3 3.3 0 1 1 6.6 0V9"/>'
+};
+function icon(k){return '<svg aria-hidden="true" width="24" height="24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24">'+icons[k]+'</svg>'}
+function btn(text,act,arg='',cl=''){return '<button type="button" class="'+cl+'" data-do="'+act+'" data-id="'+safe(arg)+'">'+text+'</button>'}
+function route(text,p,id='',cl=''){return '<button type="button" class="'+cl+'" data-route="'+p+'" data-id="'+safe(id)+'">'+text+'</button>'}
+function link(text,url){return /^https:\/\//.test(url||'')?'<a href="'+safe(url)+'">'+safe(text)+'</a>':''}
+function sources(ids){return '<div class="stack">'+(ids||[]).filter(k=>D.sources[k]).map(k=>link(D.sources[k].title,D.sources[k].url)).join('')+'</div>'}
+function more(title,body,open=false){return '<details'+(open?' open':'')+'><summary>'+safe(title)+'</summary>'+body+'</details>'}
+function heading(ey,title){return '<div class="ey">'+safe(ey)+'</div><h1>'+safe(title)+'</h1>'}
+function explain(s){return '<p class="muted">'+safe(s)+'</p>'}
+function notify(msg){$('#toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2200)}
+const tabs=[['home','Главная'],['catalog','Продукты'],['diets','Диеты'],['diary','Дневник']];
+const tabNames=new Set(tabs.map(([key])=>key));
+const tabScroll=new Map();
+function go(p,id='',root=false){
+ closeSheet();
+ if(root&&p===current.p){stack=[];window.scrollTo(0,0);return}
+ current.scroll=window.scrollY;
+ if(tabNames.has(current.p))tabScroll.set(current.p,current.scroll);
+ if(root)stack=[];else stack.push({...current});
+ current={p,id:String(id),scroll:root?(tabScroll.get(p)||0):0};
+ if(p==='food')portion='100';
+ render();
+ window.scrollTo(0,current.scroll);
+}
+window.atlasBack=function(){
+ if(modal){closeSheet();return true}
+ if(stack.length){current=stack.pop();portion=current.portion||'100';render();window.scrollTo(0,current.scroll||0);return true}
+ if(current.p!=='home'){go('home','',true);return true}
+ return false;
+};
+function sheet(title,body,mode){previousFocus=document.activeElement;modal=mode;const o=$('#overlay');o.innerHTML='<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">'+btn('Закрыть','close','','quiet close')+'<h2 id="sheetTitle">'+safe(title)+'</h2>'+body+'</section>';o.hidden=false;document.body.style.overflow='hidden';o.querySelector('.close').focus()}
+function closeSheet(){if(!modal)return;modal=null;$('#overlay').hidden=true;$('#overlay').innerHTML='';document.body.style.overflow='';if(previousFocus&&document.contains(previousFocus))previousFocus.focus()}
+function options(items,active){return items.map(i=>{let v=Array.isArray(i)?i[0]:i,t=Array.isArray(i)?i[1]:i;return '<option value="'+safe(v)+'"'+(String(v)===String(active)?' selected':'')+'>'+safe(t)+'</option>'}).join('')}
+function pic(food, cls='pic') {
+  if(cls==='pic'||cls==='gallery-image')return '<span aria-hidden="true" class="thumb '+(cls==='gallery-image'?'mini':cls)+' f'+food.id+'"></span>';
+  return '<img class="'+cls+' food-art" alt="" decoding="async" src="food-'+food.id+'.webp">';
+}
+const groupList=Array.from(new Set(byName.map(f=>f.group))).sort((a,b)=>['Овощи','Фрукты','Крупы','Орехи','Яйца','Рыба','Грибы'].findIndex(x=>a.startsWith(x))-['Овощи','Фрукты','Крупы','Орехи','Яйца','Рыба','Грибы'].findIndex(x=>b.startsWith(x)));
+function listrow(title,sub,p,id,thumb=''){return route(thumb+'<span class="copy"><strong>'+safe(title)+'</strong>'+(sub?'<small>'+safe(sub)+'</small>':'')+'</span><span class="arrow">›</span>',p,id,'listbtn')}
+function foodrow(id,sub){let v=V[id],f=F[v.food_id];return listrow(f.name,sub||v.form,'food',id,pic(f))}
+const vitaminArt={A:170393,C:169097,D:175155,E:170567,K:168462,B1:170562,B2:173424,B3:171477,B5:169252,B6:173944,B7:173424,B9:172421,B12:171998};
+const shelfNames=['Витамины','Минералы','Другие нутриенты'];
+let shelf=0;
+function home(){
+ const names={A:'Ретиноиды',C:'Аскорбиновая кислота',D:'Кальциферолы',E:'Токоферолы',K:'Филлохинон',B1:'Тиамин',B2:'Рибофлавин',B3:'Ниацин',B5:'Пантотеновая кислота',B6:'Пиридоксин',B7:'Биотин',B9:'Фолаты',B12:'Кобаламин'};
+ const tile=(title,descr,p,id,food)=>route('<strong>'+safe(title)+'</strong>'+art('food-'+food,'specimen')+'<small>'+safe(descr)+'</small>',p,id,'specimen-card');
+ const shelves=[
+  ()=>Object.keys(vitamins).map(k=>tile(k,names[k],'vit',k,vitaminArt[k])),
+  ()=>mineralIds.map(k=>tile(minerals[k],translations[k],'nut',k,mineralPictures[k])),
+  ()=>['omega3','omega6','omega9'].map((k,i)=>tile(['ω-3','ω-6','ω-9'][i],['Омега-3','Омега-6','Омега-9'][i],'family',k,[171998,170562,171413][i])).concat(core.concat(extraNutrients.filter(k=>![1404,1272,1278,1316].includes(k))).map(k=>listrow(translations[k],'','nut',k)))
+ ];
+ return '<div class="atlas-cover"><h1>Атлас<br><i>питания</i></h1></div>'+
+ '<div class="shelf-tabs">'+shelfNames.map((n,i)=>'<button data-do="shelf" data-id="'+i+'" aria-pressed="'+(shelf===i)+'">'+n+'</button>').join('')+'</div>'+
+ '<div class="shelf-title"><h2>'+shelfNames[shelf]+'</h2><span>'+[Object.keys(vitamins).length,mineralIds.length,core.length+extraNutrients.length-1][shelf]+'</span></div>'+
+ '<div class="specimens">'+shelves[shelf]().join('')+'</div><h2>Рацион и здоровье</h2>'+sectionRows()+route('Об атласе и источниках','about','','quiet');
+}
+function sectionRows(){return sections().map((n,i)=>listrow(n,Object.values(T).filter(t=>t.section===n).length+' тем','section',n,pic(F[[168462,170379,169134,167746][i]]))).join('')}
+function sections(){return ['Для органов и систем','При заболеваниях и состояниях','Питание для женщин','Лучше реже']}
+function diets(){return heading('Рацион и здоровье','Диеты')+sectionRows()+listrow('Как собрать разнообразный рацион','','topic','base')}
+function section(id){return heading('Диеты',id)+Object.keys(T).filter(k=>T[k].section===id).map(k=>listrow(T[k].title,'','topic',k)).join('')}
+function topic(id){return topicArticle(id)}
+function normQuery(s){const aliases={'помидор':'томат','помидоры':'томат','греча':'гречка','курага':'курага','болгарский перец':'перец сладкий','орешки':'орех'};return aliases[norm(s)]||norm(s)}
+const searchIndex=new Map(byName.map(f=>[f.id,norm(f.name+' '+f.variant_ids.map(id=>V[id].form).join(' '))]));
+function catalogResults(){
+ const q=normQuery(foodQuery);
+ const out=byName.filter(f=>(!foodGroup||f.group===foodGroup)&&(!q||searchIndex.get(f.id).includes(q)));
+ const cards=out.map(f=>{
+   const id=(q&&f.variant_ids.find(id=>norm(V[id].form).includes(q)))||f.id;
+   const caption='<span class="gallery-copy"><strong>'+safe(f.name)+'</strong><small>'+safe(V[id].form)+'</small></span>';
+   return route(pic(f,'gallery-image')+caption,'food',id,'food-tile');
+ });
+ return '<p class="found">Найдено продуктов: '+out.length+'</p><div class="food-grid">'+cards.join('')+'</div>'+(out.length?'':explain('Попробуйте другую форму слова или снимите фильтр.'));
+}
+function catalog(){return heading('Справочник','Продукты')+'<label>Поиск<input class="input" id="search" type="search" placeholder="Морковь, курага, гречка…" value="'+safe(foodQuery)+'"></label><label>Группа<select id="group">'+options([['','Все группы']].concat(groupList),foodGroup)+'</select></label>'+'<div id="results">'+catalogResults()+'</div>'}
+function edablock(url){const a=D.eda.articles[url];if(!a)return '';const facts=a.facts||[];return more('Материал Еда+', (a.note?'<p>'+safe(a.note)+'</p>':'')+(facts.length?'<small>Справочный образец из статьи «'+safe(a.title)+'», на 100 г. В дневнике используется выбранная форма USDA.</small><p>'+facts.map(n=>safe(n[0])+' — '+safe(n[1])+' мг').join(' · ')+'</p>':'')+'<div class="stack">'+link('Читать на EdaPlus · '+a.title,url)+a.sections.map(pair=>link(pair[0],url+'#'+pair[1])).join('')+'</div>')}
+const storageNotes={A:'Жирорастворимый. Значительная часть запасов хранится в печени. Масса съеденной моркови позволяет оценить поступление, но не дату истощения запасов.',D:'Жирорастворимый. Поступление из пищи — только часть картины: на обеспеченность влияет и синтез в коже.',E:'Жирорастворимый. Часть витамина удерживается в тканях. Разовая порция не определяет интервал до следующего приёма.',K:'Жирорастворимый. Запасы сравнительно невелики, а обмен отличается от витамина A.',B12:'Водорастворимый, но организм создаёт значительные запасы. Они могут сохраняться годами. Поступление за один день не показывает их величину.',C:'Водорастворимый. Организм регулирует всасывание и выведение. Смотрите на регулярность рациона за несколько дней.'};
+function reserve(k){return storageNotes[k]||'Водорастворимый витамин. Скорость обмена различается у разных витаминов и людей. Сумма за день показывает поступление с пищей; привычный рацион удобнее оценивать за неделю.'}
+function nutrientList(id,vit){const rows=Object.values(V).filter(v=>val(v,id)>0).sort((a,b)=>val(b,id)*b.portion_g-val(a,id)*a.portion_g);const u=(D.nutrient_dictionary[id]||{}).unit;return rows.length?rows.map(v=>foodrow(v.id,v.form+' · '+v.portion_g+' г → '+num(val(v,id)*v.portion_g/100,2)+' '+(unit[u]||'')+(id===1106?' RAE':''))).join(''):explain('Для этой формы вещества в выбранных записях нет количественных значений.')}
+function vitamin(id){
+ const v=vitamins[id], src=new Set([...(v.source_ids||[]),'vit','fdc']);
+ if(id==='D'){src.add('mgD');src.add('bone')}
+ if(id==='A')src.add('preg');
+ if(id==='K')src.add('vitk');
+ if(id==='C')src.add('iron');
+ return front('Витамины','Витамин '+id,'food-'+vitaminArt[id])+explain(v.name)+vitaminBenefit(id,v.role)+vitaminContext(id)+'<h2>Продукты</h2>'+v.examples.map(v=>foodrow(v)).join('')+vitaminPractice(id)+deferredDetails('Сравнить продукты по порции',()=>nutrientList(v.fdc_nutrient_id,true))+(id==='D'?'':more('Накопление и регулярность',safe(reserve(id))))+more('Материалы и источники',sources([...src])+edablock(D.eda.vitamins[id]));
+}
+function nutrient(id){return nutrientArticle(id)}
+function priceKey(v){return v.food_id+'-'+(v.price_observation_id||'family')}
+function priceInfo(v){const custom=state.prices[priceKey(v)],p=D.prices[v.price_observation_id];if(custom)return custom;return p?{value:p.price_kzt,unit:p.unit,date:p.period,place:p.area_label,personal:false}:null}
+function amountUnit(id){return id===1106?'мкг RAE':(unit[(D.nutrient_dictionary[id]||{}).unit]||'')}
+function mineralOrVit(id){return vitFor[id]?['vit',vitFor[id]]:['nut',id]}
+function food(id){
+ const v=V[id],f=F[v.food_id],pi=priceInfo(v),src=D.prices[v.price_observation_id],factor=portion==='100'?1:v.portion_g/100;
+ const amountRow=n=>{const nm=translations[n]||D.nutrient_dictionary[n].name,selector=Object.prototype.hasOwnProperty.call(minerals,n)||vitFor[n]||core.includes(+n)||extraNutrients.includes(+n);const dest=selector?mineralOrVit(n):null;return '<div class="line">'+(dest?route(safe(nm)+' ›',dest[0],dest[1],'quiet'): '<span>'+safe(nm)+'</span>')+'<span class="num">'+(val(v,n)==null?'нет данных':num(val(v,n)*factor,3)+' '+amountUnit(+n))+'</span></div>'};
+ const money=pi?'<div class="price">'+num(pi.value,2)+' ₸/'+safe(pi.unit)+'</div><small>'+safe((pi.personal?'Моя цена · ':'БНС · ')+pi.place+' · '+pi.date)+'</small>':explain('Можно добавить свою цену за покупку.');
+ const nkeys=Object.keys(v.values).sort((a,b)=>+a-+b);
+ const kitchen=window.foodKitchen[f.id], partner=F[kitchen.with];
+ const synergy=foodSynergy(v);
+ const relevantSources=synergy.refs.concat(...v.interaction_ids.map(k=>k==='fat-a'?['fat','a']:k==='c-fe'?['iron','vitc']:[]));
+ const kitchenSentences=kitchen.text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[kitchen.text];
+ const introduction=kitchenSentences.length>1?kitchenSentences.shift().trim():'';
+ const pair='<section class="kitchen paper"><h2>С чем сочетать</h2><p>'+linkedText(kitchenSentences.join('').trim())+'</p>'+listrow(partner.name,'Открыть состав и порцию','food',partner.id,pic(partner))+'</section>';
+ return front(f.group,f.name,'food-'+f.id)+'<p class="form-label">'+safe(v.form)+'</p>'+productNutrition(v)+(introduction?paper('Что важно знать',prose(introduction)):'')+(v.portion_summary?'<p class="portion-note">'+safe(v.portion_summary)+'</p>':'')+'<div class="actions">'+btn('＋ В дневник','eat',id,'primary')+btn(state.shop.some(x=>x.vid==id&&!x.bought)?'В списке покупок ✓':'＋ В покупки','buy',id)+'</div>'+btn(state.stars[f.id]?'★ В избранном':'☆ Сохранить продукт','star',f.id,'quiet')+(f.variant_ids.length>1?'<h3>Форма продукта</h3><div class="chip">'+f.variant_ids.map(n=>btn(safe(V[n].form),'form',n,n==id?'chosen':'')).join('')+'</div>':'')+pair+(v.editorial_note?more('Подробнее о продукте','<p>'+safe(v.editorial_note)+'</p>'):'')+synergy.html+'<h2>Состав</h2><div class="seg">'+btn('На 100 г','portion','100',portion==='100'?'chosen':'')+btn('Порция '+v.portion_g+' г','portion','serv',portion==='serv'?'chosen':'')+'</div><div class="card">'+[1008,1003,1004,1005,1079].map(amountRow).join('')+'</div>'+more('Витамины и минералы',Object.keys(vitamins).map(k=>vitamins[k].fdc_nutrient_id).concat(mineralIds).map(amountRow).join(''))+more('Весь доступный состав · '+nkeys.length,nkeys.map(amountRow).join('')+explain('USDA SR Legacy · FDC '+id+'. Углеводы по разности включают клетчатку. Исходные названия отдельных фракций приведены на английском.'))+'<div class="card tint"><h3>Цена при покупке</h3>'+money+'<div class="actions">'+btn(pi?'Изменить цену':'Добавить цену','price',id)+'</div>'+(src?'<small>'+safe(v.price_basis||src.item)+(pi&&pi.personal?' · БНС: '+src.price_kzt+' ₸/'+src.unit+' ('+src.period+')':'')+'</small>':'')+'</div><h2>Диеты и темы</h2>'+v.topic_ids.map(k=>listrow(T[k].title,T[k].food_relations[id],'topic',k)).join('')+more('Материалы и источники',edablock(D.eda.foods[id]||D.eda.foods[v.food_id])+explain('USDA SR Legacy · FDC '+v.id)+sources(Array.from(new Set(['fdc'].concat(relevantSources,src?[src.source]:[],(f.id===168626||f.id===174491)?['preg']:[])))));
+}
+function shopping(){
+ const items=state.shop.filter(x=>(shopFilter==='bought')===x.bought);
+ return heading('Мой список','Покупки')+'<div class="actions">'+btn('＋ Выбрать продукт','picker','shop','primary')+'</div><div class="seg">'+btn('Купить · '+state.shop.filter(x=>!x.bought).length,'shopfilter','plan',shopFilter==='plan'?'chosen':'')+btn('Куплено · '+state.shop.filter(x=>x.bought).length,'shopfilter','bought',shopFilter==='bought'?'chosen':'')+btn('Избранное','shopfilter','stars',shopFilter==='stars'?'chosen':'')+'</div>'+(shopFilter==='stars'?favoriteRows():items.length?items.map(x=>{let v=V[x.vid],p=priceInfo(v);return '<div class="card">'+foodrow(x.vid)+'<small>'+safe(x.qty||'Количество не указано')+(p?' · '+num(p.value,2)+' ₸/'+safe(p.unit):' · Цена не заполнена')+'</small><div class="actions">'+btn(x.bought?'Вернуть в список':'Отметить купленным','bought',x.id,'primary')+btn('Править','buyedit',x.id,'smallbtn')+'</div></div>'}).join(''):explain(shopFilter==='plan'?'Список пока пуст. Выберите продукт и при желании укажите количество.':'Здесь появятся отмеченные покупки.'));
+}
+function favoriteRows(){
+ const fav=byName.filter(f=>state.stars[f.id]);
+ return fav.length?fav.map(f=>'<div class="fav-row">'+foodrow(f.id)+btn('＋ Купить','buy',f.id,'smallbtn')+'</div>').join(''):explain('Здесь появятся продукты, которые вы сохранили звёздочкой в каталоге.');
+}
+function entryField(id,lbl,type,value,extra=''){return '<label>'+safe(lbl)+'<input id="'+id+'" class="input" type="'+type+'" value="'+safe(value)+'" '+extra+'></label>'}
+function err(s){const el=$('#formerror');if(el){el.textContent=s;el.scrollIntoView({block:'nearest'})}return false}
+function formEnd(button){return '<div id="formerror" class="error" role="alert"></div><button type="submit" class="primary">'+button+'</button></form>'}
+function inputNum(id){const el=$('#'+id),s=el.value.trim().replace(',','.');return s&&/^\d+(\.\d+)?$/.test(s)?Number(s):NaN}
+function dateOK(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const t=new Date(s+'T12:00:00');return !isNaN(t)&&localDay(t)===s}
+function editPrice(vid){
+ const v=V[vid],p=priceInfo(v),custom=state.prices[priceKey(v)],units=['кг','100 г','л','шт.','10 шт.','упаковка'];if(p&&!units.includes(p.unit))units.push(p.unit);
+ sheet('Цена при покупке','<p>'+safe(F[v.food_id].name)+'</p><form id="priceform" novalidate>'+entryField('cost','Цена, ₸','text',p?p.value:'','inputmode="decimal" maxlength="12"')+'<label>За какую единицу<select id="punit">'+options(units,p?p.unit:'кг')+'</select></label>'+entryField('place','Город или магазин','text',custom?custom.place:'','placeholder="Например, Петропавловск" maxlength="80"')+entryField('pdate','Дата цены','date',custom?custom.date:localDay())+(custom?btn('Сбросить мою цену','resetprice',vid,'quiet'):'')+formEnd('Сохранить цену'),{type:'price',vid});
+}
+function eatForm(vid,entry){
+ const v=V[vid],f=F[v.food_id],id=entry?entry.id:null;
+ sheet(entry?'Изменить запись':'Приём пищи','<p><b>'+safe(f.name)+'</b></p><form id="eatform" novalidate><label>Форма<select id="mealvariant">'+options(f.variant_ids.map(n=>[n,V[n].form]),vid)+'</select></label>'+entryField('grams','Масса съедобной части, г','text',entry?entry.g:v.portion_g,'inputmode="decimal" maxlength="9"')+'<div class="split">'+entryField('edate','Дата','date',entry?entry.date:(['diary','cycle'].includes(current.p)?day:localDay()))+entryField('etime','Время','time',entry?entry.time:clock())+'</div><label>Заметка<textarea id="enote" maxlength="400" placeholder="Например, без заправки">'+safe(entry?entry.note:'')+'</textarea></label>'+formEnd('Сохранить запись'),{type:'eat',id,vid});
+}
+function buyForm(vid,entry){
+ let v=V[vid];
+ sheet(entry?'Изменить покупку':'Добавить в покупки','<p>'+safe(F[v.food_id].name+' · '+v.form)+'</p><form id="buyform" novalidate>'+entryField('bqty','Сколько купить','text',entry?entry.qty:'','placeholder="Например, 500 г или 2 упаковки" maxlength="80"')+(entry?btn('Удалить покупку','delshop',entry.id,'quiet'):'')+formEnd('Сохранить'),{type:'buy',vid,id:entry&&entry.id});
+}
+function picker(mode){
+ sheet('Выберите продукт','<label>Поиск<input type="search" id="pickq" class="input" placeholder="Название или форма продукта"></label><div id="pickresults"></div>',{type:'picker',mode});pickResults('')
+}
+function pickResults(query){const q=normQuery(query);const found=Object.values(V).filter(v=>norm(F[v.food_id].name+' '+v.form).includes(q)).sort((a,b)=>F[a.food_id].name.localeCompare(F[b.food_id].name,'ru'));$('#pickresults').innerHTML=found.map(v=>btn(pic(F[v.food_id])+'<span class="copy"><strong>'+safe(F[v.food_id].name)+'</strong><small>'+safe(v.form)+'</small></span>','pick',v.id,'listbtn')).join('')||explain('Таких продуктов не найдено.')}
+const vitRef={A:0,D:1,E:2,K:3,C:4,B1:5,B2:6,B3:7,B6:8,B12:9,B9:10,B5:11,B7:12};
+const minRef={'1087':[0,1],'1091':[1,1],'1090':[2,1],'1089':[3,1],'1095':[4,1],'1100':[5,1],'1103':[6,1],'1098':[7,.001],'1092':[8,1],'1093':[9,1000],'1088':[10,1000]};
+function amtFor(v,k){
+ const x=v.values;
+ if(k==='A'){let keys=[1105,1107,1108,1120];if(keys.some(n=>x[n]==null))return null;return x[1105]+x[1107]/6+(x[1108]+x[1120])/12}
+ if(k==='B3'){return x[1167]==null||x[1210]==null?null:x[1167]+x[1210]*1000/60}
+ if(k==='B9')return x[1186]===0&&x[1177]!=null?x[1177]:null;
+ return val(v,vitamins[k]?vitamins[k].fdc_nutrient_id:k);
+}
+function historyPeriod(){const start=new Date(day+'T12:00:00');if(balanceRange==='week')start.setDate(start.getDate()-6);return {from:localDay(start),to:day,days:balanceRange==='week'?7:1}}
+function balance(rows,k){let sum=0,known=0;rows.forEach(x=>{const a=amtFor(V[x.vid],k);if(a!==null){known++;sum+=a*x.g/100}});return {sum,known,total:rows.length}}
+function metric(k,name,u,target,rows,days){
+ const r=balance(rows,k), partial=r.known<r.total, n=r.sum/days;
+ const formOnly=k==='E'||k==='K',hasGoal=Number.isFinite(target)&&target>0;
+ const pct=!formOnly&&hasGoal&&r.known?n/target*100:null;
+ const cap=+k===1258&&hasGoal;
+ const prefix=partial&&r.known?'≥ ':'';
+ const amount=r.known?prefix+num(n,2)+' '+u:r.total?'нет данных':'нет записей';
+ let note=hasGoal?(cap?'Предел · до ':['1093','1088'].includes(String(k))?'Достаточное поступление · ':'Суточная норма · ')+num(target,2)+' '+(k==='E'?'мг ТЭ':u):!state.profile?'Выберите группу' :(!state.standard&&[1008,1003,1004,1005,1079].includes(+k)?'Уточните возрастную группу':'Отдельная норма в таблицах не указана');
+ if(formOnly&&hasGoal)note+=' · в составе измерена только одна форма';
+ if(partial)note+=' · состав известен для '+r.known+' из '+r.total+' записей';
+ const track=pct!==null?'<div class="track"><div class="fill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div>':'<div class="track '+(r.total?'unknown':'vacant')+'"></div>';
+ return '<div class="metric '+(cap?'limit':'')+'"><div class="row"><strong>'+safe(name)+'</strong><span class="num">'+safe(amount)+'</span></div>'+track+'<div class="metric-foot"><small>'+safe(note)+'</small>'+(pct!==null?'<b>'+prefix+(pct<100&&pct>=99.5?'&lt;100':num(pct,0))+(cap?'% предела':'%')+'</b>':'')+'</div></div>';
+}
+function profileForm(){standardForm()}
+function diary(){
+ const todayRows=state.journal.filter(x=>x.date===day).sort((a,b)=>a.time.localeCompare(b.time));const period=historyPeriod(),rows=state.journal.filter(x=>x.date>=period.from&&x.date<=period.to);const standard=selectedStandard(state.standard,state.activity),prof=standard?standard.micro:state.profile,reference=D.kz_vitamin_reference.daily_values[prof],mref=D.minerals_ref[prof];
+ const vrows=()=>Object.keys(vitamins).map(k=>{const foodid=vitamins[k].fdc_nutrient_id;let u=k==='A'?'мкг РЭ':k==='B3'?'мг НЭ':amountUnit(foodid);return metric(k,'Витамин '+k+(k==='K'?' · K1':k==='E'?' · α-токоферол':''),u,reference?reference[vitRef[k]]:null,rows,period.days)}).join('');
+ const mineralsBody=()=>mineralIds.map(id=>{const k=String(id),conf=minRef[k];return metric(k,translations[k],id===1088?'мг':amountUnit(id)||(id===1101?'мг':'мкг'),mref&&conf&&mref[conf[0]]!=null?mref[conf[0]]*conf[1]:null,rows,period.days)}).join('');
+ return heading('Дневник','Мой рацион')+'<label>День<input type="date" id="day" class="input date" value="'+day+'"></label><div class="actions">'+btn('＋ Добавить продукт','picker','meal','primary')+'</div>'+
+ (todayRows.length?todayRows.map(e=>'<div class="card"><div class="row"><b>'+safe(F[V[e.vid].food_id].name)+'</b><small>'+e.time+' · '+num(e.g,2)+' г</small></div><small>'+safe(V[e.vid].form)+'</small>'+(e.note?'<p>'+safe(e.note)+'</p>':'')+'<div class="pl">'+btn('Изменить','editmeal',e.id,'quiet')+btn('Удалить','delmeal',e.id,'quiet')+'</div></div>').join(''):explain('В этот день ещё нет записей. Добавьте продукт и вес порции.'))+
+ '<h2>Нутритивный баланс</h2>'+(standard?'<p class="profile-meta">'+safe(standard.group)+'</p>':explain(prof?'Для расчёта энергии и БЖУ уточните возраст. Нормы витаминов и минералов уже взяты из сохранённой группы.':'Выберите группу один раз. Дневник подставит суточные нормы по возрасту и полу.'))+btn(standard?safe(standard.label)+' · изменить':prof?safe(prof)+' · уточнить возраст':'Выбрать группу','profile','','listbtn')+'<div class="seg">'+btn('За день','range','day',balanceRange==='day'?'chosen':'')+btn('Среднее за 7 дней','range','week',balanceRange==='week'?'chosen':'')+'</div>'+(balanceRange==='week'?explain(period.from+' — '+period.to+'. Записано дней: '+new Set(rows.map(e=>e.date)).size+' из 7. Сумма внесённой еды делится на 7; незаполненные дни снижают среднее.'):'')+'<div class="card">'+[1008,1003,1004,1005,1079].map(k=>metric(k,translations[k],amountUnit(k),stdFor(k),rows,period.days)).join('')+'</div>'+deferredDetails('Витамины',vrows)+deferredDetails('Минералы',mineralsBody)+deferredDetails('Другие компоненты пищи',()=>[1051,...extraNutrients].map(k=>metric(k,translations[k],amountUnit(k),stdFor(k),rows,period.days)).join(''))+deferredDetails('Остальной состав',()=>Object.keys(D.nutrient_dictionary).filter(k=>!vitFor[k]&&!mineralIds.includes(+k)&&![1008,...core,...extraNutrients].includes(+k)).map(k=>metric(k,translations[k]||D.nutrient_dictionary[k].name,amountUnit(+k),null,rows,period.days)).join(''))+more('Как читать баланс',explain('Шкала показывает долю суточной нормы, которую покрывает записанная еда. Нормы относятся к группам населения. Процент выше 100 сам по себе не означает избыток. Знак ≥ обозначает минимум по известным значениям. Пустая строка состава отличается от измеренного нуля.')+explain('Энергия и БЖУ — таблицы 22–25, минералы и витамины — таблицы 26–27 МЗ РК. Клетчатка — таблица 4.4.1. Насыщенные жиры показаны отдельно как предел ВОЗ в пересчёте с 10% суточной энергии группы. Для веществ без отдельной нормы показано количество.')+explain('Для витаминов E и K справочник содержит отдельные формы. РЭ витамина A и ниациновые эквиваленты пересчитываются из состава еды. Если данных для пересчёта мало, поле остаётся неполным.')+sources(['kz','normTables','fao','saturated']))+more('Как долго сохраняются витамины',Object.keys(storageNotes).map(k=>'<p>'+route('Витамин '+k,'vit',k,'quiet')+' '+safe(storageNotes[k])+'</p>').join('')+sources(['a','b12','vitc','d']))+
+ '<section class="journal-health"><h2>Здоровье и заметки</h2>'+
+ listrow('Ритм цикла','Женское здоровье и самочувствие по дням','cycle','','<span class="health-art" aria-hidden="true">☾</span>')+
+ btn('<span class="health-art">'+icon('diary')+'</span><span class="copy"><strong>Заметка дня</strong><small>'+safe(state.notes[day]||'Добавить наблюдение за выбранный день')+'</small></span><span class="arrow">›</span>','daynote','','listbtn note-row')+'</section>';
+}
+function about(){return heading('Справка','Об атласе')+'<div class="card"><h3>Витатека · 0.6.1</h3><p>120 иллюстрированных продуктов, 133 формы и 13 113 значений состава. Энциклопедия, дневник, покупки и изменения цен работают на устройстве без подключения к сети.</p></div><h2>Еда+</h2><p>Подборка включает '+Object.keys(D.eda.articles).length+' проверенных страниц продуктов и витаминов. В карточках доступны кулинарные заметки, отдельные табличные сведения и переходы к разделам первоисточника. Для открытия сайта нужен интернет.</p>'+link('Открыть EdaPlus','https://edaplus.info/')+'<h2>Лекторий</h2><p>Владимир Дадали разбирает роль витаминов и микроэлементов в повседневном питании. Конкретные сочетания в статьях атласа сопровождаются ссылками на материалы по соответствующему веществу.</p>'+sources(['dadali'])+'<h2>Данные и расчёты</h2><p>Состав конкретной формы продукта приведён по USDA. Цены БНС датированы октябрём и ноябрём 2026 года. Собственная цена хранится рядом со справочной. При удалении приложения личные записи стираются.</p>'+more('Источники',sources(Object.keys(D.sources)))+explain('Клинические материалы имеют статус редакционного прототипа. Дневник оценивает поступление с пищей, а не уровень веществ в организме.')}
+let pendingSections=new Map();
+function deferredDetails(title,build){
+ pendingSections.set(title,build);return '<details data-section="'+safe(title)+'"><summary>'+safe(title)+'</summary><div></div></details>';
+}
+document.addEventListener('toggle',e=>{
+ const el=e.target,key=el.dataset&&el.dataset.section;
+ if(el.open&&pendingSections.has(key)){el.lastElementChild.innerHTML=pendingSections.get(key)();pendingSections.delete(key)}
+},true);
+const pages={home,catalog,cycle:cyclePage,observations:observationPage,vit:vitamin,food,nut:nutrient,family:familyPage,diets,section,topic,diary,shop:shopping,about};
+const tabCache=new Map();
+let previousTab=null;
+function mountChrome(){
+ $('#head').innerHTML=btn('<img src="leaf-mark.png" width="40" height="38" alt=""><span>Витатека</span>','root','home','brand')+'<button class="bag" aria-label="Покупки" data-route="shop">'+icon('shop')+'</button>';
+ $('#nav').innerHTML=tabs.map(([key,title])=>'<button type="button" data-do="root" data-id="'+key+'">'+icon(key)+'<span>'+title+'</span></button>').join('');
+}
+function render(){
+ const {p,id}=current;
+ const main=$('#main');
+ const version=p==='home'?shelf:p==='diary'?[stateRevision,day,balanceRange].join('/'):'';
+ let view=tabCache.get(p);
+ if(!view||view.version!==version){
+  pendingSections=new Map();
+  const element=document.createElement('div');
+  element.innerHTML=(tabNames.has(p)?'':btn('‹ Назад','back','','backlink'))+(pages[p]||home)(id);
+  view={element,version,sections:pendingSections};
+  if(tabNames.has(p))tabCache.set(p,view);
+ }
+ pendingSections=view.sections;
+ if(main.firstChild!==view.element){
+  main.textContent='';
+  main.appendChild(view.element);
+ }
+ const parent=activeTab();
+ if(parent!==previousTab){
+  for(const button of $('#nav').querySelectorAll('button')){
+   if(button.dataset.id===parent)button.setAttribute('aria-current','page');
+   else button.removeAttribute('aria-current');
+  }
+  previousTab=parent;
+ }
+}
+function activeTab(){
+ for(const page of [current,...stack.slice().reverse()]){
+  if(['cycle','observations','diary'].includes(page.p))return 'diary';
+  if(['topic','section','diets'].includes(page.p))return 'diets';
+  if(['shop','home','catalog'].includes(page.p))return page.p;
+ }
+ return 'home';
+}
+function redraw(){const y=window.scrollY;render();window.scrollTo(0,y)}
+const doAction={
+ shelf:id=>{shelf=Number(id);redraw()},
+ topicact:action=>{if(action==='note'){doAction.daynote()}else if(action==='lunch'){orderFoods([172421,170686,170108])}else{go(action)}},
+ weekdate:id=>{day=id;redraw()},cycleedit:cycleEdit,cycledelete:()=>{const d=day;confirmDelete('Удалить запись цикла?',s=>delete s.cycle[d])},
+ cycleday:id=>{day=id;go('cycle')},pairbuy:()=>orderFoods([172421,170108]),
+ magbuy:()=>{const ids=Array.from(document.querySelectorAll('[data-mag]:checked'),e=>Number(e.dataset.mag));if(ids.length)orderFoods(ids);else notify('Выберите хотя бы одну добавку.')},
+ root:id=>go(id,'',true),back:()=>window.atlasBack(),close:closeSheet,
+ form:id=>{current.id=String(id);portion='100';redraw()},
+ portion:id=>{portion=id;current.portion=id;redraw()},
+ star:id=>{if(write(s=>{if(s.stars[id])delete s.stars[id];else s.stars[id]=true}))redraw()},
+ price:editPrice,eat:id=>eatForm(id),buy:id=>{const existing=state.shop.find(x=>x.vid==id&&!x.bought);buyForm(id,existing)},
+ resetprice:id=>{if(write(s=>delete s.prices[priceKey(V[id])])){closeSheet();redraw();notify('Восстановлена справочная цена')}},
+ picker:picker,pick:id=>{const mode=modal.mode;closeSheet();if(mode==='shop')doAction.buy(id);else eatForm(id)},
+ shopfilter:id=>{shopFilter=id;redraw()},buyedit:id=>{let e=state.shop.find(x=>x.id===id);buyForm(e.vid,e)},
+ bought:id=>{if(write(s=>{const x=s.shop.find(x=>x.id===id);const old=s.shop.find(y=>y.id!==x.id&&y.vid==x.vid&&y.bought!==x.bought);if(old&&!x.bought){old.qty=x.qty||old.qty;s.shop=s.shop.filter(y=>y.id!==x.id)}else if(old){old.qty=old.qty||x.qty;s.shop=s.shop.filter(y=>y.id!==x.id)}else{x.bought=!x.bought}})){redraw();notify('Список обновлён')}},
+ delshop:id=>confirmDelete('Удалить покупку?',s=>{s.shop=s.shop.filter(x=>x.id!==id)}),
+ editmeal:id=>{const e=state.journal.find(x=>x.id===id);eatForm(e.vid,e)},
+ delmeal:id=>confirmDelete('Удалить запись?',s=>{s.journal=s.journal.filter(x=>x.id!==id)}),
+ confirmdel:()=>{const op=modal.remove;if(write(op)){closeSheet();redraw();notify('Удалено')}},
+ daynote:()=>sheet('Заметка дня','<form id="noteform"><label>'+safe(day)+'<textarea id="daytext" maxlength="2000">'+safe(state.notes[day]||'')+'</textarea></label>'+formEnd('Сохранить заметку'),{type:'note'}),
+ profile:profileForm,range:id=>{balanceRange=id;redraw()}
+};
+function confirmDelete(title,op){sheet(title,'<p>Запись будет удалена с этого устройства.</p><div class="actions">'+btn('Отмена','close')+btn('Удалить','confirmdel','','primary')+'</div>',{type:'confirm',remove:op})}
+document.addEventListener('click',ev=>{if(ev.target===$('#overlay')){closeSheet();return}const n=ev.target.closest('button');if(!n)return;if(n.dataset.route){go(n.dataset.route,n.dataset.id);return}const fn=doAction[n.dataset.do];if(fn)fn(n.dataset.id)});
+document.addEventListener('input',ev=>{if(ev.target.id==='search'){foodQuery=ev.target.value;$('#results').innerHTML=catalogResults()}if(ev.target.id==='pickq')pickResults(ev.target.value)});
+document.addEventListener('change',ev=>{const el=ev.target;if(el.id==='profile'||el.id==='activity'){const key=$('#profile').value,level=Number(($('#activity')||{}).value)||0;const rows=adultRows[adultBase(key)];$('#activityFields').innerHTML=activityFields(key,rows?Math.min(level,rows.length-1):0);if(el.id==='activity'&&$('#activity'))$('#activity').focus()}if(el.id==='group'){foodGroup=el.value;$('#results').innerHTML=catalogResults()}if(el.id==='day'){if(dateOK(el.value)&&el.value<=localDay()){day=el.value;redraw()}else{el.value=day;notify('Выберите сегодняшний или прошедший день.')}}if(el.id==='observationFood'){observationFood=Number(el.value);redraw()}if(el.id==='calcium-serving')$('#calcium-result').textContent=num(Number(el.value)*1.2,0)+' мг кальция';if(el.id==='mealvariant'&&!modal.id)$('#grams').value=V[el.value].portion_g});
+document.addEventListener('submit',ev=>{
+ ev.preventDefault();if(!modal)return;
+ const type=modal.type;if(type==='cycle')return cycleSave();let op=null,msg='';
+ if(type==='price'){const x=inputNum('cost'),date=$('#pdate').value;if(!Number.isFinite(x)||x<0||x>1e8)return err('Введите цену от 0 до 100 000 000 ₸.');if(!dateOK(date))return err('Укажите дату цены.');let v=V[modal.vid],price={value:x,unit:$('#punit').value,place:$('#place').value.trim()||'Моя запись',date,personal:true};op=s=>{s.prices[priceKey(v)]=price};msg='Цена сохранена'}
+ if(type==='eat'){const g=inputNum('grams'),d=$('#edate').value,time=$('#etime').value;if(!Number.isFinite(g)||g<=0||g>20000)return err('Укажите массу больше 0 и до 20 000 г.');if(!dateOK(d)||d>localDay())return err('Укажите сегодняшний или прошедший день.');if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return err('Введите время.');const id=modal.id,e={id:id||stamp(),vid:Number($('#mealvariant').value),g,date:d,time,note:$('#enote').value.trim()};op=s=>{if(id)s.journal=s.journal.map(x=>x.id===id?e:x);else s.journal.push(e)};day=d;msg='Запись сохранена в дневнике'}
+ if(type==='buy'){const vid=Number(modal.vid),id=modal.id,qty=$('#bqty').value.trim();op=s=>{if(id)s.shop.find(e=>e.id===id).qty=qty;else if(!s.shop.some(x=>x.vid===vid&&!x.bought))s.shop.push({id:stamp(),vid,qty,bought:false})};msg='Покупка сохранена'}
+ if(type==='note'){const value=$('#daytext').value.trim(),key=day;op=s=>{if(value)s.notes[key]=value;else delete s.notes[key]};msg='Заметка сохранена'}
+ if(type==='profile'){
+  const key=$('#profile').value,profile=standardProfiles[key];
+  if(!profile)return err('Выберите группу.');
+  const activity=Number(($('#activity')||{}).value)||0;op=s=>{s.standard=key;s.profile=profile.micro;s.activity=activity};msg='Суточные нормы применены';
+ }
+ if(op&&write(op)){closeSheet();redraw();notify(msg)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal){e.preventDefault();closeSheet()}if(e.key==='Tab'&&modal){const focusables=Array.from($('#overlay').querySelectorAll('button,input,textarea,select,a[href],summary')).filter(el=>el.offsetParent);const first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+
+mountChrome();
+render();
+if(loadError)notify('Не удалось прочитать сохранённые данные.');
