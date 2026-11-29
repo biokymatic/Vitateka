@@ -1,0 +1,73 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+const base=path.join(__dirname,'assets'), nodes=new Map(),store=new Map(),handlers={};
+function node(id){if(!nodes.has(id))nodes.set(id,{id,value:'',innerHTML:'',style:{},dataset:{},scrollTop:0,focus(){},scrollIntoView(){},appendChild(el){this.firstChild=el},querySelector(){return node('child')},querySelectorAll(){return []}});return nodes.get(id)}
+const context=vm.createContext({console,setTimeout:()=>1,clearTimeout(){},document:{createElement:()=>({innerHTML:''}),body:node('body'),querySelector:node,addEventListener:(name,cb)=>{handlers[name]=cb},contains:()=>true},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},window:{scrollY:0,scrollTo(){}}});
+for(const script of ['data','kitchen','topics','reading','cards','editorial','journal','standards','app'])vm.runInContext(fs.readFileSync(path.join(base,script+'.js'),'utf8'),context);
+const run=s=>vm.runInContext(s,context);
+const call=action=>handlers.submit({preventDefault(){}});
+const rows=run('Object.values(V)');
+for(const v of rows){const html=run('food('+v.id+')');assert(html.includes('food-'+v.food_id+'.webp'));assert(!html.includes('>undefined<'));for(const file of html.matchAll(/src="([^"]+)"/g))assert(fs.existsSync(path.join(base,file[1])));}
+assert.equal(rows.length,133);
+const topics=run('Object.entries(T)');
+for(const [k,t] of topics){run('topic('+JSON.stringify(k)+')');assert(t.source_ids.every(i=>run('D.sources['+JSON.stringify(i)+']')));}
+for(const k of run('Object.keys(vitamins)'))run('vitamin('+JSON.stringify(k)+')');
+for(const k of run('[...core,...mineralIds,...extraNutrients]'))run('nutrient('+k+')');
+assert(run('D.crosslinks.every(([a,b])=>T[a]&&T[b])'));
+assert.equal((run('catalogResults()').match(/class="food-tile"/g)||[]).length,120);
+run("go('catalog');foodQuery='чечевица'");assert.equal((run('catalogResults()').match(/class="food-tile"/g)||[]).length,1);
+run("go('food',172421);go('food',170108);window.atlasBack()");assert.equal(run('current.id'),'172421');
+run('eatForm(172421)');node('#grams').value='150';node('#edate').value=run('localDay()');node('#etime').value='11:10';node('#enote').value='';node('#mealvariant').value='172421';call();
+run('buyForm(172421)');node('#bqty').value='400 г';call();
+assert(run('state.shop.length===1&&state.journal.length===1'));
+run('profileForm()');node('#profile').value='f30';for(const k of [1003,1004,1005,1008])node('#g'+k).value='';call();
+run("go('diary')");const iron=run("balance(state.journal,'1089').sum"),fraction=iron/23*100;assert.equal(iron,run('1.5*V[172421].values[1089]'));
+assert(run("metric('1089','Железо','мг',23,state.journal,1)").includes(Math.round(fraction)+'%'));
+assert(run("metric('1100','Йод','мкг',150,state.journal,1)").includes('нет данных'));
+assert(!run("metric('1100','Йод','мкг',150,state.journal,1)").includes('0%'));
+assert(run("metric('1089','Железо','мг',1,state.journal,1)").includes('width:100%'));
+run("balanceRange='week'");assert(run('diary()').includes('из 7'));
+const p=JSON.parse(store.get('list.nutrition.v1'));assert(p.journal.length===1&&p.shop.length===1&&p.profile);
+console.log('Passed',rows.length,'food variants,',topics.length,'topics, 120 images, all nutrients, search, back stack, meal entry, purchases, saved state and daily/weekly/partial/missing calculations. Fe',iron,'mg for 150g,',fraction.toFixed(2),'percent.');
+for(const family of ['omega3','omega6','omega9'])assert(run('familyPage('+JSON.stringify(family)+')').includes('Материалы и источники'));
+assert(run('!T.bleeding && T.menses.title==="Ритм цикла"'));
+assert(run('Object.values(V).every(v=>v.topic_ids.every(id=>!!T[id]))'));
+assert(run("food(169097).includes('data-route=\"vit\" data-id=\"C\"') && food(169097).includes('data-route=\"food\" data-id=\"172421\"')"));
+run("go('home','',true)");
+for(const name of ['touchstart','touchend','touchmove','pointermove'])assert(!handlers[name]);
+assert.deepEqual(Array.from(run('tabs.map(([key])=>key)')),['home','catalog','diets','diary']);
+assert(run("diary().indexOf('Нутритивный баланс')<diary().indexOf('Здоровье и заметки') && diary().indexOf('Здоровье и заметки')<diary().indexOf('Ритм цикла')"));
+for(const key of ['catalog','diets','diary','home']){
+ run("doAction.root('"+key+"')");assert.equal(run('current.p'),key);
+ const page=node('#main').firstChild;run("doAction.root('"+(key==='home'?'catalog':'home')+"');doAction.root('"+key+"')");assert.equal(node('#main').firstChild,page);
+}
+assert.equal(run('stdFor(1008)'),1900);
+assert.equal(run('stdFor(1003)'),57);
+assert.equal(run('stdFor(1079)'),25);
+assert(!run('diary()').includes('data-do="target"'));
+const partial=run("(()=>{let measured=Object.values(V).find(v=>v.values[1010]>0),unknown=Object.values(V).find(v=>v.values[1010]==null);return metric('1010','Сахароза','г',10,[{vid:measured.id,g:100},{vid:unknown.id,g:100}],1)})()");assert(partial.includes('≥')&&partial.includes('1 из 2'));
+console.log('Passed illustrated mineral and vitamin navigation, cycle merge, crosslinks, isolated targets, four persistent tab surfaces, touch gestures and diary health placement.');
+
+for(const v of rows)assert(run('food('+v.id+')').includes('Чем полезен'));
+for(const k of run('Object.keys(vitamins)'))assert(run('vitamin('+JSON.stringify(k)+')').includes('Чем полезен'));
+assert(!run('catalogResults()').includes('<img'));
+for(const [key,p] of Object.entries(run('standardProfiles'))){
+ assert(run('D.minerals_ref['+JSON.stringify(p.micro)+'] && D.kz_vitamin_reference.daily_values['+JSON.stringify(p.micro)+']'));
+ for(let level=0;level<5;level++)assert(run('selectedStandard('+JSON.stringify(key)+','+level+').macros.every(n=>n>0)'));
+}
+run("state.standard='f30';state.activity=2;state.targets={1089:999};state.goals={1008:999}");
+assert.equal(run('stdFor(1008)'),2550);
+assert.deepEqual(Array.from(run("selectedStandard('f30',2).macros")),[2550,80,79,379]);
+assert.equal(run("selectedStandard('preg30',2).macros[0]"),2800);
+assert.equal(run("selectedStandard('lact119',1).macros[0]"),2700);
+assert.equal(run("selectedStandard('f75',2).macros[0]"),2000);
+assert.equal(run("selectedStandard('boy14',2).macros[0]"),2500);
+assert(run("metric('1089','Железо','мг',23,state.journal,1)").includes('23 мг'));
+run("go('cycle');cycleEdit()");for(let i=0;i<5;i++)node('#feeling'+i).checked=i===2;
+node('#cstart').checked=true;node('#cflow').value='Умеренные';node('#ctext').value='<тест>';call();
+assert(run('state.cycle[day].start && state.cycle[day].feelings[0]==="Вздутие"'));
+assert(run('cyclePage().includes("&lt;тест&gt;")'));
+run("state.cycle['2020-01-03']={feelings:['Вздутие'],text:'',flow:''};state.journal.push({id:'extra',date:'2020-01-03',time:'10:00',g:120,vid:172421})");
+assert(run("observationPage().includes('Продукт в повторных записях')"));
+run("doAction.pairbuy();doAction.pairbuy()");assert.equal(run('state.shop.filter(x=>!x.bought&&x.vid===172421).length'),1);
+run("state.stars[169097]=true;shopFilter='stars'");assert(run("shopping().includes('Апельсин')"));
+console.log('Passed population standards, activity bands, pregnancy and lactation adjustments, legacy targets, cycle entries, meal observations and shopping.');
