@@ -796,6 +796,36 @@
       "scope_by_package": {
         "SCI-04a-omega.md": "Making Healthy Food Choices"
       }
+    },
+    "whoSfa": {
+      "title": "WHO · Saturated fatty acid and trans-fatty acid intake for adults and children (2023)",
+      "url": "https://www.who.int/publications/i/item/9789240073630",
+      "origin": "research/SCI-04b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-04b-fat-classes.md": "Recommendations on intake and preferred replacement nutrients"
+      }
+    },
+    "whoFatSummary": {
+      "title": "WHO · WHO updates guidelines on fats and carbohydrates (2023)",
+      "url": "https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates/",
+      "origin": "research/SCI-04b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-04b-fat-classes.md": "aged 2 and over, 10% and 1% of total energy, replacements"
+      }
+    },
+    "whoTrans": {
+      "title": "WHO · Trans fat",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/trans-fat",
+      "origin": "research/SCI-04b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-04b-fat-classes.md": "Sources; partially hydrogenated oils, ruminant sources"
+      }
     }
   },
   "pending": [

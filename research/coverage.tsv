@@ -176,9 +176,9 @@ nut/1180	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending
 nut/1107	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 nut/1122	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 nut/1123	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-nut/1258	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-nut/1292	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-nut/1293	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+nut/1258	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04b-fat-classes.md
+nut/1292	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04b-fat-classes.md
+nut/1293	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04b-fat-classes.md
 nut/1210	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 nut/1213	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 nut/1214	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
