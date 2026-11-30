@@ -119,23 +119,26 @@
     "b7": {
       "title": "NIH ODS · биотин, в том числе отдельная таблица продуктов",
       "url": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
     },
     "b9": {
       "title": "NIH ODS · фолаты и фолиевая кислота",
       "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
     },
     "b12": {
       "title": "NIH ODS · витамин B12 и работа нервной системы",
       "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
     },
     "plan": {
       "title": "ВОЗ · фолиевая кислота в период зачатия",
@@ -478,7 +481,8 @@
       "limitations": "Проверены значения витамина D. Размещение — копия документа; юридическая актуализация всех таблиц отдельно.",
       "scope_by_package": {
         "SCI-02a-A-C-E-K.md": "Таблица 27, столбцы A, C, E, K для взрослых 19–50 лет.",
-        "SCI-02b-B1-B2-B3-B5.md": "Таблица 27, столбцы B1, B2, B3, B5 для взрослых 19–50 лет."
+        "SCI-02b-B1-B2-B3-B5.md": "Таблица 27, столбцы B1, B2, B3, B5 для взрослых 19–50 лет.",
+        "SCI-02c-B6-B7-B9-B12.md": "Таблица 27, столбцы B6, B7, B9, B12 для взрослых 19–50 лет."
       }
     },
     "saturated": {
@@ -625,6 +629,16 @@
     "odsPantothenicAcid": {
       "title": "PantothenicAcid — Health Professional Fact Sheet",
       "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/",
+      "organization": "NIH ODS",
+      "source_type": "Справочник для специалистов",
+      "origin": "research/",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+    },
+    "odsVitaminB6": {
+      "title": "VitaminB6 — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/",
       "organization": "NIH ODS",
       "source_type": "Справочник для специалистов",
       "origin": "research/",
