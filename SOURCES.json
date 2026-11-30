@@ -916,6 +916,36 @@
       "scope_by_package": {
         "SCI-05b-amino-acids.md": "Branched-chain amino acids: physiological role and limits of supplement evidence"
       }
+    },
+    "nnrCarb": {
+      "title": "Carbohydrates — a scoping review for Nordic Nutrition Recommendations 2023",
+      "url": "https://foodandnutritionresearch.net/index.php/fnr/article/view/10226",
+      "origin": "research/SCI-05c-starch-and-sugars.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05c-starch-and-sugars.md": "Полный текст, Digestion, absorption and metabolism"
+      }
+    },
+    "whoSugars": {
+      "title": "WHO · Guideline: sugars intake for adults and children (2015)",
+      "url": "https://www.who.int/publications/i/item/9789241549028",
+      "origin": "research/SCI-05c-starch-and-sugars.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05c-starch-and-sugars.md": "Recommendations and remarks: free sugars, strong vs conditional targets"
+      }
+    },
+    "lactNiddk": {
+      "title": "NIDDK · Definition & Facts for Lactose Intolerance",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/definition-facts",
+      "origin": "research/SCI-05c-starch-and-sugars.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05c-starch-and-sugars.md": "Malabsorption, symptoms and dose, distinction from milk allergy"
+      }
     }
   },
   "pending": [
