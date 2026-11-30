@@ -406,9 +406,12 @@
     "salt": {
       "title": "ВОЗ · натрий и артериальное давление",
       "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/reading.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03a-major-minerals.md": "Overview / Recommendations"
+      }
     },
     "dadali": {
       "title": "Лекторий ГЦОЗ · В. А. Дадали о витаминах и микроэлементах",
@@ -521,7 +524,10 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "checked_location": "Osteoporosis, абзац о ПТГ и активной форме D",
-      "limitations": "Клинический эффект обязательной комбинации не следует из механизма."
+      "limitations": "Клинический эффект обязательной комбинации не следует из механизма.",
+      "scope_by_package": {
+        "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+      }
     },
     "dGuideline": {
       "title": "Vitamin D for the Prevention of Disease",
@@ -645,6 +651,50 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+    },
+    "atlasCalcium": {
+      "title": "Calcium · функции, источники и питание",
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "source_type": "институциональный справочник или руководство",
+      "origin": "research/SCI-03a-major-minerals.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+      }
+    },
+    "atlasPhosphorus": {
+      "title": "Phosphorus · функции, источники и питание",
+      "url": "https://ods.od.nih.gov/factsheets/Phosphorus-HealthProfessional/",
+      "source_type": "институциональный справочник или руководство",
+      "origin": "research/SCI-03a-major-minerals.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+      }
+    },
+    "atlasPotassium": {
+      "title": "Potassium · функции, источники и питание",
+      "url": "https://medlineplus.gov/ency/article/002413.htm",
+      "source_type": "институциональный справочник или руководство",
+      "origin": "research/SCI-03a-major-minerals.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03a-major-minerals.md": "Function / Side Effects"
+      }
+    },
+    "atlasChloride": {
+      "title": "Chloride · функции, источники и питание",
+      "url": "https://medlineplus.gov/ency/article/002417.htm",
+      "source_type": "институциональный справочник или руководство",
+      "origin": "research/SCI-03a-major-minerals.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03a-major-minerals.md": "Function / Food Sources / Side Effects"
+      }
     }
   },
   "pending": [
