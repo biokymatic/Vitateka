@@ -826,6 +826,66 @@
       "scope_by_package": {
         "SCI-04b-fat-classes.md": "Sources; partially hydrogenated oils, ruminant sources"
       }
+    },
+    "efsaProtein": {
+      "title": "EFSA · Dietary Reference Values for protein (2012)",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2557",
+      "origin": "research/SCI-05a-plate-and-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05a-plate-and-water.md": "Summary, adult average requirement and PRI"
+      }
+    },
+    "aaMed": {
+      "title": "MedlinePlus · Amino acids",
+      "url": "https://medlineplus.gov/ency/article/002222.htm",
+      "origin": "research/SCI-05a-plate-and-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05a-plate-and-water.md": "Functions, essential amino acids and everyday diet"
+      }
+    },
+    "efsaWater": {
+      "title": "EFSA · Dietary Reference Values for water (2010)",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1459",
+      "origin": "research/SCI-05a-plate-and-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05a-plate-and-water.md": "Summary, total water from all sources, adults, pregnancy, lactation"
+      }
+    },
+    "fiberNiddk": {
+      "title": "NIDDK · Eating, Diet, & Nutrition for Constipation",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition",
+      "origin": "research/SCI-05a-plate-and-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05a-plate-and-water.md": "Fiber, water, gradual change"
+      }
+    },
+    "carbMed": {
+      "title": "MedlinePlus · Carbohydrates",
+      "url": "https://medlineplus.gov/carbohydrates.html",
+      "origin": "research/SCI-05a-plate-and-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05a-plate-and-water.md": "Types of carbohydrates"
+      }
+    },
+    "whoCarb": {
+      "title": "WHO · Carbohydrate intake for adults and children (2023)",
+      "url": "https://www.who.int/publications/i/item/9789240073593",
+      "origin": "research/SCI-05a-plate-and-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05a-plate-and-water.md": "Carbohydrate sources and naturally occurring dietary fibre; numerical recommendations also in whoFatSummary"
+      }
     }
   },
   "pending": [
