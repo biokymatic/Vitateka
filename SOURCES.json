@@ -67,9 +67,10 @@
     "a": {
       "title": "NIH ODS · витамин A и каротиноиды",
       "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
     },
     "fat": {
       "title": "Yao и соавт. · пищевые жиры и доступность каротиноидов, систематический обзор и метаанализ",
@@ -251,9 +252,10 @@
     "vitc": {
       "title": "NIH ODS · витамин C и обмен в организме",
       "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
     },
     "eda": {
       "title": "Еда+ · энциклопедия продуктов и витаминов",
@@ -473,7 +475,10 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "checked_location": "Таблица 27, столбец D; печатная страница 69",
-      "limitations": "Проверены значения витамина D. Размещение — копия документа; юридическая актуализация всех таблиц отдельно."
+      "limitations": "Проверены значения витамина D. Размещение — копия документа; юридическая актуализация всех таблиц отдельно.",
+      "scope_by_package": {
+        "SCI-02a-A-C-E-K.md": "Таблица 27, столбцы A, C, E, K для взрослых 19–50 лет."
+      }
     },
     "saturated": {
       "title": "ВОЗ · насыщенные жиры для взрослых и детей с 2 лет",
@@ -565,6 +570,26 @@
       "accessed_at": "2026-12-01",
       "checked_location": "Results, primary outcome any fracture; Competing interests",
       "limitations": "Большинство испытаний в общей популяции; исключена терапия остеопороза."
+    },
+    "odsVitaminE": {
+      "title": "VitaminE — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+      "organization": "NIH ODS",
+      "source_type": "Справочник для специалистов",
+      "origin": "research/",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+    },
+    "odsVitaminK": {
+      "title": "VitaminK — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+      "organization": "NIH ODS",
+      "source_type": "Справочник для специалистов",
+      "origin": "research/",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
     }
   },
   "pending": [
