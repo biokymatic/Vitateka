@@ -21,9 +21,11 @@
     "csv": {
       "title": "USDA · исходный архив SR Legacy, CSV",
       "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "checked_location": "food.csv, food_nutrient.csv, nutrient.csv, food_nutrient_derivation.csv; 133 FDC ID импорта",
+      "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
     },
     "kz": {
       "title": "МЗ РК · нормы физиологических потребностей, приказ № 69-НҚ от 09.06.2023, таблицы 26 и 27",
