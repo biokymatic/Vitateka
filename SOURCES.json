@@ -82,9 +82,12 @@
     "iron": {
       "title": "NIH ODS · железо, его формы и усвоение",
       "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+      }
     },
     "zinc": {
       "title": "Christian и West · цинк и витамин A, механизмы и границы выводов у человека",
@@ -291,9 +294,12 @@
     "iodine": {
       "title": "NIH ODS · йод в продуктах",
       "url": "https://ods.od.nih.gov/factsheets/Iodine-Consumer/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/topics.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03b-trace-elements.md": "What is iodine / Can iodine be harmful?"
+      }
     },
     "sugars": {
       "title": "ВОЗ · свободные сахара и кариес",
@@ -694,6 +700,61 @@
       "accessed_at": "2026-12-01",
       "scope_by_package": {
         "SCI-03a-major-minerals.md": "Function / Food Sources / Side Effects"
+      }
+    },
+    "atlasZinc": {
+      "title": "Zinc · функции, источники и питание",
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "source_type": "институциональный справочник или руководство",
+      "origin": "research/SCI-03b-trace-elements.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+      }
+    },
+    "atlasSelenium": {
+      "title": "Selenium · функции, источники и питание",
+      "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/",
+      "source_type": "институциональный справочник или руководство",
+      "origin": "research/SCI-03b-trace-elements.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+      }
+    },
+    "atlasCopper": {
+      "title": "Copper · функции, источники и питание",
+      "url": "https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/",
+      "source_type": "институциональный справочник или руководство",
+      "origin": "research/SCI-03b-trace-elements.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+      }
+    },
+    "atlasManganese": {
+      "title": "Manganese · функции, источники и питание",
+      "url": "https://ods.od.nih.gov/factsheets/Manganese-HealthProfessional/",
+      "source_type": "институциональный справочник или руководство",
+      "origin": "research/SCI-03b-trace-elements.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+      }
+    },
+    "atlasMolybdenum": {
+      "title": "Molybdenum · функции, источники и питание",
+      "url": "https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/",
+      "source_type": "институциональный справочник или руководство",
+      "origin": "research/SCI-03b-trace-elements.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
       }
     }
   },
