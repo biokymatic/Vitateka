@@ -886,6 +886,36 @@
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Carbohydrate sources and naturally occurring dietary fibre; numerical recommendations also in whoFatSummary"
       }
+    },
+    "whoAmino": {
+      "title": "WHO/FAO/UNU · Protein and amino acid requirements in human nutrition, TRS 935 (2007)",
+      "url": "https://iris.who.int/bitstream/handle/10665/43411/WHO_TRS_935_eng.pdf",
+      "origin": "research/SCI-05b-amino-acids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05b-amino-acids.md": "Table 23, indispensable amino acids, adult mean requirement in mg/kg/day; protein quality"
+      }
+    },
+    "trpMed": {
+      "title": "MedlinePlus · Tryptophan",
+      "url": "https://www.medlineplus.gov/ency/article/002332.htm",
+      "origin": "research/SCI-05b-amino-acids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05b-amino-acids.md": "Function, Food Sources"
+      }
+    },
+    "sportODS": {
+      "title": "NIH ODS · Dietary Supplements for Exercise and Athletic Performance",
+      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "origin": "research/SCI-05b-amino-acids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-05b-amino-acids.md": "Branched-chain amino acids: physiological role and limits of supplement evidence"
+      }
     }
   },
   "pending": [

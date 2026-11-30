@@ -179,10 +179,10 @@ nut/1123	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending
 nut/1258	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04b-fat-classes.md
 nut/1292	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04b-fat-classes.md
 nut/1293	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04b-fat-classes.md
-nut/1210	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-nut/1213	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-nut/1214	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-nut/1219	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+nut/1210	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-05b-amino-acids.md
+nut/1213	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-05b-amino-acids.md
+nut/1214	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-05b-amino-acids.md
+nut/1219	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-05b-amino-acids.md
 family/omega3	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
 family/omega6	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
 family/omega9	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
