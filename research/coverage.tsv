@@ -168,10 +168,10 @@ nut/1010	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending
 nut/1011	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 nut/1012	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 nut/1013	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-nut/1404	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-nut/1278	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-nut/1272	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-nut/1316	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+nut/1404	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
+nut/1278	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
+nut/1272	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
+nut/1316	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
 nut/1180	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 nut/1107	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 nut/1122	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
@@ -183,9 +183,9 @@ nut/1210	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending
 nut/1213	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 nut/1214	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 nut/1219	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-family/omega3	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-family/omega6	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-family/omega9	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+family/omega3	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
+family/omega6	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
+family/omega9	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
 topic/vision	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 topic/heart	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 topic/gut	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—

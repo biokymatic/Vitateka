@@ -756,6 +756,46 @@
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
       }
+    },
+    "faoFat": {
+      "title": "FAO · Fats and fatty acids in human nutrition, Paper 91 (2010)",
+      "url": "https://www.fao.org/4/i1953e/i1953e00.pdf",
+      "origin": "research/SCI-04a-omega.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-04a-omega.md": "главы 2, 3; семейства, незаменимость, биосинтез, отношение n-6/n-3"
+      }
+    },
+    "omegaHP": {
+      "title": "NIH ODS · Omega-3 Fatty Acids, Health Professional",
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "origin": "research/SCI-04a-omega.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-04a-omega.md": "Introduction, Food, Table 1, Cardiovascular Disease, Cognitive Function"
+      }
+    },
+    "cochraneO6": {
+      "title": "Hooper et al. · Omega-6 fats for primary and secondary prevention of cardiovascular disease (2018)",
+      "url": "https://www.cochrane.org/evidence/CD011094_omega-6-fats-prevent-and-treat-heart-and-circulatory-diseases",
+      "origin": "research/SCI-04a-omega.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-04a-omega.md": "Main results and certainty of evidence; 19 RCTs"
+      }
+    },
+    "mufaMed": {
+      "title": "MedlinePlus · Facts about monounsaturated fats",
+      "url": "https://medlineplus.gov/ency/patientinstructions/000785.htm",
+      "origin": "research/SCI-04a-omega.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "scope_by_package": {
+        "SCI-04a-omega.md": "Making Healthy Food Choices"
+      }
     }
   },
   "pending": [
