@@ -28,9 +28,11 @@
     "kz": {
       "title": "МЗ РК · нормы физиологических потребностей, приказ № 69-НҚ от 09.06.2023, таблицы 26 и 27",
       "url": "https://www.gov.kz/org/ksek/documents/details/485484?lang=ru",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "checked_location": "Карточка приказа, публикация 21.06.2023",
+      "limitations": "Официальная страница подтверждает публикацию; числа проверены по normTables."
     },
     "week": {
       "title": "БНС РК · средние цены на 25.11.2026, выпуск 27.11, лист 5",
@@ -105,9 +107,11 @@
     "d": {
       "title": "NIH ODS · витамин D и всасывание кальция",
       "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction, Assessing Vitamin D Status, Vitamin D Deficiency, Food, Health Risks, Interactions; tables 2–4",
+      "limitations": "Нормы FNB; перенос в дневник РК не предусмотрен."
     },
     "b7": {
       "title": "NIH ODS · биотин, в том числе отдельная таблица продуктов",
@@ -366,7 +370,10 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/30541089/",
       "status": "imported_unverified",
       "origin": "assets/reading.js",
-      "accessed_at": null
+      "accessed_at": null,
+      "doi": "10.1093/ajcn/nqy274",
+      "pmid": "30541089",
+      "limitations": "В SCI-01 полный текст не открылся. Не использовать для количественного клинического обещания."
     },
     "fibroids": {
       "title": "NHS · миома и обильные кровотечения",
@@ -399,9 +406,11 @@
     "dadali": {
       "title": "Лекторий ГЦОЗ · В. А. Дадали о витаминах и микроэлементах",
       "url": "https://gcmp.ru/doc_vitamins/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/editorial.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "checked_location": "Описание лекции и раздел «Тотальный дефицит»",
+      "limitations": "Предмет проверки — что опубликовано; не клиническое доказательство и не источник норм."
     },
     "adhesions": {
       "title": "NIDDK · спайки после воспаления или операции",
@@ -454,6 +463,106 @@
       "status": "discovered",
       "origin": "Подготовка методологии; найден официальный источник, полный текст и применимость к конкретным тезисам требуют проверки",
       "accessed_at": null
+    },
+    "normTables": {
+      "title": "МЗ РК · полные таблицы 22–27 и 4.4.1",
+      "url": "https://academypm.org/wp-content/uploads/2023/07/MR-Normy-fiziol-potrebnostej-FINAL.pdf",
+      "origin": "assets/standards.js",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Таблица 27, столбец D; печатная страница 69",
+      "limitations": "Проверены значения витамина D. Размещение — копия документа; юридическая актуализация всех таблиц отдельно."
+    },
+    "saturated": {
+      "title": "ВОЗ · насыщенные жиры для взрослых и детей с 2 лет",
+      "url": "https://www.who.int/publications/i/item/9789240073630",
+      "origin": "assets/standards.js",
+      "status": "imported_unverified",
+      "accessed_at": null
+    },
+    "magnesiumODS": {
+      "title": "NIH ODS · магний",
+      "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/",
+      "origin": "assets/editorial.js",
+      "status": "imported_unverified",
+      "accessed_at": null
+    },
+    "dEndotext": {
+      "title": "Vitamin D: Production, Metabolism, and Mechanism of Action",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK278935/",
+      "source_type": "биохимический обзор",
+      "authors_or_organization": "Daniel D. Bikle, Endotext",
+      "publication_date": "2025-06-15",
+      "origin": "research/SCI-01-vitamin-d.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Образование в коже, гидроксилазы, почечная регуляция, VDR",
+      "limitations": "Механизмы; не назначение добавок."
+    },
+    "dMagODS": {
+      "title": "Magnesium — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+      "source_type": "институциональный обзор",
+      "authors_or_organization": "NIH ODS",
+      "publication_date": null,
+      "origin": "research/SCI-01-vitamin-d.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Osteoporosis, абзац о ПТГ и активной форме D",
+      "limitations": "Клинический эффект обязательной комбинации не следует из механизма."
+    },
+    "dGuideline": {
+      "title": "Vitamin D for the Prevention of Disease",
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease",
+      "source_type": "клиническое руководство",
+      "authors_or_organization": "Endocrine Society",
+      "publication_date": "2024",
+      "origin": "research/SCI-01-vitamin-d.md",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Recommendations 2–5 и Technical remarks",
+      "limitations": "Первичная профилактика без установленных показаний; отдельные группы имеют иные рекомендации."
+    },
+    "dVital": {
+      "title": "Supplemental Vitamin D and Incident Fractures in Midlife and Older Adults",
+      "url": "https://www.nejm.org/doi/pdf/10.1056/NEJMoa2202106?articleTools=true",
+      "source_type": "РКИ",
+      "authors_or_organization": "M. S. LeBoff et al.",
+      "publication_date": "2022-07-28",
+      "origin": "research/SCI-01-vitamin-d.md",
+      "doi": "10.1056/NEJMoa2202106",
+      "pmid": "35939577",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Methods, Results, Table 2",
+      "limitations": "США, без отбора по дефициту; не исследование лечения остеомаляции."
+    },
+    "dFractures19": {
+      "title": "Vitamin D and Calcium for the Prevention of Fracture",
+      "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2757873",
+      "source_type": "систематический обзор и метаанализ",
+      "authors_or_organization": "P. Yao et al.",
+      "publication_date": "2019",
+      "origin": "research/SCI-01-vitamin-d.md",
+      "pmid": "31860103",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Key Points, Abstract, анализ РКИ сочетания",
+      "limitations": "Для современной интерпретации см. dFractures26."
+    },
+    "dFractures26": {
+      "title": "Calcium, vitamin D, or combined supplementation to prevent fractures and falls",
+      "url": "https://www.bmj.com/content/393/bmj-2025-088050.full.pdf",
+      "source_type": "систематический обзор и метаанализ РКИ",
+      "authors_or_organization": "O. Massé et al.",
+      "publication_date": "2026-05-20",
+      "origin": "research/SCI-01-vitamin-d.md",
+      "doi": "10.1136/bmj-2025-088050",
+      "pmid": "42161415",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Results, primary outcome any fracture; Competing interests",
+      "limitations": "Большинство испытаний в общей популяции; исключена терапия остеопороза."
     }
   },
   "pending": [
