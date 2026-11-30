@@ -137,10 +137,10 @@ vit/C	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	p
 vit/D	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-01-vitamin-d.md
 vit/E	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02a-A-C-E-K.md
 vit/K	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02a-A-C-E-K.md
-vit/B1	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-vit/B2	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-vit/B3	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-vit/B5	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+vit/B1	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02b-B1-B2-B3-B5.md
+vit/B2	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02b-B1-B2-B3-B5.md
+vit/B3	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02b-B1-B2-B3-B5.md
+vit/B5	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02b-B1-B2-B3-B5.md
 vit/B6	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 vit/B7	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 vit/B9	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—

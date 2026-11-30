@@ -477,7 +477,8 @@
       "checked_location": "Таблица 27, столбец D; печатная страница 69",
       "limitations": "Проверены значения витамина D. Размещение — копия документа; юридическая актуализация всех таблиц отдельно.",
       "scope_by_package": {
-        "SCI-02a-A-C-E-K.md": "Таблица 27, столбцы A, C, E, K для взрослых 19–50 лет."
+        "SCI-02a-A-C-E-K.md": "Таблица 27, столбцы A, C, E, K для взрослых 19–50 лет.",
+        "SCI-02b-B1-B2-B3-B5.md": "Таблица 27, столбцы B1, B2, B3, B5 для взрослых 19–50 лет."
       }
     },
     "saturated": {
@@ -584,6 +585,46 @@
     "odsVitaminK": {
       "title": "VitaminK — Health Professional Fact Sheet",
       "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+      "organization": "NIH ODS",
+      "source_type": "Справочник для специалистов",
+      "origin": "research/",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+    },
+    "odsThiamin": {
+      "title": "Thiamin — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/",
+      "organization": "NIH ODS",
+      "source_type": "Справочник для специалистов",
+      "origin": "research/",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+    },
+    "odsRiboflavin": {
+      "title": "Riboflavin — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/",
+      "organization": "NIH ODS",
+      "source_type": "Справочник для специалистов",
+      "origin": "research/",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+    },
+    "odsNiacin": {
+      "title": "Niacin — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
+      "organization": "NIH ODS",
+      "source_type": "Справочник для специалистов",
+      "origin": "research/",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+    },
+    "odsPantothenicAcid": {
+      "title": "PantothenicAcid — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/",
       "organization": "NIH ODS",
       "source_type": "Справочник для специалистов",
       "origin": "research/",
