@@ -75,9 +75,11 @@
     "fat": {
       "title": "Yao и соавт. · пищевые жиры и доступность каротиноидов, систематический обзор и метаанализ",
       "url": "https://pubmed.ncbi.nlm.nih.gov/34897461/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-01",
+      "checked_location": "PubMed Abstract, Methods/Results/Conclusions; PMID 34897461",
+      "limitations": "Проверена аннотация метаанализа, 27 in vitro и 12 RCT; не выводить универсальную дозу жира, процент усвоения или лечебный эффект."
     },
     "iron": {
       "title": "NIH ODS · железо, его формы и усвоение",
@@ -946,6 +948,40 @@
       "scope_by_package": {
         "SCI-05c-starch-and-sugars.md": "Malabsorption, symptoms and dose, distinction from milk allergy"
       }
+    },
+    "nnrPhyto2023": {
+      "title": "Nordic Nutrition Recommendations 2023 · Phytochemicals and antioxidants",
+      "url": "https://pub.norden.org/nord2023-003/phytochemicals-and-antioxidants.html",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Main functions; Dietary reference values; Deficiency and risk groups",
+      "limitations": "Общие рекомендации; не отдельные нормы каротиноидов и не доказательство эффективности добавок."
+    },
+    "neiAredsFAQ": {
+      "title": "National Eye Institute · AREDS/AREDS2 Frequently Asked Questions",
+      "url": "https://www.nei.nih.gov/eye-health-information/clinical-trials/age-related-eye-disease-studies-aredsareds2/aredsareds2-frequently-asked-questions",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "AREDS and AREDS2 formulation components; How do lutein and zeaxanthin compare to beta-carotene?; What is the risk of lung cancer from taking beta-carotene?",
+      "limitations": "Клиническая формула при определённых стадиях AMD; не профилактическая рекомендация здоровому населению."
+    },
+    "macular2021": {
+      "title": "The Effect of Lutein/Zeaxanthin Intake on Human Macular Pigment Optical Density: A Systematic Review and Meta-Analysis (2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8634499/",
+      "pmid": "34157098",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Abstract; Introduction; Methods; Table 2",
+      "limitations": "Оптическая плотность макулярного пигмента — промежуточный показатель; данных о пищевых дозах недостаточно. Не выводить норму потребления."
+    },
+    "lyco1997": {
+      "title": "Gärtner, Stahl, Sies · Lycopene is more bioavailable from tomato paste than from fresh tomatoes (1997)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9209178/",
+      "pmid": "9209178",
+      "status": "discovered",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Индексированный фрагмент аннотации; полный текст недоступен (403), PubMed при открытии не отдал текст",
+      "limitations": "Не использовать количественные результаты/сравнение как проверенное утверждение; кандидат на последующую сверку."
     }
   },
   "pending": [
