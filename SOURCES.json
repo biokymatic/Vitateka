@@ -263,7 +263,10 @@
       "status": "verified",
       "origin": "assets/data.js",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-06b-redox-balance.md": "Introduction (antioxidant function; regeneration of alpha-tocopherol; food sources)"
+      }
     },
     "eda": {
       "title": "Еда+ · энциклопедия продуктов и витаминов",
@@ -598,7 +601,10 @@
       "origin": "research/",
       "status": "verified",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-06b-redox-balance.md": "Introduction (lipid-soluble antioxidant function; alpha-tocopherol)"
+      }
     },
     "odsVitaminK": {
       "title": "VitaminK — Health Professional Fact Sheet",
@@ -723,7 +729,8 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "scope_by_package": {
-        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
+        "SCI-06b-redox-balance.md": "Introduction; Assessing selenium status (selenoproteins, GPx3)"
       }
     },
     "atlasCopper": {
@@ -982,6 +989,41 @@
       "accessed_at": "2026-12-01",
       "checked_location": "Индексированный фрагмент аннотации; полный текст недоступен (403), PubMed при открытии не отдал текст",
       "limitations": "Не использовать количественные результаты/сравнение как проверенное утверждение; кандидат на последующую сверку."
+    },
+    "redoxSies2020": {
+      "title": "Helmut Sies · Findings in redox biology: From H2O2 to oxidative stress (2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7521638/",
+      "doi": "10.1074/jbc.X120.015651",
+      "pmid": "32978328",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Abstract; Fig. 4 caption; Receptor-mediated superoxide production; Singlet molecular oxygen",
+      "limitations": "Историко-биохимический обзор; не клиническая оценка эффективности рациона или добавок."
+    },
+    "redoxEnzymes2013": {
+      "title": "Teaching the basics of redox biology to medical and graduate students: Oxidants, antioxidants and disease mechanisms",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3757692/",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Inhibition and interception of ROS and RNS; schemes 1–2 and discussion around Fig. 11; phagocytic oxidant generation; NOX section",
+      "limitations": "Учебный обзор механизмов; не переносить частные кинетические условия на все ткани. Утверждения об оптимальных концентрациях каталазы/GPx не используются."
+    },
+    "redoxNrf2Mechanism": {
+      "title": "The Molecular Mechanisms Regulating the KEAP1-NRF2 Pathway (2020)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7296212/",
+      "pmid": "32284348",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Abstract; introduction; target gene products table",
+      "limitations": "Молекулярный механизм; не доказательство полезности постоянной активации NRF2 или клинической эффективности определённой еды."
+    },
+    "redoxNccih": {
+      "title": "NCCIH · Antioxidant Supplements: What You Need To Know",
+      "url": "https://www.nccih.nih.gov/health/antioxidant-supplements-what-you-need-to-know",
+      "status": "verified",
+      "accessed_at": "2026-12-01",
+      "checked_location": "Where do we get the antioxidants we need?; Have studies been done on the health effects of antioxidants?; cancer, cardiovascular disease and AMD sections",
+      "limitations": "Официальное резюме исследований; не самостоятельный систематический обзор в рамках проекта."
     }
   },
   "pending": [
