@@ -86,9 +86,10 @@
       "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
+        "SCI-07a-lentils-and-pepper.md": "Food Sources; factors affecting nonheme iron absorption"
       }
     },
     "zinc": {
@@ -262,10 +263,11 @@
       "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-03",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
-        "SCI-06b-redox-balance.md": "Introduction (antioxidant function; regeneration of alpha-tocopherol; food sources)"
+        "SCI-06b-redox-balance.md": "Introduction (antioxidant function; regeneration of alpha-tocopherol; food sources)",
+        "SCI-07a-lentils-and-pepper.md": "Food Sources, heat and absorption of nonheme iron"
       }
     },
     "eda": {
@@ -871,9 +873,10 @@
       "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-05a-plate-and-water.md": "Fiber, water, gradual change"
+        "SCI-05a-plate-and-water.md": "Fiber, water, gradual change",
+        "SCI-07a-lentils-and-pepper.md": "Fiber and liquids, gradual changes"
       }
     },
     "carbMed": {
@@ -1083,6 +1086,36 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-06d-choline.md": "Introduction, Tables 1–3, Deficiency, Nonalcoholic Fatty Liver Disease, Health Risks"
+      }
+    },
+    "lentilKitchen": {
+      "title": "Montana State University Extension · Lentils",
+      "url": "https://www.montana.edu/extension/buyeatlivebetter/other_nep_resources/fact_sheets/lentils/",
+      "origin": "research/SCI-07a-lentils-and-pepper.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07a-lentils-and-pepper.md": "Preparing and Cooking"
+      }
+    },
+    "anemiaNHLBI": {
+      "title": "NHLBI · Iron-Deficiency Anemia",
+      "url": "https://www.nhlbi.nih.gov/health/anemia/iron-deficiency-anemia",
+      "origin": "research/SCI-07a-lentils-and-pepper.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07a-lentils-and-pepper.md": "Causes, diagnosis and Treatment"
+      }
+    },
+    "diabetesMeals": {
+      "title": "NIDDK · Healthy Living with Diabetes",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+      "origin": "research/SCI-07a-lentils-and-pepper.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07a-lentils-and-pepper.md": "Healthy eating, carbohydrate counting"
       }
     }
   },

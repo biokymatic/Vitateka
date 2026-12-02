@@ -53,7 +53,7 @@ food/169988	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/169997	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170000	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170026	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170108	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/170108	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07a-lentils-and-pepper.md
 food/170110	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170162	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170184	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
@@ -101,8 +101,8 @@ food/172217	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/172232	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/172233	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/172336	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/172420	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/172421	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/172420	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07a-lentils-and-pepper.md
+food/172421	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07a-lentils-and-pepper.md
 food/172429	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/172475	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/172684	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
