@@ -1147,6 +1147,26 @@
       "scope_by_package": {
         "SCI-07b-eggs-chickpeas-soy.md": "What special dietary instructions should I follow? Soy-containing foods"
       }
+    },
+    "adaNutrition26": {
+      "title": "ADA · Standards of Care in Diabetes—2026, раздел 5",
+      "url": "https://ada.silverchair-cdn.com/ada/content_public/journal/care/issue/49/supplement_1/6/standards-of-care-2026.pdf",
+      "origin": "research/SCI-07c-apple-grapes-raisins.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07c-apple-grapes-raisins.md": "Tables 5.1–5.2, recommendations 5.10 and 5.14"
+      }
+    },
+    "adaFruit": {
+      "title": "American Diabetes Association · Best Fruit Choices for Diabetes",
+      "url": "https://diabetes.org/food-nutrition/reading-food-labels/fruit",
+      "origin": "research/SCI-07c-apple-grapes-raisins.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07c-apple-grapes-raisins.md": "If you count carbs; Plate Method; whole and dried fruits"
+      }
     }
   },
   "pending": [

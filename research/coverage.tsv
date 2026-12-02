@@ -5,7 +5,7 @@ food/167762	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/167765	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168153	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168162	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/168165	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/168165	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07c-apple-grapes-raisins.md
 food/168389	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168409	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168421	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
@@ -87,7 +87,7 @@ food/171287	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/171413	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/171477	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/171496	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/171688	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/171688	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07c-apple-grapes-raisins.md
 food/171697	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/171705	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/171711	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
@@ -125,7 +125,7 @@ food/173964	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/174185	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/174271	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07b-eggs-chickpeas-soy.md
 food/174491	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/174683	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/174683	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07c-apple-grapes-raisins.md
 food/175117	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/175120	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/175127	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
