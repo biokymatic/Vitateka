@@ -55,9 +55,9 @@ food/170000	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/170026	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170108	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07a-lentils-and-pepper.md
 food/170110	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07e-foods.md
-food/170162	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170184	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170187	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/170162	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07h-foods.md
+food/170184	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07h-foods.md
+food/170187	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07h-foods.md
 food/170285	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
 food/170287	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
 food/170379	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07e-foods.md
@@ -69,11 +69,11 @@ food/170427	evidence_checked	written	brief_ready	planned	baseline_only	baseline_
 food/170440	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170457	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07e-foods.md
 food/170465	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170554	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170556	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170562	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170567	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170581	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/170554	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07h-foods.md
+food/170556	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07h-foods.md
+food/170562	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07h-foods.md
+food/170567	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07h-foods.md
+food/170581	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07h-foods.md
 food/170685	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
 food/170686	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
 food/170845	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
@@ -84,7 +84,7 @@ food/171241	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/171257	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/171284	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/171287	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/171413	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/171413	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07h-foods.md
 food/171477	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/171496	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/171688	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07c-apple-grapes-raisins.md
@@ -100,7 +100,7 @@ food/172001	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/172217	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/172232	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/172233	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/172336	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/172336	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07h-foods.md
 food/172420	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07a-lentils-and-pepper.md
 food/172421	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07a-lentils-and-pepper.md
 food/172429	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—

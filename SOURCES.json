@@ -545,7 +545,8 @@
       "limitations": "Клинический эффект обязательной комбинации не следует из механизма.",
       "scope_by_package": {
         "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
-        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "dGuideline": {
@@ -608,10 +609,11 @@
       "source_type": "Справочник для специалистов",
       "origin": "research/",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-03",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
-        "SCI-06b-redox-balance.md": "Introduction (lipid-soluble antioxidant function; alpha-tocopherol)"
+        "SCI-06b-redox-balance.md": "Introduction (lipid-soluble antioxidant function; alpha-tocopherol)",
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "odsVitaminK": {
@@ -779,9 +781,10 @@
       "url": "https://www.fao.org/4/i1953e/i1953e00.pdf",
       "origin": "research/SCI-04a-omega.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-04a-omega.md": "главы 2, 3; семейства, незаменимость, биосинтез, отношение n-6/n-3"
+        "SCI-04a-omega.md": "главы 2, 3; семейства, незаменимость, биосинтез, отношение n-6/n-3",
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "omegaHP": {
@@ -789,9 +792,10 @@
       "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
       "origin": "research/SCI-04a-omega.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-04a-omega.md": "Introduction, Food, Table 1, Cardiovascular Disease, Cognitive Function"
+        "SCI-04a-omega.md": "Introduction, Food, Table 1, Cardiovascular Disease, Cognitive Function",
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "cochraneO6": {
@@ -809,9 +813,10 @@
       "url": "https://medlineplus.gov/ency/patientinstructions/000785.htm",
       "origin": "research/SCI-04a-omega.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-04a-omega.md": "Making Healthy Food Choices"
+        "SCI-04a-omega.md": "Making Healthy Food Choices",
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "whoSfa": {
@@ -852,7 +857,8 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Summary, adult average requirement and PRI",
-        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "aaMed": {
@@ -889,7 +895,8 @@
         "SCI-07a-lentils-and-pepper.md": "Fiber and liquids, gradual changes",
         "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "carbMed": {
