@@ -18,8 +18,8 @@ food/168483	evidence_checked	written	brief_ready	planned	baseline_only	baseline_
 food/168580	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168626	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168871	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/168872	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/168917	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/168872	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
+food/168917	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
 food/168928	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168933	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/169092	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07f-foods.md
@@ -41,8 +41,8 @@ food/169387	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/169414	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/169451	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/169700	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/169704	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/169757	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/169704	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
+food/169757	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
 food/169910	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/169928	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/169949	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
@@ -58,8 +58,8 @@ food/170110	evidence_checked	written	brief_ready	planned	baseline_only	baseline_
 food/170162	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170184	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170187	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170285	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170287	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/170285	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
+food/170287	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
 food/170379	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07e-foods.md
 food/170393	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07d-spinach-and-carrots.md
 food/170394	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07d-spinach-and-carrots.md
@@ -74,8 +74,8 @@ food/170556	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/170562	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170567	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170581	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170685	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170686	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/170685	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
+food/170686	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
 food/170845	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170848	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/171025	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
@@ -114,8 +114,8 @@ food/173430	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/173726	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/173757	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07b-eggs-chickpeas-soy.md
 food/173806	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/173904	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/173905	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/173904	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
+food/173905	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07g-foods.md
 food/173941	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/173944	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/173946	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—

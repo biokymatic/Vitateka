@@ -540,11 +540,12 @@
       "publication_date": null,
       "origin": "research/SCI-01-vitamin-d.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-03",
       "checked_location": "Osteoporosis, абзац о ПТГ и активной форме D",
       "limitations": "Клинический эффект обязательной комбинации не следует из механизма.",
       "scope_by_package": {
-        "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+        "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
+        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "dGuideline": {
@@ -848,9 +849,10 @@
       "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2557",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-05a-plate-and-water.md": "Summary, adult average requirement and PRI"
+        "SCI-05a-plate-and-water.md": "Summary, adult average requirement and PRI",
+        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "aaMed": {
@@ -872,7 +874,8 @@
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Summary, total water from all sources, adults, pregnancy, lactation",
         "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "fiberNiddk": {
@@ -885,7 +888,8 @@
         "SCI-05a-plate-and-water.md": "Fiber, water, gradual change",
         "SCI-07a-lentils-and-pepper.md": "Fiber and liquids, gradual changes",
         "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "carbMed": {
@@ -1125,7 +1129,8 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-07a-lentils-and-pepper.md": "Healthy eating, carbohydrate counting",
-        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "eggFDA": {
