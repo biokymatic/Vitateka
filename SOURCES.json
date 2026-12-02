@@ -1024,6 +1024,66 @@
       "accessed_at": "2026-12-01",
       "checked_location": "Where do we get the antioxidants we need?; Have studies been done on the health effects of antioxidants?; cancer, cardiovascular disease and AMD sections",
       "limitations": "Официальное резюме исследований; не самостоятельный систематический обзор в рамках проекта."
+    },
+    "polyOSU": {
+      "title": "Oregon State University · Flavonoids",
+      "url": "https://lpi.oregonstate.edu/mic/dietary-factors/phytochemicals/flavonoids",
+      "status": "verified",
+      "origin": "research/SCI-06c-polyphenols.md",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-06c-polyphenols.md": "Food Sources; Metabolism and Bioavailability"
+      }
+    },
+    "coffeeOSU": {
+      "title": "Oregon State University · Coffee",
+      "url": "https://lpi.oregonstate.edu/mic/food-beverages/coffee",
+      "status": "verified",
+      "origin": "research/SCI-06c-polyphenols.md",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-06c-polyphenols.md": "Chlorogenic acids"
+      }
+    },
+    "lignanOSU": {
+      "title": "Oregon State University · Lignans",
+      "url": "https://lpi.oregonstate.edu/mic/dietary-factors/phytochemicals/lignans",
+      "status": "verified",
+      "origin": "research/SCI-06c-polyphenols.md",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-06c-polyphenols.md": "Food Sources, flaxseed"
+      }
+    },
+    "teaMealIron": {
+      "title": "Ahmad Fuzi et al. (2017), чай и всасывание негемового железа",
+      "url": "https://ueaeprints.uea.ac.uk/id/eprint/65903/1/Accepted_manuscript.pdf",
+      "status": "verified",
+      "origin": "research/SCI-06c-polyphenols.md",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-06c-polyphenols.md": "Авторская рукопись, Methods, Results, Table 1. PMID 29046302"
+      }
+    },
+    "cosmosCocoa": {
+      "title": "Sesso et al. (2022), COSMOS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35294962/",
+      "status": "verified",
+      "origin": "research/SCI-06c-polyphenols.md",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-06c-polyphenols.md": "PubMed abstract, Methods and Results; первичный исход"
+      }
+    },
+    "cholineODS": {
+      "title": "NIH ODS · Choline, Health Professional",
+      "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/",
+      "origin": "research/SCI-06d-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-06d-choline.md": "Introduction, Tables 1–3, Deficiency, Nonalcoholic Fatty Liver Disease, Health Risks"
+      }
     }
   },
   "pending": [
