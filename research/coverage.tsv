@@ -12,8 +12,8 @@ food/168421	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/168424	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168448	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168449	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/168462	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/168463	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/168462	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07d-spinach-and-carrots.md
+food/168463	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07d-spinach-and-carrots.md
 food/168483	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168580	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/168626	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
@@ -61,8 +61,8 @@ food/170187	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/170285	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170287	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170379	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170393	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-food/170394	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+food/170393	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07d-spinach-and-carrots.md
+food/170394	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-07d-spinach-and-carrots.md
 food/170416	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170420	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/170427	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—

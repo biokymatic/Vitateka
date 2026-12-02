@@ -1187,6 +1187,36 @@
       "scope_by_package": {
         "SCI-08a-confirmed-iron-deficiency.md": "Symptoms of acute GI bleeding and need for immediate medical help"
       }
+    },
+    "edaSpinach": {
+      "title": "Еда Плюс · Шпинат",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/74/222",
+      "origin": "research/SCI-07d-spinach-and-carrots.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07d-spinach-and-carrots.md": "Выбор и хранение, кулинарная подача; только редакционный ориентир"
+      }
+    },
+    "edaCarrot": {
+      "title": "Еда Плюс · Морковь",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/31/97",
+      "origin": "research/SCI-07d-spinach-and-carrots.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07d-spinach-and-carrots.md": "Выбор, хранение, приготовление; только редакционный ориентир"
+      }
+    },
+    "carotOSU": {
+      "title": "Oregon State University · Carotenoids",
+      "url": "https://lpi.oregonstate.edu/mic/dietary-factors/phytochemicals/carotenoids",
+      "origin": "research/SCI-07d-spinach-and-carrots.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07d-spinach-and-carrots.md": "Bioavailability, Biological activities"
+      }
     }
   },
   "pending": [
