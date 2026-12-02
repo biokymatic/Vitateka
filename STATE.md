@@ -73,3 +73,5 @@
 **SCI-07 · 2026-12-03.** Подготовлены 10 карточек: Крупы, хлопья и гарниры. [07a](research/SCI-07a-lentils-and-pepper.md), [07b](research/SCI-07b-eggs-chickpeas-soy.md), [07c](research/SCI-07c-apple-grapes-raisins.md), [07d](research/SCI-07d-spinach-and-carrots.md), [07e](research/SCI-07e-foods.md), [07f](research/SCI-07f-foods.md), [07g](research/SCI-07g-foods.md). Следующая операция — SCI-07h — орехи, семена и масла.
 
 **SCI-07 · 2026-12-03.** Подготовлены 10 карточек: Орехи, семена и растительные масла. [07a](research/SCI-07a-lentils-and-pepper.md), [07b](research/SCI-07b-eggs-chickpeas-soy.md), [07c](research/SCI-07c-apple-grapes-raisins.md), [07d](research/SCI-07d-spinach-and-carrots.md), [07e](research/SCI-07e-foods.md), [07f](research/SCI-07f-foods.md), [07g](research/SCI-07g-foods.md), [07h](research/SCI-07h-foods.md). Следующая операция — SCI-07i — рыба: порции, жирные кислоты и точная форма приготовления.
+
+Редакторская правка: переписан читательский текст о кешью, удалена повторявшаяся оговорка о симптомах из SCI-07g/h. Следующий шаг — перечитать слой B последних 40 карточек отдельно от технического слоя, начиная с орехов и семян.
