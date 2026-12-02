@@ -1,0 +1,27 @@
+target_id	completeness	package	checked_at	note
+vit/A	pending	SCI-02a-A-C-E-K.md	—	Аудит по SCI-14 ожидается
+vit/C	in_progress	SCI-02a-A-C-E-K.md	2026-12-03	Иммунитет, редокс, карнитин/нейромедиаторы, цинга, простуда; полный аудит ожидается
+vit/D	pending	SCI-01-vitamin-d.md	—	Аудит по SCI-14 ожидается
+vit/E	pending	SCI-02a-A-C-E-K.md	—	Аудит по SCI-14 ожидается
+vit/K	pending	SCI-02a-A-C-E-K.md	—	Аудит по SCI-14 ожидается
+vit/B1	pending	SCI-02b-B1-B2-B3-B5.md	—	Аудит по SCI-14 ожидается
+vit/B2	pending	SCI-02b-B1-B2-B3-B5.md	—	Аудит по SCI-14 ожидается
+vit/B3	pending	SCI-02b-B1-B2-B3-B5.md	—	Аудит по SCI-14 ожидается
+vit/B5	pending	SCI-02b-B1-B2-B3-B5.md	—	Аудит по SCI-14 ожидается
+vit/B6	pending	SCI-02c-B6-B7-B9-B12.md	—	Аудит по SCI-14 ожидается
+vit/B7	pending	SCI-02c-B6-B7-B9-B12.md	—	Аудит по SCI-14 ожидается
+vit/B9	pending	SCI-02c-B6-B7-B9-B12.md	—	Аудит по SCI-14 ожидается
+vit/B12	pending	SCI-02c-B6-B7-B9-B12.md	—	Аудит по SCI-14 ожидается
+nut/1087	pending	SCI-03a-major-minerals.md	—	Аудит по SCI-14 ожидается
+nut/1090	pending	SCI-03a-major-minerals.md	—	Аудит по SCI-14 ожидается
+nut/1092	pending	SCI-03a-major-minerals.md	—	Аудит по SCI-14 ожидается
+nut/1091	pending	SCI-03a-major-minerals.md	—	Аудит по SCI-14 ожидается
+nut/1093	pending	SCI-03a-major-minerals.md	—	Аудит по SCI-14 ожидается
+nut/1088	pending	SCI-03a-major-minerals.md	—	Аудит по SCI-14 ожидается
+nut/1089	pending	SCI-03b-trace-elements.md	—	Аудит по SCI-14 ожидается
+nut/1095	pending	SCI-03b-trace-elements.md	—	Аудит по SCI-14 ожидается
+nut/1100	pending	SCI-03b-trace-elements.md	—	Аудит по SCI-14 ожидается
+nut/1103	pending	SCI-03b-trace-elements.md	—	Аудит по SCI-14 ожидается
+nut/1098	pending	SCI-03b-trace-elements.md	—	Аудит по SCI-14 ожидается
+nut/1101	pending	SCI-03b-trace-elements.md	—	Аудит по SCI-14 ожидается
+nut/1102	pending	SCI-03b-trace-elements.md	—	Аудит по SCI-14 ожидается
