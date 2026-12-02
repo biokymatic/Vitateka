@@ -271,7 +271,8 @@
       "scope_by_package": {
         "SCI-06b-redox-balance.md": "Introduction (antioxidant function; regeneration of alpha-tocopherol; food sources)",
         "SCI-07a-lentils-and-pepper.md": "Food Sources, heat and absorption of nonheme iron",
-        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "eda": {
@@ -870,7 +871,8 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Summary, total water from all sources, adults, pregnancy, lactation",
-        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "fiberNiddk": {
@@ -882,7 +884,8 @@
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Fiber, water, gradual change",
         "SCI-07a-lentils-and-pepper.md": "Fiber and liquids, gradual changes",
-        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "carbMed": {
@@ -1121,7 +1124,8 @@
       "status": "verified",
       "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-07a-lentils-and-pepper.md": "Healthy eating, carbohydrate counting"
+        "SCI-07a-lentils-and-pepper.md": "Healthy eating, carbohydrate counting",
+        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "eggFDA": {
@@ -1222,7 +1226,28 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-07d-spinach-and-carrots.md": "Bioavailability, Biological activities",
-        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+      }
+    },
+    "edaRaspberry": {
+      "title": "Еда Плюс · Малина",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/44/137/137",
+      "origin": "research/SCI-07f-foods.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07f-foods.md": "Выбор и кулинарная подача; редакционный ориентир"
+      }
+    },
+    "edaApricot": {
+      "title": "Еда Плюс · Абрикос",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/75/225/225",
+      "origin": "research/SCI-07f-foods.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07f-foods.md": "Выбор и хранение; редакционный ориентир"
       }
     }
   },

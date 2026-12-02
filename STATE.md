@@ -67,3 +67,5 @@
 **SCI-07 · 2026-12-03.** Подготовлены четыре карточки шпината и моркови с разбором порции, приготовления и усвоения пигментов. [07a](research/SCI-07a-lentils-and-pepper.md), [07b](research/SCI-07b-eggs-chickpeas-soy.md), [07c](research/SCI-07c-apple-grapes-raisins.md), [07d](research/SCI-07d-spinach-and-carrots.md). Следующая операция — SCI-07e — свежий томат и продукты томатной переработки по фактически доступным формам.
 
 **SCI-07 · 2026-12-03.** Подготовлены 10 карточек: Овощи на доске и в готовом блюде. [07a](research/SCI-07a-lentils-and-pepper.md), [07b](research/SCI-07b-eggs-chickpeas-soy.md), [07c](research/SCI-07c-apple-grapes-raisins.md), [07d](research/SCI-07d-spinach-and-carrots.md), [07e](research/SCI-07e-foods.md). Следующая операция — SCI-07f — фрукты и ягоды.
+
+**SCI-07 · 2026-12-03.** Подготовлены 10 карточек: Фрукты и ягоды в обычной порции. [07a](research/SCI-07a-lentils-and-pepper.md), [07b](research/SCI-07b-eggs-chickpeas-soy.md), [07c](research/SCI-07c-apple-grapes-raisins.md), [07d](research/SCI-07d-spinach-and-carrots.md), [07e](research/SCI-07e-foods.md), [07f](research/SCI-07f-foods.md). Следующая операция — SCI-07g — крупы и гарниры.
