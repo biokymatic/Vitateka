@@ -135,8 +135,11 @@
       "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "accessed_at": "2026-12-03",
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+      }
     },
     "b12": {
       "title": "NIH ODS · витамин B12 и работа нервной системы",
@@ -267,7 +270,8 @@
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-06b-redox-balance.md": "Introduction (antioxidant function; regeneration of alpha-tocopherol; food sources)",
-        "SCI-07a-lentils-and-pepper.md": "Food Sources, heat and absorption of nonheme iron"
+        "SCI-07a-lentils-and-pepper.md": "Food Sources, heat and absorption of nonheme iron",
+        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "eda": {
@@ -863,9 +867,10 @@
       "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1459",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-05a-plate-and-water.md": "Summary, total water from all sources, adults, pregnancy, lactation"
+        "SCI-05a-plate-and-water.md": "Summary, total water from all sources, adults, pregnancy, lactation",
+        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "fiberNiddk": {
@@ -876,7 +881,8 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Fiber, water, gradual change",
-        "SCI-07a-lentils-and-pepper.md": "Fiber and liquids, gradual changes"
+        "SCI-07a-lentils-and-pepper.md": "Fiber and liquids, gradual changes",
+        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     },
     "carbMed": {
@@ -1215,7 +1221,8 @@
       "status": "verified",
       "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-07d-spinach-and-carrots.md": "Bioavailability, Biological activities"
+        "SCI-07d-spinach-and-carrots.md": "Bioavailability, Biological activities",
+        "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
       }
     }
   },
