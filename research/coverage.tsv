@@ -196,7 +196,7 @@ topic/renal	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 topic/bp	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 topic/ldl	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 topic/t2	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-topic/defiron	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
+topic/defiron	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-08a-confirmed-iron-deficiency.md
 topic/constip	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 topic/kidney	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 topic/fatliver	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—

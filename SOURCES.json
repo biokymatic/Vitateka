@@ -1167,6 +1167,26 @@
       "scope_by_package": {
         "SCI-07c-apple-grapes-raisins.md": "If you count carbs; Plate Method; whole and dried fruits"
       }
+    },
+    "bsgIron": {
+      "title": "Snook et al. · British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults (2021)",
+      "url": "https://doi.org/10.1136/gutjnl-2021-325210",
+      "origin": "research/SCI-08a-confirmed-iron-deficiency.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-08a-confirmed-iron-deficiency.md": "Полный текст: Gut 70:2030–2051, Executive summary, Definitions, Serum markers, Non-anaemic iron deficiency, Treatment. PDF https://acinoedudoc.com/wp-content/uploads/2024/04/2021-Snook-et-al.-British-Society-of-Gastroenterology-guidelines-for-the-management-and-diagnoses-of-IDA.pdf"
+      }
+    },
+    "giBleedNiddk": {
+      "title": "NIDDK · Symptoms & Causes of GI Bleeding",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gastrointestinal-bleeding/symptoms-causes",
+      "origin": "research/SCI-08a-confirmed-iron-deficiency.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-08a-confirmed-iron-deficiency.md": "Symptoms of acute GI bleeding and need for immediate medical help"
+      }
     }
   },
   "pending": [
