@@ -1117,6 +1117,36 @@
       "scope_by_package": {
         "SCI-07a-lentils-and-pepper.md": "Healthy eating, carbohydrate counting"
       }
+    },
+    "eggFDA": {
+      "title": "FDA · What You Need to Know About Egg Safety",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety",
+      "origin": "research/SCI-07b-eggs-chickpeas-soy.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07b-eggs-chickpeas-soy.md": "Storing, Cooking, Serving; hard-cooked eggs"
+      }
+    },
+    "allergenFDA": {
+      "title": "FDA · Food Allergies",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+      "origin": "research/SCI-07b-eggs-chickpeas-soy.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07b-eggs-chickpeas-soy.md": "Major food allergens: egg and soybean"
+      }
+    },
+    "levoMed": {
+      "title": "MedlinePlus · Levothyroxine",
+      "url": "https://medlineplus.gov/druginfo/meds/a682461.html",
+      "origin": "research/SCI-07b-eggs-chickpeas-soy.md",
+      "status": "verified",
+      "accessed_at": "2026-12-03",
+      "scope_by_package": {
+        "SCI-07b-eggs-chickpeas-soy.md": "What special dietary instructions should I follow? Soy-containing foods"
+      }
     }
   },
   "pending": [
