@@ -1,6 +1,6 @@
 target_id	completeness	package	checked_at	note
 vit/A	pending	SCI-02a-A-C-E-K.md	—	Аудит по SCI-14 ожидается
-vit/C	in_progress	SCI-02a-A-C-E-K.md	2026-12-03	Иммунитет, редокс, карнитин/нейромедиаторы, цинга, простуда; полный аудит ожидается
+vit/C	reviewed	SCI-14a-C.md	2026-12-03	11 направлений, включая границы и неопределённость. Без клинической приёмки
 vit/D	pending	SCI-01-vitamin-d.md	—	Аудит по SCI-14 ожидается
 vit/E	pending	SCI-02a-A-C-E-K.md	—	Аудит по SCI-14 ожидается
 vit/K	pending	SCI-02a-A-C-E-K.md	—	Аудит по SCI-14 ожидается

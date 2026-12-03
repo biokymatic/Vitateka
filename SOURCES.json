@@ -274,7 +274,8 @@
         "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-14-completeness.md": "2026-12-03: Introduction, Assessing vitamin C status, Vitamin C and Health / The common cold, Health Risks from Excessive Vitamin C; проверка функций и ограниченного клинического контекста, не полный аудит болезней",
-        "SCI-02a-A-C-E-K.md": "vit-C-6–10: Introduction, Assessing vitamin C status, The common cold, 2026-12-03"
+        "SCI-02a-A-C-E-K.md": "vit-C-6–10: Introduction, Assessing vitamin C status, The common cold, 2026-12-03",
+        "SCI-14a-C.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions"
       }
     },
     "eda": {
@@ -1262,6 +1263,39 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-07f-foods.md": "Выбор и хранение; редакционный ориентир"
+      }
+    },
+    "lpiC": {
+      "title": "Linus Pauling Institute · Vitamin C",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-C",
+      "status": "verified",
+      "origin": "research/SCI-14a-C.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Function, Table 1, Immunity, Deficiency",
+      "scope_by_package": {
+        "SCI-14a-C.md": "Function, Table 1, Immunity, Deficiency"
+      }
+    },
+    "coldC": {
+      "title": "Hemilä, Chalker. Cochrane, 2013 · CD000980",
+      "url": "https://www.cochrane.org/evidence/CD000980_vitamin-c-preventing-and-treating-common-cold",
+      "status": "verified",
+      "origin": "research/SCI-14a-C.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Abstract, Selection criteria, Main results, Conclusions",
+      "scope_by_package": {
+        "SCI-14a-C.md": "Abstract, Selection criteria, Main results, Conclusions"
+      }
+    },
+    "ironC": {
+      "title": "Li et al. JAMA Netw Open, 2020 · 10.1001/jamanetworkopen.2020.23644",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7607440/",
+      "status": "verified",
+      "origin": "research/SCI-14a-C.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Methods, results, Table 2, Limitations, disclosures",
+      "scope_by_package": {
+        "SCI-14a-C.md": "Methods, results, Table 2, Limitations, disclosures"
       }
     }
   },
