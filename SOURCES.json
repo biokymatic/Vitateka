@@ -625,7 +625,8 @@
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-06b-redox-balance.md": "Introduction (lipid-soluble antioxidant function; alpha-tocopherol)",
-        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions"
       }
     },
     "odsVitaminK": {
@@ -636,7 +637,10 @@
       "origin": "research/",
       "status": "verified",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions"
+      }
     },
     "odsThiamin": {
       "title": "Thiamin — Health Professional Fact Sheet",
@@ -1384,6 +1388,72 @@
       "checked_location": "WHO recommendations, settings",
       "scope_by_package": {
         "SCI-14a-AD.md": "WHO recommendations, settings"
+      }
+    },
+    "lpiE": {
+      "title": "Linus Pauling Institute · Vitamin E",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-E",
+      "status": "verified",
+      "origin": "research/SCI-14a-EK.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Function. PIVENS, без пересчёта и без рекомендаций по дозам",
+      "scope_by_package": {
+        "SCI-14a-EK.md": "Function. PIVENS, без пересчёта и без рекомендаций по дозам"
+      }
+    },
+    "lpiK": {
+      "title": "Linus Pauling Institute · Vitamin K",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-K",
+      "status": "verified",
+      "origin": "research/SCI-14a-EK.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Function. K cycle, Gas6",
+      "scope_by_package": {
+        "SCI-14a-EK.md": "Function. K cycle, Gas6"
+      }
+    },
+    "pregE": {
+      "title": "Cochrane 2015 · CD004069, Vitamin E supplementation in pregnancy",
+      "url": "https://www.cochrane.org/evidence/CD004069_vitamin-e-supplementation-pregnancy",
+      "status": "verified",
+      "origin": "research/SCI-14a-EK.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Abstract, Main results, Conclusions, комбинации",
+      "scope_by_package": {
+        "SCI-14a-EK.md": "Abstract, Main results, Conclusions, комбинации"
+      }
+    },
+    "selectE": {
+      "title": "NCI · Selenium and Vitamin E Cancer Prevention Trial",
+      "url": "https://www.cancer.gov/types/prostate/research/select-trial-results-qa",
+      "status": "verified",
+      "origin": "research/SCI-14a-EK.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "SELECT results, What does a 17 percent increased risk mean?",
+      "scope_by_package": {
+        "SCI-14a-EK.md": "SELECT results, What does a 17 percent increased risk mean?"
+      }
+    },
+    "easl24": {
+      "title": "EASL–EASD–EASO · MASLD Clinical Practice Guidelines 2024",
+      "url": "https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf",
+      "status": "verified",
+      "origin": "research/SCI-14a-EK.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Vitamin E, MASH-targeted therapy, recommendation",
+      "scope_by_package": {
+        "SCI-14a-EK.md": "Vitamin E, MASH-targeted therapy, recommendation"
+      }
+    },
+    "newbornK": {
+      "title": "CDC · Vitamin K and Breastfeeding",
+      "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-k.html",
+      "status": "verified",
+      "origin": "research/SCI-14a-EK.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "AAP recommendation, Do infants get enough vitamin K from breast milk?",
+      "scope_by_package": {
+        "SCI-14a-EK.md": "AAP recommendation, Do infants get enough vitamin K from breast milk?"
       }
     }
   },
