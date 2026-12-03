@@ -1141,7 +1141,7 @@
       "scope_by_package": {
         "SCI-07a-lentils-and-pepper.md": "Healthy eating, carbohydrate counting",
         "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07g-foods.md": "Plate method, carbs including beans. Не прогноз гликемии"
       }
     },
     "eggFDA": {
@@ -1297,6 +1297,28 @@
       "checked_location": "Methods, results, Table 2, Limitations, disclosures",
       "scope_by_package": {
         "SCI-14a-C.md": "Methods, results, Table 2, Limitations, disclosures"
+      }
+    },
+    "tlcFiber": {
+      "title": "NHLBI · Your Guide to Lowering Your Cholesterol With TLC",
+      "url": "https://www.nhlbi.nih.gov/sites/default/files/publications/06-5235.pdf",
+      "status": "verified",
+      "origin": "research/SCI-07g-foods.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Soluble Fiber, таблица продуктов, oatmeal/oatbran/barley. Только пищевой контекст",
+      "scope_by_package": {
+        "SCI-07g-foods.md": "Soluble Fiber, таблица продуктов, oatmeal/oatbran/barley. Только пищевой контекст"
+      }
+    },
+    "celiacDiet": {
+      "title": "NIDDK · Eating, Diet, & Nutrition for Celiac Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition",
+      "status": "verified",
+      "origin": "research/SCI-07g-foods.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Gluten, cross-contact, oats",
+      "scope_by_package": {
+        "SCI-07g-foods.md": "Gluten, cross-contact, oats"
       }
     }
   },
