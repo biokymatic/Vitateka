@@ -549,7 +549,7 @@
       "scope_by_package": {
         "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07h-foods.md": "Introduction, nerve and muscle function"
       }
     },
     "dGuideline": {
@@ -798,7 +798,7 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-04a-omega.md": "Introduction, Food, Table 1, Cardiovascular Disease, Cognitive Function",
-        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07h-foods.md": "Introduction, Food, Table 2. АЛК в чиа, каноле и грецких орехах"
       }
     },
     "cochraneO6": {
@@ -839,7 +839,8 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "scope_by_package": {
-        "SCI-04b-fat-classes.md": "aged 2 and over, 10% and 1% of total energy, replacements"
+        "SCI-04b-fat-classes.md": "aged 2 and over, 10% and 1% of total energy, replacements",
+        "SCI-07h-foods.md": "WHO 2023, replacement of saturated and trans-fatty acids"
       }
     },
     "whoTrans": {
