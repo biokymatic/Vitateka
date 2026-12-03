@@ -1,7 +1,7 @@
 target_id	completeness	package	checked_at	note
-vit/A	pending	SCI-02a-A-C-E-K.md	—	Аудит по SCI-14 ожидается
+vit/A	reviewed	SCI-14a-AD.md	2026-12-03	11 направлений, включая границы и неопределённость. Без клинической приёмки
 vit/C	reviewed	SCI-14a-C.md	2026-12-03	11 направлений, включая границы и неопределённость. Без клинической приёмки
-vit/D	pending	SCI-01-vitamin-d.md	—	Аудит по SCI-14 ожидается
+vit/D	reviewed	SCI-14a-AD.md	2026-12-03	11 направлений, включая границы и неопределённость. Без клинической приёмки
 vit/E	pending	SCI-02a-A-C-E-K.md	—	Аудит по SCI-14 ожидается
 vit/K	pending	SCI-02a-A-C-E-K.md	—	Аудит по SCI-14 ожидается
 vit/B1	pending	SCI-02b-B1-B2-B3-B5.md	—	Аудит по SCI-14 ожидается

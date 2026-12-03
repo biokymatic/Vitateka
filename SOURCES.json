@@ -70,7 +70,10 @@
       "status": "verified",
       "origin": "assets/data.js",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-14a-AD.md": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/ · Introduction, Health (CARET), Risks, Interactions"
+      }
     },
     "fat": {
       "title": "Yao и соавт. · пищевые жиры и доступность каротиноидов, систематический обзор и метаанализ",
@@ -120,7 +123,10 @@
       "origin": "assets/data.js",
       "accessed_at": "2026-12-01",
       "checked_location": "Introduction, Assessing Vitamin D Status, Vitamin D Deficiency, Food, Health Risks, Interactions; tables 2–4",
-      "limitations": "Нормы FNB; перенос в дневник РК не предусмотрен."
+      "limitations": "Нормы FNB; перенос в дневник РК не предусмотрен.",
+      "scope_by_package": {
+        "SCI-14a-AD.md": "Introduction, Health, Groups at risk"
+      }
     },
     "b7": {
       "title": "NIH ODS · биотин, в том числе отдельная таблица продуктов",
@@ -562,7 +568,10 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "checked_location": "Recommendations 2–5 и Technical remarks",
-      "limitations": "Первичная профилактика без установленных показаний; отдельные группы имеют иные рекомендации."
+      "limitations": "Первичная профилактика без установленных показаний; отдельные группы имеют иные рекомендации.",
+      "scope_by_package": {
+        "SCI-14a-AD.md": "2024 Recommendations 1, 6, 8–10, non-treatment"
+      }
     },
     "dVital": {
       "title": "Supplemental Vitamin D and Incident Fractures in Midlife and Older Adults",
@@ -1331,6 +1340,50 @@
       "checked_location": "Annex, green kiwifruits, EFSA 2021 19(6):6641. Пища, частота стула, условия",
       "scope_by_package": {
         "SCI-07f-foods.md": "Annex, green kiwifruits, EFSA 2021 19(6):6641. Пища, частота стула, условия"
+      }
+    },
+    "lpiA": {
+      "title": "Linus Pauling Institute · Vitamin A",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-A",
+      "status": "verified",
+      "origin": "research/SCI-14a-AD.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Function, Immunity. Только физиология",
+      "scope_by_package": {
+        "SCI-14a-AD.md": "Function, Immunity. Только физиология"
+      }
+    },
+    "lpiD": {
+      "title": "Linus Pauling Institute · Vitamin D",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-D",
+      "status": "verified",
+      "origin": "research/SCI-14a-AD.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Function, Immunity. Только физиология",
+      "scope_by_package": {
+        "SCI-14a-AD.md": "Function, Immunity. Только физиология"
+      }
+    },
+    "whoMeasles": {
+      "title": "WHO · Measles",
+      "url": "https://www.who.int/en/news-room/fact-sheets/detail/measles",
+      "status": "verified",
+      "origin": "research/SCI-14a-AD.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "Treatment. Vitamin A in children under 5",
+      "scope_by_package": {
+        "SCI-14a-AD.md": "Treatment. Vitamin A in children under 5"
+      }
+    },
+    "whoChildA": {
+      "title": "WHO eLENA · Vitamin A supplementation in infants and children 6–59 months of age",
+      "url": "https://www.who.int/tools/elena/interventions/vitamina-children",
+      "status": "verified",
+      "origin": "research/SCI-14a-AD.md",
+      "accessed_at": "2026-12-03",
+      "checked_location": "WHO recommendations, settings",
+      "scope_by_package": {
+        "SCI-14a-AD.md": "WHO recommendations, settings"
       }
     }
   },
