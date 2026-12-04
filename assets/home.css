@@ -1,0 +1,76 @@
+.visually-hidden{position:absolute;width:1px;height:1px;clip:rect(0 0 0 0);overflow:hidden;margin:0}
+.day-summary{display:block;width:100%;padding:12px 18px;color:var(--ink);border-radius:var(--edge);background:var(--white)}
+.day-head,.day-empty,.day-content,.macro{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.day-head strong{font:700 1.16rem/1.24 var(--display)}
+.day-head>span{color:var(--muted);font-size:.86rem}
+.day-empty{color:var(--muted);font-size:.92rem;margin-top:5px}
+.day-empty i{font:normal 20px/1 sans-serif;color:var(--sage)}
+.day-content{margin-top:6px;gap:14px}
+.energy-ring{
+ position:relative;isolation:isolate;width:5.85rem;min-height:5.85rem;
+ flex:none;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;
+ border-radius:50%;font-size:.69rem;font-variant-numeric:tabular-nums;flex-direction:column;
+ background:conic-gradient(var(--protein) var(--filled),var(--track) var(--filled))
+}
+.energy-ring strong{font-size:1.1rem}
+.energy-ring.plain{background:var(--surface)}
+.energy-ring::before{content:'';position:absolute;inset:6px;border-radius:inherit;background:var(--white);z-index:-1}
+.macro-list{display:grid;gap:6px;flex:1 1 8rem}
+.macro{font-size:.8rem;line-height:1.22;gap:3px}
+.macro b{font-variant-numeric:tabular-nums;font-size:.78rem}
+.macro>i{height:5px;border-radius:10px;width:100%;background:var(--track)}
+.macro i i{height:100%;display:block;border-radius:inherit;background:var(--protein)}
+.macro:nth-child(2) i i{background:var(--lipid)}
+.macro:nth-child(3) i i{background:var(--carbs)}
+.day-summary small{display:block;font-size:.78rem;margin-top:6px;color:var(--muted)}
+.garden{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.garden-tile{
+ position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;min-height:clamp(102px,14.45vh,150px);padding:3px 11px 12px;
+ background:var(--white);border-radius:var(--edge);line-height:1.1;
+}
+.garden-tile strong{font-size:clamp(.86rem,3.78vw,1.08rem);font-weight:600;letter-spacing:-.013em;text-align:center;overflow-wrap:anywhere;max-width:100%;text-wrap:balance}
+.garden-art{
+ display:block;width:min(100%,clamp(99px,13.4vh,156px));aspect-ratio:4/3;
+ background:url(home-garden.webp) no-repeat 0 0 / 200% 400%;
+}
+@supports not (aspect-ratio:4/3){.garden-art{width:96px;height:72px}}
+.garden-tile:nth-child(even) .garden-art{background-position-x:100%}
+.leaf-2 .garden-art,.leaf-3 .garden-art{background-position-y:33.333%}
+.leaf-4 .garden-art,.leaf-5 .garden-art{background-position-y:66.667%}
+.leaf-6 .garden-art,.leaf-7 .garden-art{background-position-y:100%}
+.petal{display:none}
+[data-geometry=organic] .day-summary{
+ background:radial-gradient(ellipse at bottom left,var(--positive),transparent 56%),
+ linear-gradient(120deg,var(--white),var(--paper));
+ border:1px solid var(--highlight);box-shadow:var(--soft);border-radius:32px 44px 28px 37px / 38px 32px 38px 29px
+}
+[data-geometry=organic] .garden-tile{border:1px solid transparent;background:none}
+[data-geometry=organic] .petal{
+ display:block;position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;
+ filter:drop-shadow(1px 5px 6px #7f5d2d16)
+}
+.petal path{stroke:var(--highlight);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.petal .wash{stop-color:var(--hue,var(--surface))}.petal .base{stop-color:var(--paper)}
+.petal .rim{stop-color:var(--white)}
+.garden-tile:nth-child(3n+2) .petal{transform:scaleX(-1)}
+.garden-tile:nth-child(3n) .petal{transform:scaleY(-1)}
+.leaf-0,.leaf-6{--hue:#ffe4b6}
+.leaf-2,.leaf-3{--hue:#e7eabe}
+.leaf-4,.leaf-5{--hue:#fad5cd}
+.garden-tile:active strong{color:var(--accent)}
+@media(max-width:355px){
+ .day-summary{padding:12px}
+ .day-content{gap:10px}
+ .garden{gap:6px;margin-top:10px}
+ .garden-tile{padding-inline:6px}
+ .garden-art{width:94px}
+}
+
+/* Two soft contours, outside the tappable surfaces. */
+[data-geometry=organic] body.home-surface{
+ background:radial-gradient(75% 40% at 102% -31%,transparent 98%,var(--white) 99%,transparent),
+ radial-gradient(80% 46% at 0 117%,transparent 99%,var(--white) 99.4%,transparent),
+ radial-gradient(110% 75% at 110% 0,var(--surface),transparent 72%),
+ linear-gradient(160deg,var(--paper) 17%,var(--surface) 68%,var(--paper));
+}

@@ -11,6 +11,16 @@ import sys
 from playwright.sync_api import sync_playwright
 
 class Quiet(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == '/favicon.ico':
+            self.send_response(204)
+            self.end_headers()
+            return
+        try:
+            super().do_GET()
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # In-flight image requests can be cancelled on navigation.
+
     def log_message(self, *args):
         pass
 
@@ -23,7 +33,6 @@ def start(browser, init=None, width=390):
     p = browser.new_page(viewport={'width': width, 'height':844}, is_mobile=True, has_touch=True)
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(str(r.status)+' '+r.url) if not r.ok else None)
-    p.route('**/favicon.ico',lambda r:r.fulfill(status=204))
     if init:
         p.add_init_script(init)
     p.goto(url)
@@ -31,10 +40,11 @@ def start(browser, init=None, width=390):
     return p
 
 def bench(browser, label):
-    since, tabs, cards = [], [], []
+    since, tabs, cards, ready = [], [], [], []
     for i in range(5):
         p = start(browser)
         p.wait_for_timeout(160)
+        ready.append(round(p.evaluate("performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd")))
         since.append(p.evaluate("performance.getEntriesByName('first-contentful-paint')[0].startTime"))
         if i == 0:
             p.screenshot(path=snap/(label+'.png'))
@@ -45,7 +55,7 @@ def bench(browser, label):
                     ;void document.body.offsetHeight}
                 return (performance.now()-t)/20}"""))
         p.close()
-    print(label, browser.version, "cold FCP",since, "tab roundtrip median",round(median(tabs),2),
+    print(label, browser.version, "DOMContentLoaded",ready,"FCP",since, "tab roundtrip median",round(median(tabs),2),
           "D roundtrip median",round(median(cards),2),"ms")
 
 def check(browser):
@@ -89,6 +99,57 @@ def check(browser):
     print("Picker, storage isolation, fallbacks, reduced motion, rapid taps, focus and Back passed")
 
 
+def check_home(browser):
+    meal="""write(s=>{s.standard='f19';s.journal=[{id:'example',vid:172421,g:150,date:localDay(),time:'13:00'},{id:'sample',vid:170686,g:200,date:localDay(),time:'13:00'},{id:'almond',vid:170567,g:25,date:localDay(),time:'10:00'},{id:'egg',vid:173424,g:100,date:localDay(),time:'07:30'}]});render()"""
+    for w in (320,360,390,430):
+        p=start(browser,width=w)
+        assert p.locator('.garden-tile').count()==8
+        assert 'нет записей' in p.locator('.day-summary').inner_text()
+        p.evaluate(meal)
+        for color in ['apricot','sage','vanilla']:
+            for mode in ['organic','classic']:
+                p.evaluate("""([c,m])=>{appearance.open();appearance.choose('palette',c);
+                    appearance.choose('geometry',m);closeSheet()}""",[color,mode])
+                assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+                if w==390 or w==320 and mode=='organic' and color=='apricot':
+                    p.screenshot(path=snap/f'home-{w}-{color}-{mode}.png')
+        p.evaluate("document.documentElement.style.fontSize='22px'")
+        assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+        p.close()
+    p=start(browser)
+    for i in range(8):
+        p.locator('.garden-tile').nth(i).click()
+        assert p.evaluate('current.p') == (['shelves']*3 + ['catalog','section','section','diets','diary'])[i]
+        if i<3:
+            assert p.evaluate('current.id')==str(i)
+            p.locator('.specimen-card').first.click()
+            p.evaluate('window.atlasBack()')
+            assert p.evaluate('current.id')==str(i)
+        if i in (4,5):
+            assert p.locator('[data-route=topic]').count()>1
+        assert p.evaluate("window.atlasBack() && current.p==='home'")
+    p.locator('[data-do=findfood]').click()
+    p.fill('#search','ке')
+    p.evaluate('window.atlasBack()')
+    p.locator('.brand').click()
+    p.locator('[data-id=sage]').click()
+    p.evaluate('window.atlasBack()')
+    p.locator('[data-do=findfood]').click()
+    assert p.input_value('#search')=='ке'
+    p.evaluate("window.atlasBack();day='2020-01-01';balanceRange='week'")
+    p.evaluate(meal)
+    assert p.locator('.macro>i').count()==3
+    assert p.evaluate("""$('.energy-ring strong').textContent === num(balance(state.journal,1008).sum,0)""")
+    p.evaluate("delete V[172421].values[1008];delete V[170686].values[1003];stateRevision++;render()")
+    assert '≥ ' in p.locator('.energy-ring').inner_text()
+    assert p.locator('.macro>i').count()==2
+    p.evaluate("state.standard='';stateRevision++;render()")
+    assert not p.locator('.macro>i').count()
+    p.locator('[data-do=today]').click()
+    assert p.evaluate("current.p==='diary' && day===localDay() && balanceRange==='day'")
+    p.close()
+    print("Eight destinations, four widths, six variants, Back, search, daily totals and missing values passed")
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROME') or shutil.which('chromium'))
@@ -96,6 +157,7 @@ if __name__ == '__main__':
         bench(browser, 'before' if baseline else 'after')
         if not baseline:
             check(browser)
+            check_home(browser)
         browser.close()
         server.shutdown()
         assert not errors, errors

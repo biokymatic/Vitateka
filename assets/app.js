@@ -32,6 +32,7 @@ function write(fn){const next=JSON.parse(JSON.stringify(state));fn(next);try{loc
 let current={p:'home',id:'',scroll:0},stack=[],modal=null,timer,previousFocus;
 let day=localDay(),portion='100',foodQuery='',foodGroup='',shopFilter='plan',detailScope='all',balanceRange='day';
 const icons={
+ search:'<circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/>',
  home:'<path class="house" d="m2.4 10 9.6-8 9.6 8-1.8 1.8-1.1-.9v10H14v-6.4h-4v6.4H5.3v-10l-1.1.9z"/>',
  catalog:'<path d="M12 7.7C8.1 5.3 3.8 6.6 3.8 12c0 4.2 2.8 9 5.8 9 1.1 0 1.5-.6 2.4-.6s1.4.6 2.5.6c3 0 5.8-4.8 5.8-9 0-5.2-4-6.8-8.3-4.3Zm0 0c.4-2.9 2.4-5.5 5.4-5.6-.2 2.8-2.2 4.5-5.4 4.6m-.4.7c0-1.9-.7-3.3-2.2-4.2"/>',
  diets:'<path d="M2.3 10.6h19.4c-.4 4.5-3.4 8.5-8.2 8.7v1.4h-3v-1.4c-4.5-.5-7.8-3.9-8.2-8.7ZM15 10.4l5-7.6c.6-.9 1.9.1 1.3 1l-4.4 6.6"/>',
@@ -82,8 +83,8 @@ function listrow(title,sub,p,id,thumb=''){return route(thumb+'<span class="copy"
 function foodrow(id,sub){let v=V[id],f=F[v.food_id];return listrow(f.name,sub||v.form,'food',id,pic(f))}
 const vitaminArt={A:170393,C:169097,D:175155,E:170567,K:168462,B1:170562,B2:173424,B3:171477,B5:169252,B6:173944,B7:173424,B9:172421,B12:171998};
 const shelfNames=['Витамины','Минералы','Другие нутриенты'];
-let shelf=0;
-function home(){
+function shelvesPage(id){
+ const shelf=[0,1,2].includes(Number(id))?Number(id):0;
  const names={A:'Ретиноиды',C:'Аскорбиновая кислота',D:'Кальциферолы',E:'Токоферолы',K:'Филлохинон',B1:'Тиамин',B2:'Рибофлавин',B3:'Ниацин',B5:'Пантотеновая кислота',B6:'Пиридоксин',B7:'Биотин',B9:'Фолаты',B12:'Кобаламин'};
  const tile=(title,descr,p,id,food)=>route('<strong>'+safe(title)+'</strong>'+art('food-'+food,'specimen')+'<small>'+safe(descr)+'</small>',p,id,'specimen-card');
  const shelves=[
@@ -91,10 +92,10 @@ function home(){
   ()=>mineralIds.map(k=>tile(minerals[k],translations[k],'nut',k,mineralPictures[k])),
   ()=>['omega3','omega6','omega9'].map((k,i)=>tile(['ω-3','ω-6','ω-9'][i],['Омега-3','Омега-6','Омега-9'][i],'family',k,[171998,170562,171413][i])).concat(core.concat(extraNutrients.filter(k=>![1404,1272,1278,1316].includes(k))).map(k=>listrow(translations[k],'','nut',k)))
  ];
- return '<div class="atlas-cover"><h1>Атлас<br><i>питания</i></h1></div>'+
+ return '<h1 class="visually-hidden">Атлас питания</h1>'+
  '<div class="shelf-tabs">'+shelfNames.map((n,i)=>'<button data-do="shelf" data-id="'+i+'" aria-pressed="'+(shelf===i)+'">'+n+'</button>').join('')+'</div>'+
  '<div class="shelf-title"><h2>'+shelfNames[shelf]+'</h2><span>'+[Object.keys(vitamins).length,mineralIds.length,core.length+extraNutrients.length-1][shelf]+'</span></div>'+
- '<div class="specimens">'+shelves[shelf]().join('')+'</div><h2>Рацион и здоровье</h2>'+sectionRows()+route('Об атласе и источниках','about','','quiet');
+ '<div class="specimens">'+shelves[shelf]().join('')+'</div>'+route('Об атласе и источниках','about','','quiet');
 }
 function sectionRows(){return sections().map((n,i)=>listrow(n,Object.values(T).filter(t=>t.section===n).length+' тем','section',n,pic(F[[168462,170379,169134,167746][i]]))).join('')}
 function sections(){return ['Для органов и систем','При заболеваниях и состояниях','Питание для женщин','Лучше реже']}
@@ -218,18 +219,20 @@ document.addEventListener('toggle',e=>{
  const el=e.target,key=el.dataset&&el.dataset.section;
  if(el.open&&pendingSections.has(key)){el.lastElementChild.innerHTML=pendingSections.get(key)();pendingSections.delete(key)}
 },true);
-const pages={home,catalog,cycle:cyclePage,observations:observationPage,vit:vitamin,food,nut:nutrient,family:familyPage,diets,section,topic,diary,shop:shopping,about};
+const pages={home,shelves:shelvesPage,catalog,cycle:cyclePage,observations:observationPage,vit:vitamin,food,nut:nutrient,family:familyPage,diets,section,topic,diary,shop:shopping,about};
 const tabCache=new Map();
 let previousTab=null;
 function mountChrome(){
- $('#head').innerHTML=btn('<img src="leaf-mark.png" width="40" height="38" alt=""><span>Витатека</span>','brand','','brand')+'<button class="bag" aria-label="Покупки" data-route="shop">'+icon('shop')+'</button>';
+ $('#head').innerHTML=btn('<img src="leaf-mark.png" width="40" height="38" alt=""><span>Витатека</span>','brand','','brand')+'<button class="bag" aria-label="Поиск продуктов" data-do="findfood">'+icon('search')+'</button><button class="bag" aria-label="Покупки" data-route="shop">'+icon('shop')+'</button>';
  $('#nav').innerHTML=tabs.map(([key,title])=>'<button type="button" data-do="root" data-id="'+key+'">'+icon(key)+'<span>'+title+'</span></button>').join('');
 }
 function render(){
  const {p,id}=current;
  appearance.syncBrand(p==='home',modal&&modal.type==='appearance');
  const main=$('#main');
- const version=p==='home'?shelf:p==='diary'?[stateRevision,day,balanceRange].join('/'):'';
+ document.body.classList.toggle('home-surface',p==='home');
+ watchDay();
+ const version=p==='home'?stateRevision+'/'+localDay():p==='diary'?[stateRevision,day,balanceRange].join('/'):'';
  let view=tabCache.get(p);
  if(!view||view.version!==version){
   pendingSections=new Map();
@@ -266,7 +269,9 @@ const doAction={
  palette:id=>appearance.choose('palette',id),
  geometry:id=>appearance.choose('geometry',id),
  themeReset:()=>appearance.choose('reset'),
- shelf:id=>{shelf=Number(id);redraw()},
+ shelf:id=>{current.id=String(id);redraw()},
+ today:()=>{day=localDay();balanceRange='day';go('diary')},
+ findfood:()=>{if(current.p!=='catalog')go('catalog');$('#search').focus()},
  topicact:action=>{if(action==='note'){doAction.daynote()}else if(action==='lunch'){orderFoods([172421,170686,170108])}else{go(action)}},
  weekdate:id=>{day=id;redraw()},cycleedit:cycleEdit,cycledelete:()=>{const d=day;confirmDelete('Удалить запись цикла?',s=>delete s.cycle[d])},
  cycleday:id=>{day=id;go('cycle')},pairbuy:()=>orderFoods([172421,170108]),
