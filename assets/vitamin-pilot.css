@@ -1,0 +1,32 @@
+.pilot-vit{max-width:620px;margin:auto}
+.vit-cover{margin:6px auto 16px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:18px;
+ border-radius:var(--edge);border:1px solid var(--line);background:var(--white)}
+.vit-cover>div{min-width:0}
+.vit-cover span{font:600 .8rem/1.3 Roboto,"Noto Sans",sans-serif;color:var(--muted)}
+.vit-cover h1{margin:3px 0 0;font-size:clamp(23px,5.8vw,37px)}
+.vit-cover img{width:42%;height:auto}
+.pilot-vit>p{font:400 1.07rem/1.54 var(--display);padding:0 3px;color:var(--ink)}
+.pilot-vit details{padding:14px 16px}
+.pilot-vit details p{line-height:1.55}
+.pilot-vit .inline-link{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.pilot-vit .paper{border-radius:var(--edge)}
+.pilot-vit .paper h3,.pilot-vit .paper p{margin-bottom:8px}
+.pilot-vit .paper p:last-child{margin-bottom:0}
+.vit-options{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.vit-options button{background:var(--paper);font-size:.87rem;padding:8px 10px;flex:1;text-align:center;font-weight:600}
+.vit-options button[aria-pressed=true]{background:var(--accent);color:var(--white)}
+.vit-serving .listbtn{padding:9px;border-radius:14px}
+.pilot-vit .vit-serving p{color:var(--sage);font:700 1.08rem/1.35 var(--display)}
+.pilot-D{--hue:#ffedb3}
+.pilot-C{--hue:#ffdec0}
+.pilot-A{--hue:#e4edc2}
+[data-geometry=organic] .vit-cover{
+ position:relative;flex-direction:column;gap:0;align-items:start;padding:14px 20px;isolation:isolate;
+ background:radial-gradient(85% 79% at 70% 68%,var(--hue),var(--paper));
+ box-shadow:var(--soft);border:1px solid var(--white);border-radius:27px 46px 36% 25px / 25px 28px 42px 38px
+}
+[data-geometry=organic] .pilot-C .vit-cover{border-radius:46px 27px 24px 26% / 32px 34px 40px 36px}
+[data-geometry=organic] .vit-cover img{width:83%;max-width:360px;align-self:end}
+[data-geometry=organic] .vit-cover h1{font-size:clamp(31px,7.5vw,44px)}
+.pilot-vit .vit-cover [hidden]{display:none}
+@media (max-width:355px){.vit-cover{padding:13px}.vit-cover img{width:38%}}

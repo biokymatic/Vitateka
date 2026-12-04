@@ -150,6 +150,45 @@ def check_home(browser):
     p.close()
     print("Eight destinations, four widths, six variants, Back, search, daily totals and missing values passed")
 
+def check_vitamins(browser):
+    p=start(browser)
+    for w in (320,360,390,430):
+        p.set_viewport_size({'width':w,'height':844})
+        for mode in ('organic','classic'):
+            p.evaluate("m=>{appearance.open();appearance.choose('geometry',m);closeSheet()}",mode)
+            for v in 'DCA':
+                p.evaluate("k=>go('vit',k)",v)
+                p.locator('.plate-art').evaluate("img=>img.decode()")
+                assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                assert not p.locator('article details[open]').count()
+                if w==390:
+                    p.screenshot(path=snap/f'{v}-{mode}.png')
+                assert p.evaluate("window.atlasBack() && current.p==='home'")
+    p.set_viewport_size({'width':390,'height':844})
+    p.evaluate("appearance.open();appearance.choose('reset');closeSheet();go('vit','D')")
+    serving=p.locator('.vit-serving')
+    assert '1,1 мкг' in serving.inner_text()
+    p.locator('[data-id="175155"]').click()
+    assert 'нет значения' in serving.inner_text()
+    p.locator('[data-id="172001"]').click()
+    assert '13 мкг' in serving.inner_text()
+    serving.locator('button').click()
+    assert p.evaluate("current.p==='food' && window.atlasBack() && current.id==='D'")
+    assert '13 мкг' in serving.inner_text()
+    p.evaluate("go('vit','C')")
+    p.locator('[data-id="168153"]').click()
+    assert '69,5 мг' in serving.inner_text()
+    assert p.locator('article .inline-link[data-id="1089"]').count()==1
+    p.evaluate("go('vit','A')")
+    p.locator('summary',has_text='Сравнить продукты').click()
+    p.wait_for_selector('details[open] [data-route="food"]')
+    assert 'RAE' in p.locator('details[open]').first.inner_text()
+    p.locator('.plate-art').evaluate("img=>img.dispatchEvent(new Event('error'))")
+    assert p.locator('.plate-art').is_hidden()
+    assert p.locator('h1').is_visible()
+    p.close()
+    print("Pilot D/C/A, portions, null, nested links, Back, units and image fallback passed")
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROME') or shutil.which('chromium'))
@@ -158,6 +197,7 @@ if __name__ == '__main__':
         if not baseline:
             check(browser)
             check_home(browser)
+            check_vitamins(browser)
         browser.close()
         server.shutdown()
         assert not errors, errors

@@ -81,7 +81,7 @@ function pic(food, cls='pic') {
 const groupList=Array.from(new Set(byName.map(f=>f.group))).sort((a,b)=>['Овощи','Фрукты','Крупы','Орехи','Яйца','Рыба','Грибы'].findIndex(x=>a.startsWith(x))-['Овощи','Фрукты','Крупы','Орехи','Яйца','Рыба','Грибы'].findIndex(x=>b.startsWith(x)));
 function listrow(title,sub,p,id,thumb=''){return route(thumb+'<span class="copy"><strong>'+safe(title)+'</strong>'+(sub?'<small>'+safe(sub)+'</small>':'')+'</span><span class="arrow">›</span>',p,id,'listbtn')}
 function foodrow(id,sub){let v=V[id],f=F[v.food_id];return listrow(f.name,sub||v.form,'food',id,pic(f))}
-const vitaminArt={A:170393,C:169097,D:175155,E:170567,K:168462,B1:170562,B2:173424,B3:171477,B5:169252,B6:173944,B7:173424,B9:172421,B12:171998};
+const vitaminArt={A:170393,C:169097,D:172001,E:170567,K:168462,B1:170562,B2:173424,B3:171477,B5:169252,B6:173944,B7:173424,B9:172421,B12:171998};
 const shelfNames=['Витамины','Минералы','Другие нутриенты'];
 function shelvesPage(id){
  const shelf=[0,1,2].includes(Number(id))?Number(id):0;
@@ -120,12 +120,10 @@ const storageNotes={A:'Жирорастворимый. Значительная 
 function reserve(k){return storageNotes[k]||'Водорастворимый витамин. Скорость обмена различается у разных витаминов и людей. Сумма за день показывает поступление с пищей; привычный рацион удобнее оценивать за неделю.'}
 function nutrientList(id,vit){const rows=Object.values(V).filter(v=>val(v,id)>0).sort((a,b)=>val(b,id)*b.portion_g-val(a,id)*a.portion_g);const u=(D.nutrient_dictionary[id]||{}).unit;return rows.length?rows.map(v=>foodrow(v.id,v.form+' · '+v.portion_g+' г → '+num(val(v,id)*v.portion_g/100,2)+' '+(unit[u]||'')+(id===1106?' RAE':''))).join(''):explain('Для этой формы вещества в выбранных записях нет количественных значений.')}
 function vitamin(id){
+ if(Object.prototype.hasOwnProperty.call(pilotText,id))return pilotVitamin(id);
  const v=vitamins[id], src=new Set([...(v.source_ids||[]),'vit','fdc']);
- if(id==='D'){src.add('mgD');src.add('bone')}
- if(id==='A')src.add('preg');
  if(id==='K')src.add('vitk');
- if(id==='C')src.add('iron');
- return front('Витамины','Витамин '+id,'food-'+vitaminArt[id])+explain(v.name)+vitaminBenefit(id,v.role)+vitaminContext(id)+'<h2>Продукты</h2>'+v.examples.map(v=>foodrow(v)).join('')+vitaminPractice(id)+deferredDetails('Сравнить продукты по порции',()=>nutrientList(v.fdc_nutrient_id,true))+(id==='D'?'':more('Накопление и регулярность',safe(reserve(id))))+more('Материалы и источники',sources([...src])+edablock(D.eda.vitamins[id]));
+ return front('Витамины','Витамин '+id,'food-'+vitaminArt[id])+explain(v.name)+paper('Чем полезен',prose(v.role))+vitaminContext(id)+'<h2>Продукты</h2>'+v.examples.map(v=>foodrow(v)).join('')+vitaminPractice(id)+deferredDetails('Сравнить продукты по порции',()=>nutrientList(v.fdc_nutrient_id,true))+more('Накопление и регулярность',safe(reserve(id)))+more('Материалы и источники',sources([...src])+edablock(D.eda.vitamins[id]));
 }
 function nutrient(id){return nutrientArticle(id)}
 function priceKey(v){return v.food_id+'-'+(v.price_observation_id||'family')}
@@ -265,6 +263,7 @@ function activeTab(){
 }
 function redraw(){const y=window.scrollY;render();window.scrollTo(0,y)}
 const doAction={
+ vitPortion:changeVitaminPortion,
  brand:()=>current.p==='home'?appearance.open():go('home','',true),
  palette:id=>appearance.choose('palette',id),
  geometry:id=>appearance.choose('geometry',id),

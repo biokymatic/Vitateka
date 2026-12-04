@@ -2,7 +2,7 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const base=path.join(__dirname,'assets'), nodes=new Map(),store=new Map(),handlers={};
 function node(id){if(!nodes.has(id))nodes.set(id,{id,value:'',innerHTML:'',style:{},classList:{toggle(){}},dataset:{},scrollTop:0,focus(){},setAttribute(){},removeAttribute(){},scrollIntoView(){},appendChild(el){this.firstChild=el},querySelector(){return node('child')},querySelectorAll(){return []}});return nodes.get(id)}
 const context=vm.createContext({console,setTimeout:()=>1,clearTimeout(){},document:{documentElement:node('html'),createElement:()=>({innerHTML:''}),body:node('body'),querySelector:node,addEventListener:(name,cb)=>{handlers[name]=cb},contains:()=>true},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},window:{scrollY:0,scrollTo(){}}});
-for(const script of ['appearance','data','kitchen','topics','reading','cards','editorial','journal','standards','home','app'])vm.runInContext(fs.readFileSync(path.join(base,script+'.js'),'utf8'),context);
+for(const script of ['appearance','data','kitchen','topics','reading','cards','editorial','journal','standards','home','pilot-text','vitamin-pilot','app'])vm.runInContext(fs.readFileSync(path.join(base,script+'.js'),'utf8'),context);
 const run=s=>vm.runInContext(s,context);
 const call=action=>handlers.submit({preventDefault(){}});
 const rows=run('Object.values(V)');
@@ -71,3 +71,16 @@ assert(run("observationPage().includes('Продукт в повторных з�
 run("doAction.pairbuy();doAction.pairbuy()");assert.equal(run('state.shop.filter(x=>!x.bought&&x.vid===172421).length'),1);
 run("state.stars[169097]=true;shopFilter='stars'");assert(run("shopping().includes('Апельсин')"));
 console.log('Passed population standards, activity bands, pregnancy and lactation adjustments, legacy targets, cycle entries, meal observations and shopping.');
+
+for(const id of ['A','C','D']){
+ const html=run("vitamin('"+id+"')");
+ assert(html.includes('pilot-vit') && !html.includes('undefined') && !html.includes('claim_id'));
+ assert(fs.existsSync(path.join(base,'vit-'+id+'.webp')));
+ assert(html.lastIndexOf('Материалы и источники')>html.lastIndexOf('По теме'));
+ for (const [_,page,key] of html.matchAll(/data-route="(food|nut|topic|vit)" data-id="([^"]+)"/g)){
+  const table={food:'V',topic:'T',vit:'vitamins',nut:'translations'}[page];
+  assert(run(table+'['+JSON.stringify(key)+']'),page+'/'+key);
+ }
+}
+assert(run("portionResult('D',175155).includes('нет значения')"));
+assert(run("portionResult('D',173424).includes('1,1 мкг')"));

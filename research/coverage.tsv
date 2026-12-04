@@ -132,9 +132,9 @@ food/175127	pending	pending	pending	legacy_only	baseline_only	baseline_only	pend
 food/175139	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/175155	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
 food/175194	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
-vit/A	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02a-A-C-E-K.md
-vit/C	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02a-A-C-E-K.md
-vit/D	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-01-vitamin-d.md
+vit/A	evidence_checked	written	brief_ready	optimized	pilot	browser_checked	pending	SCI-02a-A-C-E-K.md
+vit/C	evidence_checked	written	brief_ready	optimized	pilot	browser_checked	pending	SCI-02a-A-C-E-K.md
+vit/D	evidence_checked	written	brief_ready	optimized	pilot	browser_checked	pending	SCI-01-vitamin-d.md
 vit/E	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02a-A-C-E-K.md
 vit/K	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02a-A-C-E-K.md
 vit/B1	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-02b-B1-B2-B3-B5.md
