@@ -165,9 +165,10 @@
     "preg": {
       "title": "NHS · выбор продуктов во время беременности, раздел Meat and poultry",
       "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-04",
+      "checked_location": "NHS Foods to avoid in pregnancy, meat and poultry, liver and liver products. Для vit-A-3 проверено только предупреждение о печени при беременности."
     },
     "milk": {
       "title": "CDC · питание при грудном вскармливании",
