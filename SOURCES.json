@@ -134,7 +134,10 @@
       "status": "verified",
       "origin": "assets/data.js",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-14a-B6-B7.md": "2026-12-06 · Food, Groups, Hair, Health Risks"
+      }
     },
     "b9": {
       "title": "NIH ODS · фолаты и фолиевая кислота",
@@ -703,7 +706,10 @@
       "origin": "research/",
       "status": "verified",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-14a-B6-B7.md": "2026-12-06 · Introduction, PMS, Nausea, Safety"
+      }
     },
     "atlasCalcium": {
       "title": "Calcium · функции, источники и питание",
@@ -1488,7 +1494,8 @@
       "accessed_at": "2026-12-06",
       "checked_location": "Function, Deficiency, Migraine headaches",
       "scope_by_package": {
-        "SCI-14a-B1-B2.md": "2026-12-06 · Function, Deficiency, Migraine headaches"
+        "SCI-14a-B1-B2.md": "2026-12-06 · Function, Deficiency, Migraine headaches",
+        "SCI-14a-B6-B7.md": "2026-12-06 · Nutrient interactions, B6"
       }
     },
     "bImmune": {
@@ -1500,7 +1507,8 @@
       "checked_location": "B1/B2, экспериментальные модели",
       "scope_by_package": {
         "SCI-14a-B1-B2.md": "2026-12-06 · B1/B2, экспериментальные модели",
-        "SCI-14a-B3-B5.md": "2026-12-06 · B3/B5, модельные работы"
+        "SCI-14a-B3-B5.md": "2026-12-06 · B3/B5, модельные работы",
+        "SCI-14a-B6-B7.md": "2026-12-06 · B7, experimental models"
       }
     },
     "niceCG100": {
@@ -1522,7 +1530,8 @@
       "accessed_at": "2026-12-06",
       "checked_location": "Admission, thiamine",
       "scope_by_package": {
-        "SCI-14a-B1-B2.md": "2026-12-06 · Admission, thiamine"
+        "SCI-14a-B1-B2.md": "2026-12-06 · Admission, thiamine",
+        "SCI-14a-B6-B7.md": "2026-12-06 · Admission"
       }
     },
     "lpiB3": {
@@ -1568,6 +1577,69 @@
       "scope_by_package": {
         "SCI-14a-B3-B5.md": "2026-12-06 · Abstract, Results, Fig. 1"
       }
+    },
+    "lpiB6": {
+      "title": "Vitamin B6 | Linus Pauling Institute | Oregon State University",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B6",
+      "status": "verified",
+      "origin": "research/SCI-14a-B6-B7.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Function, Homocysteine, Deficiency",
+      "scope_by_package": {
+        "SCI-14a-B6-B7.md": "2026-12-06 · Function, Homocysteine, Deficiency"
+      }
+    },
+    "lpiB7": {
+      "title": "Biotin | Linus Pauling Institute | Oregon State University",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/biotin",
+      "status": "verified",
+      "origin": "research/SCI-14a-B6-B7.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Function, Deficiency",
+      "scope_by_package": {
+        "SCI-14a-B6-B7.md": "2026-12-06 · Function, Deficiency"
+      }
+    },
+    "fdaBiotinTests": {
+      "title": "Biotin Interference with Troponin Lab Tests - Assays Subject to Biotin Interference | FDA",
+      "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference",
+      "status": "verified",
+      "origin": "research/SCI-14a-B6-B7.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "False low troponin, assays",
+      "scope_by_package": {
+        "SCI-14a-B6-B7.md": "2026-12-06 · False low troponin, assays"
+      }
+    },
+    "wyattPMS": {
+      "title": "Wyatt et al. Efficacy of vitamin B-6 in the treatment of premenstrual syndrome. BMJ (1999)",
+      "url": "https://www.bmj.com/content/bmj/318/7195/1375.full.pdf",
+      "status": "verified",
+      "origin": "research/SCI-14a-B6-B7.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Table 1, Results, sensitivity analysis",
+      "scope_by_package": {
+        "SCI-14a-B6-B7.md": "2026-12-06 · Table 1, Results, sensitivity analysis"
+      }
+    },
+    "efsaB6UL": {
+      "title": "EFSA NDA Panel. Tolerable upper intake level for vitamin B6 (2023)",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/8006",
+      "status": "verified",
+      "origin": "research/SCI-14a-B6-B7.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Abstract, derivation from peripheral neuropathy",
+      "scope_by_package": {
+        "SCI-14a-B6-B7.md": "2026-12-06 · Abstract, derivation from peripheral neuropathy"
+      }
+    },
+    "tgaB6": {
+      "title": "Health supplements containing vitamin B6 can cause peripheral neuropathy | Therapeutic Goods Administration (TGA)",
+      "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/health-supplements-containing-vitamin-b6-can-cause-peripheral-neuropathy",
+      "status": "verified",
+      "origin": "research/SCI-14a-B6-B7.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Consumer alert, combined magnesium and multivitamin supplements"
     }
   },
   "pending": [
