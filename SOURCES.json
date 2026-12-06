@@ -677,7 +677,10 @@
       "origin": "research/",
       "status": "verified",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-14a-B3-B5.md": "2026-12-06 · Introduction, Tryptophan, Groups, Health Risks"
+      }
     },
     "odsPantothenicAcid": {
       "title": "PantothenicAcid — Health Professional Fact Sheet",
@@ -687,7 +690,10 @@
       "origin": "research/",
       "status": "verified",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-14a-B3-B5.md": "2026-12-06 · Introduction, Sources, Groups, Health Risks"
+      }
     },
     "odsVitaminB6": {
       "title": "VitaminB6 — Health Professional Fact Sheet",
@@ -1493,7 +1499,8 @@
       "accessed_at": "2026-12-06",
       "checked_location": "B1/B2, экспериментальные модели",
       "scope_by_package": {
-        "SCI-14a-B1-B2.md": "2026-12-06 · B1/B2, экспериментальные модели"
+        "SCI-14a-B1-B2.md": "2026-12-06 · B1/B2, экспериментальные модели",
+        "SCI-14a-B3-B5.md": "2026-12-06 · B3/B5, модельные работы"
       }
     },
     "niceCG100": {
@@ -1516,6 +1523,50 @@
       "checked_location": "Admission, thiamine",
       "scope_by_package": {
         "SCI-14a-B1-B2.md": "2026-12-06 · Admission, thiamine"
+      }
+    },
+    "lpiB3": {
+      "title": "Niacin | Linus Pauling Institute | Oregon State University",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/niacin",
+      "status": "verified",
+      "origin": "research/SCI-14a-B3-B5.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Function, Deficiency",
+      "scope_by_package": {
+        "SCI-14a-B3-B5.md": "2026-12-06 · Function, Deficiency"
+      }
+    },
+    "lpiB5": {
+      "title": "Pantothenic Acid | Linus Pauling Institute | Oregon State University",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/pantothenic-acid",
+      "status": "verified",
+      "origin": "research/SCI-14a-B3-B5.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Coenzyme A, Deficiency",
+      "scope_by_package": {
+        "SCI-14a-B3-B5.md": "2026-12-06 · Coenzyme A, Deficiency"
+      }
+    },
+    "niacinCD009744": {
+      "title": "Niacin for people with or without established cardiovascular disease | Cochrane",
+      "url": "https://www.cochrane.org/evidence/CD009744_niacin-people-or-without-established-cardiovascular-disease",
+      "status": "verified",
+      "origin": "research/SCI-14a-B3-B5.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Main results, mortality and discontinuation",
+      "scope_by_package": {
+        "SCI-14a-B3-B5.md": "2026-12-06 · Main results, mortality and discontinuation"
+      }
+    },
+    "pantethineRCT": {
+      "title": "Pantethine, a derivative of vitamin B5, favorably alters total, LDL and non-HDL cholesterol in low to moderate cardiovascular risk subjects eligible for statin therapy: a triple-blinded placebo and diet-controlled investigation - PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3942300/",
+      "status": "verified",
+      "origin": "research/SCI-14a-B3-B5.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Abstract, Results, Fig. 1",
+      "scope_by_package": {
+        "SCI-14a-B3-B5.md": "2026-12-06 · Abstract, Results, Fig. 1"
       }
     }
   },
