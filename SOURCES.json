@@ -651,7 +651,10 @@
       "origin": "research/",
       "status": "verified",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-14a-B1-B2.md": "2026-12-06 · Introduction, Food, Deficiency, Interactions"
+      }
     },
     "odsRiboflavin": {
       "title": "Riboflavin — Health Professional Fact Sheet",
@@ -661,7 +664,10 @@
       "origin": "research/",
       "status": "verified",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-14a-B1-B2.md": "2026-12-06 · Introduction, Deficiency, Migraine headaches"
+      }
     },
     "odsNiacin": {
       "title": "Niacin — Health Professional Fact Sheet",
@@ -1455,6 +1461,61 @@
       "checked_location": "AAP recommendation, Do infants get enough vitamin K from breast milk?",
       "scope_by_package": {
         "SCI-14a-EK.md": "AAP recommendation, Do infants get enough vitamin K from breast milk?"
+      }
+    },
+    "lpiB1": {
+      "title": "Thiamin | Linus Pauling Institute | Oregon State University",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/thiamin",
+      "status": "verified",
+      "origin": "research/SCI-14a-B1-B2.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Function, Deficiency",
+      "scope_by_package": {
+        "SCI-14a-B1-B2.md": "2026-12-06 · Function, Deficiency"
+      }
+    },
+    "lpiB2": {
+      "title": "Riboflavin | Linus Pauling Institute | Oregon State University",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/riboflavin",
+      "status": "verified",
+      "origin": "research/SCI-14a-B1-B2.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Function, Deficiency, Migraine headaches",
+      "scope_by_package": {
+        "SCI-14a-B1-B2.md": "2026-12-06 · Function, Deficiency, Migraine headaches"
+      }
+    },
+    "bImmune": {
+      "title": "Frontiers | Metabolism of Dietary and Microbial Vitamin B Family in the Regulation of Host Immunity",
+      "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2019.00048/full",
+      "status": "verified",
+      "origin": "research/SCI-14a-B1-B2.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "B1/B2, экспериментальные модели",
+      "scope_by_package": {
+        "SCI-14a-B1-B2.md": "2026-12-06 · B1/B2, экспериментальные модели"
+      }
+    },
+    "niceCG100": {
+      "title": "Alcohol-use disorders: diagnosis and management of physical complications",
+      "url": "https://www.nice.org.uk/guidance/cg100/resources/alcoholuse-disorders-diagnosis-and-management-of-physical-complications-pdf-35109322251973#page=9",
+      "status": "verified",
+      "origin": "research/SCI-14a-B1-B2.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "1.2.1.1–4",
+      "scope_by_package": {
+        "SCI-14a-B1-B2.md": "2026-12-06 · 1.2.1.1–4"
+      }
+    },
+    "rcogSickness": {
+      "title": "Pregnancy sickness (nausea and vomiting of pregnancy and hyperemesis gravidarum) | RCOG",
+      "url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/pregnancy-sickness-nausea-and-vomiting-of-pregnancy-and-hyperemesis-gravidarum/",
+      "status": "verified",
+      "origin": "research/SCI-14a-B1-B2.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Admission, thiamine",
+      "scope_by_package": {
+        "SCI-14a-B1-B2.md": "2026-12-06 · Admission, thiamine"
       }
     }
   },
