@@ -147,7 +147,8 @@
       "accessed_at": "2026-12-03",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
-        "SCI-07e-foods.md": "Introduction, Women capable of becoming pregnant. Фолат в еде и фолиевая кислота"
+        "SCI-07e-foods.md": "Introduction, Women capable of becoming pregnant. Фолат в еде и фолиевая кислота",
+        "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Food, Health Risks, Interactions"
       }
     },
     "b12": {
@@ -156,7 +157,10 @@
       "status": "verified",
       "origin": "assets/data.js",
       "accessed_at": "2026-12-01",
-      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable"
+      "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
+      "scope_by_package": {
+        "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Groups at Risk, Health, Interactions"
+      }
     },
     "plan": {
       "title": "ВОЗ · фолиевая кислота в период зачатия",
@@ -1508,7 +1512,8 @@
       "scope_by_package": {
         "SCI-14a-B1-B2.md": "2026-12-06 · B1/B2, экспериментальные модели",
         "SCI-14a-B3-B5.md": "2026-12-06 · B3/B5, модельные работы",
-        "SCI-14a-B6-B7.md": "2026-12-06 · B7, experimental models"
+        "SCI-14a-B6-B7.md": "2026-12-06 · B7, experimental models",
+        "SCI-14a-B9-B12.md": "2026-12-06 · B9/B12, экспериментальные модели"
       }
     },
     "niceCG100": {
@@ -1640,6 +1645,83 @@
       "origin": "research/SCI-14a-B6-B7.md",
       "accessed_at": "2026-12-06",
       "checked_location": "Consumer alert, combined magnesium and multivitamin supplements"
+    },
+    "lpiB9": {
+      "title": "Folate | Linus Pauling Institute | Oregon State University",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/folate",
+      "status": "verified",
+      "origin": "research/SCI-14a-B9-B12.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "One-carbon metabolism, Sources",
+      "scope_by_package": {
+        "SCI-14a-B9-B12.md": "2026-12-06 · One-carbon metabolism, Sources"
+      }
+    },
+    "lpiB12": {
+      "title": "Vitamin B12 | Linus Pauling Institute | Oregon State University",
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B12",
+      "status": "verified",
+      "origin": "research/SCI-14a-B9-B12.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Function, Absorption, Folate",
+      "scope_by_package": {
+        "SCI-14a-B9-B12.md": "2026-12-06 · Function, Absorption, Folate"
+      }
+    },
+    "uspstfFolic2023": {
+      "title": "Recommendation: Folic Acid Supplementation to Prevent Neural Tube Defects: Preventive Medication | United States Preventive Services Taskforce",
+      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/folic-acid-for-the-prevention-of-neural-tube-defects-preventive-medication",
+      "status": "verified",
+      "origin": "research/SCI-14a-B9-B12.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Recommendation A, Timing, Population",
+      "scope_by_package": {
+        "SCI-14a-B9-B12.md": "2026-12-06 · Recommendation A, Timing, Population"
+      }
+    },
+    "cdcMRC": {
+      "title": "Effectiveness in Disease and Injury Prevention Use of Folic Acid for Prevention of Spina Bifida and Other Neural Tube Defects -- 1983-1991",
+      "url": "https://www.cdc.gov/mmwR/preview/mmwrhtml/00014915.htm",
+      "status": "verified",
+      "origin": "research/SCI-14a-B9-B12.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "MRC, groups A–D",
+      "scope_by_package": {
+        "SCI-14a-B9-B12.md": "2026-12-06 · MRC, groups A–D"
+      }
+    },
+    "mrcNTD": {
+      "title": "MRC Vitamin Study Research Group. Prevention of neural tube defects. Lancet (1991)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1677062/",
+      "status": "verified",
+      "origin": "research/SCI-14a-B9-B12.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Индексированная аннотация, RR, численность",
+      "scope_by_package": {
+        "SCI-14a-B9-B12.md": "2026-12-06 · Индексированная аннотация, RR, численность"
+      }
+    },
+    "niceB12": {
+      "title": "Vitamin B12 deficiency in over 16s: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng239/resources/vitamin-b12-deficiency-in-over-16s-diagnosis-and-management-pdf-66143904531397",
+      "status": "verified",
+      "origin": "research/SCI-14a-B9-B12.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "NG239, 1.2.3, 1.3.6, 1.5.3–5",
+      "scope_by_package": {
+        "SCI-14a-B9-B12.md": "2026-12-06 · NG239, 1.2.3, 1.3.6, 1.5.3–5"
+      }
+    },
+    "metforminHOME": {
+      "title": "de Jager et al. Metformin and vitamin B12 deficiency. BMJ (2010)",
+      "url": "https://www.bmj.com/content/bmj/340/bmj.c2181.full.pdf",
+      "status": "verified",
+      "origin": "research/SCI-14a-B9-B12.md",
+      "accessed_at": "2026-12-06",
+      "checked_location": "Abstract, Results, biochemical endpoint",
+      "scope_by_package": {
+        "SCI-14a-B9-B12.md": "2026-12-06 · Abstract, Results, biochemical endpoint"
+      }
     }
   },
   "pending": [
