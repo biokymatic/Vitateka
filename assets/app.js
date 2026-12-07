@@ -71,7 +71,7 @@ window.atlasBack=function(){
 function sheet(title,body,mode){previousFocus=document.activeElement;modal=mode;const o=$('#overlay');o.innerHTML='<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">'+btn('Закрыть','close','','quiet close')+'<h2 id="sheetTitle">'+safe(title)+'</h2>'+body+'</section>';o.hidden=false;document.body.style.overflow='hidden';o.querySelector('.close').focus()}
 function closeSheet(){
  if(!modal)return;
- if(modal.type==='appearance'){appearance.cancel();appearance.syncBrand(current.p==='home',false)}
+ if(modal.type==='appearance'){appearance.syncBrand(current.p==='home',false)}
  modal=null;$('#overlay').hidden=true;$('#overlay').innerHTML='';document.body.style.overflow='';if(previousFocus&&document.contains(previousFocus))previousFocus.focus()}
 function options(items,active){return items.map(i=>{let v=Array.isArray(i)?i[0]:i,t=Array.isArray(i)?i[1]:i;return '<option value="'+safe(v)+'"'+(String(v)===String(active)?' selected':'')+'>'+safe(t)+'</option>'}).join('')}
 function pic(food, cls='pic') {
@@ -221,7 +221,7 @@ const pages={home,shelves:shelvesPage,catalog,cycle:cyclePage,observations:obser
 const tabCache=new Map();
 let previousTab=null;
 function mountChrome(){
- $('#head').innerHTML=btn('<img src="leaf-mark.png" width="40" height="38" alt=""><span>Витатека</span>','brand','','brand')+'<button class="bag" aria-label="Поиск продуктов" data-do="findfood">'+icon('search')+'</button><button class="bag" aria-label="Покупки" data-route="shop">'+icon('shop')+'</button>';
+ $('#head').innerHTML=btn('<img src="vitateka-mark.webp" width="40" height="40" alt=""><span>Витатека</span>','brand','','brand')+'<button class="bag" aria-label="Поиск продуктов" data-do="findfood">'+icon('search')+'</button><button class="bag" aria-label="Покупки" data-route="shop">'+icon('shop')+'</button>';
  $('#nav').innerHTML=tabs.map(([key,title])=>'<button type="button" data-do="root" data-id="'+key+'">'+icon(key)+'<span>'+title+'</span></button>').join('');
 }
 function render(){
@@ -265,9 +265,7 @@ function redraw(){const y=window.scrollY;render();window.scrollTo(0,y)}
 const doAction={
  vitPortion:changeVitaminPortion,
  brand:()=>current.p==='home'?appearance.open():go('home','',true),
- palette:id=>appearance.choose('palette',id),
- geometry:id=>appearance.choose('geometry',id),
- themeReset:()=>appearance.choose('reset'),
+ setMotion:id=>appearance.setMotion(id),
  shelf:id=>{current.id=String(id);redraw()},
  today:()=>{day=localDay();balanceRange='day';go('diary')},
  findfood:()=>{if(current.p!=='catalog')go('catalog');$('#search').focus()},

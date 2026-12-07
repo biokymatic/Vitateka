@@ -4,8 +4,8 @@ function daySummary(){
  const today = localDay();
  const rows = state.journal.filter(row=>row.date===today);
  const date = new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
- const caption = '<span class="day-head"><strong>Мой рацион</strong><span>'+date+' ›</span></span>';
- if(!rows.length) return btn(caption+'<span class="day-empty">Сегодня ещё нет записей <i aria-hidden="true">＋</i></span>',
+ const caption = '<span class="day-head"><strong>Дневной баланс</strong><span>'+date+' ›</span></span>';
+ if(!rows.length) return btn('<span class="empty-instrument" aria-hidden="true"></span><span class="empty-copy">'+caption+'<span class="day-empty">Сегодня ещё нет записей <i aria-hidden="true">＋</i></span></span>',
    'today','','day-summary empty');
 
  function quantity(id){
@@ -18,8 +18,10 @@ function daySummary(){
  }
  const energy=quantity(1008);
  let partial=energy.partial;
+ const progressText = energy.progress === null ? '' : num(energy.progress,0)+'%';
  const ring = '<span class="energy-ring'+(energy.progress===null?' plain':'')+'" style="--filled:'+energy.fill+'%">'+
-  '<strong>'+energy.text+'</strong><span>'+(energy.progress===null?energy.unit:'из '+num(energy.goal,0)+' ккал')+'</span></span>';
+  '<strong>'+(progressText || energy.text)+'</strong><span>'+
+  (progressText ? energy.text+' из '+num(energy.goal,0)+' ккал' : energy.unit)+'</span></span>';
  const list=[1003,1004,1005].map(id=>{
   const n=quantity(id);
   partial=partial||n.partial;
@@ -39,14 +41,9 @@ function home(){
   ['Еда для органов','section',sections()[0]],['Женское здоровье','section',sections()[2]],
   ['Диеты и состояния','diets'],['Дневник','diary']
  ];
- // Only the painted surface curves. The entire rectangle stays tappable.
- const surface=i=>'<svg aria-hidden="true" class="petal" viewBox="-1 -1 202 122" preserveAspectRatio="none">'+
-  '<defs><radialGradient id="wash'+i+'" cx="66%" cy="39%" r="80%">'+
-  '<stop offset="0" class="wash"/><stop offset=".83" class="base"/><stop offset="1" class="rim"/>'+
-  '</radialGradient></defs><path fill="url(#wash'+i+')" d="M4 38Q9 -3 59 2 C119 14 155 -10 182 9 Q203 24 198 75 Q197 124 151 117 C83 106 22 139 6 103 Q-2 85 4 38 Z"/></svg>';
- const tiles=categories.map(([name,page,id],i)=>route(
-   surface(i)+'<span class="garden-art" aria-hidden="true"></span><strong>'+name+'</strong>',
-   page,id,'garden-tile leaf-'+i)).join('');
+ const tiles = categories.map(([name, page, id], i) => route(
+   '<span class="garden-art" aria-hidden="true"></span><strong>'+name+'</strong>',
+   page, id, 'garden-tile leaf-'+i)).join('');
  return '<h1 class="visually-hidden">Главная</h1>'+daySummary()+'<div class="garden">'+tiles+'</div>';
 }
 

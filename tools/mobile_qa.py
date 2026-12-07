@@ -32,7 +32,7 @@ errors = []
 def start(browser, init=None, width=390):
     p = browser.new_page(viewport={'width': width, 'height':844}, is_mobile=True, has_touch=True)
     p.on('pageerror', lambda e: errors.append(str(e)))
-    p.on('response', lambda r: errors.append(str(r.status)+' '+r.url) if not r.ok else None)
+    p.on('response', lambda r: errors.append(str(r.status)+' '+r.url) if r.status >= 400 else None)
     if init:
         p.add_init_script(init)
     p.goto(url)
@@ -59,44 +59,48 @@ def bench(browser, label):
           "D roundtrip median",round(median(cards),2),"ms")
 
 def check(browser):
-    p=start(browser)
+    legacy = '{"palette":"sage","geometry":"classic","motion":false}'
+    init = 'if(!localStorage.getItem("vitateka.appearance.v1"))localStorage.setItem("vitateka.appearance.v1",'+repr(legacy)+')'
+    p = start(browser, init)
     p.evaluate("""() => {
-       write(s=>{s.notes[localDay()]='Проба';s.stars[170162]=true});
-       window.beforePrefs=localStorage.getItem(storageKey);
-       window.beforeMain=$('#main').firstChild;
+        write(s=>{s.notes[localDay()]='Проба';s.stars[170162]=true});
+        window.beforeDiary = localStorage.getItem(storageKey);
+        window.beforeMain = $('#main').firstChild;
     }""")
+    assert p.locator('html').get_attribute('data-motion') == 'minimal'
     brand = p.locator('.brand')
     brand.click()
     assert brand.get_attribute('aria-expanded') == 'true'
-    p.screenshot(path=snap/'picker.png')
+    assert not p.locator('[data-choice]').count()
+    p.screenshot(path=snap/'motion.png')
     p.evaluate("""() => {
-        for(let i=0;i<24;i++) document.querySelector('[data-id="'+(i%2?'sage':'vanilla')+'"]').click()
+        for(let i=0; i<24; i++) {
+            const mode = i%2 ? 'normal' : 'minimal';
+            document.querySelector('[data-id="'+mode+'"]').click()
+        }
     }""")
-    p.locator('[data-id="classic"]').click()
-    assert p.evaluate("window.beforeMain === $('#main').firstChild && window.beforePrefs === localStorage.getItem(storageKey)")
+    assert p.evaluate("window.beforeMain === $('#main').firstChild && window.beforeDiary === localStorage.getItem(storageKey)")
+    assert p.evaluate("localStorage.getItem('vitateka.appearance.v1')")==legacy
     assert p.evaluate("window.atlasBack() && !modal && document.activeElement.matches('.brand')")
-    assert p.evaluate("document.querySelector('#theme-wave').getAnimations().length===0")
     p.reload()
-    assert p.evaluate("document.documentElement.dataset.theme==='sage' && document.documentElement.dataset.geometry==='classic'")
+    assert p.locator('html').get_attribute('data-motion') == 'normal'
+    assert p.locator('html').get_attribute('data-geometry') == 'mechanica'
     p.emulate_media(reduced_motion='reduce')
+    assert p.locator('.garden-tile').first.evaluate("e=>getComputedStyle(e,'::before').transitionDuration === '0s'")
+    assert p.evaluate("!document.getAnimations().length")
     brand.click()
-    p.locator('[data-do=themeReset]').click()
-    assert p.evaluate("document.documentElement.dataset.geometry==='organic' && !$('#theme-wave').getAnimations().length")
     p.keyboard.press('Escape')
     assert not p.evaluate('modal')
     p.close()
     for init in ('localStorage.setItem("vitateka.appearance.v1","{")',
-                 'Object.defineProperty(window, "localStorage", {get:()=>{throw Error("No storage")}})',
-                 'localStorage.setItem("vitateka.appearance.v1",JSON.stringify({palette:"constructor",geometry:"glass"}))'):
+                 'Object.defineProperty(window,"localStorage",{get:()=>{throw Error("No storage")}})',
+                 'localStorage.setItem("vitateka.mechanica.motion.v1","invalid")'):
         p=start(browser,init)
-        assert p.evaluate("document.documentElement.dataset.theme==='apricot'")
-        if 'glass' in init:
-            assert p.evaluate("document.documentElement.dataset.geometry==='classic'")
         p.locator('.brand').click()
-        p.locator('[data-id=sage]').click()
-        assert p.evaluate("document.documentElement.dataset.theme==='sage'")
+        p.locator('[data-id=minimal]').click()
+        assert p.locator('html').get_attribute('data-motion') == 'minimal'
         p.close()
-    print("Picker, storage isolation, fallbacks, reduced motion, rapid taps, focus and Back passed")
+    print("Motion preferences, legacy storage, fallbacks, reduced motion, rapid taps, focus and Back passed")
 
 
 def check_home(browser):
@@ -106,13 +110,10 @@ def check_home(browser):
         assert p.locator('.garden-tile').count()==8
         assert 'нет записей' in p.locator('.day-summary').inner_text()
         p.evaluate(meal)
-        for color in ['apricot','sage','vanilla']:
-            for mode in ['organic','classic']:
-                p.evaluate("""([c,m])=>{appearance.open();appearance.choose('palette',c);
-                    appearance.choose('geometry',m);closeSheet()}""",[color,mode])
-                assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
-                if w==390 or w==320 and mode=='organic' and color=='apricot':
-                    p.screenshot(path=snap/f'home-{w}-{color}-{mode}.png')
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert p.locator('.energy-ring strong').inner_text().endswith('%')
+        if w in (320,390):
+            p.screenshot(path=snap/f'home-{w}.png')
         p.evaluate("document.documentElement.style.fontSize='22px'")
         assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         p.close()
@@ -132,14 +133,14 @@ def check_home(browser):
     p.fill('#search','ке')
     p.evaluate('window.atlasBack()')
     p.locator('.brand').click()
-    p.locator('[data-id=sage]').click()
+    p.locator('[data-id=minimal]').click()
     p.evaluate('window.atlasBack()')
     p.locator('[data-do=findfood]').click()
     assert p.input_value('#search')=='ке'
     p.evaluate("window.atlasBack();day='2020-01-01';balanceRange='week'")
     p.evaluate(meal)
     assert p.locator('.macro>i').count()==3
-    assert p.evaluate("""$('.energy-ring strong').textContent === num(balance(state.journal,1008).sum,0)""")
+    assert p.evaluate("""$('.energy-ring > span').textContent.startsWith(num(balance(state.journal,1008).sum,0)+' из ')""")
     p.evaluate("delete V[172421].values[1008];delete V[170686].values[1003];stateRevision++;render()")
     assert '≥ ' in p.locator('.energy-ring').inner_text()
     assert p.locator('.macro>i').count()==2
@@ -148,24 +149,22 @@ def check_home(browser):
     p.locator('[data-do=today]').click()
     assert p.evaluate("current.p==='diary' && day===localDay() && balanceRange==='day'")
     p.close()
-    print("Eight destinations, four widths, six variants, Back, search, daily totals and missing values passed")
+    print("Eight destinations, four widths, Back, search, daily totals and missing values passed")
 
 def check_vitamins(browser):
     p=start(browser)
     for w in (320,360,390,430):
         p.set_viewport_size({'width':w,'height':844})
-        for mode in ('organic','classic'):
-            p.evaluate("m=>{appearance.open();appearance.choose('geometry',m);closeSheet()}",mode)
-            for v in 'DCA':
-                p.evaluate("k=>go('vit',k)",v)
-                p.locator('.plate-art').evaluate("img=>img.decode()")
-                assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
-                assert not p.locator('article details[open]').count()
-                if w==390:
-                    p.screenshot(path=snap/f'{v}-{mode}.png')
-                assert p.evaluate("window.atlasBack() && current.p==='home'")
+        for v in 'DCA':
+            p.evaluate("k=>go('vit',k)",v)
+            p.locator('.plate-art').evaluate("img=>img.decode()")
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            assert not p.locator('article details[open]').count()
+            if w==390:
+                p.screenshot(path=snap/f'{v}-mechanica.png')
+            assert p.evaluate("window.atlasBack() && current.p==='home'")
     p.set_viewport_size({'width':390,'height':844})
-    p.evaluate("appearance.open();appearance.choose('reset');closeSheet();go('vit','D')")
+    p.evaluate("go('vit','D')")
     serving=p.locator('.vit-serving')
     assert '1,1 мкг' in serving.inner_text()
     p.locator('[data-id="175155"]').click()
