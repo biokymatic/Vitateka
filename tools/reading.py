@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1] / 'research'
 GROUPS = {
     'Витамины': ('SCI-02a-A-C-E-K.md', 'SCI-01-vitamin-d.md',
                  'SCI-02b-B1-B2-B3-B5.md', 'SCI-02c-B6-B7-B9-B12.md'),
+    'Минералы': ('SCI-03b-trace-elements.md',),
     'Орехи, семена и масла': ('SCI-07h-foods.md',),
     'Крупы и гарниры': ('SCI-07g-foods.md',),
     'Овощи': ('SCI-07e-foods.md',),
@@ -21,9 +22,11 @@ def cards(pkg):
         yield 'vit/D', 'Витамин D', body.strip()
         return
     for section in re.split(r'^## ', source, flags=re.M):
-        if section.startswith(('food/', 'vit/')):
+        if section.startswith(('food/', 'vit/', 'nut/')):
             header, text = section.split('\n', 1)
             key, title = header.split(' · ', 1)
+            if key.startswith('nut/') and '**B · Для читателя.**' not in text:
+                continue
             body = text.split('**B · ')[1].split('**C · ')[0].split('** ', 1)[1].strip()
             if key.startswith('vit/'):
                 title = 'Витамин ' + key[4:]
@@ -33,7 +36,7 @@ def cards(pkg):
 def build():
     valid = {s.split('\t')[0] for s in (ROOT / 'coverage.tsv').read_text(encoding='utf-8').splitlines()}
     reviewed = {s.split('\t')[0] for s in (ROOT / 'completeness.tsv').read_text(encoding='utf-8').splitlines()
-                if s.startswith('vit/') and s.split('\t')[1] == 'reviewed'}
+                if s.startswith(('vit/', 'nut/')) and s.split('\t')[1] == 'reviewed'}
     seen = set()
     sources = []
     out = ['<!-- Сгенерировано tools/reading.py из B. Редактировать исходные пакеты. -->',

@@ -92,7 +92,8 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
-        "SCI-07a-lentils-and-pepper.md": "Food Sources; factors affecting nonheme iron absorption"
+        "SCI-07a-lentils-and-pepper.md": "Food Sources; factors affecting nonheme iron absorption",
+        "SCI-14a-iron.md": "2026-12-07 · Introduction, Sources, Groups at Risk, Health Risks, Interactions"
       }
     },
     "zinc": {
@@ -203,7 +204,10 @@
       "url": "https://www.nice.org.uk/guidance/ng88/chapter/recommendations",
       "status": "imported_unverified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": null,
+      "scope_by_package": {
+        "SCI-14a-iron.md": "2026-12-07 · NG88, 1.2.6 и 1.2.8"
+      }
     },
     "fha": {
       "title": "Endocrine Society · функциональная гипоталамическая аменорея, пункт 3.2",
@@ -289,7 +293,8 @@
         "SCI-07f-foods.md": "Introduction, Food, vit-C-1,3,6",
         "SCI-14-completeness.md": "2026-12-03: Introduction, Assessing vitamin C status, Vitamin C and Health / The common cold, Health Risks from Excessive Vitamin C; проверка функций и ограниченного клинического контекста, не полный аудит болезней",
         "SCI-02a-A-C-E-K.md": "vit-C-6–10: Introduction, Assessing vitamin C status, The common cold, 2026-12-03",
-        "SCI-14a-C.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions"
+        "SCI-14a-C.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
+        "SCI-14a-iron.md": "2026-12-07 · Introduction, nonheme iron"
       }
     },
     "eda": {
@@ -520,7 +525,8 @@
       "scope_by_package": {
         "SCI-02a-A-C-E-K.md": "Таблица 27, столбцы A, C, E, K для взрослых 19–50 лет.",
         "SCI-02b-B1-B2-B3-B5.md": "Таблица 27, столбцы B1, B2, B3, B5 для взрослых 19–50 лет.",
-        "SCI-02c-B6-B7-B9-B12.md": "Таблица 27, столбцы B6, B7, B9, B12 для взрослых 19–50 лет."
+        "SCI-02c-B6-B7-B9-B12.md": "Таблица 27, столбцы B6, B7, B9, B12 для взрослых 19–50 лет.",
+        "SCI-14a-iron.md": "2026-12-07 · РК табл. 26"
       }
     },
     "saturated": {
@@ -1125,7 +1131,8 @@
       "origin": "research/SCI-06c-polyphenols.md",
       "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-06c-polyphenols.md": "Авторская рукопись, Methods, Results, Table 1. PMID 29046302"
+        "SCI-06c-polyphenols.md": "Авторская рукопись, Methods, Results, Table 1. PMID 29046302",
+        "SCI-14a-iron.md": "2026-12-07 · Methods, Results"
       }
     },
     "cosmosCocoa": {
@@ -1165,7 +1172,8 @@
       "status": "verified",
       "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-07a-lentils-and-pepper.md": "Causes, diagnosis and Treatment"
+        "SCI-07a-lentils-and-pepper.md": "Causes, diagnosis and Treatment",
+        "SCI-14a-iron.md": "2026-12-07 · Diagnosis, causes"
       }
     },
     "diabetesMeals": {
@@ -1238,7 +1246,8 @@
       "status": "verified",
       "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-08a-confirmed-iron-deficiency.md": "Полный текст: Gut 70:2030–2051, Executive summary, Definitions, Serum markers, Non-anaemic iron deficiency, Treatment. PDF https://acinoedudoc.com/wp-content/uploads/2024/04/2021-Snook-et-al.-British-Society-of-Gastroenterology-guidelines-for-the-management-and-diagnoses-of-IDA.pdf"
+        "SCI-08a-confirmed-iron-deficiency.md": "Полный текст: Gut 70:2030–2051, Executive summary, Definitions, Serum markers, Non-anaemic iron deficiency, Treatment. PDF https://acinoedudoc.com/wp-content/uploads/2024/04/2021-Snook-et-al.-British-Society-of-Gastroenterology-guidelines-for-the-management-and-diagnoses-of-IDA.pdf",
+        "SCI-14a-iron.md": "2026-12-07 · Executive summary, Treatment of IDA"
       }
     },
     "giBleedNiddk": {
@@ -1333,7 +1342,8 @@
       "accessed_at": "2026-12-03",
       "checked_location": "Methods, results, Table 2, Limitations, disclosures",
       "scope_by_package": {
-        "SCI-14a-C.md": "Methods, results, Table 2, Limitations, disclosures"
+        "SCI-14a-C.md": "Methods, results, Table 2, Limitations, disclosures",
+        "SCI-14a-iron.md": "2026-12-07 · Methods, Results, equivalence margin"
       }
     },
     "tlcFiber": {
@@ -1722,6 +1732,31 @@
       "scope_by_package": {
         "SCI-14a-B9-B12.md": "2026-12-06 · Abstract, Results, biochemical endpoint"
       }
+    },
+    "lpiIron": {
+      "title": "Linus Pauling Institute. Iron",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/iron",
+      "status": "verified",
+      "accessed_at": "2026-12-07",
+      "origin": "research/SCI-14a-iron.md",
+      "checked_location": "Function, Iron regulation, Deficiency, Toxicity"
+    },
+    "agaIron2024": {
+      "title": "AGA Clinical Practice Update on Management of Iron Deficiency Anemia. Expert Review (2024)",
+      "url": "https://www.cghjournal.org/article/S1542-3565%2824%2900410-5/pdf",
+      "status": "verified",
+      "accessed_at": "2026-12-07",
+      "origin": "research/SCI-14a-iron.md",
+      "checked_location": "Best Practice Advice 3"
+    },
+    "edaIronEditorial": {
+      "title": "Еда Плюс. Железо (Fe) для организма",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/148/443#page=3",
+      "status": "verified",
+      "accessed_at": "2026-12-07",
+      "origin": "research/SCI-14a-iron.md",
+      "checked_location": "Переданный PDF, раздел о пищевых формах и усвоении. Проверен как редакционный ориентир",
+      "usage": "Только тематика и подача"
     }
   },
   "pending": [
