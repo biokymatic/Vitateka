@@ -232,6 +232,82 @@ def check_iron(browser):
     print("Iron: real catalogue, food, condition, diary, profile, shopping, keyboard, nulls and Back passed")
 
 
+def check_major_minerals(browser):
+    p = start(browser)
+    p.locator('.garden-tile', has_text='Минералы').click()
+    for key, name in [('1087','Кальций'),('1090','Магний')]:
+        p.locator(f'[data-route="nut"][data-id="{key}"]').first.click()
+        assert p.get_by_role('heading',name=name,exact=True).is_visible()
+        assert p.get_by_role('tab',selected=True).inner_text() == 'Обзор'
+        assert not p.locator('article details[open]').count()
+        for width in (320,360,390,430):
+            p.set_viewport_size({'width':width,'height':844})
+            for button in p.get_by_role('tab').all():
+                button.click()
+                assert p.get_by_role('tabpanel').count() == 1
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        p.set_viewport_size({'width':390,'height':844})
+        if key=='1087':
+            p.get_by_role('tab',name='Этикетка').click()
+            result=p.locator('#calcium-result')
+            assert result.inner_text()=='240 мг кальция'
+            p.locator('#calcium-serving').fill('75')
+            assert result.inner_text()=='90 мг кальция'
+            p.locator('#calcium-density').fill('80')
+            assert result.inner_text()=='60 мг кальция'
+            for entry in ('','-1'):
+                p.locator('#calcium-serving').fill(entry)
+                assert 'Введите' in result.inner_text()
+            p.locator('#calcium-serving').fill('0')
+            assert result.inner_text()=='0 мг кальция'
+            p.locator('#calcium-serving').fill('125.5')
+            assert result.inner_text()=='100,4 мг кальция'
+            p.get_by_role('tabpanel').locator('[data-route="food"]').click()
+            assert p.evaluate("current.id==='171284' && window.atlasBack()")
+            assert p.get_by_role('tab',selected=True).inner_text()=='Этикетка'
+            assert result.inner_text()=='100,4 мг кальция'
+            p.locator('#calcium-density').fill('120')
+            p.locator('#calcium-serving').fill('200')
+            p.locator('#calcium-serving').blur()
+            p.evaluate('window.scrollTo(0,0)')
+            p.screenshot(path=snap/'calcium.png')
+            p.get_by_role('tab',name='Продукты').click()
+            p.get_by_role('tabpanel').get_by_role('button',name='витамин D',exact=True).click()
+            assert p.evaluate("current.id==='D' && window.atlasBack()")
+            p.get_by_role('tab',name='Кости').click()
+            p.get_by_role('tabpanel').locator('[data-id="postbone"]').click()
+            assert p.evaluate("current.id==='postbone' && window.atlasBack()")
+        else:
+            p.get_by_role('tab',name='В тарелке').click()
+            p.get_by_label('Семечки тыквенные').check()
+            p.get_by_label('Миндаль').check()
+            p.get_by_role('tab',name='Судороги').click()
+            p.get_by_role('tabpanel').locator('[data-id="muscles"]').click()
+            assert p.evaluate("current.id==='muscles' && window.atlasBack()")
+            p.get_by_role('tab',name='В тарелке').click()
+            assert p.get_by_label('Миндаль').is_checked()
+            p.get_by_role('button',name='В список покупок').click()
+            assert p.evaluate("current.p==='shop' && state.shop.length===2 && window.atlasBack()")
+            assert p.get_by_label('Миндаль').is_checked()
+            p.get_by_role('button',name='В список покупок').click()
+            assert p.evaluate("state.shop.length===2 && window.atlasBack()")
+            p.get_by_role('tab',name='Сон и давление').click()
+            p.evaluate('window.scrollTo(0,0)')
+            p.screenshot(path=snap/'magnesium.png')
+            p.get_by_role('tabpanel').locator('[data-id="bp"]').click()
+            assert p.evaluate("current.id==='bp' && window.atlasBack()")
+        p.get_by_role('tab',name='Норма',exact=True).click()
+        assert 'Выберите' in p.get_by_role('tabpanel').inner_text()
+        p.evaluate("write(s=>{s.standard='f19'});redraw()")
+        expected = '1000' if key=='1087' else '350'
+        assert p.locator('.norm-value').inner_text().replace(' ','') == expected+' мг'
+        p.locator('summary',has_text='Материалы и источники').click()
+        assert p.locator('details[open] a[href^="https://"]').count() >= 5
+        p.evaluate("write(s=>{s.standard=''});window.atlasBack()")
+    p.close()
+    print('Calcium label, magnesium shopping, real links, four widths, profile norms and returning to each selection passed')
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROME') or shutil.which('chromium'))
@@ -242,6 +318,7 @@ if __name__ == '__main__':
             check_home(browser)
             check_vitamins(browser)
             check_iron(browser)
+            check_major_minerals(browser)
         browser.close()
         server.shutdown()
         assert not errors, errors

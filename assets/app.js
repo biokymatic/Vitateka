@@ -125,7 +125,11 @@ function vitamin(id){
  if(id==='K')src.add('vitk');
  return front('Витамины','Витамин '+id,'food-'+vitaminArt[id])+explain(v.name)+paper('Чем полезен',prose(v.role))+vitaminContext(id)+'<h2>Продукты</h2>'+v.examples.map(v=>foodrow(v)).join('')+vitaminPractice(id)+deferredDetails('Сравнить продукты по порции',()=>nutrientList(v.fdc_nutrient_id,true))+more('Накопление и регулярность',safe(reserve(id)))+more('Материалы и источники',sources([...src])+edablock(D.eda.vitamins[id]));
 }
-function nutrient(id){return String(id)==='1089' ? ironCard() : nutrientArticle(id)}
+const mineralPilots = new Map([['1087',calciumCard], ['1089',ironCard], ['1090',magnesiumCard]]);
+function nutrient(id){
+ const pilot=mineralPilots.get(String(id));
+ return pilot ? pilot() : nutrientArticle(id);
+}
 function priceKey(v){return v.food_id+'-'+(v.price_observation_id||'family')}
 function priceInfo(v){const custom=state.prices[priceKey(v)],p=D.prices[v.price_observation_id];if(custom)return custom;return p?{value:p.price_kzt,unit:p.unit,date:p.period,place:p.area_label,personal:false}:null}
 function amountUnit(id){return id===1106?'мкг RAE':(unit[(D.nutrient_dictionary[id]||{}).unit]||'')}
@@ -273,7 +277,7 @@ const doAction={
  topicact:action=>{if(action==='note'){doAction.daynote()}else if(action==='lunch'){orderFoods([172421,170686,170108])}else{go(action)}},
  weekdate:id=>{day=id;redraw()},cycleedit:cycleEdit,cycledelete:()=>{const d=day;confirmDelete('Удалить запись цикла?',s=>delete s.cycle[d])},
  cycleday:id=>{day=id;go('cycle')},pairbuy:()=>orderFoods([172421,170108]),
- magbuy:()=>{const ids=Array.from(document.querySelectorAll('[data-mag]:checked'),e=>Number(e.dataset.mag));if(ids.length)orderFoods(ids);else notify('Выберите хотя бы одну добавку.')},
+ magbuy:()=>{const ids=Array.from(document.querySelectorAll('[data-mag]:checked'),e=>Number(e.dataset.mag));if(ids.length)orderFoods(ids);else notify('Отметьте хотя бы один продукт.')},
  root:id=>go(id,'',true),back:()=>window.atlasBack(),close:closeSheet,
  form:id=>{current.id=String(id);portion='100';redraw()},
  portion:id=>{portion=id;current.portion=id;redraw()},
@@ -293,7 +297,7 @@ const doAction={
 function confirmDelete(title,op){sheet(title,'<p>Запись будет удалена с этого устройства.</p><div class="actions">'+btn('Отмена','close')+btn('Удалить','confirmdel','','primary')+'</div>',{type:'confirm',remove:op})}
 document.addEventListener('click',ev=>{if(ev.target===$('#overlay')){closeSheet();return}const n=ev.target.closest('button');if(!n)return;if(n.dataset.route){go(n.dataset.route,n.dataset.id);return}const fn=doAction[n.dataset.do];if(fn)fn(n.dataset.id)});
 document.addEventListener('input',ev=>{if(ev.target.id==='search'){foodQuery=ev.target.value;$('#results').innerHTML=catalogResults()}if(ev.target.id==='pickq')pickResults(ev.target.value)});
-document.addEventListener('change',ev=>{const el=ev.target;if(el.id==='profile'||el.id==='activity'){const key=$('#profile').value,level=Number(($('#activity')||{}).value)||0;const rows=adultRows[adultBase(key)];$('#activityFields').innerHTML=activityFields(key,rows?Math.min(level,rows.length-1):0);if(el.id==='activity'&&$('#activity'))$('#activity').focus()}if(el.id==='group'){foodGroup=el.value;$('#results').innerHTML=catalogResults()}if(el.id==='day'){if(dateOK(el.value)&&el.value<=localDay()){day=el.value;redraw()}else{el.value=day;notify('Выберите сегодняшний или прошедший день.')}}if(el.id==='observationFood'){observationFood=Number(el.value);redraw()}if(el.id==='calcium-serving')$('#calcium-result').textContent=num(Number(el.value)*1.2,0)+' мг кальция';if(el.id==='mealvariant'&&!modal.id)$('#grams').value=V[el.value].portion_g});
+document.addEventListener('change',ev=>{const el=ev.target;if(el.id==='profile'||el.id==='activity'){const key=$('#profile').value,level=Number(($('#activity')||{}).value)||0;const rows=adultRows[adultBase(key)];$('#activityFields').innerHTML=activityFields(key,rows?Math.min(level,rows.length-1):0);if(el.id==='activity'&&$('#activity'))$('#activity').focus()}if(el.id==='group'){foodGroup=el.value;$('#results').innerHTML=catalogResults()}if(el.id==='day'){if(dateOK(el.value)&&el.value<=localDay()){day=el.value;redraw()}else{el.value=day;notify('Выберите сегодняшний или прошедший день.')}}if(el.id==='observationFood'){observationFood=Number(el.value);redraw()}if(el.id==='mealvariant'&&!modal.id)$('#grams').value=V[el.value].portion_g});
 document.addEventListener('submit',ev=>{
  ev.preventDefault();if(!modal)return;
  const type=modal.type;if(type==='cycle')return cycleSave();let op=null,msg='';

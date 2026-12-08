@@ -81,34 +81,21 @@ function orderFoods(ids){
   shopFilter='plan';go('shop');
  }
 }
-function mineralFeature(id){
- if(id==='1089')return paper('С чем подать чечевицу?',art('lentil-dish','dish-art')+prose('Витамин C в сладком перце помогает усвоить железо из чечевицы. Нарежьте перец небольшими кусочками и добавьте перед подачей.')+btn('Добавить пару в покупки','pairbuy','','primary'));
- if(id==='1087')return paper('Читаем упаковку',art('calcium-label','dish-art')+prose('Например, в обогащённом напитке указано 120 мг кальция на 100 мл. Выберите объём, чтобы пересчитать именно этот пример.')+'<label>Объём стакана<select id="calcium-serving">'+options([100,150,200,250,300].map(n=>[n,n+' мл']),200)+'</select></label><output id="calcium-result">240 мг кальция</output>');
- if(id==='1090')return paper('Что добавить в кашу?',prose('Выберите добавки для следующей покупки.')+[170556,170567,170162].map(k=>'<label class="check ingredient">'+pic(F[k])+'<span>'+safe(F[k].name)+'</span><input type="checkbox" data-mag="'+k+'"></label>').join('')+btn('В список покупок','magbuy','','primary'));
- return '';
-}
-const mineralLead={
- 1089:['Железо — микроэлемент в составе белков крови и мышц.','Гемоглобин переносит кислород от лёгких к тканям. В мышцах другой белок, миоглобин, помогает удерживать кислород для работы.','При обильных менструациях организм теряет больше железа с кровью. Если кровотечения мешают обычной жизни, с врачом стоит обсудить и их причину, и проверку уровня железа.',[172421,175194,171059,170556]],
- 1087:['Кальций — минеральная основа костей и зубов. Небольшая его часть находится в крови и мягких тканях.','Кальций нужен и для сокращения мышц, и для передачи сигналов между нервными клетками. Витамин D помогает усваивать его из пищи.','У тофу состав зависит от вещества, которым свернули соевое молоко. Ищите сульфат кальция в составе. У растительных напитков количество добавленного кальция указывают на этикетке.',[171284,175139,172475]],
- 1090:['Магний — минерал, который присутствует в мышцах, костях и других тканях.','Он нужен для передачи нервных сигналов, работы мышц и использования энергии из еды.','Семечки удобно сравнивать по ложке или небольшой горсти. Сравнение двух продуктов по 100 г может скрыть разницу между реальными порциями.',[170556,170567,170162,172421]]
-};
-const mineralRefs={1089:'iron',1087:'bone',1090:'magnesiumODS'};
 atlasData.sources.magnesiumODS={title:'NIH ODS · магний',url:'https://ods.od.nih.gov/factsheets/Magnesium-Consumer/'};
 function nutrientArticle(id){
- const key=String(id),name=translations[key]||(D.nutrient_dictionary[key]||{}).name||'Нутриент',feature=mineralLead[key];
+ const key=String(id),name=translations[key]||(D.nutrient_dictionary[key]||{}).name||'Нутриент';
  const category=minerals[key]?'Минералы':'Другие нутриенты';
  const chunks=(nutrientTexts[key]||'').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
  const refs=minerals[key]?['mininfo','fdc','kz']:['fdc','vit'];
- if(mineralRefs[key])refs.push(mineralRefs[key]);
  if([1009,1010,1011,1012,1013].includes(+key))refs.push('edasugar','who');
  if([1292,1293,1258,1316,1404,1278,1272].includes(+key))refs.push('edafats','omega');
- const picture=key==='1089'?'iron-cells':mineralPictures[key]?'food-'+mineralPictures[key]:'';
- const sourceFoods=feature?feature[3]:Object.values(V).filter(v=>val(v,+key)>0).sort((a,b)=>val(b,+key)*b.portion_g-val(a,+key)*a.portion_g).slice(0,3).map(v=>v.id);
- return front(category,name,picture)+(feature?'<p class="lede">'+safe(feature[0])+'</p>':'')+
- paper(feature?'Чем полезно':'Что это и зачем нужно',prose(feature?feature[1]:chunks[0]||name))+
- (feature||chunks.length>1?paper('Что важно знать',prose(feature?feature[2]:chunks.slice(1).join('').trim())):'')+
+ const picture=mineralPictures[key]?'food-'+mineralPictures[key]:'';
+ const sourceFoods=Object.values(V).filter(v=>val(v,+key)>0).sort((a,b)=>val(b,+key)*b.portion_g-val(a,+key)*a.portion_g).slice(0,3).map(v=>v.id);
+ return front(category,name,picture)+
+ paper('Что это и зачем нужно',prose(chunks[0]||name))+
+ (chunks.length>1?paper('Что важно знать',prose(chunks.slice(1).join('').trim())):'')+
  '<h2>Пищевые источники</h2>'+(sourceFoods.length?sourceFoods.map(v=>foodrow(v)).join(''):explain('В каталоге пока нет количественных измерений для этого вещества.'))+
- mineralFeature(key)+deferredDetails('Сравнить продукты по порции',()=>nutrientList(+key))+
+ deferredDetails('Сравнить продукты по порции',()=>nutrientList(+key))+
  more('Материалы и источники',sources(refs));
 }
 function topicArticle(id){

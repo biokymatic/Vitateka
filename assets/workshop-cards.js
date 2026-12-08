@@ -80,27 +80,109 @@ function workshopCover(label, name, asset, alt, width, height) {
     safe(name)+'</h1></div><img class="plate-art" src="'+asset+'" alt="'+safe(alt)+'" width="'+width+'" height="'+height+'"></header>';
 }
 
-function workshopCopy(text, links=[]) {
-  // The sole emphasised food quantity in this approved copy is plain text when linked.
-  return pilotParagraph(text.replace(/\*\*/g,''), links);
+function workshopCopy(text, links) {
+  return pilotParagraph(text, links).replace(/\*\*([^*<>]+)\*\*/g, '<strong>$1</strong>');
+}
+
+function workshopSection(section, links=[]) {
+  return paper(section.title, section.paragraphs.map((text,i)=>workshopCopy(text,links[i])).join(''));
+}
+
+function mineralComparison(id) {
+  return deferredDetails('Сравнить продукты по порции',()=>nutrientList(Number(id)));
+}
+
+function mineralScreen(id, asset, alt, panels, foot='') {
+  const isIron = id==='1089';
+  return '<article class="pilot-vit workshop-detail">'+workshopCover('Минералы',translations[id],
+    asset,alt,isIron?680:296,isIron?327:270)+workshopTabs(panels)+foot+
+    workshopReferences(mineralText[id].sources)+'</article>';
 }
 
 function ironCard() {
-  const [role, foods, health] = ironText.sections;
-  const comparison = deferredDetails('Сравнить продукты по порции',()=>nutrientList(1089));
+  const [role, foods, health] = mineralText['1089'].sections;
   const panels = [
-    {id:'role',title:'Обзор',html:paper('Чем полезно железо',workshopCopy(role[0]))},
-    {id:'foods',title:'Источники',html:paper('Где искать в еде',workshopCopy(foods[0]))+
-      [172421,175194,170556].map(id=>foodrow(id)).join('')+comparison},
-    {id:'pair',title:'Усвоение',html:paper('С чем подать чечевицу',workshopCopy(foods[1],[
+    {id:'role',title:'Обзор',html:workshopSection(role)},
+    {id:'foods',title:'Источники',html:paper(foods.title,workshopCopy(foods.paragraphs[0]))+
+      [172421,175194,170556].map(id=>foodrow(id)).join('')+mineralComparison('1089')},
+    {id:'pair',title:'Усвоение',html:paper('С чем подать чечевицу',workshopCopy(foods.paragraphs[1],[
       ['сладкого перца','food',170108],['варёной чечевицы','food',172421],['Витамин C','vit','C']]))+
       btn('Чечевицу и перец в покупки','pairbuy','','primary')},
-    {id:'health',title:'Запасы',html:paper('Когда стоит проверить запасы',workshopCopy(health[0],[
+    {id:'health',title:'Запасы',html:paper(health.title,workshopCopy(health.paragraphs[0],[
       ['месячные','topic','menses']]))+listrow('Если выявлен дефицит железа','Питание и лечение','topic','defiron')},
     {id:'norm',title:'Нормы',html:workshopNorm('1089')}
   ];
-  return '<article class="pilot-vit workshop-detail">'+
-    workshopCover('Минералы','Железо','vit-C.webp','Варёная чечевица со свежим сладким перцем',680,327)+
-    workshopTabs(panels)+paper('Железо в дневнике',workshopCopy(health[1]))+
-    workshopReferences(ironText.sources)+'</article>';
+  return mineralScreen('1089','vit-C.webp','Варёная чечевица со свежим сладким перцем',panels,
+    paper('Железо в дневнике',workshopCopy(health.paragraphs[1])));
 }
+
+function calciumAnswer(density, volume) {
+  if ([density,volume].some(value=>value.trim()==='' || !Number.isFinite(Number(value)) || Number(value)<0))
+    return 'Введите содержание кальция и объём порции.';
+  const amount=Number(density)*Number(volume)/100;
+  if (!Number.isFinite(amount)) return 'Проверьте значения на упаковке и объём порции.';
+  return num(amount,2)+' мг кальция';
+}
+
+function calciumMeasure() {
+  const density=current.calciumDensity ?? '120', volume=current.calciumVolume ?? '200';
+  return '<div class="measure-fields">'+
+    '<label>Кальций на 100 мл, мг<input type="number" inputmode="decimal" step="any" min="0" id="calcium-density" value="'+safe(density)+'"></label>'+
+    '<label>Ваша порция, мл<input type="number" inputmode="decimal" step="any" min="0" id="calcium-serving" value="'+safe(volume)+'"></label></div>'+
+    '<output id="calcium-result" for="calcium-density calcium-serving" aria-live="polite">'+safe(calciumAnswer(density,volume))+'</output>';
+}
+
+function calciumCard() {
+  const [role, foods, label, bone] = mineralText['1087'].sections;
+  const panels = [
+    {id:'role',title:'Обзор',html:workshopSection(role,[[['фосфором','nut',1091]]])},
+    {id:'foods',title:'Продукты',html:workshopSection(foods,[
+      [['натурального йогурта','food',171284],['сардины','food',175139],['тофу','food',172475]],
+      [['шпинате','food',168462],['брокколи','food',170379],['витамин D','vit','D']]])+mineralComparison('1087')},
+    {id:'label',title:'Этикетка',html:paper(label.title,calciumMeasure()+workshopCopy(label.paragraphs[0]))+
+      foodrow(171284)},
+    {id:'health',title:'Кости',html:workshopSection(bone)+
+      listrow('Кости после менопаузы','Питание и повседневная нагрузка','topic','postbone')+
+      listrow('Питание при беременности','Потребности в этот период','topic','gest')},
+    {id:'norm',title:'Норма',html:workshopNorm('1087')}
+  ];
+  return mineralScreen('1087','food-171284.webp','Натуральный йогурт',panels);
+}
+
+function magnesiumShopping() {
+  const picked=current.magnesiumFoods || [];
+  const items=[170556,170567,170162].map(id=>{
+    const food=F[V[id].food_id];
+    return '<label class="check ingredient">'+pic(food)+'<span>'+safe(food.name)+'</span>'+
+      '<input type="checkbox" data-mag="'+id+'"'+(picked.includes(id)?' checked':'')+'></label>';
+  });
+  return paper('Что добавить в кашу?',items.join('')+btn('В список покупок','magbuy','','primary'));
+}
+
+function magnesiumCard() {
+  const [role, foods, cramps, studies] = mineralText['1090'].sections;
+  const panels = [
+    {id:'role',title:'Обзор',html:workshopSection(role,[[['калий','nut',1092],['кальций','nut',1087]]])},
+    {id:'foods',title:'В тарелке',html:workshopSection(foods,[
+      [['тыквенные семечки','food',170556],['фасоль','food',175194],['гречку','food',170686]]])+
+      magnesiumShopping()+mineralComparison('1090')},
+    {id:'cramps',title:'Судороги',html:workshopSection(cramps)+
+      listrow('Питание для мышц','Источники энергии и белка','topic','muscles')},
+    {id:'studies',title:'Сон и давление',html:workshopSection(studies)+
+      listrow('Артериальное давление','Повседневный рацион','topic','bp')},
+    {id:'norm',title:'Норма',html:workshopNorm('1090')}
+  ];
+  return mineralScreen('1090','food-170556.webp','Сушёные очищенные тыквенные семечки',panels);
+}
+
+document.addEventListener('input',e=>{
+  if (e.target.id!=='calcium-density' && e.target.id!=='calcium-serving') return;
+  current.calciumDensity=$('#calcium-density').value;
+  current.calciumVolume=$('#calcium-serving').value;
+  $('#calcium-result').textContent=calciumAnswer(current.calciumDensity,current.calciumVolume);
+});
+
+document.addEventListener('change',e=>{
+  if (e.target.matches('[data-mag]'))
+    current.magnesiumFoods=Array.from(document.querySelectorAll('[data-mag]:checked'),el=>Number(el.dataset.mag));
+});
