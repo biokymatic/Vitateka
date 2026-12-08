@@ -1972,6 +1972,126 @@
         "SCI-14a-magnesium.md": "2026-12-08 · Методы, частота эклампсии и побочных эффектов. Для стационарного вмешательства."
       },
       "checked_location": "Методы, частота эклампсии и побочных эффектов. Для стационарного вмешательства."
+    },
+    "kODS": {
+      "origin": "research/SCI-14a-potassium.md",
+      "title": "NIH ODS · Калий",
+      "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+      "source_type": "справка для специалистов",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-potassium.md": "2026-12-09 · Introduction, Food, Deficiency, Potassium and Health, Interactions, Health Risks."
+      },
+      "checked_location": "Introduction, Food, Deficiency, Potassium and Health, Interactions, Health Risks."
+    },
+    "kLPI": {
+      "origin": "research/SCI-14a-potassium.md",
+      "title": "Linus Pauling Institute · Potassium",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/potassium",
+      "source_type": "институциональная справка",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-potassium.md": "2026-12-09 · Function, Maintenance of membrane potential, Enzyme cofactor."
+      },
+      "checked_location": "Function, Maintenance of membrane potential, Enzyme cofactor."
+    },
+    "kRenal": {
+      "origin": "research/SCI-14a-potassium.md",
+      "title": "Palmer · Регуляция калия",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4455213/",
+      "source_type": "обзор физиологии",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-potassium.md": "2026-12-09 · Распределение, инсулин и альдостерон, регуляция почечного выведения."
+      },
+      "checked_location": "Распределение, инсулин и альдостерон, регуляция почечного выведения."
+    },
+    "kImmune": {
+      "origin": "research/SCI-14a-potassium.md",
+      "title": "Muñoz-Planillo и соавт. · Выход калия и NLRP3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23809161/",
+      "source_type": "экспериментальная работа",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-potassium.md": "2026-12-09 · Аннотация и её индексированная копия. Механизм в клеточных моделях."
+      },
+      "checked_location": "Аннотация и её индексированная копия. Механизм в клеточных моделях."
+    },
+    "kPotato": {
+      "origin": "research/SCI-14a-potassium.md",
+      "title": "American Kidney Fund · Калий при приготовлении картофеля",
+      "url": "https://kitchen.kidneyfund.org/ask_a_dietitian/what-does-it-mean-to-leach-a-potato-and-does-it-bring-down-the-potassium/",
+      "source_type": "ответ почечного диетолога",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-potassium.md": "2026-12-09 · Переход части калия в воду при обработке. Без универсального коэффициента потерь."
+      },
+      "checked_location": "Переход части калия в воду при обработке. Без универсального коэффициента потерь."
+    },
+    "kSSaSS": {
+      "origin": "research/SCI-14a-potassium.md",
+      "title": "Neal и соавт. · Замена соли и сердечно-сосудистые исходы",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34459569/",
+      "source_type": "кластерное РКИ",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-potassium.md": "2026-12-09 · Methods, Results. Состав соли, частота инсульта и зарегистрированной серьёзной гиперкалиемии."
+      },
+      "checked_location": "Methods, Results. Состав соли, частота инсульта и зарегистрированной серьёзной гиперкалиемии."
+    },
+    "kSaltWHO": {
+      "origin": "research/SCI-14a-potassium.md",
+      "title": "ВОЗ · Соль с пониженным содержанием натрия, 2025",
+      "url": "https://www.who.int/publications/i/item/9789240105591",
+      "source_type": "официальное руководство",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-potassium.md": "2026-12-09 · Scope of the recommendation и Recommendation and supporting information. Условная рекомендация, целевая популяция и исключения."
+      },
+      "checked_location": "Scope of the recommendation и Recommendation and supporting information. Условная рекомендация, целевая популяция и исключения."
+    },
+    "kSaltOverview26": {
+      "origin": "research/SCI-14a-potassium.md",
+      "title": "Систематический обзор обзоров · Заменители соли, ноябрь 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43095923/",
+      "source_type": "обзор систематических обзоров",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-potassium.md": "2026-12-09 · Аннотация, результаты по давлению и пересечение первичных исследований по клиническим исходам."
+      },
+      "checked_location": "Аннотация, результаты по давлению и пересечение первичных исследований по клиническим исходам."
+    },
+    "kPressure25": {
+      "origin": "research/SCI-14a-potassium.md",
+      "title": "Калий и артериальное давление · Метаанализ 2025 года",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40612568/",
+      "source_type": "метаанализ РКИ",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-potassium.md": "2026-12-09 · Аннотация и Figure 1. Модель изменений калия в суточной моче у людей с гипертонией и без неё."
+      },
+      "checked_location": "Аннотация и Figure 1. Модель изменений калия в суточной моче у людей с гипертонией и без неё."
+    },
+    "kTightK": {
+      "origin": "research/SCI-14a-potassium.md",
+      "title": "TIGHT K · Калий после коронарного шунтирования",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39215972/",
+      "source_type": "рандомизированное исследование не меньшей эффективности",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-potassium.md": "2026-12-09 · Methods, Results. Пороги восполнения, 120-часовой исход, разность рисков и ДИ."
+      },
+      "checked_location": "Methods, Results. Пороги восполнения, 120-часовой исход, разность рисков и ДИ."
     }
   },
   "pending": [
