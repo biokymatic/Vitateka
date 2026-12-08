@@ -520,14 +520,16 @@
       "url": "https://academypm.org/wp-content/uploads/2023/07/MR-Normy-fiziol-potrebnostej-FINAL.pdf",
       "origin": "assets/standards.js",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-08",
       "checked_location": "Таблица 27, столбец D; печатная страница 69",
       "limitations": "Проверены значения витамина D. Размещение — копия документа; юридическая актуализация всех таблиц отдельно.",
       "scope_by_package": {
         "SCI-02a-A-C-E-K.md": "Таблица 27, столбцы A, C, E, K для взрослых 19–50 лет.",
         "SCI-02b-B1-B2-B3-B5.md": "Таблица 27, столбцы B1, B2, B3, B5 для взрослых 19–50 лет.",
         "SCI-02c-B6-B7-B9-B12.md": "Таблица 27, столбцы B6, B7, B9, B12 для взрослых 19–50 лет.",
-        "SCI-14a-iron.md": "2026-12-07 · РК табл. 26"
+        "SCI-14a-iron.md": "2026-12-07 · РК табл. 26",
+        "SCI-14a-magnesium.md": "2026-12-08 · Таблица 26, стр. 68, профиль женщин 19–50 лет. Кальций 1000 мг, магний 350 мг. Сопоставлены цифры и единицы пищевых норм. Официальная публикация приказа № 69-НҚ размещена на gov.kz.",
+        "SCI-14a-calcium.md": "2026-12-08 · Таблица 26, тот же профиль. Связь со справочником показана в карточке кальция."
       }
     },
     "saturated": {
@@ -564,13 +566,14 @@
       "publication_date": null,
       "origin": "research/SCI-01-vitamin-d.md",
       "status": "verified",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-08",
       "checked_location": "Osteoporosis, абзац о ПТГ и активной форме D",
       "limitations": "Клинический эффект обязательной комбинации не следует из механизма.",
       "scope_by_package": {
         "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-07h-foods.md": "Introduction, nerve and muscle function"
+        "SCI-07h-foods.md": "Introduction, nerve and muscle function",
+        "SCI-14a-magnesium.md": "2026-12-08 · Introduction, Food, Deficiency, Health Risks, Interactions. Верхний уровень США относится к препаратам и добавкам."
       }
     },
     "dGuideline": {
@@ -1865,6 +1868,110 @@
         "SCI-14a-calcium.md": "2026-12-08 · Symptoms, causes et living with osteoporosis. Перелом после незначительной травмы, менопауза, мышечная сила."
       },
       "checked_location": "Symptoms, causes et living with osteoporosis. Перелом после незначительной травмы, менопауза, мышечная сила."
+    },
+    "lpiMagnesium": {
+      "origin": "research/SCI-14a-magnesium.md",
+      "title": "Linus Pauling Institute · Magnesium",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/magnesium",
+      "source_type": "институциональная справка",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-magnesium.md": "2026-12-08 · Function, Energy production, Synthesis of essential molecules, Structural roles, Ion transport, Cell signaling и Nutrient interactions."
+      },
+      "checked_location": "Function, Energy production, Synthesis of essential molecules, Structural roles, Ion transport, Cell signaling и Nutrient interactions."
+    },
+    "mgLymphocytes": {
+      "origin": "research/SCI-14a-magnesium.md",
+      "title": "Lötscher и соавт. · Magnesium sensing via LFA-1 regulates CD8+ T cell effector function",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35051368/",
+      "source_type": "экспериментальная работа",
+      "pmid": "35051368",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-magnesium.md": "2026-12-08 · Аннотация, роль внеклеточного магния и LFA-1."
+      },
+      "checked_location": "Аннотация, роль внеклеточного магния и LFA-1."
+    },
+    "mgPressure": {
+      "origin": "research/SCI-14a-magnesium.md",
+      "title": "Магний и артериальное давление · метаанализ 38 РКИ, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12529988/",
+      "source_type": "систематический обзор и метаанализ РКИ",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-magnesium.md": "2026-12-08 · Abstract, результаты и подгруппы. 2709 участников, разные исходные состояния и высокая неоднородность."
+      },
+      "checked_location": "Abstract, результаты и подгруппы. 2709 участников, разные исходные состояния и высокая неоднородность."
+    },
+    "mgCrampsReview": {
+      "origin": "research/SCI-14a-magnesium.md",
+      "title": "Cochrane · Магний при мышечных судорогах",
+      "url": "https://www.cochrane.org/evidence/CD009402_magnesium-muscle-cramps",
+      "source_type": "систематический обзор РКИ",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-magnesium.md": "2026-12-08 · Main results и Authors’ conclusions, отдельная оценка идиопатических судорог у пожилых, 4 недели."
+      },
+      "checked_location": "Main results и Authors’ conclusions, отдельная оценка идиопатических судорог у пожилых, 4 недели."
+    },
+    "mgCramps60": {
+      "origin": "research/SCI-14a-magnesium.md",
+      "title": "Моногидрат оксида магния при ночных судорогах · 60-дневное РКИ, 2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8559389/",
+      "source_type": "двойное слепое РКИ",
+      "pmid": "34719399",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-magnesium.md": "2026-12-08 · Methods, Primary efficacy analysis, группы на 30-й и 60-й день. Опубликовано после обзора Cochrane 2020."
+      },
+      "checked_location": "Methods, Primary efficacy analysis, группы на 30-й и 60-й день. Опубликовано после обзора Cochrane 2020."
+    },
+    "mgSleepReview26": {
+      "origin": "research/SCI-14a-magnesium.md",
+      "title": "Магний и сон у взрослых · систематический обзор РКИ, 2026",
+      "url": "https://doi.org/10.1080/19390211.2026.2719670",
+      "source_type": "систематический обзор РКИ",
+      "publication_date": "2026-08-28",
+      "pmid": "42661485",
+      "doi": "10.1080/19390211.2026.2719670",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-magnesium.md": "2026-12-08 · Аннотация, таблица Summary of findings по тяжести бессонницы и объективным показателям, качество доказательств."
+      },
+      "checked_location": "Аннотация, таблица Summary of findings по тяжести бессонницы и объективным показателям, качество доказательств."
+    },
+    "mgSleepRCT": {
+      "origin": "research/SCI-14a-magnesium.md",
+      "title": "Бисглицинат магния у взрослых с жалобами на сон · РКИ, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12412596/",
+      "source_type": "двойное слепое РКИ",
+      "pmid": "40918053",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-magnesium.md": "2026-12-08 · Abstract и Table 2, первичный исход ISI через 4 недели, размер эффекта. Включено в mgSleepReview26."
+      },
+      "checked_location": "Abstract и Table 2, первичный исход ISI через 4 недели, размер эффекта. Включено в mgSleepReview26."
+    },
+    "mgMagpie": {
+      "origin": "research/SCI-14a-magnesium.md",
+      "title": "Magpie Trial · Сульфат магния при преэклампсии",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12057549/",
+      "source_type": "многоцентровое плацебо-контролируемое РКИ",
+      "pmid": "12057549",
+      "doi": "10.1016/S0140-6736(02)08778-0",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-magnesium.md": "2026-12-08 · Методы, частота эклампсии и побочных эффектов. Для стационарного вмешательства."
+      },
+      "checked_location": "Методы, частота эклампсии и побочных эффектов. Для стационарного вмешательства."
     }
   },
   "pending": [
