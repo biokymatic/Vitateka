@@ -125,7 +125,7 @@ function vitamin(id){
  if(id==='K')src.add('vitk');
  return front('Витамины','Витамин '+id,'food-'+vitaminArt[id])+explain(v.name)+paper('Чем полезен',prose(v.role))+vitaminContext(id)+'<h2>Продукты</h2>'+v.examples.map(v=>foodrow(v)).join('')+vitaminPractice(id)+deferredDetails('Сравнить продукты по порции',()=>nutrientList(v.fdc_nutrient_id,true))+more('Накопление и регулярность',safe(reserve(id)))+more('Материалы и источники',sources([...src])+edablock(D.eda.vitamins[id]));
 }
-function nutrient(id){return nutrientArticle(id)}
+function nutrient(id){return String(id)==='1089' ? ironCard() : nutrientArticle(id)}
 function priceKey(v){return v.food_id+'-'+(v.price_observation_id||'family')}
 function priceInfo(v){const custom=state.prices[priceKey(v)],p=D.prices[v.price_observation_id];if(custom)return custom;return p?{value:p.price_kzt,unit:p.unit,date:p.period,place:p.area_label,personal:false}:null}
 function amountUnit(id){return id===1106?'мкг RAE':(unit[(D.nutrient_dictionary[id]||{}).unit]||'')}
@@ -263,6 +263,7 @@ function activeTab(){
 }
 function redraw(){const y=window.scrollY;render();window.scrollTo(0,y)}
 const doAction={
+ detailTab:selectDetailTab,
  vitPortion:changeVitaminPortion,
  brand:()=>current.p==='home'?appearance.open():go('home','',true),
  setMotion:id=>appearance.setMotion(id),

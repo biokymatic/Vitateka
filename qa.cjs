@@ -2,7 +2,7 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const base=path.join(__dirname,'assets'), nodes=new Map(),store=new Map(),handlers={};
 function node(id){if(!nodes.has(id))nodes.set(id,{id,value:'',innerHTML:'',style:{},classList:{toggle(){}},dataset:{},scrollTop:0,focus(){},setAttribute(){},removeAttribute(){},scrollIntoView(){},appendChild(el){this.firstChild=el},querySelector(){return node('child')},querySelectorAll(){return []}});return nodes.get(id)}
 const context=vm.createContext({console,setTimeout:()=>1,clearTimeout(){},document:{documentElement:node('html'),createElement:()=>({innerHTML:''}),body:node('body'),querySelector:node,addEventListener:(name,cb)=>{handlers[name]=cb},contains:()=>true},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},window:{scrollY:0,scrollTo(){}}});
-for(const script of ['mechanica','data','kitchen','topics','reading','cards','editorial','journal','standards','home','pilot-text','vitamin-pilot','app'])vm.runInContext(fs.readFileSync(path.join(base,script+'.js'),'utf8'),context);
+for(const script of ['mechanica','data','kitchen','topics','reading','cards','editorial','journal','standards','home','pilot-text','vitamin-pilot','iron-text','workshop-cards','app'])vm.runInContext(fs.readFileSync(path.join(base,script+'.js'),'utf8'),context);
 const run=s=>vm.runInContext(s,context);
 const call=action=>handlers.submit({preventDefault(){}});
 const rows=run('Object.values(V)');

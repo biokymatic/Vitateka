@@ -119,3 +119,22 @@
   .garden-tile::before,.empty-instrument {display:none}
   .motion-choices button[aria-pressed=true],#nav button[aria-current=page] {outline:2px solid Highlight}
 }
+
+/* Each brass tab stays reachable at 320px and with large system text. */
+.detail-tabs {
+  display:flex;flex-wrap:wrap;align-items:stretch;gap:5px;margin:12px 0;
+}
+.detail-tabs button {
+  flex:1 1 auto;min-width:0;min-height:44px;padding:.5em .7em;border:1px solid var(--brass);
+  border-radius:10px;background:var(--plate);box-shadow:var(--rim);color:var(--ink);
+  font:700 .94rem/1.2 var(--display);
+}
+.detail-tabs button[aria-selected=true] {
+  color:#fffaf1;background:#6c4423;border-color:#55361c;box-shadow:0 -3px 0 #edc276 inset;
+}
+.detail-panel[hidden] {display:none}
+.detail-panel .paper p,.workshop-detail>.paper p {line-height:1.55}
+.norm-value {display:block;font:700 1.6rem/1.22 var(--display)}
+.workshop-cover {min-height:6.5rem;padding:14px 16px}
+.workshop-cover img {object-fit:contain;mix-blend-mode:multiply}
+@media(forced-colors:active) {.detail-tabs button[aria-selected=true] {outline:2px solid Highlight}}

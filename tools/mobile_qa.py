@@ -188,6 +188,50 @@ def check_vitamins(browser):
     p.close()
     print("Pilot D/C/A, portions, null, nested links, Back, units and image fallback passed")
 
+def check_iron(browser):
+    p = start(browser)
+    p.locator('.garden-tile', has_text='Минералы').click()
+    p.locator('button[data-route="nut"][data-id="1089"]').first.click()
+    assert p.get_by_role('heading', name='Железо', exact=True).is_visible()
+    assert 'гемоглобин' in p.get_by_role('tabpanel').inner_text()
+    p.evaluate("window.originalHero=document.querySelector('.plate-art')")
+    p.get_by_role('tab',name='Усвоение').click()
+    p.get_by_role('tabpanel').locator('[data-id="172421"]').click()
+    assert p.evaluate("current.p==='food' && current.id==='172421' && window.atlasBack()")
+    assert p.get_by_role('tab',name='Усвоение').get_attribute('aria-selected')=='true'
+    p.get_by_role('tab',name='Нормы').click()
+    assert 'Выберите' in p.get_by_role('tabpanel').inner_text()
+    p.get_by_role('tabpanel').get_by_role('button',name='Перейти в дневник').click()
+    assert p.evaluate("current.p==='diary' && window.atlasBack()")
+    p.evaluate("write(s=>{s.standard='f19'});redraw()")
+    assert p.locator('.norm-value').inner_text()=='23 мг'
+    p.get_by_role('tab',name='Источники').click()
+    p.get_by_text('Сравнить продукты по порции', exact=True).click()
+    p.locator('details[open] [data-route="food"]').nth(1).wait_for()
+    p.get_by_role('tab',name='Источники').focus()
+    p.keyboard.press('Home')
+    assert p.get_by_role('tab',name='Обзор').get_attribute('aria-selected')=='true'
+    p.evaluate("window.originalHero=document.querySelector('.plate-art')")
+    for _ in range(5):
+        for key in ('ArrowRight','End','ArrowLeft','Home'):
+            p.keyboard.press(key)
+    assert p.evaluate("originalHero===document.querySelector('.plate-art')")
+    for w in (320,360,390,430):
+        p.set_viewport_size({'width':w,'height':844})
+        p.evaluate("window.scrollTo(0,0)")
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        if w==390:
+            p.screenshot(path=snap/'iron.png')
+    p.get_by_role('tab',name='Запасы').click()
+    p.get_by_role('button',name='Если выявлен дефицит железа',exact=False).click()
+    assert p.evaluate("current.id==='defiron' && window.atlasBack()")
+    p.get_by_role('tab',name='Усвоение').click()
+    p.get_by_role('button',name='Чечевицу и перец в покупки').click()
+    assert p.evaluate("current.p==='shop' && state.shop.filter(x=>[170108,172421].includes(x.vid)).length===2")
+    p.close()
+    print("Iron: real catalogue, food, condition, diary, profile, shopping, keyboard, nulls and Back passed")
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROME') or shutil.which('chromium'))
@@ -197,6 +241,7 @@ if __name__ == '__main__':
             check(browser)
             check_home(browser)
             check_vitamins(browser)
+            check_iron(browser)
         browser.close()
         server.shutdown()
         assert not errors, errors

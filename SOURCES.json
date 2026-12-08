@@ -200,14 +200,15 @@
       "accessed_at": null
     },
     "hmb": {
-      "title": "NICE NG88 · обильные менструации, пункт 1.2.6",
+      "title": "NICE NG88 · обследование при обильных менструальных кровотечениях",
       "url": "https://www.nice.org.uk/guidance/ng88/chapter/recommendations",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null,
+      "accessed_at": "2026-12-08",
       "scope_by_package": {
-        "SCI-14a-iron.md": "2026-12-07 · NG88, 1.2.6 и 1.2.8"
-      }
+        "SCI-14a-iron.md": "2026-12-08 · NICE NG88, 1.2.6–1.2.8. Общий анализ крови при обильных менструациях, индивидуальное решение о ферритине"
+      },
+      "checked_location": "NICE NG88, 1.2.6–1.2.8. Общий анализ крови при обильных менструациях, индивидуальное решение о ферритине"
     },
     "fha": {
       "title": "Endocrine Society · функциональная гипоталамическая аменорея, пункт 3.2",
