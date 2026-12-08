@@ -625,9 +625,12 @@
       "doi": "10.1136/bmj-2025-088050",
       "pmid": "42161415",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-08",
       "checked_location": "Results, primary outcome any fracture; Competing interests",
-      "limitations": "Большинство испытаний в общей популяции; исключена терапия остеопороза."
+      "limitations": "Большинство испытаний в общей популяции; исключена терапия остеопороза.",
+      "scope_by_package": {
+        "SCI-14a-calcium.md": "2026-12-08 · Abstract, таблица 1 и исход any fracture при отдельном приёме кальция. 11 РКИ, 9067 участников."
+      }
     },
     "odsVitaminE": {
       "title": "VitaminE — Health Professional Fact Sheet",
@@ -728,10 +731,12 @@
       "source_type": "институциональный справочник или руководство",
       "origin": "research/SCI-03a-major-minerals.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-08",
       "scope_by_package": {
-        "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
-      }
+        "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
+        "SCI-14a-calcium.md": "2026-12-08 · Introduction, Calcium Status, Food, Groups at Risk, Health Risks, Interactions."
+      },
+      "checked_location": "Introduction, Calcium Status, Food, Groups at Risk, Health Risks, Interactions."
     },
     "atlasPhosphorus": {
       "title": "Phosphorus · функции, источники и питание",
@@ -1758,6 +1763,108 @@
       "origin": "research/SCI-14a-iron.md",
       "checked_location": "Переданный PDF, раздел о пищевых формах и усвоении. Проверен как редакционный ориентир",
       "usage": "Только тематика и подача"
+    },
+    "lpiCalcium": {
+      "origin": "research/SCI-14a-calcium.md",
+      "title": "Linus Pauling Institute · Calcium",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/calcium",
+      "source_type": "институциональная справка",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-calcium.md": "2026-12-08 · Function, Calcium homeostasis, Cell signaling, Cofactor for proteins. Данные о беременности проверены по обновлённому Cochrane."
+      },
+      "checked_location": "Function, Calcium homeostasis, Cell signaling, Cofactor for proteins. Данные о беременности проверены по обновлённому Cochrane."
+    },
+    "caLymphocytes": {
+      "origin": "research/SCI-14a-calcium.md",
+      "title": "Feske · Calcium signalling in lymphocyte activation and disease",
+      "url": "https://doi.org/10.1038/nri2152",
+      "source_type": "обзор физиологии",
+      "doi": "10.1038/nri2152",
+      "pmid": "17703229",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-calcium.md": "2026-12-08 · Аннотация, кальциевые каналы и активация лимфоцитов."
+      },
+      "checked_location": "Аннотация, кальциевые каналы и активация лимфоцитов."
+    },
+    "caDairyTrial": {
+      "origin": "research/SCI-14a-calcium.md",
+      "title": "Iuliano и соавт. · Молочные продукты, переломы и падения в учреждениях для пожилых",
+      "url": "https://doi.org/10.1136/bmj.n2364",
+      "source_type": "кластерное РКИ",
+      "doi": "10.1136/bmj.n2364",
+      "publication_date": "2021-10-21",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-calcium.md": "2026-12-08 · Methods, Results. Два года, тип вмешательства, число учреждений, исход, HR и ДИ."
+      },
+      "checked_location": "Methods, Results. Два года, тип вмешательства, число учреждений, исход, HR и ДИ."
+    },
+    "caPregWHO": {
+      "origin": "research/SCI-14a-calcium.md",
+      "title": "ВОЗ · Кальций при беременности в популяциях с низким потреблением",
+      "url": "https://www.who.int/tools/elena/interventions/calcium-pregnancy",
+      "source_type": "публичная рекомендация",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-calcium.md": "2026-12-08 · WHO Recommendations. Антенатальная рекомендация опубликована до обновления Cochrane 2025."
+      },
+      "checked_location": "WHO Recommendations. Антенатальная рекомендация опубликована до обновления Cochrane 2025."
+    },
+    "caPregWHOUpdate": {
+      "origin": "research/SCI-14a-calcium.md",
+      "title": "ВОЗ · Пересмотр доказательств по кальцию и преэклампсии",
+      "url": "https://www.who.int/news-room/articles-detail/guideline-development-group-calcium-supplementation-for-the-prevention-of-pre-eclampsia",
+      "source_type": "сообщение о разработке руководства",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-calcium.md": "2026-12-08 · Сообщение о заседании по пересмотру 11–12 августа 2026. Итоговая рекомендация в этом документе отсутствует."
+      },
+      "checked_location": "Сообщение о заседании по пересмотру 11–12 августа 2026. Итоговая рекомендация в этом документе отсутствует."
+    },
+    "caPregReview": {
+      "origin": "research/SCI-14a-calcium.md",
+      "title": "Cochrane · Кальций при беременности и гипертензивные расстройства",
+      "url": "https://doi.org/10.1002/14651858.CD001059.pub6",
+      "source_type": "систематический обзор РКИ",
+      "doi": "10.1002/14651858.CD001059.pub6",
+      "publication_date": "2025-12-03",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-calcium.md": "2026-12-08 · Main results, отдельное сравнение с плацебо и анализ с исключением малых испытаний."
+      },
+      "checked_location": "Main results, отдельное сравнение с плацебо и анализ с исключением малых испытаний."
+    },
+    "caStoneFood": {
+      "origin": "research/SCI-14a-calcium.md",
+      "title": "National Kidney Foundation · Питание при камнях в почках",
+      "url": "https://www.kidney.org/kidney-topics/kidney-stone-diet-plan-and-prevention",
+      "source_type": "клиническая образовательная рекомендация",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-calcium.md": "2026-12-08 · Calcium oxalate stones. Пищевые источники кальция и оксалаты в одном приёме пищи."
+      },
+      "checked_location": "Calcium oxalate stones. Пищевые источники кальция и оксалаты в одном приёме пищи."
+    },
+    "caFragilityNHS": {
+      "origin": "research/SCI-14a-calcium.md",
+      "title": "NHS · Остеопороз и переломы после небольшой травмы",
+      "url": "https://www.nhs.uk/conditions/osteoporosis/",
+      "source_type": "клиническая образовательная справка",
+      "status": "verified",
+      "accessed_at": "2026-12-08",
+      "scope_by_package": {
+        "SCI-14a-calcium.md": "2026-12-08 · Symptoms, causes et living with osteoporosis. Перелом после незначительной травмы, менопауза, мышечная сила."
+      },
+      "checked_location": "Symptoms, causes et living with osteoporosis. Перелом после незначительной травмы, менопауза, мышечная сила."
     }
   },
   "pending": [
