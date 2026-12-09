@@ -520,7 +520,7 @@
       "url": "https://academypm.org/wp-content/uploads/2023/07/MR-Normy-fiziol-potrebnostej-FINAL.pdf",
       "origin": "assets/standards.js",
       "status": "verified",
-      "accessed_at": "2026-12-08",
+      "accessed_at": "2026-12-09",
       "checked_location": "Таблица 27, столбец D; печатная страница 69",
       "limitations": "Проверены значения витамина D. Размещение — копия документа; юридическая актуализация всех таблиц отдельно.",
       "scope_by_package": {
@@ -529,7 +529,8 @@
         "SCI-02c-B6-B7-B9-B12.md": "Таблица 27, столбцы B6, B7, B9, B12 для взрослых 19–50 лет.",
         "SCI-14a-iron.md": "2026-12-07 · РК табл. 26",
         "SCI-14a-magnesium.md": "2026-12-08 · Таблица 26, стр. 68, профиль женщин 19–50 лет. Кальций 1000 мг, магний 350 мг. Сопоставлены цифры и единицы пищевых норм. Официальная публикация приказа № 69-НҚ размещена на gov.kz.",
-        "SCI-14a-calcium.md": "2026-12-08 · Таблица 26, тот же профиль. Связь со справочником показана в карточке кальция."
+        "SCI-14a-calcium.md": "2026-12-08 · Таблица 26, тот же профиль. Связь со справочником показана в карточке кальция.",
+        "SCI-14a-phosphorus.md": "2026-12-09 · Таблица 26, стр. 68. Фосфор в граммах для женщин 19–50 лет, 0,7 г в сутки."
       }
     },
     "saturated": {
@@ -747,10 +748,12 @@
       "source_type": "институциональный справочник или руководство",
       "origin": "research/SCI-03a-major-minerals.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-09",
       "scope_by_package": {
-        "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
-      }
+        "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
+        "SCI-14a-phosphorus.md": "2026-12-09 · Introduction, Food, Deficiency, Groups at Risk, Refeeding Syndrome. Уточнены источники фосфора и различия между типами рационов."
+      },
+      "checked_location": "Introduction, Food, Deficiency, Groups at Risk, Refeeding Syndrome. Уточнены источники фосфора и различия между типами рационов."
     },
     "atlasPotassium": {
       "title": "Potassium · функции, источники и питание",
@@ -2092,6 +2095,126 @@
         "SCI-14a-potassium.md": "2026-12-09 · Methods, Results. Пороги восполнения, 120-часовой исход, разность рисков и ДИ."
       },
       "checked_location": "Methods, Results. Пороги восполнения, 120-часовой исход, разность рисков и ДИ."
+    },
+    "pLPI": {
+      "origin": "research/SCI-14a-phosphorus.md",
+      "title": "Linus Pauling Institute · Phosphorus",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/phosphorus",
+      "source_type": "институциональная справка",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-phosphorus.md": "2026-12-09 · Function, PTH–vitamin D–FGF23 axis. Костная ткань, мембраны, 2,3-ДФГ, кислотно-щелочной баланс."
+      },
+      "checked_location": "Function, PTH–vitamin D–FGF23 axis. Костная ткань, мембраны, 2,3-ДФГ, кислотно-щелочной баланс."
+    },
+    "pMSD": {
+      "origin": "research/SCI-14a-phosphorus.md",
+      "title": "MSD Manual Professional · Гипофосфатемия",
+      "url": "https://www.msdmanuals.com/professional/nephrology/electrolyte-disorders/hypophosphatemia",
+      "source_type": "клинический справочник",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-phosphorus.md": "2026-12-09 · Symptoms and Signs. Нервно-мышечные проявления, гемолиз, функция лейкоцитов и тромбоцитов при глубоком снижении."
+      },
+      "checked_location": "Symptoms and Signs. Нервно-мышечные проявления, гемолиз, функция лейкоцитов и тромбоцитов при глубоком снижении."
+    },
+    "pKDIGO": {
+      "origin": "research/SCI-14a-phosphorus.md",
+      "title": "KDIGO · Клинические рекомендации CKD-MBD, 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6340919/",
+      "source_type": "клиническое руководство",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-phosphorus.md": "2026-12-09 · 4.1.5 и 4.1.8, ХБП G3a–G5D, стойкость повышения фосфата и учёт источника."
+      },
+      "checked_location": "4.1.5 и 4.1.8, ХБП G3a–G5D, стойкость повышения фосфата и учёт источника."
+    },
+    "pLabelTrial": {
+      "origin": "research/SCI-14a-phosphorus.md",
+      "title": "Sullivan и соавт. · Обучение чтению этикеток на гемодиализе",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19211470/",
+      "source_type": "кластерное рандомизированное исследование",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-phosphorus.md": "2026-12-09 · Methods и Results, 279 участников, исходный фосфор >5,5 мг/дл, эффект за 3 месяца."
+      },
+      "checked_location": "Methods и Results, 279 участников, исходный фосфор >5,5 мг/дл, эффект за 3 месяца."
+    },
+    "pFeeding25": {
+      "origin": "research/SCI-14a-phosphorus.md",
+      "title": "Контролируемое исследование рационов с разным количеством фосфатных добавок, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12262912/",
+      "source_type": "последовательное исследование с предоставлением питания",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-phosphorus.md": "2026-12-09 · Methods и Results. 39 участников без ХБП и 11 с ХБП, фиксированный порядок 2 и 6 недель, лабораторные исходы."
+      },
+      "checked_location": "Methods и Results. 39 участников без ХБП и 11 с ХБП, фиксированный порядок 2 и 6 недель, лабораторные исходы."
+    },
+    "pHiLo": {
+      "origin": "research/SCI-14a-phosphorus.md",
+      "title": "HiLo · Целевой фосфат при гемодиализе",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40638247/",
+      "source_type": "прагматическое рандомизированное исследование",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-phosphorus.md": "2026-12-09 · Абстракт и полный текст, размер выборки и досрочная остановка, иерархический исход и 95% ДИ."
+      },
+      "checked_location": "Абстракт и полный текст, размер выборки и досрочная остановка, иерархический исход и 95% ДИ."
+    },
+    "pBinders25": {
+      "origin": "research/SCI-14a-phosphorus.md",
+      "title": "Cochrane · Препараты, связывающие фосфат, 2025",
+      "url": "https://www.cochrane.org/evidence/CD006023_phosphate-binders-prevent-complications-chronic-kidney-disease",
+      "source_type": "систематический обзор РКИ",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-phosphorus.md": "2026-12-09 · Main results и Authors’ conclusions. Севеламер против кальцийсодержащих препаратов отдельно от сравнения с плацебо."
+      },
+      "checked_location": "Main results и Authors’ conclusions. Севеламер против кальцийсодержащих препаратов отдельно от сравнения с плацебо."
+    },
+    "pOutcomes26": {
+      "origin": "research/SCI-14a-phosphorus.md",
+      "title": "Фосфор рациона и исходы при хронической болезни почек, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42686434/",
+      "source_type": "обзор клинических данных",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-phosphorus.md": "2026-12-09 · Аннотация. Различия между биохимическими ответами и доказанными клиническими исходами."
+      },
+      "checked_location": "Аннотация. Различия между биохимическими ответами и доказанными клиническими исходами."
+    },
+    "pNICErefeed": {
+      "origin": "research/SCI-14a-phosphorus.md",
+      "title": "NICE CG32 · Возобновление питания при высоком риске",
+      "url": "https://www.nice.org.uk/guidance/cg32/chapter/recommendations",
+      "source_type": "клиническое руководство",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-phosphorus.md": "2026-12-09 · 1.4.6–1.4.8, box 1 и таблица 2. Факторы риска и мониторинг, без переноса схем в обычное меню."
+      },
+      "checked_location": "1.4.6–1.4.8, box 1 и таблица 2. Факторы риска и мониторинг, без переноса схем в обычное меню."
+    },
+    "pCheeseSalts": {
+      "origin": "research/SCI-14a-phosphorus.md",
+      "title": "FDA · Фосфаты и цитраты в плавленом сыре",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol2/xhtml/CFR-2025-title21-vol2-sec133-169.html",
+      "source_type": "официальная техническая норма США",
+      "status": "verified",
+      "accessed_at": "2026-12-09",
+      "scope_by_package": {
+        "SCI-14a-phosphorus.md": "2026-12-09 · 21 CFR §133.169(a)(1), (c), издание 2025. Соли-плавители в американском стандарте, технологический пример для чтения состава."
+      },
+      "checked_location": "21 CFR §133.169(a)(1), (c), издание 2025. Соли-плавители в американском стандарте, технологический пример для чтения состава."
     }
   },
   "pending": [
