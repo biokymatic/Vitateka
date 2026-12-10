@@ -27,7 +27,8 @@
       "checked_location": "food.csv, food_nutrient.csv, nutrient.csv, food_nutrient_derivation.csv; 133 FDC ID импорта",
       "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
       "scope_by_package": {
-        "SCI-14a-sodium.md": "2026-12-11 · food_nutrient.csv, ранее сверенный импорт. food/171241, поле 1093, 819 мг на 100 г."
+        "SCI-14a-sodium.md": "2026-12-11 · food_nutrient.csv, ранее сверенный импорт. food/171241, поле 1093, 819 мг на 100 г.",
+        "SCI-14a-chloride.md": "2026-12-11 · Ранее сверенная food_nutrient.csv и импорт. Для food/171241 отсутствует значение поля 1088. Не подставлять 0 или расчёт по натрию."
       }
     },
     "kz": {
@@ -492,9 +493,13 @@
     "digestion": {
       "title": "NIDDK · как работает пищеварение",
       "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/editorial.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · Таблица по органам и раздел Stomach. Кислота и пищеварительные ферменты в начале расщепления белка."
+      },
+      "checked_location": "Таблица по органам и раздел Stomach. Кислота и пищеварительные ферменты в начале расщепления белка."
     },
     "method-fdc": {
       "title": "USDA FoodData Central · Data Documentation",
@@ -536,7 +541,8 @@
         "SCI-14a-magnesium.md": "2026-12-08 · Таблица 26, стр. 68, профиль женщин 19–50 лет. Кальций 1000 мг, магний 350 мг. Сопоставлены цифры и единицы пищевых норм. Официальная публикация приказа № 69-НҚ размещена на gov.kz.",
         "SCI-14a-calcium.md": "2026-12-08 · Таблица 26, тот же профиль. Связь со справочником показана в карточке кальция.",
         "SCI-14a-phosphorus.md": "2026-12-09 · Таблица 26, стр. 68. Фосфор в граммах для женщин 19–50 лет, 0,7 г в сутки.",
-        "SCI-14a-sodium.md": "2026-12-11 · Таблица 26, стр. 68, графа «Натрий», г в сутки. Женщины 19–50 лет — 1,5 г."
+        "SCI-14a-sodium.md": "2026-12-11 · Таблица 26, стр. 68, графа «Натрий», г в сутки. Женщины 19–50 лет — 1,5 г.",
+        "SCI-14a-chloride.md": "2026-12-11 · Таблица 26, стр. 68. В оригинале заголовок графы «Хлор», г. Женщины 19–50 — 2,3 г/сут."
       }
     },
     "saturated": {
@@ -778,10 +784,12 @@
       "source_type": "институциональный справочник или руководство",
       "origin": "research/SCI-03a-major-minerals.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-11",
       "scope_by_package": {
-        "SCI-03a-major-minerals.md": "Function / Food Sources / Side Effects"
-      }
+        "SCI-03a-major-minerals.md": "Function / Food Sources / Side Effects",
+        "SCI-14a-chloride.md": "2026-12-11 · Function, Food Sources, Side Effects. Жидкости, желудочный сок и пищевые источники."
+      },
+      "checked_location": "Function, Food Sources, Side Effects. Жидкости, желудочный сок и пищевые источники."
     },
     "atlasZinc": {
       "title": "Zinc · функции, источники и питание",
@@ -2307,6 +2315,126 @@
         "SCI-14a-sodium.md": "2026-12-11 · Etiology и Diagnosis. Клиническое значение концентрации натрия и относительного избытка воды."
       },
       "checked_location": "Etiology и Diagnosis. Клиническое значение концентрации натрия и относительного избытка воды."
+    },
+    "clEFSA": {
+      "origin": "research/SCI-14a-chloride.md",
+      "title": "EFSA · Физиология и нормы хлорида",
+      "url": "https://doi.org/10.2903/j.efsa.2019.5779",
+      "source_type": "научное заключение",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · 2.2–2.3 и Conclusions. Участие в обмене электролитов. Основание, популяция и ограничения европейского норматива."
+      },
+      "checked_location": "2.2–2.3 и Conclusions. Участие в обмене электролитов. Основание, популяция и ограничения европейского норматива."
+    },
+    "clImmune": {
+      "origin": "research/SCI-14a-chloride.md",
+      "title": "Хлорид и врождённая защита",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4763953/",
+      "source_type": "обзор физиологии",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · Обзор функции хлорида и миелопероксидазы в нейтрофиле, физиологический контекст."
+      },
+      "checked_location": "Обзор функции хлорида и миелопероксидазы в нейтрофиле, физиологический контекст."
+    },
+    "clChannels": {
+      "origin": "research/SCI-14a-chloride.md",
+      "title": "Хлоридный канал скелетных мышц",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32361781/",
+      "source_type": "научный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · Функция ClC-1 в скелетных мышцах и следствия дисфункции канала."
+      },
+      "checked_location": "Функция ClC-1 в скелетных мышцах и следствия дисфункции канала."
+    },
+    "clGas": {
+      "origin": "research/SCI-14a-chloride.md",
+      "title": "Физиология переноса углекислого газа",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK532988/",
+      "source_type": "учебный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · Mechanism. Обмен бикарбоната и хлорида при переносе CO₂ эритроцитами в тканях и лёгких."
+      },
+      "checked_location": "Mechanism. Обмен бикарбоната и хлорида при переносе CO₂ эритроцитами в тканях и лёгких."
+    },
+    "clFormula": {
+      "origin": "research/SCI-14a-chloride.md",
+      "title": "Пищевой дефицит хлорида",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33182508/",
+      "source_type": "систематический обзор клинических наблюдений",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · Results. Исторические серии случаев у младенцев на смесях с недостатком хлорида и восстановление после замены."
+      },
+      "checked_location": "Results. Исторические серии случаев у младенцев на смесях с недостатком хлорида и восстановление после замены."
+    },
+    "clAlkalosis": {
+      "origin": "research/SCI-14a-chloride.md",
+      "title": "AJKD Core Curriculum · Метаболический алкалоз",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35525634/",
+      "source_type": "клинический обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · Разделы о желудочных и почечных потерях, поддержании алкалоза и диагностике."
+      },
+      "checked_location": "Разделы о желудочных и почечных потерях, поддержании алкалоза и диагностике."
+    },
+    "clCF": {
+      "origin": "research/SCI-14a-chloride.md",
+      "title": "Cystic Fibrosis Foundation · Хлорид пота",
+      "url": "https://www.cff.org/medical-professionals/sweat-test-clinical-care-guidelines",
+      "source_type": "клиническое руководство",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · Interpretation, рекомендации 10–12, включая подтверждение положительного результата."
+      },
+      "checked_location": "Interpretation, рекомендации 10–12, включая подтверждение положительного результата."
+    },
+    "clHF26": {
+      "origin": "research/SCI-14a-chloride.md",
+      "title": "Хлорид при выписке и прогноз сердечной недостаточности, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42638074/",
+      "source_type": "многоцентровая проспективная когорта",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · Methods, Results. 3941 пациент после выписки, двухлетние исходы, модель с поправками. Измеряли хлорид сыворотки."
+      },
+      "checked_location": "Methods, Results. 3941 пациент после выписки, двухлетние исходы, модель с поправками. Измеряли хлорид сыворотки."
+    },
+    "clIV": {
+      "origin": "research/SCI-14a-chloride.md",
+      "title": "BEST-Living · Сбалансированные растворы и физраствор",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38043564/",
+      "source_type": "метаанализ индивидуальных данных РКИ",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · Methods и Findings. Шесть РКИ, внутривенные многокомпонентные растворы и госпитальная смертность."
+      },
+      "checked_location": "Methods и Findings. Шесть РКИ, внутривенные многокомпонентные растворы и госпитальная смертность."
+    },
+    "clPepsin26": {
+      "origin": "research/SCI-14a-chloride.md",
+      "title": "Кислота и ферменты в переваривании белка, 2026",
+      "url": "https://journals.physiology.org/doi/10.1152/advan.90024.2026",
+      "source_type": "обзор физиологии пищеварения",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-chloride.md": "2026-12-11 · Образование активного пепсина, доступность белка для фермента и роль кислой среды."
+      },
+      "checked_location": "Образование активного пепсина, доступность белка для фермента и роль кислой среды."
     }
   },
   "pending": [
