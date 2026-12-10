@@ -23,9 +23,12 @@
       "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-11",
       "checked_location": "food.csv, food_nutrient.csv, nutrient.csv, food_nutrient_derivation.csv; 133 FDC ID импорта",
-      "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
+      "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "scope_by_package": {
+        "SCI-14a-sodium.md": "2026-12-11 · food_nutrient.csv, ранее сверенный импорт. food/171241, поле 1093, 819 мг на 100 г."
+      }
     },
     "kz": {
       "title": "МЗ РК · нормы физиологических потребностей, приказ № 69-НҚ от 09.06.2023, таблицы 26 и 27",
@@ -449,10 +452,12 @@
       "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
       "status": "verified",
       "origin": "assets/reading.js",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-11",
       "scope_by_package": {
-        "SCI-03a-major-minerals.md": "Overview / Recommendations"
-      }
+        "SCI-03a-major-minerals.md": "Overview / Recommendations",
+        "SCI-14a-sodium.md": "2026-12-11 · Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых."
+      },
+      "checked_location": "Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых."
     },
     "dadali": {
       "title": "Лекторий ГЦОЗ · В. А. Дадали о витаминах и микроэлементах",
@@ -520,7 +525,7 @@
       "url": "https://academypm.org/wp-content/uploads/2023/07/MR-Normy-fiziol-potrebnostej-FINAL.pdf",
       "origin": "assets/standards.js",
       "status": "verified",
-      "accessed_at": "2026-12-09",
+      "accessed_at": "2026-12-11",
       "checked_location": "Таблица 27, столбец D; печатная страница 69",
       "limitations": "Проверены значения витамина D. Размещение — копия документа; юридическая актуализация всех таблиц отдельно.",
       "scope_by_package": {
@@ -530,7 +535,8 @@
         "SCI-14a-iron.md": "2026-12-07 · РК табл. 26",
         "SCI-14a-magnesium.md": "2026-12-08 · Таблица 26, стр. 68, профиль женщин 19–50 лет. Кальций 1000 мг, магний 350 мг. Сопоставлены цифры и единицы пищевых норм. Официальная публикация приказа № 69-НҚ размещена на gov.kz.",
         "SCI-14a-calcium.md": "2026-12-08 · Таблица 26, тот же профиль. Связь со справочником показана в карточке кальция.",
-        "SCI-14a-phosphorus.md": "2026-12-09 · Таблица 26, стр. 68. Фосфор в граммах для женщин 19–50 лет, 0,7 г в сутки."
+        "SCI-14a-phosphorus.md": "2026-12-09 · Таблица 26, стр. 68. Фосфор в граммах для женщин 19–50 лет, 0,7 г в сутки.",
+        "SCI-14a-sodium.md": "2026-12-11 · Таблица 26, стр. 68, графа «Натрий», г в сутки. Женщины 19–50 лет — 1,5 г."
       }
     },
     "saturated": {
@@ -2042,9 +2048,10 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/34459569/",
       "source_type": "кластерное РКИ",
       "status": "verified",
-      "accessed_at": "2026-12-09",
+      "accessed_at": "2026-12-11",
       "scope_by_package": {
-        "SCI-14a-potassium.md": "2026-12-09 · Methods, Results. Состав соли, частота инсульта и зарегистрированной серьёзной гиперкалиемии."
+        "SCI-14a-potassium.md": "2026-12-09 · Methods, Results. Состав соли, частота инсульта и зарегистрированной серьёзной гиперкалиемии.",
+        "SCI-14a-sodium.md": "2026-12-11 · Исход инсульта, состав смеси и длительность наблюдения. Два одновременно изменённых иона."
       },
       "checked_location": "Methods, Results. Состав соли, частота инсульта и зарегистрированной серьёзной гиперкалиемии."
     },
@@ -2054,9 +2061,10 @@
       "url": "https://www.who.int/publications/i/item/9789240105591",
       "source_type": "официальное руководство",
       "status": "verified",
-      "accessed_at": "2026-12-09",
+      "accessed_at": "2026-12-11",
       "scope_by_package": {
-        "SCI-14a-potassium.md": "2026-12-09 · Scope of the recommendation и Recommendation and supporting information. Условная рекомендация, целевая популяция и исключения."
+        "SCI-14a-potassium.md": "2026-12-09 · Scope of the recommendation и Recommendation and supporting information. Условная рекомендация, целевая популяция и исключения.",
+        "SCI-14a-sodium.md": "2026-12-11 · Целевая группа и исключения по выведению калия при замене соли."
       },
       "checked_location": "Scope of the recommendation и Recommendation and supporting information. Условная рекомендация, целевая популяция и исключения."
     },
@@ -2215,6 +2223,90 @@
         "SCI-14a-phosphorus.md": "2026-12-09 · 21 CFR §133.169(a)(1), (c), издание 2025. Соли-плавители в американском стандарте, технологический пример для чтения состава."
       },
       "checked_location": "21 CFR §133.169(a)(1), (c), издание 2025. Соли-плавители в американском стандарте, технологический пример для чтения состава."
+    },
+    "naEFSA": {
+      "origin": "research/SCI-14a-sodium.md",
+      "title": "EFSA · Физиология и нормы натрия",
+      "url": "https://doi.org/10.2903/j.efsa.2019.5778",
+      "source_type": "научное заключение",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-sodium.md": "2026-12-11 · 2.2–2.3, функции, транспорт и регуляция экскреции."
+      },
+      "checked_location": "2.2–2.3, функции, транспорт и регуляция экскреции."
+    },
+    "naImmune": {
+      "origin": "research/SCI-14a-sodium.md",
+      "title": "Jobin и соавт. · Пищевая соль и нейтрофилы",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32213629/",
+      "source_type": "эксперимент с участием людей и модельные исследования",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-sodium.md": "2026-12-11 · Результаты короткой солевой нагрузки у добровольцев. Клеточные исходы и ограничение переноса на клинику."
+      },
+      "checked_location": "Результаты короткой солевой нагрузки у добровольцев. Клеточные исходы и ограничение переноса на клинику."
+    },
+    "naVessels26": {
+      "origin": "research/SCI-14a-sodium.md",
+      "title": "Пищевая соль и функция эндотелия, 2026",
+      "url": "https://www.nature.com/articles/s41440-026-02912-1",
+      "source_type": "научный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-sodium.md": "2026-12-11 · Разделы о функции эндотелия у людей и экспериментальных механизмах."
+      },
+      "checked_location": "Разделы о функции эндотелия у людей и экспериментальных механизмах."
+    },
+    "naCrossover": {
+      "origin": "research/SCI-14a-sodium.md",
+      "title": "Gupta и соавт. · Натрий и суточное давление",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37950918/",
+      "source_type": "контролируемое перекрёстное испытание",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-sodium.md": "2026-12-11 · CARDIA-SSBP, 213 завершили обе недели. Межгрупповая разница давления после первой недели."
+      },
+      "checked_location": "CARDIA-SSBP, 213 завершили обе недели. Межгрупповая разница давления после первой недели."
+    },
+    "naHome26": {
+      "origin": "research/SCI-14a-sodium.md",
+      "title": "Снижение натрия и давление дома, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42716956/",
+      "source_type": "систематический обзор и метаанализ РКИ",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-sodium.md": "2026-12-11 · Методы и результаты. 23 РКИ, 4110 участников. Домашнее систолическое и диастолическое давление."
+      },
+      "checked_location": "Методы и результаты. 23 РКИ, 4110 участников. Домашнее систолическое и диастолическое давление."
+    },
+    "naHF": {
+      "origin": "research/SCI-14a-sodium.md",
+      "title": "Ezekowitz и соавт. · SODIUM-HF",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35381194/",
+      "source_type": "международное рандомизированное испытание",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-sodium.md": "2026-12-11 · Достигнутое потребление и первичный комбинированный исход через 12 месяцев."
+      },
+      "checked_location": "Достигнутое потребление и первичный комбинированный исход через 12 месяцев."
+    },
+    "naMSD": {
+      "origin": "research/SCI-14a-sodium.md",
+      "title": "MSD Manual Professional · Гипонатриемия",
+      "url": "https://www.msdmanuals.com/professional/nephrology/electrolyte-disorders/hyponatremia",
+      "source_type": "клинический справочник",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "scope_by_package": {
+        "SCI-14a-sodium.md": "2026-12-11 · Etiology и Diagnosis. Клиническое значение концентрации натрия и относительного избытка воды."
+      },
+      "checked_location": "Etiology и Diagnosis. Клиническое значение концентрации натрия и относительного избытка воды."
     }
   },
   "pending": [
