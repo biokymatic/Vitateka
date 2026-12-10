@@ -145,3 +145,6 @@
 #calcium-result {display:block;margin:.75rem 0 1rem;padding:.55rem .8rem;border-inline-start:3px solid #7e8342;border-radius:4px;background:#eeefdb;color:#39401f;font-weight:700;font-variant-numeric:tabular-nums}
 .workshop-cover .plate-art[src^="food-"] {width:clamp(72px,24vw,112px);height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--brass);border-radius:50%;box-shadow:0 0 0 3px #ffefd4,0 0 0 4px #ba925e;mix-blend-mode:normal;margin:4px}
 .detail-tabs + .detail-panel > .paper:first-child {background:linear-gradient(120deg,#e9ecd6,#fff7e8 88%)}
+.metric > details {margin:.2rem 0 0;padding:0;background:transparent;border:0;box-shadow:none}
+.metric > details > summary {min-height:44px;align-content:center;padding:.35rem 0;font-size:1rem;line-height:1.4}
+.metric > details > p {margin:.2rem 0 .65rem;line-height:1.5}

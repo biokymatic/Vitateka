@@ -187,7 +187,17 @@ function amtFor(v,k){
 }
 function historyPeriod(){const start=new Date(day+'T12:00:00');if(balanceRange==='week')start.setDate(start.getDate()-6);return {from:localDay(start),to:day,days:balanceRange==='week'?7:1}}
 function balance(rows,k){let sum=0,known=0;rows.forEach(x=>{const a=amtFor(V[x.vid],k);if(a!==null){known++;sum+=a*x.g/100}});return {sum,known,total:rows.length}}
-function metric(k,name,u,target,rows,days){
+function mineralBalanceHelp(key,profile,known,total){
+ if(key==='1088' && known<total){
+  const coverage=known?'В сумму вошли порции, для которых известно количество хлорида.':'Для записанных продуктов в справочнике нет количества хлорида.';
+  return more('Как учтён хлорид', '<p>'+coverage+' Даже когда в составе указан натрий, вычислить по нему хлорид нельзя. Например, пищевая сода содержит натрий без хлорида.</p>');
+ }
+ if(key!=='1093' || !profile)return '';
+ const adult=Object.values(standardProfiles).some(p=>p.micro===profile && p.group!==childGroup);
+ if(!adult)return '';
+ return more('Как читать шкалу натрия','<p>100% — количество натрия, которое в нормах Казахстана считается достаточным для вашей группы. ВОЗ рекомендует взрослым получать меньше 2000 мг натрия в сутки. В пересчёте это меньше 5 г соли из всей еды за день, включая хлеб, сыр и соусы.</p>'+link('Нормы потребления в Казахстане',D.sources.normTables.url)+link('Рекомендация ВОЗ о соли',D.sources.salt.url));
+}
+function metric(k,name,u,target,rows,days,profile){
  const r=balance(rows,k), partial=r.known<r.total, n=r.sum/days;
  const formOnly=k==='E'||k==='K',hasGoal=Number.isFinite(target)&&target>0;
  const pct=!formOnly&&hasGoal&&r.known?n/target*100:null;
@@ -196,15 +206,20 @@ function metric(k,name,u,target,rows,days){
  const amount=r.known?prefix+num(n,2)+' '+u:r.total?'нет данных':'нет записей';
  let note=hasGoal?(cap?'Предел · до ':['1093','1088'].includes(String(k))?'Достаточное поступление · ':'Суточная норма · ')+num(target,2)+' '+(k==='E'?'мг ТЭ':u):!state.profile?'Выберите группу' :(!state.standard&&[1008,1003,1004,1005,1079].includes(+k)?'Уточните возрастную группу':'Отдельная норма в таблицах не указана');
  if(formOnly&&hasGoal)note+=' · в составе измерена только одна форма';
- if(partial)note+=' · состав известен для '+r.known+' из '+r.total+' записей';
+ if(partial)note+=' · записей с данными — '+r.known+' из '+r.total;
  const track=pct!==null?'<div class="track"><div class="fill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div>':'<div class="track '+(r.total?'unknown':'vacant')+'"></div>';
- return '<div class="metric '+(cap?'limit':'')+'"><div class="row"><strong>'+safe(name)+'</strong><span class="num">'+safe(amount)+'</span></div>'+track+'<div class="metric-foot"><small>'+safe(note)+'</small>'+(pct!==null?'<b>'+prefix+(pct<100&&pct>=99.5?'&lt;100':num(pct,0))+(cap?'% предела':'%')+'</b>':'')+'</div></div>';
+ return '<div class="metric '+(cap?'limit':'')+'"><div class="row"><strong>'+safe(name)+'</strong><span class="num">'+safe(amount)+'</span></div>'+track+'<div class="metric-foot"><small>'+safe(note)+'</small>'+(pct!==null?'<b>'+prefix+(pct<100&&pct>=99.5?'&lt;100':num(pct,0))+(cap?'% предела':'%')+'</b>':'')+'</div>'+mineralBalanceHelp(String(k),profile,r.known,r.total)+'</div>';
 }
 function profileForm(){standardForm()}
 function diary(){
  const todayRows=state.journal.filter(x=>x.date===day).sort((a,b)=>a.time.localeCompare(b.time));const period=historyPeriod(),rows=state.journal.filter(x=>x.date>=period.from&&x.date<=period.to);const standard=selectedStandard(state.standard,state.activity),prof=standard?standard.micro:state.profile,reference=D.kz_vitamin_reference.daily_values[prof],mref=D.minerals_ref[prof];
  const vrows=()=>Object.keys(vitamins).map(k=>{const foodid=vitamins[k].fdc_nutrient_id;let u=k==='A'?'мкг РЭ':k==='B3'?'мг НЭ':amountUnit(foodid);return metric(k,'Витамин '+k+(k==='K'?' · K1':k==='E'?' · α-токоферол':''),u,reference?reference[vitRef[k]]:null,rows,period.days)}).join('');
- const mineralsBody=()=>mineralIds.map(id=>{const k=String(id),conf=minRef[k];return metric(k,translations[k],id===1088?'мг':amountUnit(id)||(id===1101?'мг':'мкг'),mref&&conf&&mref[conf[0]]!=null?mref[conf[0]]*conf[1]:null,rows,period.days)}).join('');
+ const mineralsBody=()=>mineralIds.map(id=>{
+  const key=String(id),ref=minRef[key],value=mref && ref?mref[ref[0]]:null;
+  const target=value!=null?value*ref[1]:null;
+  const unit=id===1088?'мг':amountUnit(id)||(id===1101?'мг':'мкг');
+  return metric(key,translations[key],unit,target,rows,period.days,prof);
+ }).join('');
  return heading('Дневник','Мой рацион')+'<label>День<input type="date" id="day" class="input date" value="'+day+'"></label><div class="actions">'+btn('＋ Добавить продукт','picker','meal','primary')+'</div>'+
  (todayRows.length?todayRows.map(e=>'<div class="card"><div class="row"><b>'+safe(F[V[e.vid].food_id].name)+'</b><small>'+e.time+' · '+num(e.g,2)+' г</small></div><small>'+safe(V[e.vid].form)+'</small>'+(e.note?'<p>'+safe(e.note)+'</p>':'')+'<div class="pl">'+btn('Изменить','editmeal',e.id,'quiet')+btn('Удалить','delmeal',e.id,'quiet')+'</div></div>').join(''):explain('В этот день ещё нет записей. Добавьте продукт и вес порции.'))+
  '<h2>Нутритивный баланс</h2>'+(standard?'<p class="profile-meta">'+safe(standard.group)+'</p>':explain(prof?'Для расчёта энергии и БЖУ уточните возраст. Нормы витаминов и минералов уже взяты из сохранённой группы.':'Выберите группу один раз. Дневник подставит суточные нормы по возрасту и полу.'))+btn(standard?safe(standard.label)+' · изменить':prof?safe(prof)+' · уточнить возраст':'Выбрать группу','profile','','listbtn')+'<div class="seg">'+btn('За день','range','day',balanceRange==='day'?'chosen':'')+btn('Среднее за 7 дней','range','week',balanceRange==='week'?'chosen':'')+'</div>'+(balanceRange==='week'?explain(period.from+' — '+period.to+'. Записано дней: '+new Set(rows.map(e=>e.date)).size+' из 7. Сумма внесённой еды делится на 7; незаполненные дни снижают среднее.'):'')+'<div class="card">'+[1008,1003,1004,1005,1079].map(k=>metric(k,translations[k],amountUnit(k),stdFor(k),rows,period.days)).join('')+'</div>'+deferredDetails('Витамины',vrows)+deferredDetails('Минералы',mineralsBody)+deferredDetails('Другие компоненты пищи',()=>[1051,...extraNutrients].map(k=>metric(k,translations[k],amountUnit(k),stdFor(k),rows,period.days)).join(''))+deferredDetails('Остальной состав',()=>Object.keys(D.nutrient_dictionary).filter(k=>!vitFor[k]&&!mineralIds.includes(+k)&&![1008,...core,...extraNutrients].includes(+k)).map(k=>metric(k,translations[k]||D.nutrient_dictionary[k].name,amountUnit(+k),null,rows,period.days)).join(''))+more('Как читать баланс',explain('Шкала показывает долю суточной нормы, которую покрывает записанная еда. Нормы относятся к группам населения. Процент выше 100 сам по себе не означает избыток. Знак ≥ обозначает минимум по известным значениям. Пустая строка состава отличается от измеренного нуля.')+explain('Энергия и БЖУ — таблицы 22–25, минералы и витамины — таблицы 26–27 МЗ РК. Клетчатка — таблица 4.4.1. Насыщенные жиры показаны отдельно как предел ВОЗ в пересчёте с 10% суточной энергии группы. Для веществ без отдельной нормы показано количество.')+explain('Для витаминов E и K справочник содержит отдельные формы. РЭ витамина A и ниациновые эквиваленты пересчитываются из состава еды. Если данных для пересчёта мало, поле остаётся неполным.')+sources(['kz','normTables','fao','saturated']))+more('Как долго сохраняются витамины',Object.keys(storageNotes).map(k=>'<p>'+route('Витамин '+k,'vit',k,'quiet')+' '+safe(storageNotes[k])+'</p>').join('')+sources(['a','b12','vitc','d']))+

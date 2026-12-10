@@ -26,6 +26,25 @@ assert(run("metric('1100','Йод','мкг',150,state.journal,1)").includes('н�
 assert(!run("metric('1100','Йод','мкг',150,state.journal,1)").includes('0%'));
 assert(run("metric('1089','Железо','мг',1,state.journal,1)").includes('width:100%'));
 run("balanceRange='week'");assert(run('diary()').includes('из 7'));
+// Exercise the same deferred mineral section which opens in the diary.
+const mineralSection = () => run("diary();pendingSections.get('Минералы')()");
+const savedStandard = run('state.standard'), savedProfile = run('state.profile');
+const adultMinerals = mineralSection();
+assert(adultMinerals.includes('Как читать шкалу натрия') && adultMinerals.includes('2000 мг натрия'));
+assert(adultMinerals.includes('https://www.who.int/news-room/fact-sheets/detail/sodium-reduction'));
+assert(adultMinerals.includes('Как учтён хлорид') && adultMinerals.includes('нет данных'));
+for(const standard of ['girl11','baby1']){
+ run("state.standard="+JSON.stringify(standard));
+ assert(!mineralSection().includes('2000 мг натрия'));
+}
+run("state.standard='';state.profile='Женщины 19–50 лет'");
+assert(mineralSection().includes('Как читать шкалу натрия'));
+run("state.profile=''");
+assert(!mineralSection().includes('Как читать шкалу натрия'));
+assert(!run("metric('1088','Хлорид','мг',2300,[],1)").includes('Как учтён хлорид'));
+assert(run("mineralBalanceHelp('1088',null,1,2)").includes('В сумму вошли порции'));
+assert(!run("mineralBalanceHelp('1088',null,2,2)"));
+run("state.standard="+JSON.stringify(savedStandard)+";state.profile="+JSON.stringify(savedProfile));
 const p=JSON.parse(store.get('list.nutrition.v1'));assert(p.journal.length===1&&p.shop.length===1&&p.profile);
 console.log('Passed',rows.length,'food variants,',topics.length,'topics, 120 images, all nutrients, search, back stack, meal entry, purchases, saved state and daily/weekly/partial/missing calculations. Fe',iron,'mg for 150g,',fraction.toFixed(2),'percent.');
 for(const family of ['omega3','omega6','omega9'])assert(run('familyPage('+JSON.stringify(family)+')').includes('Материалы и источники'));

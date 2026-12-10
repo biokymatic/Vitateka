@@ -308,6 +308,30 @@ def check_major_minerals(browser):
     print('Calcium label, magnesium shopping, real links, four widths, profile norms and returning to each selection passed')
 
 
+def check_diary_electrolytes(browser):
+    p = start(browser, width=360)
+    p.evaluate("""write(s=>{
+        s.standard='f30';s.profile='Женщины 19–50 лет';
+        s.journal.push({id:'test',vid:171241,date:day,time:'12:20',g:30})
+    })""")
+    p.locator('#nav').get_by_role('button', name='Дневник').click()
+    section = p.locator('details[data-section="Минералы"]')
+    section.locator(':scope > summary').click()
+    sodium = section.locator('.metric').filter(has=p.get_by_text('Натрий', exact=True))
+    assert '245,7 мг' in sodium.inner_text() and '16%' in sodium.inner_text()
+    toggle = sodium.locator('summary')
+    toggle.focus()
+    p.keyboard.press('Enter')
+    assert sodium.get_by_text('100% — количество', exact=False).is_visible()
+    assert sodium.locator('a[href*="sodium-reduction"]').is_visible()
+    chloride = section.locator('.metric').filter(has=p.get_by_text('Хлорид', exact=True))
+    assert 'нет данных' in chloride.inner_text() and '%' not in chloride.inner_text()
+    chloride.locator('summary').click()
+    assert chloride.get_by_text('Для записанных продуктов', exact=False).is_visible()
+    p.close()
+    print('Diary sodium guidance and chloride coverage passed via the mobile navigation')
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROME') or shutil.which('chromium'))
@@ -319,6 +343,7 @@ if __name__ == '__main__':
             check_vitamins(browser)
             check_iron(browser)
             check_major_minerals(browser)
+            check_diary_electrolytes(browser)
         browser.close()
         server.shutdown()
         assert not errors, errors
