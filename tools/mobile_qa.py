@@ -405,6 +405,40 @@ def check_saved_data(browser):
     print('Saved diary recovery, full storage, retry, older entries, missing food and forward-compatible keys passed')
 
 
+def check_observation_history(browser):
+    p = start(browser, width=360)
+    p.evaluate("""write(s=>{
+        for(let i=0;i<365;i++){
+            const date=new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10);
+            s.cycle[date]={text:'Прогулка '+i,start:i%28===0,feelings:['Комфортно']};
+            for(const [hour,vid] of [170556,172421,171241,173424].entries()){
+                s.journal.push({id:i+'-'+hour,date,g:30,time:'1'+hour+':00',vid});
+            }
+        }
+    })""")
+    p.locator('#nav').get_by_role('button',name='Дневник').click()
+    p.locator('[data-route="cycle"]').click()
+    p.locator('[data-route="observations"]').click()
+    dates = p.locator('#main details')
+    assert dates.count()==365 and dates.locator('[data-route="food"]').count()==4
+    assert '365 из 365' in p.locator('#main').inner_text()
+    assert 'Прогулка 364' in dates.first.inner_text()
+    first_day = p.locator('details[data-section="cycle/2025-01-01"]')
+    first_day.locator('summary').focus()
+    p.keyboard.press('Enter')
+    first_day.get_by_text('Прогулка 0',exact=True).wait_for(state='visible',timeout=5000)
+    assert first_day.locator('[data-route="food"]').count()==4
+    first_day.locator('summary').click()
+    first_day.locator('summary').click()
+    assert first_day.locator('[data-route="food"]').count()==4
+    first_day.get_by_role('button',name='Открыть этот день').click()
+    assert p.locator('#day').input_value()=='2025-01-01'
+    assert p.get_by_text('Прогулка 0',exact=True).is_visible()
+    assert p.evaluate('state.journal.length===1460 && Object.keys(state.cycle).length===365')
+    p.close()
+    print('365 days, all-year summary, on-demand meals, keyboard and opening historical entries passed')
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROME') or shutil.which('chromium'))
@@ -418,6 +452,7 @@ if __name__ == '__main__':
             check_major_minerals(browser)
             check_diary_electrolytes(browser)
             check_saved_data(browser)
+            check_observation_history(browser)
         browser.close()
         server.shutdown()
         assert not errors, errors

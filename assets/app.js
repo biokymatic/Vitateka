@@ -317,8 +317,9 @@ function diary(){
 }
 function about(){return heading('Справка','Об атласе')+'<div class="card"><h3>Витатека · 0.6.1</h3><p>120 иллюстрированных продуктов, 133 формы и 13 113 значений состава. Энциклопедия, дневник, покупки и изменения цен работают на устройстве без подключения к сети.</p></div><h2>Еда+</h2><p>Подборка включает '+Object.keys(D.eda.articles).length+' проверенных страниц продуктов и витаминов. В карточках доступны кулинарные заметки, отдельные табличные сведения и переходы к разделам первоисточника. Для открытия сайта нужен интернет.</p>'+link('Открыть EdaPlus','https://edaplus.info/')+'<h2>Лекторий</h2><p>Владимир Дадали разбирает роль витаминов и микроэлементов в повседневном питании. Конкретные сочетания в статьях атласа сопровождаются ссылками на материалы по соответствующему веществу.</p>'+sources(['dadali'])+'<h2>Данные и расчёты</h2><p>Состав конкретной формы продукта приведён по USDA. Цены БНС датированы октябрём и ноябрём 2026 года. Собственная цена хранится рядом со справочной. При удалении приложения личные записи стираются.</p>'+more('Источники',sources(Object.keys(D.sources)))+explain('Клинические материалы имеют статус редакционного прототипа. Дневник оценивает поступление с пищей, а не уровень веществ в организме.')}
 let pendingSections=new Map();
-function deferredDetails(title,build){
- pendingSections.set(title,build);return '<details data-section="'+safe(title)+'"><summary>'+safe(title)+'</summary><div></div></details>';
+function deferredDetails(title,build,key=title){
+ pendingSections.set(key,build);
+ return '<details data-section="'+safe(key)+'"><summary>'+safe(title)+'</summary><div></div></details>';
 }
 document.addEventListener('toggle',e=>{
  const el=e.target,key=el.dataset&&el.dataset.section;

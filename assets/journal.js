@@ -1,7 +1,12 @@
 'use strict';
 const feelings=['Комфортно','Боль','Вздутие','Утомляемость','Чувствительность груди'];
 const flowLevels=['','Нет выделений','Мажущие','Скудные','Умеренные','Обильные'];
-const dateLabel=k=>new Date(k+'T12:00:00').toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'});
+let cycleDateFormat;
+function dateLabel(key){
+ if(!cycleDateFormat)cycleDateFormat=new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric'});
+ const date=new Date(key+'T12:00:00');
+ return Number.isNaN(date.getTime())?'Дата не указана':cycleDateFormat.format(date);
+}
 function cycleDayField(){
  return '<label>Дата записи<input class="input date" id="day" type="date" max="'+localDay()+'" value="'+safe(day)+'"></label>';
 }
@@ -48,6 +53,16 @@ function cyclePage(){
  '<h2>Еда в этот день</h2>'+cycleMeals(day)+btn('＋ Добавить продукт','picker','meal','quiet')+
  listrow('Мои наблюдения','Самочувствие и еда по датам','observations')+listrow('О питании в дни цикла','','topic','menses');
 }
+function observationDay(date,entry,starts,open){
+ const title=dateLabel(date);
+ function content(){
+  const text=entry.text?'<p class="note-text">'+safe(entry.text)+'</p>':'';
+  const flow=entry.flow?'<p>'+safe(entry.flow)+'</p>':'';
+  return '<small>'+safe(cycleLabel(date,starts))+'</small><p>'+safe(entry.feelings.join(' · '))+'</p>'+
+   flow+text+'<h3>Еда в этот день</h3>'+cycleMeals(date)+btn('Открыть этот день','cycleday',date,'quiet');
+ }
+ return open?more(title,content(),true):deferredDetails(title,content,'cycle/'+date);
+}
 function observationPage(){
  const records=Object.entries(state.cycle||{}).sort(([a],[b])=>b.localeCompare(a));
  if(!records.length)return front('Ритм цикла','Мои наблюдения','peony')+paper('Первая запись',prose('Отметьте самочувствие в мини-дневнике. Здесь появятся отмеченные дни и еда из дневника питания.')+route('Открыть дневник цикла','cycle','','primary'));
@@ -56,7 +71,7 @@ function observationPage(){
  const summary=counts.length?counts.map(([f,n])=>'<li>'+safe(f)+' · '+n+' из '+records.length+' дн.</li>').join(''):'';
  return front('Ритм цикла','Мои наблюдения','peony')+
  paper('Что повторялось',summary?'<ul>'+summary+'</ul>'+prose('Подсчёт относится к заполненным дням. Совпадение с блюдом в один день не устанавливает причину ощущения.'):prose('Когда одинаковая отметка встретится хотя бы в двух днях, здесь появится её частота среди заполненных дней.'))+
- foodObservation(records)+records.map(([date,n])=>more(dateLabel(date),'<small>'+safe(cycleLabel(date,starts))+'</small><p>'+safe(n.feelings.join(' · '))+'</p>'+(n.flow?'<p>'+safe(n.flow)+'</p>':'')+(n.text?'<p class="note-text">'+safe(n.text)+'</p>':'')+'<h3>Еда в этот день</h3>'+cycleMeals(date)+btn('Открыть этот день','cycleday',date,'quiet'),date===records[0][0])).join('');
+ foodObservation(records)+records.map(([date,n],i)=>observationDay(date,n,starts,i===0)).join('');
 }
 function cycleEdit(){
  const n=(state.cycle||{})[day]||{};
