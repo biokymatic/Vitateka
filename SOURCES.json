@@ -29,7 +29,8 @@
       "scope_by_package": {
         "SCI-14a-sodium.md": "2026-12-11 · food_nutrient.csv, ранее сверенный импорт. food/171241, поле 1093, 819 мг на 100 г.",
         "SCI-14a-chloride.md": "2026-12-11 · Ранее сверенная food_nutrient.csv и импорт. Для food/171241 отсутствует значение поля 1088. Не подставлять 0 или расчёт по натрию.",
-        "SCI-14a-zinc.md": "2026-12-11 · Существующая сверка USDA SR Legacy, FDC 170556, поле 1095, сухие ядра."
+        "SCI-14a-zinc.md": "2026-12-11 · Существующая сверка USDA SR Legacy, FDC 170556, поле 1095, сухие ядра.",
+        "SCI-14a-iodine.md": "2026-12-11 · Импорт USDA SR Legacy, FDC 172217. Для формы молока отсутствует поле 1100."
       }
     },
     "kz": {
@@ -338,7 +339,8 @@
       "origin": "assets/topics.js",
       "accessed_at": "2026-12-01",
       "scope_by_package": {
-        "SCI-03b-trace-elements.md": "What is iodine / Can iodine be harmful?"
+        "SCI-03b-trace-elements.md": "What is iodine / Can iodine be harmful?",
+        "SCI-14a-iodine.md": "2026-12-11 · What is iodine, Food, Safety. Пищевая подача."
       }
     },
     "sugars": {
@@ -545,7 +547,8 @@
         "SCI-14a-sodium.md": "2026-12-11 · Таблица 26, стр. 68, графа «Натрий», г в сутки. Женщины 19–50 лет — 1,5 г.",
         "SCI-14a-chloride.md": "2026-12-11 · Таблица 26, стр. 68. В оригинале заголовок графы «Хлор», г. Женщины 19–50 — 2,3 г/сут.",
         "SCI-14a-potassium.md": "2026-12-11 · Таблица 26, стр. 68. Заголовок «Калий», мг. Женщины 19–50 лет — 2500 мг/сут.",
-        "SCI-14a-zinc.md": "2026-12-11 · Таблица 26. Цинк в мг, женщины 19–50, беременность и лактация."
+        "SCI-14a-zinc.md": "2026-12-11 · Таблица 26. Цинк в мг, женщины 19–50, беременность и лактация.",
+        "SCI-14a-iodine.md": "2026-12-11 · Таблица 26, столбец йода в мкг. Женщины 19–50 лет, беременность и лактация."
       }
     },
     "saturated": {
@@ -2501,6 +2504,78 @@
       "checked_location": "Abstract, Results and limitations. Пять испытаний, конечный исход заживления язв.",
       "scope_by_package": {
         "SCI-14a-zinc.md": "Abstract, Results and limitations. Пять испытаний, конечный исход заживления язв."
+      }
+    },
+    "iODS": {
+      "title": "NIH ODS · Iodine, Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/",
+      "source_type": "институциональный справочник",
+      "origin": "research/SCI-14a-iodine.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Introduction, Iodine Status, Sources of Iodine, Pregnancy, Health Risks и Interactions.",
+      "scope_by_package": {
+        "SCI-14a-iodine.md": "Introduction, Iodine Status, Sources of Iodine, Pregnancy, Health Risks и Interactions."
+      }
+    },
+    "iEndo": {
+      "title": "Endotext · Thyroid Hormone Synthesis and Secretion",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK285550/",
+      "source_type": "научный справочник",
+      "origin": "research/SCI-14a-iodine.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Выборка по транспорту йодида, окислению и образованию тиреоидных гормонов.",
+      "scope_by_package": {
+        "SCI-14a-iodine.md": "Выборка по транспорту йодида, окислению и образованию тиреоидных гормонов."
+      }
+    },
+    "iSaltWHO": {
+      "title": "ВОЗ · Iodization of salt for the prevention and control of iodine deficiency disorders",
+      "url": "https://www.who.int/tools/elena/interventions/salt-iodization",
+      "source_type": "руководство общественного здравоохранения",
+      "origin": "research/SCI-14a-iodine.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Разделы WHO Recommendations и implementation. Пищевая соль, популяционная профилактика, совместимость с ограничением соли.",
+      "scope_by_package": {
+        "SCI-14a-iodine.md": "Разделы WHO Recommendations и implementation. Пищевая соль, популяционная профилактика, совместимость с ограничением соли."
+      }
+    },
+    "iATA26": {
+      "title": "American Thyroid Association · Thyroid Disease in Preconception, Pregnancy, and Postpartum (2026)",
+      "url": "https://journals.sagepub.com/doi/10.1177/10507256261445624",
+      "source_type": "клиническое руководство",
+      "origin": "research/SCI-14a-iodine.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Таблица 3. Общее поступление, условная рекомендация для группы риска, избыток.",
+      "scope_by_package": {
+        "SCI-14a-iodine.md": "Таблица 3. Общее поступление, условная рекомендация для группы риска, избыток."
+      }
+    },
+    "iRCT": {
+      "title": "Gowachirapant et al. · Iodine supplementation in pregnancy and child neurodevelopment (2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29030199/",
+      "source_type": "рандомизированное плацебо-контролируемое исследование",
+      "origin": "research/SCI-14a-iodine.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Methods, Findings, Discussion. Исходная медиана, сроки, потери наблюдения и оценки IQ в 5–6 лет.",
+      "scope_by_package": {
+        "SCI-14a-iodine.md": "Methods, Findings, Discussion. Исходная медиана, сроки, потери наблюдения и оценки IQ в 5–6 лет."
+      }
+    },
+    "iCohort26": {
+      "title": "Maternal Iodine Status During Pregnancy and Child Neurodevelopment (2026)",
+      "url": "https://www.mdpi.com/2072-6643/18/9/1474",
+      "source_type": "систематический обзор проспективных когорт",
+      "origin": "research/SCI-14a-iodine.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Abstract, Results, Limitations. Восемь независимых когорт, сводная оценка и неоднородность.",
+      "scope_by_package": {
+        "SCI-14a-iodine.md": "Abstract, Results, Limitations. Восемь независимых когорт, сводная оценка и неоднородность."
       }
     }
   },
