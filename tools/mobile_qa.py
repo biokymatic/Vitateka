@@ -332,6 +332,79 @@ def check_diary_electrolytes(browser):
     print('Diary sodium guidance and chloride coverage passed via the mobile navigation')
 
 
+def check_saved_data(browser):
+    key = 'list.nutrition.v1'
+    original = '{"journal":'
+    p = start(browser, """if (localStorage.getItem('list.nutrition.v1') === null) {
+        localStorage.setItem('list.nutrition.v1', '{"journal":');
+        localStorage.setItem('list.nutrition.v1.recovery', 'прежняя копия');
+    }""")
+    assert p.evaluate('(key)=>localStorage.getItem(key)', key) == original
+    p.evaluate("""() => {
+        window.realSet = Storage.prototype.setItem;
+        Storage.prototype.setItem = function(k,v) {
+            if (k.includes('.recovery')) throw new DOMException('Full','QuotaExceededError');
+            return window.realSet.call(this,k,v);
+        }
+    }""")
+    assert not p.evaluate("write(s=>s.notes.test='проверка')")
+    assert p.evaluate('(key)=>localStorage.getItem(key)', key) == original
+    assert p.evaluate('stateRevision===0 && !state.notes.test')
+    p.evaluate('() => { Storage.prototype.setItem = window.realSet }')
+    assert p.evaluate("write(s=>s.notes.test='проверка')")
+    p.reload()
+    assert p.evaluate("state.notes.test==='проверка'")
+    assert p.evaluate('(key)=>localStorage.getItem(key+".recovery")', key) == 'прежняя копия'
+    assert p.evaluate('(key)=>localStorage.getItem(key+".recovery.1")', key) == original
+    assert p.evaluate('(key)=>localStorage.getItem(key+".recovery.2")', key) is None
+    p.close()
+
+    p = start(browser, """if (!localStorage.getItem('list.nutrition.v1')) {
+        const d=new Date(), date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+        localStorage.setItem('list.nutrition.v1',JSON.stringify({
+            journal:[{id:'old',vid:42,date,g:30,note:'Старая заметка'},{id:'ok',vid:171241,date,g:30,time:'11:30'}],
+            shop:[{id:'old-shop',vid:42,qty:'коробка'}],
+            cycle:{[date]:{text:'Прогулка у озера'}},futureOption:{keep:true},
+            profile:'Женщины 19–50 лет',standard:'f30'
+        }));
+    }""")
+    p.locator('#nav').get_by_role('button', name='Дневник').click()
+    assert p.get_by_text('Продукт из прежнего каталога',exact=True).is_visible()
+    assert p.get_by_text('Старая заметка',exact=True).is_visible()
+    minerals = p.locator('details[data-section="Минералы"]')
+    minerals.locator(':scope > summary').click()
+    sodium = minerals.locator('.metric').filter(has=p.get_by_text('Натрий', exact=True))
+    assert '≥ 245,7 мг' in sodium.inner_text() and '1 из 2' in sodium.inner_text()
+    p.locator('[data-route="cycle"]').click()
+    p.locator('[data-route="observations"]').click()
+    assert p.get_by_text('Мои наблюдения', exact=True).is_visible()
+    assert p.evaluate("state.cycle[day].text === 'Прогулка у озера'")
+    p.get_by_role('button',name='Покупки',exact=True).click()
+    assert p.get_by_text('Продукт из прежнего каталога',exact=True).is_visible()
+    assert p.get_by_text('коробка',exact=False).is_visible()
+    p.locator('#nav').get_by_role('button',name='Дневник').click()
+    p.locator('[data-do="daynote"]').click()
+    p.locator('#daytext').fill('После прогулки')
+    p.get_by_role('button',name='Сохранить заметку').click()
+    p.reload()
+    assert p.evaluate("""state.futureOption.keep && state.journal.some(e=>e.vid===42)
+        && state.notes[day]==='После прогулки' && state.cycle[day].text==='Прогулка у озера'""")
+    p.locator('#nav').get_by_role('button',name='Дневник').click()
+    p.locator('[data-do="editmeal"][data-id="ok"]').click()
+    p.locator('#edate').fill('2024-12-01')
+    p.evaluate("""() => {
+        window.realSet = Storage.prototype.setItem;
+        Storage.prototype.setItem = () => { throw new DOMException('Full','QuotaExceededError') };
+    }""")
+    p.get_by_role('button',name='Сохранить запись').click()
+    assert p.locator('#eatform').is_visible() and p.evaluate("day===localDay() && state.journal.find(e=>e.id==='ok').date===day")
+    p.evaluate('() => { Storage.prototype.setItem = window.realSet }')
+    p.get_by_role('button',name='Сохранить запись').click()
+    assert p.evaluate("day==='2024-12-01' && state.journal.find(e=>e.id==='ok').date===day")
+    p.close()
+    print('Saved diary recovery, full storage, retry, older entries, missing food and forward-compatible keys passed')
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROME') or shutil.which('chromium'))
@@ -344,6 +417,7 @@ if __name__ == '__main__':
             check_iron(browser)
             check_major_minerals(browser)
             check_diary_electrolytes(browser)
+            check_saved_data(browser)
         browser.close()
         server.shutdown()
         assert not errors, errors

@@ -2,7 +2,8 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const base=path.join(__dirname,'assets'), nodes=new Map(),store=new Map(),handlers={};
 function node(id){if(!nodes.has(id))nodes.set(id,{id,value:'',innerHTML:'',style:{},classList:{toggle(){}},dataset:{},scrollTop:0,focus(){},setAttribute(){},removeAttribute(){},scrollIntoView(){},appendChild(el){this.firstChild=el},querySelector(){return node('child')},querySelectorAll(){return []}});return nodes.get(id)}
 const context=vm.createContext({console,setTimeout:()=>1,clearTimeout(){},document:{documentElement:node('html'),createElement:()=>({innerHTML:''}),body:node('body'),querySelector:node,addEventListener:(name,cb)=>{handlers[name]=cb},contains:()=>true},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},window:{scrollY:0,scrollTo(){}}});
-for(const script of ['mechanica','data','kitchen','topics','reading','cards','editorial','journal','standards','home','pilot-text','vitamin-pilot','mineral-text','workshop-cards','app'])vm.runInContext(fs.readFileSync(path.join(base,script+'.js'),'utf8'),context);
+const scripts=[...fs.readFileSync(path.join(base,'index.html'),'utf8').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)];
+for(const [,file] of scripts)vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),context);
 const run=s=>vm.runInContext(s,context);
 const call=action=>handlers.submit({preventDefault(){}});
 const rows=run('Object.values(V)');
@@ -103,3 +104,12 @@ for(const id of ['A','C','D']){
 }
 assert(run("portionResult('D',175155).includes('нет значения')"));
 assert(run("portionResult('D',173424).includes('1,1 мкг')"));
+
+assert(run("readSnapshot(null).damaged === false"));
+for(const raw of ['null','[]','42','{','{"journal":null}','{"shop":[null]}']){
+ const snapshot=run('readSnapshot('+JSON.stringify(raw)+')');
+ assert(snapshot.damaged && Array.isArray(snapshot.value.journal) && Array.isArray(snapshot.value.shop));
+}
+assert(run("readSnapshot(JSON.stringify({cycle:{day:{text:'утро'}}})).value.cycle.day.feelings.length===0"));
+assert(run("balance([{vid:42,g:25},{vid:171241,g:null},{vid:171241,g:30}],1093).known===1"));
+console.log('Passed damaged and legacy snapshot shapes and partial nutrient coverage.');

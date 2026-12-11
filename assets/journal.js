@@ -12,8 +12,8 @@ function cycleLabel(date,starts){
  return offset===0?'Наблюдение · начало цикла':'Дней с отмеченного начала · '+offset;
 }
 function cycleMeals(date){
- const meals=state.journal.filter(e=>e.date===date).sort((a,b)=>a.time.localeCompare(b.time));
- return meals.length?meals.map(e=>foodrow(e.vid,e.time+' · '+num(e.g)+' г')).join(''):explain('За этот день продукты ещё не внесены.');
+ const meals=mealsOn(date);
+ return meals.length?meals.map(e=>foodrow(e.vid,mealCaption(e))).join(''):explain('За этот день продукты ещё не внесены.');
 }
 function cycleWeek(){
  const end=new Date(day+'T12:00:00');
@@ -25,7 +25,7 @@ function cycleWeek(){
 }
 function foodObservation(records){
  const foodsByDay=new Map(records.map(([date])=>[date,new Set()]));
- for(const e of state.journal){const set=foodsByDay.get(e.date);if(set)set.add(V[e.vid].food_id)}
+ for(const e of state.journal){const set=foodsByDay.get(e.date);if(set && V[e.vid])set.add(V[e.vid].food_id)}
  const counts=new Map();
  for(const set of foodsByDay.values())for(const id of set)counts.set(id,(counts.get(id)||0)+1);
  const repeated=byName.filter(f=>counts.get(f.id)>=2);
