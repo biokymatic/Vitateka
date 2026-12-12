@@ -31,7 +31,8 @@
         "SCI-14a-chloride.md": "2026-12-11 · Ранее сверенная food_nutrient.csv и импорт. Для food/171241 отсутствует значение поля 1088. Не подставлять 0 или расчёт по натрию.",
         "SCI-14a-zinc.md": "2026-12-11 · Существующая сверка USDA SR Legacy, FDC 170556, поле 1095, сухие ядра.",
         "SCI-14a-iodine.md": "2026-12-11 · Импорт USDA SR Legacy, FDC 172217. Для формы молока отсутствует поле 1100.",
-        "SCI-14a-selenium.md": "2026-12-11 · Проверенная строка SR Legacy food/173424, поле 1103, значения на 100 г съедобной части."
+        "SCI-14a-selenium.md": "2026-12-11 · Проверенная строка SR Legacy food/173424, поле 1103, значения на 100 г съедобной части.",
+        "SCI-14a-copper.md": "2026-12-12 · SR Legacy, FDC 170162, нутриент 1098. Сырые ядра, пересчёт порции по опубликованной величине."
       }
     },
     "kz": {
@@ -550,7 +551,8 @@
         "SCI-14a-potassium.md": "2026-12-11 · Таблица 26, стр. 68. Заголовок «Калий», мг. Женщины 19–50 лет — 2500 мг/сут.",
         "SCI-14a-zinc.md": "2026-12-11 · Таблица 26. Цинк в мг, женщины 19–50, беременность и лактация.",
         "SCI-14a-iodine.md": "2026-12-11 · Таблица 26, столбец йода в мкг. Женщины 19–50 лет, беременность и лактация.",
-        "SCI-14a-selenium.md": "2026-12-11 · Табл. 26, печатная стр. 68, селен, мкг. Женщины 19–50, беременность, лактация."
+        "SCI-14a-selenium.md": "2026-12-11 · Табл. 26, печатная стр. 68, селен, мкг. Женщины 19–50, беременность, лактация.",
+        "SCI-14a-copper.md": "2026-12-12 · Таблица 26, стр. 68. Медь в мкг. Профили женщин, беременности и лактации."
       }
     },
     "saturated": {
@@ -808,7 +810,8 @@
       "accessed_at": "2026-12-01",
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
-        "SCI-14a-zinc.md": "2026-12-11 · Introduction, Food, Deficiency, Zinc and Health, Health Risks, Interactions with Medications."
+        "SCI-14a-zinc.md": "2026-12-11 · Introduction, Food, Deficiency, Zinc and Health, Health Risks, Interactions with Medications.",
+        "SCI-14a-copper.md": "2026-12-12 · Health Risks from Excessive Zinc, высокие дозы и усвоение меди."
       }
     },
     "atlasSelenium": {
@@ -832,7 +835,8 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "scope_by_package": {
-        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
+        "SCI-14a-copper.md": "2026-12-12 · Introduction, Health Risks, Food, Copper Deficiency, группы риска и ограничения диагностики."
       }
     },
     "atlasManganese": {
@@ -2676,6 +2680,66 @@
       "checked_location": "Main results, Authors’ conclusions. РКИ профилактики рака и ограничения при изначально низкой обеспеченности.",
       "scope_by_package": {
         "SCI-14a-selenium.md": "Main results, Authors’ conclusions. РКИ профилактики рака и ограничения при изначально низкой обеспеченности."
+      }
+    },
+    "cuLPI": {
+      "title": "Linus Pauling Institute · Copper",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/copper",
+      "source_type": "научный справочник",
+      "origin": "research/SCI-14a-copper.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Function, Iron metabolism, Energy production, Connective tissue, Nervous system, Antioxidant functions.",
+      "scope_by_package": {
+        "SCI-14a-copper.md": "Function, Iron metabolism, Energy production, Connective tissue, Nervous system, Antioxidant functions."
+      }
+    },
+    "cuMyelo": {
+      "title": "Jaiser и Winston · Copper deficiency myelopathy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20232210/",
+      "source_type": "обзор клинических наблюдений",
+      "origin": "research/SCI-14a-copper.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "55 описаний, причины, гематологические и неврологические исходы, ограничения серий случаев.",
+      "scope_by_package": {
+        "SCI-14a-copper.md": "55 описаний, причины, гематологические и неврологические исходы, ограничения серий случаев."
+      }
+    },
+    "cuWilson25": {
+      "title": "EASL–ERN · Clinical Practice Guidelines on Wilson’s disease (2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40089450/",
+      "source_type": "клиническое руководство",
+      "origin": "research/SCI-14a-copper.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Полный текст в Journal of Hepatology, Dietary recommendations, назначение и мониторинг терапии.",
+      "scope_by_package": {
+        "SCI-14a-copper.md": "Полный текст в Journal of Hepatology, Dietary recommendations, назначение и мониторинг терапии."
+      }
+    },
+    "cuMenkes26": {
+      "title": "FDA · Zycubo, утверждённая информация о препарате (2026)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/211241s000lbl.pdf",
+      "source_type": "регуляторная оценка клинических данных",
+      "origin": "research/SCI-14a-copper.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Раздел 14, Clinical Studies, таблица выживаемости в ранней группе, внешнее сравнение.",
+      "scope_by_package": {
+        "SCI-14a-copper.md": "Раздел 14, Clinical Studies, таблица выживаемости в ранней группе, внешнее сравнение."
+      }
+    },
+    "cuEFSA23": {
+      "title": "EFSA · Re-evaluation of the existing health-based guidance values for copper (2023)",
+      "url": "https://doi.org/10.2903/j.efsa.2023.7728",
+      "source_type": "научное заключение",
+      "origin": "research/SCI-14a-copper.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Summary, Conclusions. Оценка удержания в печени и допустимого потребления по массе тела.",
+      "scope_by_package": {
+        "SCI-14a-copper.md": "Summary, Conclusions. Оценка удержания в печени и допустимого потребления по массе тела."
       }
     }
   },
