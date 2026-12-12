@@ -331,8 +331,8 @@ def check_carbohydrates(browser):
             assert p.get_by_text('Другие записи справочника',exact=True).is_visible()
         p.set_viewport_size({'width':320,'height':844})
         p.get_by_role('tab',name='Продукты').press('ArrowLeft')
-        mass = p.locator('#carb-grams')
-        result = p.locator('#carb-result')
+        mass = p.locator('#portion-grams')
+        result = p.locator('#portion-result')
         assert mass.input_value() == str(grams)
         assert result.locator('.num').first.inner_text() == value+' г'
         mass.fill('0')
@@ -352,7 +352,7 @@ def check_carbohydrates(browser):
     p.get_by_text('Как связаны углеводы и клетчатка',exact=True).click()
     p.get_by_role('button',name='Клетчатка',exact=True).click()
     p.get_by_role('tab',name='Порция').click()
-    p.locator('#carb-grams').fill('62,5')
+    p.locator('#portion-grams').fill('62,5')
     p.get_by_role('button',name='Внести в дневник').click()
     assert p.locator('#edate').input_value()=='2025-01-12'
     p.get_by_role('button',name='Сохранить запись').click()
@@ -362,6 +362,71 @@ def check_carbohydrates(browser):
     assert p.evaluate("state.journal.length===1 && state.journal[0].vid===173757 && state.journal[0].g===62.5")
     p.close()
     print('Carbohydrates, four widths, editable servings, food Back, cancellation, selected day and reload passed')
+
+
+def check_paired_servings(browser):
+    p = start(browser, width=320)
+    p.locator('#nav').get_by_role('button', name='Дневник').click()
+    p.locator('#day').fill('2025-01-13')
+    p.get_by_text('Другие компоненты пищи', exact=True).click()
+    for key, first, second, amount, other in [
+        (1180, 173424, 173757, '146,9 мг', '64,2 мг'),
+        (1107, 170393, 168462, '6,63 мг', '2,25 мг'),
+        (1122, 170457, 167765, '3,09 мг', '8,16 мг'),
+        (1123, 168462, 173424, '4,88 мг', '0,18 мг'),
+        (1051, 168409, 170686, '95,23 г', '113,45 г')
+    ]:
+        row = p.locator(f'.metric.quantity [data-route="nut"][data-id="{key}"]')
+        assert row.bounding_box()['height'] >= 44
+        row.click()
+        overview = p.get_by_role('tabpanel')
+        assert overview.get_by_role('heading').count() == 2
+        if key == 1107:
+            assert 'курили раньше' in overview.inner_text()
+        for width in (320, 360, 390, 430):
+            p.set_viewport_size({'width':width, 'height':844})
+            for title in ('Обзор', 'Продукты', 'Порция'):
+                p.get_by_role('tab', name=title, exact=True).click()
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        p.set_viewport_size({'width':320, 'height':844})
+        result, grams = p.locator('#portion-result'), p.locator('#portion-grams')
+        assert amount in result.locator('.num').first.inner_text()
+        assert other in result.locator('.num').last.inner_text()
+        left = p.locator(f'#portion-options [data-id="{first}"]')
+        right = p.locator(f'#portion-options [data-id="{second}"]')
+        assert min(item.bounding_box()['height'] for item in [left, right]) >= 44
+        grams.fill('62,5')
+        right.click()
+        assert right.get_attribute('aria-pressed') == 'true'
+        assert '62,5 г' in result.locator('.comparison').inner_text()
+        grams.fill('0')
+        save = p.get_by_role('button', name='Внести в дневник')
+        save.click()
+        assert 'Укажите массу' in result.inner_text() and not p.get_by_role('dialog').count()
+        grams.fill('90,5')
+        left.click()
+        assert grams.input_value() == '62,5'
+        right.click()
+        assert grams.input_value() == '90,5'
+        before = result.inner_text()
+        p.locator(f'#portion-food [data-id="{second}"]').click()
+        assert p.evaluate("current.p==='food' && window.atlasBack()")
+        assert result.inner_text() == before and grams.input_value() == '90,5'
+        save.click()
+        assert p.locator('#mealvariant').input_value() == str(second)
+        assert p.locator('#edate').input_value() == '2025-01-13'
+        if key == 1051:
+            p.get_by_role('button', name='Сохранить запись').click()
+        else:
+            p.get_by_role('button', name='Закрыть', exact=True).click()
+            assert p.evaluate('state.journal.length===0')
+        assert p.evaluate('window.atlasBack()')
+    p.get_by_text('Другие компоненты пищи', exact=True).click()
+    assert p.locator('.metric.quantity').first.get_by_text('68,45 г', exact=True).is_visible()
+    p.reload()
+    assert p.evaluate("state.journal.length===1 && state.journal[0].vid===170686 && state.journal[0].g===90.5")
+    p.close()
+    print('Five paired servings, independent inputs, units, Back, selected day, save and reload passed')
 
 
 def check_diary_electrolytes(browser):
@@ -507,6 +572,7 @@ if __name__ == '__main__':
             check_iron(browser)
             check_major_minerals(browser)
             check_carbohydrates(browser)
+            check_paired_servings(browser)
             check_diary_electrolytes(browser)
             check_saved_data(browser)
             check_observation_history(browser)

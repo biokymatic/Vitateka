@@ -187,9 +187,51 @@ document.addEventListener('change',e=>{
     current.magnesiumFoods=Array.from(document.querySelectorAll('[data-mag]:checked'),el=>Number(el.dataset.mag));
 });
 
-// Each example describes a specific food variant. Only the mass is editable.
+// Each portion uses a specific food variant. Optional comparisons have independent weights.
 // The values and units come from the same records as the diary.
-const carbohydrateExamples = {
+const portionExamples = {
+  1051: {
+    vid:168409, grams:100, compare:{vid:170686, grams:150}, fields:[1051],
+    links:[[['Огурец','food',168409],['гречки','food',170686]]],
+    related:1005,
+    note:'В готовой гречке уже учтена вода, которую впитала крупа. Запишите только съеденную порцию.',
+    diaryNote:'Вода в записанных продуктах. Отдельно выпитая вода сюда автоматически не попадает.',
+    question:'Почему здесь нет цели в стаканах?',
+    detail:'В общий объём воды за день входят еда и напитки. К тому же потери меняются с погодой и нагрузкой. По одним записям о еде дневник не может определить, нужно ли вам ещё пить.'
+  },
+  1180: {
+    vid:173424, grams:50, compare:{vid:173757, grams:150}, fields:[1180],
+    secondLinks:[[['яйцо вкрутую','food',173424],['варёного нута','food',173757]]],
+    note:'Взвешивайте яйцо без скорлупы, а варёный нут без отвара.',
+    diaryNote:'Показан общий холин. Верхний допустимый уровень не служит целью.',
+    question:'Холин и лецитин на этикетке',
+    detail:'Лецитин содержит разные вещества. Одно из них, фосфатидилхолин, служит источником холина. Миллиграммы лецитина на упаковке нельзя целиком записать как холин.'
+  },
+  1107: {
+    vid:170393, grams:80, compare:{vid:168462, grams:40}, fields:[1107],
+    links:[[['витамин A','vit','A']],[['сырой моркови','food',170393]]],
+    secondLinks:[[['Жир','nut',1004]]],
+    note:'Сравнивайте сырые продукты. Доля, которую организм превратит в витамин A, у разных людей различается.',
+    diaryNote:'Входит в расчёт витамина A, если известны все нужные для него значения.',
+    question:'Почему в строке витамина A другая цифра?',
+    detail:'Дневник выражает витамин A в ретиноловых эквивалентах (РЭ). В этом расчёте 6 мкг бета-каротина дают 1 мкг РЭ. Учитываются также ретинол и другие пигменты, из которых может образоваться витамин A.'
+  },
+  1122: {
+    vid:170457, grams:120, compare:{vid:167765, grams:180}, fields:[1122],
+    links:[[['помидоре','food',170457],['арбуза','food',167765],['бета-каротина','nut',1107]]],
+    note:'Здесь можно сравнить сырой помидор и мякоть арбуза без корки.',
+    diaryNote:'Ликопин не входит в расчёт витамина A.'
+  },
+  1123: {
+    vid:168462, grams:40, compare:{vid:173424, grams:50}, fields:[1123],
+    links:[[['шпинате','food',168462]]],
+    secondLinks:[[['яйце вкрутую','food',173424]]],
+    note:'В обеих порциях показана сумма двух пигментов. По ней нельзя вычислить количество одного лютеина.',
+    diaryNote:'В таблице для этих пигментов указана одна общая величина.',
+    question:'Чем их роль отличается от роли витамина A?',
+    detail:'Лютеин и зеаксантин фильтруют часть света. Для работы светочувствительных клеток глаза нужен ещё и витамин A. Из этих двух пигментов он не образуется.',
+    related:1106
+  },
   1005: {
     vid:170686, grams:150, fields:[1005,1079,2000,1009],
     links:[[['варёной гречки','food',170686]],[['крахмала','nut',1009],['глюкозы','nut',1011]]],
@@ -244,49 +286,102 @@ const carbohydrateExamples = {
   }
 };
 
+function selectedServing(example) {
+  return example.compare && current.portionVid===example.compare.vid ? example.compare : example;
+}
+
+function servingMass(serving) {
+  const masses=current.portionMasses;
+  return masses && masses[serving.vid]!==undefined ? masses[serving.vid] : String(serving.grams);
+}
+
+function portionQuantity(vid, g, id) {
+  const result=balance([{vid,g}],id);
+  if (!result.known) return 'нет данных';
+  const unit=amountUnit(id);
+  const quantity=balanceText(result.sum,2,false)+' '+unit;
+  if (unit!=='мкг' || result.sum===0) return quantity;
+  const mg=balanceText(result.sum/1000,2,false);
+  return quantity+' ('+(mg.startsWith('<')?'':'≈ ')+mg+' мг)';
+}
+
 function portionComposition(example, text) {
   const g=portionGrams(text);
   if (g===null) return safe(massError);
-  const rows=[{vid:example.vid,g}];
-  return example.fields.map(id=>{
-    const result=balance(rows,id);
-    const value=result.known ? balanceText(result.sum,2,false)+' '+amountUnit(id) : 'нет данных';
-    return '<span class="line"><span>'+safe(translations[id])+'</span><b class="num">'+safe(value)+'</b></span>';
-  }).join('');
+  const serving=selectedServing(example);
+  function line(label, value, extra='') {
+    return '<span class="line'+extra+'"><span>'+safe(label)+'</span><b class="num">'+safe(value)+'</b></span>';
+  }
+  if (!example.compare) return example.fields.map(id=>
+    line(translations[id],portionQuantity(serving.vid,g,id))).join('');
+  const id=example.fields[0], other=serving===example ? example.compare : example;
+  function compareRow(item, mass, extra) {
+    const grams=portionGrams(mass);
+    if (grams===null) return '';
+    const label=F[V[item.vid].food_id].name+' · '+mass.trim().replace('.',',')+' г';
+    return line(label,portionQuantity(item.vid,grams,id),extra);
+  }
+  return '<strong>'+safe(translations[id])+'</strong>'+compareRow(serving,text)+
+    compareRow(other,servingMass(other),' comparison');
 }
 
-function updateCarbohydratePortion(text) {
-  current.carbGrams=text;
-  $('#carb-result').innerHTML=portionComposition(carbohydrateExamples[current.id],text);
+function updatePortionMass(text) {
+  const example=portionExamples[current.id];
+  const serving=selectedServing(example);
+  // Keep unfinished decimal input local to this visit, including when going Back.
+  current.portionMasses={...current.portionMasses,[serving.vid]:text};
+  $('#portion-result').innerHTML=portionComposition(example,text);
+}
+
+function confirmationText(serving) {
+  return 'Для записи выбран один продукт — '+F[V[serving.vid].food_id].name.toLocaleLowerCase('ru-RU')+'.';
+}
+
+function chooseServing(id) {
+  const example=portionExamples[current.id];
+  const vid=Number(id);
+  if (!example || !example.compare || ![example.vid,example.compare.vid].includes(vid)) return;
+  current.portionVid=vid;
+  for (const button of $('#portion-options').querySelectorAll('button'))
+    button.setAttribute('aria-pressed',String(Number(button.dataset.id)===vid));
+  const text=servingMass(selectedServing(example));
+  $('#portion-food').innerHTML=foodrow(vid);
+  $('#portion-confirm').textContent=confirmationText(selectedServing(example));
+  $('#portion-grams').value=text;
+  $('#portion-result').innerHTML=portionComposition(example,text);
 }
 
 function openPortionMeal() {
-  const input=$('#carb-grams');
+  const input=$('#portion-grams');
   if (portionGrams(input.value)===null) {
     input.focus();
     return;
   }
-  // Keep the original decimal text. Nothing is written before explicit confirmation.
-  eatForm(carbohydrateExamples[current.id].vid,null,input.value.trim());
+  const serving=selectedServing(portionExamples[current.id]);
+  eatForm(serving.vid,null,input.value.trim());
 }
 
-function carbohydratePortion(id, example) {
-  const text=current.carbGrams===undefined ? String(example.grams) : current.carbGrams;
+function portionPanel(id, example) {
+  const serving=selectedServing(example), text=servingMass(serving);
   const target=stdFor(id);
   const standard=selectedStandard(state.standard,state.activity);
-  const norm=target ? explain('Суточная норма для вашего профиля — '+num(target,2)+' г. '+standard.label+'.'+
+  const norm=target ? explain('Суточная норма для вашего профиля — '+num(target,2)+' '+amountUnit(id)+'. '+standard.label+'.'+
     (id==='1005'?' Сравнение с общими углеводами приблизительное.':'')) : '';
-  return foodrow(example.vid)+paper('Состав порции',
-    '<div class="measure-fields">'+entryField('carb-grams','Масса съедобной части, г','text',text,
-      'inputmode="decimal" maxlength="9" aria-describedby="carb-result"')+'</div>'+
-    '<output id="carb-result" for="carb-grams" aria-live="polite" aria-atomic="true">'+
+  const options=example.compare ? '<div id="portion-options" class="vit-options" role="group" aria-label="Выбрать продукт">'+
+    [example,example.compare].map(({vid})=>'<button type="button" data-do="chooseServing" data-id="'+vid+
+      '" aria-pressed="'+(vid===serving.vid)+'">'+safe(F[V[vid].food_id].name)+'</button>').join('')+'</div>' : '';
+  return options+'<div id="portion-food">'+foodrow(serving.vid)+'</div>'+paper('Состав порции',
+    '<div class="measure-fields">'+entryField('portion-grams','Масса съедобной части, г','text',text,
+      'inputmode="decimal" maxlength="9" aria-describedby="portion-result"')+'</div>'+
+    '<output id="portion-result" for="portion-grams" aria-live="polite" aria-atomic="true">'+
     portionComposition(example,text)+'</output><p>'+safe(example.note)+'</p>'+norm+
+    (example.compare?'<small id="portion-confirm">'+safe(confirmationText(serving))+'</small>':'')+
     '<div class="actions">'+btn('Внести в дневник','portionMeal','','primary')+'</div>');
 }
 
 const broccoliLactoseNote='У сырой брокколи в американской таблице указано 0,21 г лактозы на 100 г, а в британском анализе другого образца — менее 0,1 г. Дневник использует американскую запись. По одной этой цифре исключать брокколи из рациона не стоит.';
 
-function carbohydrateFoods(id) {
+function portionFoods(id) {
   const rows=rankedPortions(id), row=v=>portionRow(v,id);
   if (id===1013) {
     const dairy=v=>v.id===172217 || v.id===171257;
@@ -301,16 +396,16 @@ function carbohydrateFoods(id) {
     (rows.length>3?deferredDetails('Ещё продукты',()=>rows.slice(3).map(row).join('')):'');
 }
 
-function carbohydrateCard(id) {
-  const example=carbohydrateExamples[id], article=carbohydrateText[id], food=F[V[example.vid].food_id];
+function portionCard(id) {
+  const example=portionExamples[id], article=portionText[id], food=F[V[example.vid].food_id];
   const [first,second]=article.sections;
   const details=example.question ? more(example.question,workshopCopy(example.detail)+
     (example.related?nutrientButton(example.related):'')) : '';
   const inPortion=id==='1013';
   const panels=[
     {id:'role',title:'Обзор',html:workshopSection(first,example.links)+workshopSection(second,example.secondLinks)+(inPortion?'':details)},
-    {id:'portion',title:'Порция',html:carbohydratePortion(id,example)+(inPortion?details:'')},
-    {id:'foods',title:'Продукты',html:carbohydrateFoods(Number(id))}
+    {id:'portion',title:'Порция',html:portionPanel(id,example)+(inPortion?details:'')},
+    {id:'foods',title:'Продукты',html:portionFoods(Number(id))}
   ];
   return '<article class="pilot-vit workshop-detail">'+workshopCover('Нутриенты',translations[id],
     'food-'+food.id+'.webp',food.name,296,270)+workshopTabs(panels)+workshopReferences(article.sources)+'</article>';

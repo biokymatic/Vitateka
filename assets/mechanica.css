@@ -149,6 +149,11 @@
 .metric > details > summary {min-height:44px;align-content:center;padding:.35rem 0;font-size:1rem;line-height:1.4}
 .metric > details > p {margin:.2rem 0 .65rem;line-height:1.5}
 
-#carb-result {display:block;margin:.8rem 0;padding:.3rem .7rem;background:#eeefdb;color:#39401f;border-inline-start:3px solid #7e8342;border-radius:4px;font-variant-numeric:tabular-nums}
-#carb-result .line {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .6rem;line-height:1.45}
-#carb-result .num {color:inherit}
+#portion-result {display:block;margin:.8rem 0;padding:.3rem .7rem;background:#eeefdb;color:#39401f;border-inline-start:3px solid #7e8342;border-radius:4px;font-variant-numeric:tabular-nums}
+#portion-result .line {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .6rem;line-height:1.45}
+#portion-result .comparison {font-size:.94rem;color:#48502d}
+#portion-result .num {color:inherit;white-space:normal;overflow-wrap:anywhere}
+#portion-options button,.metric.quantity .substance-link {min-height:44px}
+.metric.quantity .row {flex-wrap:wrap;gap:.25rem .65rem}
+.metric.quantity .substance-link {text-align:left;font-size:inherit}
+.metric.quantity small {display:block;line-height:1.45}

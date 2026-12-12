@@ -1,4 +1,4 @@
-"""Собрать семь проверенных текстов и их источники для автономных карточек."""
+"""Собрать проверенные тексты нутриентов и их источники для автономных карточек."""
 import argparse
 import csv
 import json
@@ -7,7 +7,13 @@ from reading import ROOT, cards
 
 PLATE = 'SCI-05a-plate-and-water.md'
 SUGARS = 'SCI-05c-starch-and-sugars.md'
+PIGMENTS = 'SCI-06a-carotenoids.md'
 ARTICLES = {
+    '1051': (PLATE, 'nnrWater waterCDC efsaWater normTables waterNKF'),
+    '1180': ('SCI-06d-choline.md', 'nnrCholine cholineODS chDepletion07 normTables'),
+    '1107': (PIGMENTS, 'a normTables carotOSU fat aredsFollow22'),
+    '1122': (PIGMENTS, 'carotOSU lyco1997 fat lycoReviews26 lycoRisk23'),
+    '1123': (PIGMENTS, 'carotOSU macular2021 neiAredsFAQ dhaAreds2 amdReview23'),
     '1005': (PLATE, 'sr28Carb nnrCarb brainGlu glucosePhys normTables diabetesMeals whoCarb'),
     '1079': (PLATE, 'nnrFiber fiberNiddk fiberAlarm scfa26 fiberConst22 normTables whoCarb'),
     '1009': (SUGARS, 'nnrCarb starchForm21 rice12 nnrFiber sr28Carb'),
@@ -19,6 +25,25 @@ ARTICLES = {
 
 # Короткие подписи для чтения на телефоне. Библиографические названия остаются в SOURCES.json.
 LABELS = {
+    'nnrWater': 'NNR · как поддерживается водный баланс',
+    'waterCDC': 'CDC · откуда поступает вода',
+    'efsaWater': 'EFSA · вода в пище и напитках',
+    'normTables': 'Минздрав Казахстана · нормы питания',
+    'waterNKF': 'Национальный почечный фонд США · когда ограничивают жидкость',
+    'nnrCholine': 'NNR · роль холина в организме',
+    'cholineODS': 'NIH · источники и формы холина',
+    'chDepletion07': 'Исследование · что происходит при нехватке холина',
+    'a': 'NIH · витамин A и риск добавок бета-каротина',
+    'carotOSU': 'Университет штата Орегон · каротиноиды',
+    'fat': 'Обзор · жиры в еде и усвоение каротиноидов',
+    'aredsFollow22': 'AREDS2 · наблюдение за участниками в течение десяти лет',
+    'lyco1997': 'Исследование · томаты и томатная паста',
+    'lycoReviews26': 'Обзор · ликопин и артериальное давление',
+    'lycoRisk23': 'Метаанализ · ликопин и факторы риска',
+    'macular2021': 'Обзор · плотность макулярного пигмента',
+    'neiAredsFAQ': 'Национальный институт глаза США · кому подходит AREDS2',
+    'dhaAreds2': 'AREDS2 · результаты клинического испытания',
+    'amdReview23': 'Кокрейн · добавки при возрастной макулярной дегенерации',
     'sr28Carb': 'USDA · как рассчитывают углеводы',
     'nnrCarb': 'Обзор NNR · виды углеводов и пищеварение',
     'brainGlu': 'Обзор · как мозг использует глюкозу',
@@ -75,7 +100,7 @@ def build():
                 raise ValueError(f'{key}: проверьте источник {ref}')
             links.append([LABELS.get(ref, source['title']), source['url']])
         result[number] = dict(sections=sections, sources=links)
-    return ('// Generated from verified research by tools/carbohydrates.py.\nconst carbohydrateText = ' +
+    return ('// Generated from verified research by tools/carbohydrates.py.\nconst portionText = ' +
             json.dumps(result, ensure_ascii=False, indent=2) + ';\n')
 
 

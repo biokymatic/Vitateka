@@ -206,7 +206,7 @@ function vitamin(id){
 }
 const mineralPilots = new Map([['1087',calciumCard], ['1089',ironCard], ['1090',magnesiumCard]]);
 function nutrient(id){
- if(Object.prototype.hasOwnProperty.call(carbohydrateText,id))return carbohydrateCard(String(id));
+ if(Object.prototype.hasOwnProperty.call(portionText,id))return portionCard(String(id));
  const pilot=mineralPilots.get(String(id));
  return pilot ? pilot() : nutrientArticle(id);
 }
@@ -335,6 +335,13 @@ function metric(k,name,u,target,rows,days,profile){
  let note=hasGoal?(cap?'Предел · до ':['1093','1088'].includes(String(k))?'Достаточное поступление · ':'Суточная норма · ')+num(target,2)+' '+(k==='E'?'мг ТЭ':u):!state.profile?'Выберите группу' :(!state.standard&&[1008,1003,1004,1005,1079].includes(+k)?'Уточните возрастную группу':'Отдельная норма в таблицах не указана');
  if(formOnly&&hasGoal)note+=' · в составе измерена только одна форма';
  if(partial)note+=' · записей с данными — '+r.known+' из '+r.total;
+ const context=portionExamples[k];
+ if(!hasGoal && context && context.diaryNote){
+  // No meaningful denominator. The number is still useful when only some entries have data.
+  const coverage=partial?' · записей с данными — '+r.known+' из '+r.total:'';
+  return '<div class="metric quantity"><div class="row">'+route('<strong>'+safe(name)+'</strong>','nut',k,'substance-link')+
+   '<span class="num">'+safe(amount)+'</span></div><small>'+safe(context.diaryNote+coverage)+'</small></div>';
+ }
  const track=pct!==null?'<div class="track"><div class="fill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div>':'<div class="track '+(r.total?'unknown':'vacant')+'"></div>';
  return '<div class="metric '+(cap?'limit':'')+'"><div class="row"><strong>'+safe(name)+'</strong><span class="num">'+safe(amount)+'</span></div>'+track+'<div class="metric-foot"><small>'+safe(note)+'</small>'+(pct!==null?'<b>'+safe(balancePercent(pct,partial))+(cap?' предела':'')+'</b>':'')+'</div>'+mineralBalanceHelp(String(k),profile,r.known,r.total)+carbohydrateBalanceHelp(k,rows)+'</div>';
 }
@@ -427,6 +434,7 @@ function activeTab(){
 function redraw(){const y=window.scrollY;render();window.scrollTo(0,y)}
 const doAction={
  detailTab:selectDetailTab,
+ chooseServing,
  portionMeal:openPortionMeal,
  vitPortion:changeVitaminPortion,
  brand:()=>current.p==='home'?appearance.open():go('home','',true),
@@ -457,7 +465,7 @@ const doAction={
 function confirmDelete(title,op){sheet(title,'<p>Запись будет удалена с этого устройства.</p><div class="actions">'+btn('Отмена','close')+btn('Удалить','confirmdel','','primary')+'</div>',{type:'confirm',remove:op})}
 document.addEventListener('click',ev=>{if(ev.target===$('#overlay')){closeSheet();return}const n=ev.target.closest('button');if(!n)return;if(n.dataset.route){go(n.dataset.route,n.dataset.id);return}const fn=doAction[n.dataset.do];if(fn)fn(n.dataset.id)});
 document.addEventListener('input',ev=>{
- if(ev.target.id==='carb-grams')updateCarbohydratePortion(ev.target.value);
+ if(ev.target.id==='portion-grams')updatePortionMass(ev.target.value);
  if(ev.target.id==='search'){foodQuery=ev.target.value;$('#results').innerHTML=catalogResults()}
  if(ev.target.id==='pickq')pickResults(ev.target.value);
 });

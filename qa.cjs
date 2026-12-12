@@ -180,10 +180,9 @@ console.log('Passed complete and incomplete bounds at 0 and 100 percent, daily a
  ];
  const original=store.get('list.nutrition.v1');
  const main=()=>node('#main').firstChild.innerHTML;
- assert.equal(run('Object.keys(carbohydrateText).length'),portionCases.length);
  for(const [id,vid,g,expected,links] of portionCases){
   run("go('nut',"+id+")");
-  const html=main(),example=run('carbohydrateExamples['+id+']');
+  const html=main(),example=run('portionExamples['+id+']');
   assert.equal(example.vid,vid);
   assert.equal(example.grams,g);
   assert.equal(example.fields[0],id);
@@ -193,10 +192,10 @@ console.log('Passed complete and incomplete bounds at 0 and 100 percent, daily a
   assert(!html.includes('undefined')&&!html.includes('NaN'));
   assert.equal((html.match(/role="tab"/g)||[]).length,3);
   assert.equal((html.match(/role="tabpanel"/g)||[]).length,3);
-  assert.equal((html.match(/<a href="https:\/\//g)||[]).length,run('carbohydrateText['+id+'].sources.length')+1);
+  assert.equal((html.match(/<a href="https:\/\//g)||[]).length,run('portionText['+id+'].sources.length')+1);
   for(const link of links)assert(html.includes('data-route="nut" data-id="'+link+'"'),id+' → '+link);
-  for(const {title} of run('carbohydrateText['+id+'].sections'))assert.equal(html.split(title).length,2);
-  const output=html.match(/<output id="carb-result"[^>]*>(.*?)<\/output>/)[1];
+  for(const {title} of run('portionText['+id+'].sections'))assert.equal(html.split(title).length,2);
+  const output=html.match(/<output id="portion-result"[^>]*>(.*?)<\/output>/)[1];
   for(const [i,quantity] of expected.entries()){
    const k=example.fields[i];
    checkTotal([{vid,g}],k,quantity??0,quantity===null?0:1);
@@ -230,11 +229,11 @@ console.log('Passed complete and incomplete bounds at 0 and 100 percent, daily a
 
  run("go('nut',1079);current.detailTab='portion'");
  function change(value) {
-  const input=node('#carb-grams');
-  input.id='carb-grams';
+  const input=node('#portion-grams');
+  input.id='portion-grams';
   input.value=value;
   handlers.input({target:input});
-  return node('#carb-result').innerHTML;
+  return node('#portion-result').innerHTML;
  }
  for(const text of ['','0','-5','3.4.5','1e3','20000,1','" /><i>']){
   assert(change(text).includes('Укажите массу'));
@@ -253,6 +252,77 @@ console.log('Passed complete and incomplete bounds at 0 and 100 percent, daily a
  assert.equal(run('modal.vid'),173757);
  assert(node('#overlay').innerHTML.includes('value="62,5"'));
  run('closeSheet();window.atlasBack()');
+ // Each pair refers to two exact food variants. Quantities are independent fixtures.
+ const comparisonCases=[
+  [1051,168409,100,95.23,'95,23 г',170686,150,113.445,'113,45 г','Отдельно выпитая вода'],
+  [1180,173424,50,146.9,'146,9 мг',173757,150,64.2,'64,2 мг','Верхний допустимый уровень'],
+  [1107,170393,80,6628,'6628 мкг (≈ 6,63 мг)',168462,40,2250.4,'2250,4 мкг (≈ 2,25 мг)','Входит в расчёт витамина A'],
+  [1122,170457,120,3087.6,'3087,6 мкг (≈ 3,09 мг)',167765,180,8157.6,'8157,6 мкг (≈ 8,16 мг)','не входит в расчёт витамина A'],
+  [1123,168462,40,4879.2,'4879,2 мкг (≈ 4,88 мг)',173424,50,176.5,'176,5 мкг (≈ 0,18 мг)','общая величина']
+ ];
+ assert.deepEqual(Object.keys(run('portionText')).sort(),[...portionCases,...comparisonCases].map(r=>String(r[0])).sort());
+ const compact=text=>text.replace(/[\u00a0\u202f]/g,'');
+ for (const [id,vid,g,amount,label,other,weight,second,otherLabel,hint] of comparisonCases) {
+  const first={vid,g}, alternate={vid:other,g:weight};
+  checkTotal([first],id,amount);
+  checkTotal([alternate],id,second);
+  const metric=component(id,[first]);
+  assert(metric.includes(hint)&&metric.includes('data-route="nut" data-id="'+id+'"'));
+  assert(!metric.includes('class="track')&&!metric.includes('%')&&!metric.includes('Выберите группу'));
+  assert(component(id,[first,{vid:0,g:50}]).includes('записей с данными — 1 из 2'));
+  assert(component(id,[]).includes('нет записей'));
+  run("go('nut',"+id+");current.detailTab='portion'");
+  const article=compact(main());
+  assert(!article.includes('undefined')&&!article.includes('NaN'));
+  assert.equal((article.match(/role="tab"/g)||[]).length,3);
+  assert.equal((article.match(/data-do="chooseServing"/g)||[]).length,2);
+  assert.equal((article.match(/<a href="https:\/\//g)||[]).length,run('portionText['+id+'].sources.length')+1);
+  const [overview,panel]=article.split('id="detail-nut-'+id+'-portion"');
+  assert(panel.includes('value="'+g+'"')&&panel.includes('>'+label+'</b>')&&panel.includes('>'+otherLabel+'</b>'));
+  assert.equal((panel.match(/<output /g)||[]).length,1);
+  if(id===1107)assert(overview.includes('data-route="vit" data-id="A"')&&overview.includes('курили раньше'));
+  if(id===1123)assert(overview.includes('офтальмолог')&&overview.includes('data-route="vit" data-id="A"'));
+  if(id===1122)assert(overview.includes('data-route="nut" data-id="1107"'));
+  change('62,5');
+  run('doAction.chooseServing("0")');
+  assert.equal(run('selectedServing(portionExamples[current.id]).vid'),vid);
+  run('doAction.chooseServing("'+other+'")');
+  assert.equal(node('#portion-grams').value,String(weight));
+  assert(node('#portion-food').innerHTML.includes('data-id="'+other+'"'));
+  assert(node('#portion-result').innerHTML.includes('62,5 г'));
+  assert(change('0').includes('Укажите массу'));
+  run('doAction.portionMeal()');
+  assert(!run('modal'));
+  run('doAction.chooseServing("'+vid+'")');
+  assert.equal(node('#portion-grams').value,'62,5');
+  assert(!node('#portion-result').innerHTML.includes('comparison'));
+  run('doAction.chooseServing("'+other+'")');
+  assert.equal(node('#portion-grams').value,'0');
+  assert.equal(change('18.25'),change('18,25'));
+  run("go('food',"+other+");window.atlasBack()");
+  assert(main().includes('value="18,25"')&&main().includes('data-id="'+other+'" aria-pressed="true"'));
+  assert.equal(run('current.detailTab'),'portion');
+  run('doAction.portionMeal()');
+  assert.equal(run('modal.vid'),other);
+  assert(node('#overlay').innerHTML.includes('value="18,25"'));
+  run('closeSheet();doAction.chooseServing("'+vid+'")');
+  assert.equal(node('#portion-grams').value,'62,5');
+  assert(compact(change(String(g))).includes('>'+label+'</b>'));
+  change('0,01');
+  if(id===1122)assert(node('#portion-result').innerHTML.includes('&lt;0,01 мг'));
+  run("window.atlasBack();go('nut',"+id+")");
+  assert.equal(compact(main()),article);
+  run('window.atlasBack()');
+ }
+ checkPortion(170393,80,'A',1336.4666666666667);
+ checkPortion(170393,80,1106,668);
+ checkPortion(170393,80,1107,6628);
+ assert(component(1122,[chickpeas]).includes('>0 мкг<'));
+ for(const id of [1180,1107,1122,1123]){
+  const absent=rows.find(v=>v.values[id]==null);
+  assert(absent && component(id,[{vid:absent.id,g:50}]).includes('нет данных'));
+ }
+ assert.equal(store.get('list.nutrition.v1'),original);
  assert.equal(store.get('list.nutrition.v1'),original);
  assert.equal(run('state.journal.length'),1);
 }
@@ -349,7 +419,7 @@ console.log('Passed damaged and legacy snapshot shapes and partial nutrient cove
 {
  const oldCount=run('state.journal.length');
  run("day='2025-01-12';go('diary','',true);go('nut',1079)");
- node('#carb-grams').value='62,5';
+ node('#portion-grams').value='62,5';
  run('doAction.portionMeal()');
  const form=node('#overlay').innerHTML;
  for(const key of ['edate','grams','etime']){
@@ -369,3 +439,26 @@ console.log('Passed damaged and legacy snapshot shapes and partial nutrient cove
  checkTotal([entry],1079,4.75);
 }
 console.log('Passed selected diary day, decimal serving, explicit save and reading the saved record.');
+
+// Switch to the second food, save only it, then verify the stored amount and the diary calculation.
+{
+ const count=run('state.journal.length');
+ run("go('diary','',true);day='2025-01-13';go('nut',1051);current.detailTab='portion';doAction.chooseServing('170686')");
+ node('#portion-grams').value='90,5';
+ handlers.input({target:node('#portion-grams')});
+ run('doAction.portionMeal()');
+ const form=node('#overlay').innerHTML;
+ for(const key of ['edate','grams','etime'])node('#'+key).value=form.match(new RegExp('id="'+key+'"[^>]*value="([^"]*)"'))[1];
+ assert(form.includes('value="170686" selected'));
+ node('#mealvariant').value='170686';
+ node('#enote').value='';
+ call();
+ const saved=run("readSnapshot(localStorage.getItem('list.nutrition.v1')).value.journal");
+ assert.equal(saved.length,count+1);
+ const entry=saved[count];
+ assert.equal(entry.date,'2025-01-13');
+ assert.equal(entry.vid,170686);
+ assert.equal(entry.g,90.5);
+ checkTotal([entry],1051,68.44515);
+}
+console.log('Passed five paired portions, independent weights, exact food save, micrograms, combined fields and A equivalents.');
