@@ -38,7 +38,8 @@
         "SCI-14b-omega3-ala.md": "2026-12-12 · SR Legacy. Проверка полей 1404, 1278 и 1272 у FDC 169414, 172336 и 175117. Раздельный учёт в г.",
         "SCI-14b-epa-dha.md": "2026-12-12 · SR Legacy. Поля 1278 и 1272 у FDC 175117, 171998 и 175155. г на 100 г готовой рыбы.",
         "SCI-14b-omega6-9.md": "2026-12-12 · USDA SR Legacy, 1316 и 1404 у 172336, 1292 и 1268 у 171413. У 171025 нет 1316. Поле 1258 для сравнения 171413 и 173430.",
-        "SCI-14b-fat-classes.md": "2026-12-12 · USDA SR Legacy, поля 1258, 1292, 1293, 1079, 1316. Порции сливочного масла, канолы, авокадо, семечек и оливкового масла. Показатели авокадо относятся только к мякоти."
+        "SCI-14b-fat-classes.md": "2026-12-12 · USDA SR Legacy, поля 1258, 1292, 1293, 1079, 1316. Порции сливочного масла, канолы, авокадо, семечек и оливкового масла. Показатели авокадо относятся только к мякоти.",
+        "SCI-14b-protein-fat.md": "Ранее сверенный SR Legacy. Проверка импорта 171413, 171705, 172420 и 172421 по полям 1003, 1004, 1008 и 1051 в assets/data.js. Архив повторно не загружался."
       }
     },
     "kz": {
@@ -46,9 +47,12 @@
       "url": "https://www.gov.kz/org/ksek/documents/details/485484?lang=ru",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "checked_location": "Карточка приказа, публикация 21.06.2023",
-      "limitations": "Официальная страница подтверждает публикацию; числа проверены по normTables."
+      "limitations": "Официальная страница подтверждает публикацию; числа проверены по normTables.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Карточка приказа МЗ РК от 21.06.2023. Числа из таблицы 24 сверены по normTables."
+      }
     },
     "week": {
       "title": "БНС РК · средние цены на 25.11.2026, выпуск 27.11, лист 5",
@@ -94,9 +98,17 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/34897461/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "checked_location": "PubMed Abstract, Methods/Results/Conclusions; PMID 34897461",
-      "limitations": "Проверена аннотация метаанализа, 27 in vitro и 12 RCT; не выводить универсальную дозу жира, процент усвоения или лечебный эффект."
+      "limitations": "Проверена аннотация метаанализа, 27 in vitro и 12 RCT; не выводить универсальную дозу жира, процент усвоения или лечебный эффект.",
+      "authors": "Yuanhang Yao, Peiyi Tan, Jung Eun Kim",
+      "source_type": "systematic_review",
+      "pmid": "34897461",
+      "doi": "10.1093/nutrit/nuab098",
+      "publication_date": "2022-03-10",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Аннотация, Study selection и Results. 12 РКИ по доступности каротиноидов, отдельно 27 работ in vitro."
+      }
     },
     "iron": {
       "title": "NIH ODS · железо, его формы и усвоение",
@@ -262,9 +274,15 @@
     "ckd": {
       "title": "NIDDK · питание при хронической болезни почек",
       "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-12",
+      "organization": "NIDDK",
+      "source_type": "clinical_education",
+      "checked_location": "Why is nutrition important и Choose the amount and types of protein your body needs. Взрослые, диализ, риск недостаточного питания. Редакция января 2025.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Why is nutrition important и Choose the amount and types of protein your body needs. Взрослые, диализ, риск недостаточного питания. Редакция января 2025."
+      }
     },
     "bowel": {
       "title": "NIDDK · питание при запорах",
@@ -541,7 +559,7 @@
       "url": "https://academypm.org/wp-content/uploads/2023/07/MR-Normy-fiziol-potrebnostej-FINAL.pdf",
       "origin": "assets/standards.js",
       "status": "verified",
-      "accessed_at": "2026-12-11",
+      "accessed_at": "2026-12-12",
       "checked_location": "Таблица 27, столбец D; печатная страница 69",
       "limitations": "Для каждого пакета в scope_by_package указаны проверенные графы и группы населения. Доступна копия документа. Юридическая актуализация всех таблиц требует отдельной проверки.",
       "scope_by_package": {
@@ -561,7 +579,8 @@
         "SCI-14a-copper.md": "2026-12-12 · Таблица 26, стр. 68. Медь в мкг. Профили женщин, беременности и лактации.",
         "SCI-14a-manganese.md": "2026-12-12 · Стр. 68, таблица 26. В перечне минеральных веществ нет отдельного показателя марганца.",
         "SCI-14a-molybdenum.md": "2026-12-12 · Таблица 26, с. 68. Отдельной нормы молибдена нет.",
-        "SCI-14b-omega3-ala.md": "2026-12-12 · Рекомендации РК 2023, с. 24. Пищевые источники омега-3 и частота включения. Предложение о частоте не является нормой конкретной кислоты."
+        "SCI-14b-omega3-ala.md": "2026-12-12 · Рекомендации РК 2023, с. 24. Пищевые источники омега-3 и частота включения. Предложение о частоте не является нормой конкретной кислоты.",
+        "SCI-14b-protein-fat.md": "Таблица 24, печатная с. 66. Группа I, женщины 30–60 лет, КФА 1,4. Сверены энергия, белок и жиры для примера профиля f30."
       }
     },
     "saturated": {
@@ -962,22 +981,32 @@
       "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2557",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Summary, adult average requirement and PRI",
         "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
-      }
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-14b-protein-fat.md": "Abstract. Средняя потребность и PRI взрослых, дети, беременность, лактация, недостаточность данных для UL."
+      },
+      "organization": "EFSA NDA Panel",
+      "source_type": "scientific_opinion",
+      "doi": "10.2903/j.efsa.2012.2557",
+      "publication_date": "2012-02-09",
+      "checked_location": "Abstract. Средняя потребность и PRI взрослых, дети, беременность, лактация, недостаточность данных для UL."
     },
     "aaMed": {
       "title": "MedlinePlus · Amino acids",
       "url": "https://medlineplus.gov/ency/article/002222.htm",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
-        "SCI-05a-plate-and-water.md": "Functions, essential amino acids and everyday diet"
-      }
+        "SCI-05a-plate-and-water.md": "Functions, essential amino acids and everyday diet",
+        "SCI-14b-protein-fat.md": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей."
+      },
+      "organization": "MedlinePlus",
+      "source_type": "clinical_education",
+      "checked_location": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей."
     },
     "efsaWater": {
       "title": "EFSA · Dietary Reference Values for water (2010)",
@@ -1042,10 +1071,14 @@
       "url": "https://www.medlineplus.gov/ency/article/002332.htm",
       "origin": "research/SCI-05b-amino-acids.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
-        "SCI-05b-amino-acids.md": "Function, Food Sources"
-      }
+        "SCI-05b-amino-acids.md": "Function, Food Sources",
+        "SCI-14b-protein-fat.md": "Function. Триптофан и синтез серотонина. Проверен адрес medlineplus.gov без www."
+      },
+      "organization": "MedlinePlus",
+      "source_type": "clinical_education",
+      "checked_location": "Function. Триптофан и синтез серотонина. Проверен адрес medlineplus.gov без www."
     },
     "sportODS": {
       "title": "NIH ODS · Dietary Supplements for Exercise and Athletic Performance",
@@ -3861,6 +3894,210 @@
         "SCI-14b-fat-classes.md": "Группы жирных кислот, функции и пищевые источники. Детализация по справке LPI."
       },
       "organization": "MedlinePlus"
+    },
+    "macroBio": {
+      "title": "Biochemistry, Nutrients",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK554545/",
+      "source_type": "reference",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "publication_date": "2023-05-01",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "StatPearls. Proteins, Lipids, переваривание и метаболизм. Нормы из этой главы не переносим.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "StatPearls. Proteins, Lipids, переваривание и метаболизм. Нормы из этой главы не переносим."
+      },
+      "authors": "Alyssa L. Morris, Shamim S. Mohiuddin"
+    },
+    "whoTotal": {
+      "title": "Total fat intake for the prevention of unhealthy weight gain in adults and children",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK594740/",
+      "source_type": "guideline",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "publication_date": "2023",
+      "organization": "World Health Organization",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Recommendations and supporting information, 1–2, Rationale for recommendation 1, Remarks. Условное ограничение у взрослых и риск недоедания.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Recommendations and supporting information, 1–2, Rationale for recommendation 1, Remarks. Условное ограничение у взрослых и риск недоедания."
+      }
+    },
+    "fatMed": {
+      "title": "Dietary fats explained",
+      "url": "https://medlineplus.gov/ency/patientinstructions/000104.htm",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "organization": "MedlinePlus",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Начало статьи, витамины A, D, E, K и незаменимые кислоты. Редакция 20.07.2026.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Начало статьи, витамины A, D, E, K и незаменимые кислоты. Редакция 20.07.2026."
+      }
+    },
+    "fatWeight": {
+      "title": "Effects of total fat intake on body fatness in adults",
+      "url": "https://www.cochrane.org/evidence/CD013636_effect-cutting-down-fat-we-eat-body-weight",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "publication_date": "2020-06-01",
+      "pmid": "32476140",
+      "doi": "10.1002/14651858.CD013636",
+      "authors": "Hooper L et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Cochrane. Selection criteria, Main results, Authors’ conclusions. Взрослые без цели снижения веса, от шести месяцев, исход по массе в 26 РКИ.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Cochrane. Selection criteria, Main results, Authors’ conclusions. Взрослые без цели снижения веса, от шести месяцев, исход по массе в 26 РКИ."
+      }
+    },
+    "dressing17": {
+      "title": "Modeling the dose effects of soybean oil in salad dressing on carotenoid and fat-soluble vitamin bioavailability in salad vegetables",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28814399/",
+      "source_type": "feeding_trial",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "publication_date": "2017-10",
+      "pmid": "28814399",
+      "doi": "10.3945/ajcn.117.153635",
+      "authors": "Wendy S White et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, Design и Results, Affiliations. Пять салатов у 12 женщин, ответ хиломикронов. Одна из аффилиаций — Unilever R&D.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Аннотация, Design и Results, Affiliations. Пять салатов у 12 женщин, ответ хиломикронов. Одна из аффилиаций — Unilever R&D."
+      }
+    },
+    "orlistatMed": {
+      "title": "Orlistat",
+      "url": "https://medlineplus.gov/druginfo/meds/a601244.html",
+      "source_type": "drug_information",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "organization": "MedlinePlus",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "What special dietary instructions should I follow? Влияние на всасывание витаминов и бета-каротина. Редакция 15.10.2026.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "What special dietary instructions should I follow? Влияние на всасывание витаминов и бета-каротина. Редакция 15.10.2026."
+      }
+    },
+    "proTypes": {
+      "title": "What are proteins and what do they do?",
+      "url": "https://medlineplus.gov/genetics/understanding/howgeneswork/protein/",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "organization": "MedlinePlus Genetics",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Examples of protein functions. Антитела, ферменты, гормоны, актин и ферритин. Редакция 26.03.2021.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Examples of protein functions. Антитела, ферменты, гормоны, актин и ферритин. Редакция 26.03.2021."
+      }
+    },
+    "proImmune": {
+      "title": "Amino acids and immune function",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17403271/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "publication_date": "2007-08",
+      "pmid": "17403271",
+      "doi": "10.1017/S000711450769936X",
+      "authors": "Peng Li et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Иммунные клетки, антитела, редокс и недостаточность. Смешанные данные, включая животных. Не основание для назначения добавок.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Аннотация. Иммунные клетки, антитела, редокс и недостаточность. Смешанные данные, включая животных. Не основание для назначения добавок."
+      }
+    },
+    "proPEU": {
+      "title": "Protein-Energy Undernutrition (PEU)",
+      "url": "https://www.merckmanuals.com/professional/nutritional-disorders/undernutrition/protein-energy-undernutrition-peu",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "organization": "Merck Manual Professional Edition",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Определение, Etiology, Symptoms and Signs. Утрата массы и иммунная функция при тяжёлых формах. Пересмотр в декабре 2025.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Определение, Etiology, Symptoms and Signs. Утрата массы и иммунная функция при тяжёлых формах. Пересмотр в декабре 2025."
+      },
+      "authors": "Shilpa N Bhupathiraju, Frank Hu"
+    },
+    "lossNHS": {
+      "title": "Unintentional weight loss",
+      "url": "https://www.nhs.uk/symptoms/unintentional-weight-loss/",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "organization": "NHS",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Non-urgent advice, See a GP. Продолжающееся непреднамеренное снижение веса. Пересмотр 28.07.2025.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Non-urgent advice, See a GP. Продолжающееся непреднамеренное снижение веса. Пересмотр 28.07.2025."
+      }
+    },
+    "pdFood": {
+      "title": "Parkinson’s disease in adults. Information for the public",
+      "url": "https://www.nice.org.uk/guidance/ng71/resources/parkinsons-disease-in-adults-pdf-5881679263429",
+      "source_type": "guideline",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "publication_date": "2017-07-19",
+      "organization": "NICE",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Страница 10. Питание у принимающих леводопу при трудностях контроля движений. Не сокращать общее количество белка самостоятельно.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Страница 10. Питание у принимающих леводопу при трудностях контроля движений. Не сокращать общее количество белка самостоятельно."
+      }
+    },
+    "proTrain": {
+      "title": "Systematic review and meta-analysis of protein intake to support muscle mass and function in healthy adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35187864/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "publication_date": "2022-04",
+      "pmid": "35187864",
+      "doi": "10.1002/jcsm.12922",
+      "authors": "Everson A Nunes et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. 74 РКИ. Использована оценка безжировой массы, исключена несогласованная с ДИ оценка силы ног.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Аннотация. 74 РКИ. Использована оценка безжировой массы, исключена несогласованная с ДИ оценка силы ног."
+      }
+    },
+    "proOlder": {
+      "title": "Effect of Protein Intake on Lean Body Mass in Functionally Limited Older Men: A Randomized Clinical Trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29532075/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "publication_date": "2018-04-01",
+      "pmid": "29532075",
+      "doi": "10.1001/jamainternmed.2018.0008",
+      "authors": "Shalender Bhasin et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Design, Interventions, Results. Шесть месяцев, два уровня белка и факторная схема, 92 мужчины.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Аннотация. Design, Interventions, Results. Шесть месяцев, два уровня белка и факторная схема, 92 мужчины."
+      }
+    },
+    "proFrail26": {
+      "title": "Effect of a protein intervention during resistance training with varying training intensities on muscle outcomes in frail community-dwelling older adults: a randomized controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41931963/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-protein-fat.md",
+      "publication_date": "2026-04-02",
+      "pmid": "41931963",
+      "doi": "10.1016/j.jnha.2026.100838",
+      "authors": "Esmée J M Biersteker et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, Participants, Intervention, Results, Conflict of interest statement. Основной результат и поисковые подгруппы разделены. Авторы не заявили конкурирующих интересов.",
+      "scope_by_package": {
+        "SCI-14b-protein-fat.md": "Аннотация, Participants, Intervention, Results, Conflict of interest statement. Основной результат и поисковые подгруппы разделены. Авторы не заявили конкурирующих интересов."
+      }
     }
   },
   "pending": [

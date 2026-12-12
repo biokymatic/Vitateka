@@ -9,6 +9,7 @@ GROUPS = {
     'Витамины': ('SCI-02a-A-C-E-K.md', 'SCI-01-vitamin-d.md',
                  'SCI-02b-B1-B2-B3-B5.md', 'SCI-02c-B6-B7-B9-B12.md'),
     'Минералы': ('SCI-03b-trace-elements.md', 'SCI-03a-major-minerals.md'),
+    'Основные нутриенты': ('SCI-05a-plate-and-water.md',),
     'Жирные кислоты': ('SCI-04a-omega.md', 'SCI-04b-fat-classes.md'),
     'Орехи, семена и масла': ('SCI-07h-foods.md',),
     'Крупы и гарниры': ('SCI-07g-foods.md',),
