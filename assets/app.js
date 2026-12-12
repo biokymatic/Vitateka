@@ -275,6 +275,22 @@ function balance(rows,k){
  }
  return {sum,known,total:rows.length};
 }
+// Сумма неполного состава — нижняя граница. Она не должна вырасти при округлении.
+// Возвращаем текст, экранирование выполняется на границе HTML.
+function balanceText(value,places,partial){
+ const scale=10**places;
+ if(value>0 && value<1/scale)return partial?'> 0':'<'+num(1/scale,places);
+ if(!partial)return num(value,places);
+ // Сравниваем после деления: например, 0,29 × 100 чуть меньше 29.
+ const units=Math.round(value*scale);
+ const lower=units/scale>value?(units-1)/scale:units/scale;
+ return '≥ '+num(lower,places);
+}
+function balancePercent(pct,partial=false){
+ if(pct>100 && pct<100.5)return '>100%';
+ if(!partial && pct<100 && pct>=99.5)return '<100%';
+ return balanceText(pct,0,partial)+'%';
+}
 function mineralBalanceHelp(key,profile,known,total){
  if(key==='1088' && known<total){
   const coverage=known?'В сумму вошли порции, для которых известно количество хлорида.':'Для записанных продуктов в справочнике нет количества хлорида.';
@@ -290,13 +306,12 @@ function metric(k,name,u,target,rows,days,profile){
  const formOnly=k==='E'||k==='K',hasGoal=Number.isFinite(target)&&target>0;
  const pct=!formOnly&&hasGoal&&r.known?n/target*100:null;
  const cap=+k===1258&&hasGoal;
- const prefix=partial&&r.known?'≥ ':'';
- const amount=r.known?prefix+num(n,2)+' '+u:r.total?'нет данных':'нет записей';
+ const amount=r.known?balanceText(n,2,partial)+' '+u:r.total?'нет данных':'нет записей';
  let note=hasGoal?(cap?'Предел · до ':['1093','1088'].includes(String(k))?'Достаточное поступление · ':'Суточная норма · ')+num(target,2)+' '+(k==='E'?'мг ТЭ':u):!state.profile?'Выберите группу' :(!state.standard&&[1008,1003,1004,1005,1079].includes(+k)?'Уточните возрастную группу':'Отдельная норма в таблицах не указана');
  if(formOnly&&hasGoal)note+=' · в составе измерена только одна форма';
  if(partial)note+=' · записей с данными — '+r.known+' из '+r.total;
  const track=pct!==null?'<div class="track"><div class="fill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div>':'<div class="track '+(r.total?'unknown':'vacant')+'"></div>';
- return '<div class="metric '+(cap?'limit':'')+'"><div class="row"><strong>'+safe(name)+'</strong><span class="num">'+safe(amount)+'</span></div>'+track+'<div class="metric-foot"><small>'+safe(note)+'</small>'+(pct!==null?'<b>'+prefix+(pct<100&&pct>=99.5?'&lt;100':num(pct,0))+(cap?'% предела':'%')+'</b>':'')+'</div>'+mineralBalanceHelp(String(k),profile,r.known,r.total)+'</div>';
+ return '<div class="metric '+(cap?'limit':'')+'"><div class="row"><strong>'+safe(name)+'</strong><span class="num">'+safe(amount)+'</span></div>'+track+'<div class="metric-foot"><small>'+safe(note)+'</small>'+(pct!==null?'<b>'+safe(balancePercent(pct,partial))+(cap?' предела':'')+'</b>':'')+'</div>'+mineralBalanceHelp(String(k),profile,r.known,r.total)+'</div>';
 }
 function profileForm(){standardForm()}
 function diary(){
@@ -310,7 +325,7 @@ function diary(){
  }).join('');
  return heading('Дневник','Мой рацион')+'<label>День<input type="date" id="day" class="input date" value="'+day+'"></label><div class="actions">'+btn('＋ Добавить продукт','picker','meal','primary')+'</div>'+
  (todayRows.length?todayRows.map(e=>{const v=V[e.vid];return '<div class="card"><div class="row"><b>'+safe(v?F[v.food_id].name:'Продукт из прежнего каталога')+'</b><small>'+safe(mealCaption(e))+'</small></div><small>'+safe(v?v.form:'Состав недоступен')+'</small>'+(e.note?'<p>'+safe(e.note)+'</p>':'')+'<div class="pl">'+(v?btn('Изменить','editmeal',e.id,'quiet'):'')+btn('Удалить','delmeal',e.id,'quiet')+'</div></div>'}).join(''):explain('В этот день ещё нет записей. Добавьте продукт и вес порции.'))+
- '<h2>Нутритивный баланс</h2>'+(standard?'<p class="profile-meta">'+safe(standard.group)+'</p>':explain(prof?'Для расчёта энергии и БЖУ уточните возраст. Нормы витаминов и минералов уже взяты из сохранённой группы.':'Выберите группу один раз. Дневник подставит суточные нормы по возрасту и полу.'))+btn(standard?safe(standard.label)+' · изменить':prof?safe(prof)+' · уточнить возраст':'Выбрать группу','profile','','listbtn')+'<div class="seg">'+btn('За день','range','day',balanceRange==='day'?'chosen':'')+btn('Среднее за 7 дней','range','week',balanceRange==='week'?'chosen':'')+'</div>'+(balanceRange==='week'?explain(period.from+' — '+period.to+'. Записано дней: '+new Set(rows.map(e=>e.date)).size+' из 7. Сумма внесённой еды делится на 7; незаполненные дни снижают среднее.'):'')+'<div class="card">'+[1008,1003,1004,1005,1079].map(k=>metric(k,translations[k],amountUnit(k),stdFor(k),rows,period.days)).join('')+'</div>'+deferredDetails('Витамины',vrows)+deferredDetails('Минералы',mineralsBody)+deferredDetails('Другие компоненты пищи',()=>[1051,...extraNutrients].map(k=>metric(k,translations[k],amountUnit(k),stdFor(k),rows,period.days)).join(''))+deferredDetails('Остальной состав',()=>Object.keys(D.nutrient_dictionary).filter(k=>!vitFor[k]&&!mineralIds.includes(+k)&&![1008,...core,...extraNutrients].includes(+k)).map(k=>metric(k,translations[k]||D.nutrient_dictionary[k].name,amountUnit(+k),null,rows,period.days)).join(''))+more('Как читать баланс',explain('Шкала показывает долю суточной нормы, которую покрывает записанная еда. Нормы относятся к группам населения. Процент выше 100 сам по себе не означает избыток. Знак ≥ обозначает минимум по известным значениям. Пустая строка состава отличается от измеренного нуля.')+explain('Энергия и БЖУ — таблицы 22–25, минералы и витамины — таблицы 26–27 МЗ РК. Клетчатка — таблица 4.4.1. Насыщенные жиры показаны отдельно как предел ВОЗ в пересчёте с 10% суточной энергии группы. Для веществ без отдельной нормы показано количество.')+explain('Для витаминов E и K справочник содержит отдельные формы. РЭ витамина A и ниациновые эквиваленты пересчитываются из состава еды. Если данных для пересчёта мало, поле остаётся неполным.')+sources(['kz','normTables','fao','saturated']))+more('Как долго сохраняются витамины',Object.keys(storageNotes).map(k=>'<p>'+route('Витамин '+k,'vit',k,'quiet')+' '+safe(storageNotes[k])+'</p>').join('')+sources(['a','b12','vitc','d']))+
+ '<h2>Нутритивный баланс</h2>'+(standard?'<p class="profile-meta">'+safe(standard.group)+'</p>':explain(prof?'Для расчёта энергии и БЖУ уточните возраст. Нормы витаминов и минералов уже взяты из сохранённой группы.':'Выберите группу один раз. Дневник подставит суточные нормы по возрасту и полу.'))+btn(standard?safe(standard.label)+' · изменить':prof?safe(prof)+' · уточнить возраст':'Выбрать группу','profile','','listbtn')+'<div class="seg">'+btn('За день','range','day',balanceRange==='day'?'chosen':'')+btn('Среднее за 7 дней','range','week',balanceRange==='week'?'chosen':'')+'</div>'+(balanceRange==='week'?explain(period.from+' — '+period.to+'. Записано дней: '+new Set(rows.map(e=>e.date)).size+' из 7. Сумма внесённой еды делится на 7; незаполненные дни снижают среднее.'):'')+'<div class="card">'+[1008,1003,1004,1005,1079].map(k=>metric(k,translations[k],amountUnit(k),stdFor(k),rows,period.days)).join('')+'</div>'+deferredDetails('Витамины',vrows)+deferredDetails('Минералы',mineralsBody)+deferredDetails('Другие компоненты пищи',()=>[1051,...extraNutrients].map(k=>metric(k,translations[k],amountUnit(k),stdFor(k),rows,period.days)).join(''))+deferredDetails('Остальной состав',()=>Object.keys(D.nutrient_dictionary).filter(k=>!vitFor[k]&&!mineralIds.includes(+k)&&![1008,...core,...extraNutrients].includes(+k)).map(k=>metric(k,translations[k]||D.nutrient_dictionary[k].name,amountUnit(+k),null,rows,period.days)).join(''))+more('Как читать баланс',explain('Шкала показывает долю суточной нормы, которую покрывает записанная еда. Нормы относятся к группам населения. Процент выше 100 сам по себе не означает избыток. Знак ≥ означает «не меньше». Если состав известен лишь частично, дневник округляет учтённое количество вниз. Знак > 0 означает, что известный вклад положительный, но меньше шага округления. Пропуск в составе отличается от указанного нуля.')+explain('Энергия и БЖУ — таблицы 22–25, минералы и витамины — таблицы 26–27 МЗ РК. Клетчатка — таблица 4.4.1. Насыщенные жиры показаны отдельно как предел ВОЗ в пересчёте с 10% суточной энергии группы. Для веществ без отдельной нормы показано количество.')+explain('Для витаминов E и K справочник содержит отдельные формы. РЭ витамина A и ниациновые эквиваленты пересчитываются из состава еды. Если данных для пересчёта мало, поле остаётся неполным.')+sources(['kz','normTables','fao','saturated']))+more('Как долго сохраняются витамины',Object.keys(storageNotes).map(k=>'<p>'+route('Витамин '+k,'vit',k,'quiet')+' '+safe(storageNotes[k])+'</p>').join('')+sources(['a','b12','vitc','d']))+
  '<section class="journal-health"><h2>Здоровье и заметки</h2>'+
  listrow('Ритм цикла','Женское здоровье и самочувствие по дням','cycle','','<span class="health-art" aria-hidden="true">☾</span>')+
  btn('<span class="health-art">'+icon('diary')+'</span><span class="copy"><strong>Заметка дня</strong><small>'+safe(state.notes[day]||'Добавить наблюдение за выбранный день')+'</small></span><span class="arrow">›</span>','daynote','','listbtn note-row')+'</section>';

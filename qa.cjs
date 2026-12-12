@@ -103,7 +103,7 @@ console.log('Passed individual mineral and fatty-acid portions, missing values, 
  assert(niacin([chicken]).includes('>19,75 мг НЭ<'));
  assert(niacin([bread]).includes('нет данных')); // есть ниацин, нет триптофана
  const partialB3=niacin([chicken,bread]);
- assert(partialB3.includes('≥ 19,75 мг НЭ')&&partialB3.includes('1 из 2'));
+ assert(partialB3.includes('≥ 19,74 мг НЭ')&&partialB3.includes('1 из 2'));
  assert(run("amtFor({values:{1210:0.362}},'B3')===null")); // нет ниацина
  assert(niacin([oil]).includes('>0 мг НЭ<'));
  checkPortion(172217,200,1003,6.3);
@@ -124,9 +124,48 @@ console.log('Passed individual mineral and fatty-acid portions, missing values, 
  assert(component(1219,[bread]).includes('нет данных'));
  assert(component(1219,[oil]).includes('>0 г<'));
  const valine=component(1219,breakfast);
- assert(valine.includes('≥ 0,26 г')&&valine.includes('1 из 2')&&!valine.includes('%'));
+ assert(valine.includes('≥ 0,25 г')&&valine.includes('1 из 2')&&!valine.includes('%'));
 }
 console.log('Passed protein and fat totals, niacin equivalents, four amino acids and incomplete mixed meals.');
+
+// UX-05. Для чёрной смородины есть углеводы, а ячейка клетчатки пуста.
+{
+ assert.equal(run('balanceText(0.29,2,true)'),'≥ 0,29');
+ assert.equal(run('balancePercent(100)'),'100%');
+ assert.equal(run('balancePercent(100,true)'),'≥ 100%');
+ assert.equal(run('balancePercent(127.9,true)'),'≥ 127%');
+ assert.equal(run('balancePercent(99.8,true)'),'≥ 99%');
+ const chickpeas={vid:173757,g:328}, currants={vid:173963,g:100};
+ const fiber=entries=>dailyMetric(null,1079,entries);
+ checkTotal([chickpeas,currants],1079,24.928,1);
+ checkTotal([chickpeas,currants],1005,105.3176);
+ const incomplete=fiber([chickpeas,currants]);
+ assert(incomplete.includes('≥ 24,92 г')&&incomplete.includes('>≥ 99%</b>')&&incomplete.includes('1 из 2'));
+ const complete=fiber([chickpeas]);
+ assert(complete.includes('>24,93 г<')&&complete.includes('>&lt;100%</b>'));
+ assert(fiber([{...chickpeas,g:329}]).includes('>&gt;100%</b>'));
+ assert(fiber([currants]).includes('нет данных')&&!fiber([currants]).includes('width:'));
+ assert(fiber([]).includes('нет записей'));
+ assert(fiber([{vid:172217,g:200}]).includes('>0 г<'));
+ const small=[{vid:169757,g:1}]; // 0,004 г волокон
+ assert(fiber(small).includes('&lt;0,01 г')&&fiber(small).includes('&lt;1%'));
+ assert(fiber([...small,currants]).includes('&gt; 0 г'));
+ const weekly=run("metric(1079,'Клетчатка','г',25,[{vid:173757,g:328},{vid:173963,g:100}],7)");
+ assert(weekly.includes('≥ 3,56 г')&&weekly.includes('>≥ 14%</b>'));
+ const summary=entries=>run(`(()=>{
+  const original=state.journal;
+  try {
+   state.journal=${JSON.stringify(entries)}.map(e=>({...e,date:localDay()}));
+   return daySummary();
+  } finally {state.journal=original}
+ })()`);
+ // 214,5 г масла дают 1896,18 ккал из 1900, 215 г — 1900,6.
+ assert(summary([{vid:171413,g:214.5}]).includes('&lt;100%'));
+ assert(summary([{vid:171413,g:215}]).includes('&gt;100%'));
+ const partial=summary([{vid:171413,g:5.3},{vid:42,g:100}]);
+ assert(partial.includes('≥ 46')&&!partial.includes('≥ 47')&&!partial.includes('из 1'));
+}
+console.log('Passed complete and incomplete bounds at 0 and 100 percent, daily and weekly, and the home summary.');
 run("balanceRange='week'");assert(run('diary()').includes('из 7'));
 // Exercise the same deferred mineral section which opens in the diary.
 const mineralSection = () => run("diary();pendingSections.get('Минералы')()");

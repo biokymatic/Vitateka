@@ -13,12 +13,12 @@ function daySummary(){
   const partial=r.known!==r.total;
   const progress=r.known && !partial && Number.isFinite(goal) && goal>0 ? r.sum/goal*100 : null;
   return {goal,partial,progress,fill:Math.min(100,Math.max(0,progress||0)).toFixed(1),
-          text:r.known ? (partial?'≥ ':'')+num(r.sum,id===1008?0:1) : 'нет данных',
+          text:r.known ? safe(balanceText(r.sum,id===1008?0:1,partial)) : 'нет данных',
           unit:r.known ? (id===1008?'ккал':'г') : ''};
  }
  const energy=quantity(1008);
  let partial=energy.partial;
- const progressText = energy.progress === null ? '' : num(energy.progress,0)+'%';
+ const progressText = energy.progress === null ? '' : safe(balancePercent(energy.progress));
  const ring = '<span class="energy-ring'+(energy.progress===null?' plain':'')+'" style="--filled:'+energy.fill+'%">'+
   '<strong>'+(progressText || energy.text)+'</strong><span>'+
   (progressText ? energy.text+' из '+num(energy.goal,0)+' ккал' : energy.unit)+'</span></span>';
@@ -26,7 +26,7 @@ function daySummary(){
   const n=quantity(id);
   partial=partial||n.partial;
   return '<span class="macro"><span>'+translations[id]+'</span><b>'+n.text+' '+n.unit+
-    (n.progress===null?'':' · '+num(n.progress,0)+'%')+'</b>'+
+    (n.progress===null?'':' · '+safe(balancePercent(n.progress)))+'</b>'+
     (n.progress===null?'':'<i aria-hidden="true"><i style="width:'+n.fill+'%"></i></i>')+'</span>';
  }).join('');
  const note=partial?'Состав известен не для всех продуктов':!energy.goal?'Выбрать суточные нормы в дневнике':'';
