@@ -26,6 +26,56 @@ assert(run("metric('1089','Железо','мг',23,state.journal,1)").includes(M
 assert(run("metric('1100','Йод','мкг',150,state.journal,1)").includes('нет данных'));
 assert(!run("metric('1100','Йод','мкг',150,state.journal,1)").includes('0%'));
 assert(run("metric('1089','Железо','мг',1,state.journal,1)").includes('width:100%'));
+// Отдельные поля состава проверяем и в расчёте, и в раскрываемых разделах дневника.
+function checkPortion(vid, g, nutrient, expected) {
+ const result=run('balance('+JSON.stringify([{vid,g}])+','+nutrient+')');
+ assert.equal(result.known,1);
+ assert(Math.abs(result.sum-expected)<1e-9,vid+' / '+nutrient+': '+result.sum);
+}
+checkPortion(170162,25,1098,0.54875); // медь в мг
+checkPortion(173905,150,1101,0.87);
+checkPortion(172336,5,1316,0.932);
+checkPortion(172336,5,1404,0.45685);
+checkPortion(175117,100,1278,0.909);
+checkPortion(175117,100,1272,1.105);
+checkPortion(171998,50,1272,0.7145);
+checkPortion(171413,5,1292,3.64805);
+checkPortion(170562,20,1293,4.6274);
+checkPortion(173430,10,1258,5.0489);
+
+function dailyMetric(section,id,entries) {
+ const body=run(`(()=>{
+  const original=state.journal;
+  try {
+   state.journal=${JSON.stringify(entries)}.map(e=>({...e,date:day}));
+   diary();
+   return pendingSections.get(${JSON.stringify(section)})();
+  } finally {
+   state.journal=original;
+   diary();
+  }
+ })()`);
+ const title=run('translations['+id+']');
+ const row=body.split('<div class="metric ').find(part=>part.includes('<strong>'+title+'</strong>'));
+ assert(row,'Нет строки '+title);
+ return row;
+}
+const component=(id,entries)=>dailyMetric('Другие компоненты пищи',id,entries);
+const mineral=(id,entries)=>dailyMetric('Минералы',id,entries);
+const canola={vid:172336,g:5},sunflower={vid:171025,g:5};
+const manganese=mineral(1101,[{vid:173905,g:150}]);
+assert(manganese.includes('0,87 мг')&&!manganese.includes('%'));
+const molybdenum=mineral(1102,[{vid:172421,g:150}]);
+assert(molybdenum.includes('нет данных')&&!molybdenum.includes('%'));
+assert(mineral(1098,[{vid:170162,g:25}]).includes('61%'));
+assert(component(1316,[sunflower]).includes('нет данных')); // «около 65%» в названии не заменяет поле 1316
+assert(component(1316,[{vid:170562,g:20}]).includes('нет данных'));
+assert(component(1404,[{vid:169414,g:10}]).includes('нет данных'));
+const partialLA=component(1316,[canola,sunflower]);
+assert(partialLA.includes('≥ 0,93 г')&&partialLA.includes('1 из 2')&&!partialLA.includes('%'));
+assert(component(1278,[{vid:172421,g:150}]).includes('>0 г<')); // опубликованный ноль
+assert(component(1258,[{vid:173430,g:10}]).includes('% предела'));
+console.log('Passed individual mineral and fatty-acid portions, missing values, zeros, partial totals and limits.');
 run("balanceRange='week'");assert(run('diary()').includes('из 7'));
 // Exercise the same deferred mineral section which opens in the diary.
 const mineralSection = () => run("diary();pendingSections.get('Минералы')()");
