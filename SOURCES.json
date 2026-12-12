@@ -32,7 +32,8 @@
         "SCI-14a-zinc.md": "2026-12-11 · Существующая сверка USDA SR Legacy, FDC 170556, поле 1095, сухие ядра.",
         "SCI-14a-iodine.md": "2026-12-11 · Импорт USDA SR Legacy, FDC 172217. Для формы молока отсутствует поле 1100.",
         "SCI-14a-selenium.md": "2026-12-11 · Проверенная строка SR Legacy food/173424, поле 1103, значения на 100 г съедобной части.",
-        "SCI-14a-copper.md": "2026-12-12 · SR Legacy, FDC 170162, нутриент 1098. Сырые ядра, пересчёт порции по опубликованной величине."
+        "SCI-14a-copper.md": "2026-12-12 · SR Legacy, FDC 170162, нутриент 1098. Сырые ядра, пересчёт порции по опубликованной величине.",
+        "SCI-14a-manganese.md": "2026-12-12 · SR Legacy, FDC 173905, поле 1101. Хлопья на воде без соли, 150 г готового блюда."
       }
     },
     "kz": {
@@ -552,7 +553,8 @@
         "SCI-14a-zinc.md": "2026-12-11 · Таблица 26. Цинк в мг, женщины 19–50, беременность и лактация.",
         "SCI-14a-iodine.md": "2026-12-11 · Таблица 26, столбец йода в мкг. Женщины 19–50 лет, беременность и лактация.",
         "SCI-14a-selenium.md": "2026-12-11 · Табл. 26, печатная стр. 68, селен, мкг. Женщины 19–50, беременность, лактация.",
-        "SCI-14a-copper.md": "2026-12-12 · Таблица 26, стр. 68. Медь в мкг. Профили женщин, беременности и лактации."
+        "SCI-14a-copper.md": "2026-12-12 · Таблица 26, стр. 68. Медь в мкг. Профили женщин, беременности и лактации.",
+        "SCI-14a-manganese.md": "2026-12-12 · Стр. 68, таблица 26. В перечне минеральных веществ нет отдельного показателя марганца."
       }
     },
     "saturated": {
@@ -847,7 +849,8 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "scope_by_package": {
-        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
+        "SCI-14a-manganese.md": "2026-12-12 · Introduction, Recommended Intakes, Food, Deficiency, Excess, Interactions. Ферменты, всасывание и выведение, AI и UL США."
       }
     },
     "atlasMolybdenum": {
@@ -2740,6 +2743,90 @@
       "checked_location": "Summary, Conclusions. Оценка удержания в печени и допустимого потребления по массе тела.",
       "scope_by_package": {
         "SCI-14a-copper.md": "Summary, Conclusions. Оценка удержания в печени и допустимого потребления по массе тела."
+      }
+    },
+    "mnLPI": {
+      "title": "Linus Pauling Institute. Manganese",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/manganese",
+      "source_type": "academic_review",
+      "origin": "research/SCI-14a-manganese.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Function, Bone development, Nutrient interactions. MnSOD, гликозилтрансферазы и хрящ.",
+      "scope_by_package": {
+        "SCI-14a-manganese.md": "Function, Bone development, Nutrient interactions. MnSOD, гликозилтрансферазы и хрящ."
+      }
+    },
+    "mnEFSA23": {
+      "title": "EFSA NDA Panel. Scientific opinion on the tolerable upper intake level for manganese (2023)",
+      "url": "https://doi.org/10.2903/j.efsa.2023.8413",
+      "source_type": "scientific_opinion",
+      "origin": "research/SCI-14a-manganese.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Conclusions. Уровень безопасного поступления, ограничения для вывода UL.",
+      "scope_by_package": {
+        "SCI-14a-manganese.md": "Abstract, Conclusions. Уровень безопасного поступления, ограничения для вывода UL."
+      }
+    },
+    "mnDiet25": {
+      "title": "Dietary manganese, type 2 diabetes, and cardiovascular disease. UK Biobank cohort study and meta-analysis (2025)",
+      "url": "https://doi.org/10.1016/j.jnha.2025.100754",
+      "source_type": "cohort_meta_analysis",
+      "origin": "research/SCI-14a-manganese.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Methods, Results. Раздельные оценки UK Biobank и объединённых наблюдений.",
+      "scope_by_package": {
+        "SCI-14a-manganese.md": "Abstract, Methods, Results. Раздельные оценки UK Biobank и объединённых наблюдений."
+      }
+    },
+    "mnWater": {
+      "title": "Bouchard et al. Intellectual impairment in school-age children exposed to manganese from drinking water",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20855239/",
+      "source_type": "cross_sectional",
+      "origin": "research/SCI-14a-manganese.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Methods and Results. Вода и питание оценены раздельно, поперечное сравнение.",
+      "scope_by_package": {
+        "SCI-14a-manganese.md": "Abstract, Methods and Results. Вода и питание оценены раздельно, поперечное сравнение."
+      }
+    },
+    "mnPN": {
+      "title": "Effect of discontinuation of manganese supplementation from home parenteral nutrition solutions. Five-year follow-up",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29187042/",
+      "source_type": "cohort",
+      "origin": "research/SCI-14a-manganese.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Methods and Results. Удаление марганца из парентерального питания и повторная МРТ.",
+      "scope_by_package": {
+        "SCI-14a-manganese.md": "Abstract, Methods and Results. Удаление марганца из парентерального питания и повторная МРТ."
+      }
+    },
+    "mnZIP8": {
+      "title": "SLC39A8 deficiency. Biochemical correction and major clinical improvement by manganese therapy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28749473/",
+      "source_type": "case_series",
+      "origin": "research/SCI-14a-manganese.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Methods and Results. Два случая нарушения транспорта, специальные условия лечения.",
+      "scope_by_package": {
+        "SCI-14a-manganese.md": "Abstract, Methods and Results. Два случая нарушения транспорта, специальные условия лечения."
+      }
+    },
+    "mnCartilage": {
+      "title": "The role of aggrecan in normal and osteoarthritic cartilage",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4648834/",
+      "source_type": "review",
+      "origin": "research/SCI-14a-manganese.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Удержание воды и поведение матрикса под нагрузкой. Биомеханика хряща, без вывода об эффекте добавок.",
+      "scope_by_package": {
+        "SCI-14a-manganese.md": "Удержание воды и поведение матрикса под нагрузкой. Биомеханика хряща, без вывода об эффекте добавок."
       }
     }
   },
