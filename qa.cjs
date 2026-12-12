@@ -27,10 +27,15 @@ assert(run("metric('1100','Йод','мкг',150,state.journal,1)").includes('н�
 assert(!run("metric('1100','Йод','мкг',150,state.journal,1)").includes('0%'));
 assert(run("metric('1089','Железо','мг',1,state.journal,1)").includes('width:100%'));
 // Отдельные поля состава проверяем и в расчёте, и в раскрываемых разделах дневника.
+function checkTotal(entries, nutrient, expected, known=entries.length) {
+ const result=run('balance('+JSON.stringify(entries)+','+JSON.stringify(nutrient)+')');
+ const label=entries.map(e=>e.vid+' × '+e.g+' г').join(' + ')+' / '+nutrient;
+ assert.equal(result.total,entries.length,label);
+ assert.equal(result.known,known,label+' · число записей с данными');
+ assert(Math.abs(result.sum-expected)<1e-9,label+': '+result.sum+' вместо '+expected);
+}
 function checkPortion(vid, g, nutrient, expected) {
- const result=run('balance('+JSON.stringify([{vid,g}])+','+nutrient+')');
- assert.equal(result.known,1);
- assert(Math.abs(result.sum-expected)<1e-9,vid+' / '+nutrient+': '+result.sum);
+ checkTotal([{vid,g}],nutrient,expected);
 }
 checkPortion(170162,25,1098,0.54875); // медь в мг
 checkPortion(173905,150,1101,0.87);
@@ -48,14 +53,14 @@ function dailyMetric(section,id,entries) {
   const original=state.journal;
   try {
    state.journal=${JSON.stringify(entries)}.map(e=>({...e,date:day}));
-   diary();
-   return pendingSections.get(${JSON.stringify(section)})();
+   const overview=diary(), section=${JSON.stringify(section)};
+   return section===null?overview:pendingSections.get(section)();
   } finally {
    state.journal=original;
    diary();
   }
  })()`);
- const title=run('translations['+id+']');
+ const title=section==='Витамины'?'Витамин '+id:run('translations['+JSON.stringify(id)+']');
  const row=body.split('<div class="metric ').find(part=>part.includes('<strong>'+title+'</strong>'));
  assert(row,'Нет строки '+title);
  return row;
@@ -76,6 +81,52 @@ assert(partialLA.includes('≥ 0,93 г')&&partialLA.includes('1 из 2')&&!parti
 assert(component(1278,[{vid:172421,g:150}]).includes('>0 г<')); // опубликованный ноль
 assert(component(1258,[{vid:173430,g:10}]).includes('% предела'));
 console.log('Passed individual mineral and fatty-acid portions, missing values, zeros, partial totals and limits.');
+// SCI-14b. Независимые примеры из SCI-05a/b. В таблицах аминокислоты даны в граммах.
+{
+ const macro=(id,entries)=>dailyMetric(null,id,entries);
+ const niacin=entries=>dailyMetric('Витамины','B3',entries);
+ const oil={vid:171413,g:5}, lentils={vid:172421,g:150};
+ checkPortion(171413,5,1004,5);
+ checkPortion(171413,5,1008,44.2); // энергия из 1008, а не 5 × 9
+ checkPortion(172420,100,1003,24.63);
+ checkPortion(172421,150,1003,13.53);
+ checkTotal([lentils,oil],1003,13.53); // у масла известный ноль
+ checkTotal([lentils,oil],1004,5.57);
+ checkTotal([lentils,oil],1008,218.2);
+ const fat=macro(1004,[lentils,oil]);
+ assert(fat.includes('5,57 г')&&fat.includes('Суточная норма · 57 г')&&fat.includes('>10%</b>'));
+ assert(!fat.includes('предела'));
+ const chicken={vid:171477,g:100}, bread={vid:172688,g:40};
+ checkPortion(171477,100,1210,0.362);
+ checkTotal([chicken],'B3',19.7453333333); // 13,712 мг + 362 мг / 60
+ assert(component(1210,[chicken]).includes('>0,36 г<'));
+ assert(niacin([chicken]).includes('>19,75 мг НЭ<'));
+ assert(niacin([bread]).includes('нет данных')); // есть ниацин, нет триптофана
+ const partialB3=niacin([chicken,bread]);
+ assert(partialB3.includes('≥ 19,75 мг НЭ')&&partialB3.includes('1 из 2'));
+ assert(run("amtFor({values:{1210:0.362}},'B3')===null")); // нет ниацина
+ assert(niacin([oil]).includes('>0 мг НЭ<'));
+ checkPortion(172217,200,1003,6.3);
+ checkPortion(172217,200,1213,0.598);
+ assert(component(1213,[{vid:172217,g:200}]).includes('>0,6 г<'));
+ checkPortion(172421,150,1214,0.945);
+ checkPortion(169757,150,1214,0.1455);
+ const garnish=[{vid:169757,g:100},{vid:172421,g:50}];
+ checkTotal(garnish,1214,0.412);
+ checkTotal(garnish,1003,7.2);
+ assert(component(1214,[{vid:169757,g:150}]).includes('>0,15 г<'));
+ assert(component(1214,garnish).includes('>0,41 г<'));
+ const buckwheat={vid:170686,g:150}, breakfast=[buckwheat,bread];
+ checkPortion(170686,150,1219,0.2595);
+ checkTotal(breakfast,1003,10.05);
+ checkTotal(breakfast,1219,0.2595,1);
+ assert(macro(1003,breakfast).includes('>10,05 г<'));
+ assert(component(1219,[bread]).includes('нет данных'));
+ assert(component(1219,[oil]).includes('>0 г<'));
+ const valine=component(1219,breakfast);
+ assert(valine.includes('≥ 0,26 г')&&valine.includes('1 из 2')&&!valine.includes('%'));
+}
+console.log('Passed protein and fat totals, niacin equivalents, four amino acids and incomplete mixed meals.');
 run("balanceRange='week'");assert(run('diary()').includes('из 7'));
 // Exercise the same deferred mineral section which opens in the diary.
 const mineralSection = () => run("diary();pendingSections.get('Минералы')()");
