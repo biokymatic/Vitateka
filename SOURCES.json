@@ -35,7 +35,8 @@
         "SCI-14a-copper.md": "2026-12-12 · SR Legacy, FDC 170162, нутриент 1098. Сырые ядра, пересчёт порции по опубликованной величине.",
         "SCI-14a-manganese.md": "2026-12-12 · SR Legacy, FDC 173905, поле 1101. Хлопья на воде без соли, 150 г готового блюда.",
         "SCI-14a-molybdenum.md": "2026-12-12 · SR Legacy. FDC 172421, нутриент 1003. Нет значения 1102. Пропуск отличается от нуля.",
-        "SCI-14b-omega3-ala.md": "2026-12-12 · SR Legacy. Проверка полей 1404, 1278 и 1272 у FDC 169414, 172336 и 175117. Раздельный учёт в г."
+        "SCI-14b-omega3-ala.md": "2026-12-12 · SR Legacy. Проверка полей 1404, 1278 и 1272 у FDC 169414, 172336 и 175117. Раздельный учёт в г.",
+        "SCI-14b-epa-dha.md": "2026-12-12 · SR Legacy. Поля 1278 и 1272 у FDC 175117, 171998 и 175155. г на 100 г готовой рыбы."
       }
     },
     "kz": {
@@ -889,7 +890,8 @@
       "scope_by_package": {
         "SCI-04a-omega.md": "Introduction, Food, Table 1, Cardiovascular Disease, Cognitive Function",
         "SCI-07h-foods.md": "Introduction, Food, Table 2. АЛК в чиа, каноле и грецких орехах",
-        "SCI-14b-omega3-ala.md": "2026-12-12 · Introduction, Table 1, Sources, CVD, Safety. Различия АЛК, ЭПК, ДГК, ограниченное превращение и источники."
+        "SCI-14b-omega3-ala.md": "2026-12-12 · Introduction, Table 1, Sources, CVD, Safety. Различия АЛК, ЭПК, ДГК, ограниченное превращение и источники.",
+        "SCI-14b-epa-dha.md": "2026-12-12 · Introduction, Sources, Cardiovascular Disease, Pregnancy, Cognitive Function. Пищевые формы и ограничения переноса выводов испытаний."
       }
     },
     "cochraneO6": {
@@ -2928,7 +2930,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Функции, удлинение, тканевое распределение, регулирование экспрессии генов и пероксидация. Обзор механизмов.",
       "scope_by_package": {
-        "SCI-14b-omega3-ala.md": "Функции, удлинение, тканевое распределение, регулирование экспрессии генов и пероксидация. Обзор механизмов."
+        "SCI-14b-omega3-ala.md": "Функции, удлинение, тканевое распределение, регулирование экспрессии генов и пероксидация. Обзор механизмов.",
+        "SCI-14b-epa-dha.md": "2026-12-12 · Фосфолипиды, зрение, развитие и регуляция экспрессии генов."
       },
       "organization": "Linus Pauling Institute, Oregon State University"
     },
@@ -2989,7 +2992,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Main Results. Отдельные результаты по длинноцепочечным омега-3 и АЛК. Ограниченные сведения о самой рыбе.",
       "scope_by_package": {
-        "SCI-14b-omega3-ala.md": "Main Results. Отдельные результаты по длинноцепочечным омега-3 и АЛК. Ограниченные сведения о самой рыбе."
+        "SCI-14b-omega3-ala.md": "Main Results. Отдельные результаты по длинноцепочечным омега-3 и АЛК. Ограниченные сведения о самой рыбе.",
+        "SCI-14b-epa-dha.md": "2026-12-12 · Общие результаты для триглицеридов и смертности. Отдельный вопрос от оценки препаратов."
       },
       "pmid": "32114706",
       "doi": "10.1002/14651858.CD003177.pub5",
@@ -3021,7 +3025,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Abstract, Results и раскрытие интересов. Фибрилляция предсердий, подгруппы риска и доз, не порог для продуктов.",
       "scope_by_package": {
-        "SCI-14b-omega3-ala.md": "Abstract, Results и раскрытие интересов. Фибрилляция предсердий, подгруппы риска и доз, не порог для продуктов."
+        "SCI-14b-omega3-ala.md": "Abstract, Results и раскрытие интересов. Фибрилляция предсердий, подгруппы риска и доз, не порог для продуктов.",
+        "SCI-14b-epa-dha.md": "2026-12-12 · Подгруппы риска аритмии при приёме препаратов. Ограничения описаны в O3F-C3."
       },
       "pmid": "42517224",
       "doi": "10.1161/CIRCEP.125.014785",
@@ -3037,7 +3042,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Abstract. Медиаторы из ЭПК и ДГК, сигнальные процессы и экспрессия генов. Не клиническая оценка пищевой порции.",
       "scope_by_package": {
-        "SCI-14b-omega3-ala.md": "Abstract. Медиаторы из ЭПК и ДГК, сигнальные процессы и экспрессия генов. Не клиническая оценка пищевой порции."
+        "SCI-14b-omega3-ala.md": "Abstract. Медиаторы из ЭПК и ДГК, сигнальные процессы и экспрессия генов. Не клиническая оценка пищевой порции.",
+        "SCI-14b-epa-dha.md": "2026-12-12 · Мембранные сигналы и медиаторы завершения воспаления. Данные механизма."
       },
       "pmid": "32624016",
       "doi": "10.1017/S0029665120007077",
@@ -3088,6 +3094,330 @@
         "SCI-14b-omega3-ala.md": "Практическое объяснение про оболочку и прохождение целых семян, сопоставлено с исследованием биодоступности."
       },
       "organization": "Mayo Clinic"
+    },
+    "oAvailability": {
+      "title": "Bioavailability of EPA and DHA in humans - A comprehensive review.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39736417/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Различия между формами липидов и между кратковременным и длительным измерением доступности.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Abstract. Различия между формами липидов и между кратковременным и длительным измерением доступности."
+      },
+      "pmid": "39736417",
+      "doi": "10.1016/j.plipres.2024.101318",
+      "publication_date": "2025 01",
+      "authors": "Sepideh Alijani, Andreas Hahn, William S Harris, et al."
+    },
+    "epaAnchor": {
+      "title": "Efficacy and safety of eicosapentaenoic acid ethyl ester (AMR101) therapy in statin-treated patients with persistent high triglycerides (from the ANCHOR study).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22819432/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. ANCHOR, 12 недель, изменение триглицеридов на фоне статина.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Abstract. ANCHOR, 12 недель, изменение триглицеридов на фоне статина."
+      },
+      "pmid": "22819432",
+      "doi": "10.1016/j.amjcard.2012.05.031",
+      "publication_date": "2012 Oct 01",
+      "authors": "Christie M Ballantyne, Harold E Bays, John J Kastelein, et al."
+    },
+    "epaReduce": {
+      "title": "Cardiovascular Risk Reduction with Icosapent Ethyl for Hypertriglyceridemia.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30415628/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Methods и Results. REDUCE-IT, составная точка и нежелательные явления.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Methods и Results. REDUCE-IT, составная точка и нежелательные явления."
+      },
+      "pmid": "30415628",
+      "doi": "10.1056/NEJMoa1812792",
+      "publication_date": "2019 01 03",
+      "authors": "Deepak L Bhatt, P Gabriel Steg, Michael Miller, et al."
+    },
+    "epaStrength": {
+      "title": "Effect of High-Dose Omega-3 Fatty Acids vs Corn Oil on Major Adverse Cardiovascular Events in Patients at High Cardiovascular Risk: The STRENGTH Randomized Clinical Trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33190147/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Interventions и Results. STRENGTH, смесь кислот против кукурузного масла.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Interventions и Results. STRENGTH, смесь кислот против кукурузного масла."
+      },
+      "pmid": "33190147",
+      "doi": "10.1001/jama.2020.22258",
+      "publication_date": "2020 12 08",
+      "authors": "Stephen J Nicholls, A Michael Lincoff, Michelle Garcia, et al.",
+      "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7667577/"
+    },
+    "epaMort25": {
+      "title": "Effects of Eicosapentaenoic Acid vs Eicosapentaenoic/Docosahexaenoic Acids on Cardiovascular Mortality: Meta-Analysis of Clinical Trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40974959/",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Results. Сердечно-сосудистая смертность, разные формы, косвенное сопоставление.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Abstract, Results. Сердечно-сосудистая смертность, разные формы, косвенное сопоставление."
+      },
+      "pmid": "40974959",
+      "doi": "10.1016/j.jacadv.2025.102149",
+      "publication_date": "2025 Oct",
+      "authors": "John P Sheppard, Leonard Palatnic, Suvasini Lakshmanan, et al."
+    },
+    "epaESC25": {
+      "title": "2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias",
+      "url": "https://academic.oup.com/eurheartj/article/46/42/4359/8234482?login=false",
+      "source_type": "clinical_guideline",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Текст к таблице рекомендаций 5. Клиническая группа и место икозапента этила на фоне статина.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Текст к таблице рекомендаций 5. Клиническая группа и место икозапента этила на фоне статина."
+      },
+      "organization": "ESC/EAS",
+      "publication_date": "2025"
+    },
+    "epaFDA26": {
+      "title": "VASCEPA. Prescribing information",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/202057Orig1s058lbl.pdf",
+      "source_type": "regulatory_label",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Разделы 1, 5.1, 5.3 и 7. Одобренные в США показания, фибрилляция предсердий и кровотечение.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Разделы 1, 5.1, 5.3 и 7. Одобренные в США показания, фибрилляция предсердий и кровотечение."
+      },
+      "organization": "FDA",
+      "publication_date": "2026"
+    },
+    "dhaRetina": {
+      "title": "Preferential uptake and metabolism of docosahexaenoic acid in membrane phospholipids from rod and cone photoreceptor cells of human and monkey retinas.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2150417/",
+      "source_type": "mechanistic_study",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Включение меченой ДГК в фосфолипиды сетчатки вне организма. Отдельно от остроты зрения.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Abstract. Включение меченой ДГК в фосфолипиды сетчатки вне организма. Отдельно от остроты зрения."
+      },
+      "pmid": "2150417",
+      "doi": "10.1002/jnr.490270413",
+      "publication_date": "1990 Dec",
+      "authors": "E B Rodriguez de Turco, W C Gordon, G A Peyman, et al."
+    },
+    "dhaLight": {
+      "title": "How the Eyes Work",
+      "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Преобразование света фоторецепторами и передача сигналов в мозг. Физиология зрения.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Преобразование света фоторецепторами и передача сигналов в мозг. Физиология зрения."
+      },
+      "organization": "National Eye Institute"
+    },
+    "dhaAreds2": {
+      "title": "Lutein + zeaxanthin and omega-3 fatty acids for age-related macular degeneration: the Age-Related Eye Disease Study 2 (AREDS2) randomized clinical trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23644932/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Methods, Interventions, Results. Прогрессирование макулярной дегенерации. Доверительный интервал 98,7%.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Methods, Interventions, Results. Прогрессирование макулярной дегенерации. Доверительный интервал 98,7%."
+      },
+      "pmid": "23644932",
+      "doi": "10.1001/jama.2013.4997",
+      "publication_date": "2013 May 15",
+      "authors": "Age-Related Eye Disease Study 2 Research Group, Emily Y Chew, Traci E Clemons, et al."
+    },
+    "dhaAlzheimer": {
+      "title": "Docosahexaenoic acid supplementation and cognitive decline in Alzheimer disease: a randomized trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21045096/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Intervention и Results. ДГК из водорослей, когнитивные шкалы, 18 месяцев.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Intervention и Results. ДГК из водорослей, когнитивные шкалы, 18 месяцев."
+      },
+      "pmid": "21045096",
+      "doi": "10.1001/jama.2010.1510",
+      "publication_date": "2010 Nov 03",
+      "authors": "Joseph F Quinn, Rema Raman, Ronald G Thomas, et al."
+    },
+    "dhaDomino": {
+      "title": "Effect of DHA supplementation during pregnancy on maternal depression and neurodevelopment of young children: a randomized controlled trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20959577/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Intervention и Results. Исходы у матери и подвыборка детей, 18 месяцев.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Intervention и Results. Исходы у матери и подвыборка детей, 18 месяцев."
+      },
+      "pmid": "20959577",
+      "doi": "10.1001/jama.2010.1507",
+      "publication_date": "2010 Oct 20",
+      "authors": "Maria Makrides, Robert A Gibson, Andrew J McPhee, et al."
+    },
+    "oPregReview": {
+      "title": "Omega-3 fatty acid addition during pregnancy.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30480773/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Main Results. Срок родов, первичные и вторичные исходы, границы поиска по 2018 г.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Main Results. Срок родов, первичные и вторичные исходы, границы поиска по 2018 г."
+      },
+      "pmid": "30480773",
+      "doi": "10.1002/14651858.CD003402.pub3",
+      "publication_date": "2018-11-15",
+      "authors": "Philippa Middleton et al."
+    },
+    "oOrip": {
+      "title": "A Randomized Trial of Prenatal n-3 Fatty Acid Supplementation and Preterm Delivery.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31509674/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Methods, Results. Срок менее 34 недель, смешанная популяция ORIP.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Abstract, Methods, Results. Срок менее 34 недель, смешанная популяция ORIP."
+      },
+      "pmid": "31509674",
+      "doi": "10.1056/NEJMoa1816832",
+      "publication_date": "2019 09 12",
+      "authors": "Maria Makrides, Karen Best, Lisa Yelland, et al."
+    },
+    "dhaAdore": {
+      "title": "Higher dose docosahexaenoic acid supplementation during pregnancy and early preterm birth: A randomised, double-blind, adaptive-design superiority trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34308309/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Methods, Findings. Две дозы ДГК, байесовский дизайн и зависимость от исходного статуса.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Abstract, Methods, Findings. Две дозы ДГК, байесовский дизайн и зависимость от исходного статуса."
+      },
+      "pmid": "34308309",
+      "doi": "10.1016/j.eclinm.2021.100905",
+      "publication_date": "2021 Jun",
+      "authors": "Susan E Carlson, Byron J Gajewski, Christina J Valentine, et al."
+    },
+    "oPregGuide": {
+      "title": "Omega-3 fatty acid supply in pregnancy for risk reduction of preterm and early preterm birth.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38070679/",
+      "source_type": "clinical_guideline",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Международный консенсус 2024 по преждевременным родам, целевая группа низкого статуса.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Abstract. Международный консенсус 2024 по преждевременным родам, целевая группа низкого статуса."
+      },
+      "pmid": "38070679",
+      "doi": "10.1016/j.ajogmf.2023.101251",
+      "publication_date": "2024 02",
+      "authors": "Irene Cetin, Susan E Carlson, Christy Burden, et al."
+    },
+    "dhaEFSA26": {
+      "title": "Scientific Opinion on the tolerable upper intake level for supplemental docosahexaenoic acid.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41542352/",
+      "source_type": "scientific_opinion",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Conclusions. Что означает safe level для добавленной ДГК, отношение ЭПК/ДГК ниже 0,3.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Abstract, Conclusions. Что означает safe level для добавленной ДГК, отношение ЭПК/ДГК ниже 0,3."
+      },
+      "pmid": "41542352",
+      "doi": "10.2903/j.efsa.2026.9858",
+      "publication_date": "2026 Jan",
+      "authors": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA), Dominique Turck, Torsten Bohn, et al."
+    },
+    "oFishFDA": {
+      "title": "Advice about Eating Fish",
+      "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish",
+      "source_type": "public_health_guidance",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Таблица Best Choices, выбор видов по ртути при беременности. Рекомендации США.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Таблица Best Choices, выбор видов по ртути при беременности. Рекомендации США."
+      },
+      "organization": "FDA/EPA"
+    },
+    "dhaEarly26": {
+      "title": "DHA: Nutritional Programming During the First 1000 Days of Life.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42074991/",
+      "source_type": "narrative_review",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Background, Methods, Results. Накопление в третьем триместре, отдельно показания маркера и клинические исходы.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Background, Methods, Results. Накопление в третьем триместре, отдельно показания маркера и клинические исходы."
+      },
+      "pmid": "42074991",
+      "doi": "10.3390/nu18081178",
+      "publication_date": "2026 Apr 09",
+      "authors": "Laura Maria Sollena, Maurizio Carta, Vincenzo Insinga, et al."
+    },
+    "dhaDisc": {
+      "title": "Docosahexaenoic acid preserves visual function by maintaining correct disc morphology in retinal photoreceptor cells.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28578316/",
+      "source_type": "preclinical",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Мышиная модель, липосомы и моделирование гибкости мембран. Не испытание у людей.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Abstract. Мышиная модель, липосомы и моделирование гибкости мембран. Не испытание у людей."
+      },
+      "pmid": "28578316",
+      "doi": "10.1074/jbc.M117.790568",
+      "publication_date": "2017 07 21",
+      "authors": "Hideo Shindou, Hideto Koso, Junko Sasaki, et al."
+    },
+    "oFishCook": {
+      "title": "Fact or Fiction. Food Safety for Moms-to-Be",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/fact-or-fiction-food-safety-moms-be",
+      "source_type": "public_health_guidance",
+      "origin": "research/SCI-14b-epa-dha.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Сырая и приготовленная рыба при беременности.",
+      "scope_by_package": {
+        "SCI-14b-epa-dha.md": "Сырая и приготовленная рыба при беременности."
+      },
+      "organization": "FDA"
     }
   },
   "pending": [
