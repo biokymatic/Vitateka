@@ -34,7 +34,8 @@
         "SCI-14a-selenium.md": "2026-12-11 · Проверенная строка SR Legacy food/173424, поле 1103, значения на 100 г съедобной части.",
         "SCI-14a-copper.md": "2026-12-12 · SR Legacy, FDC 170162, нутриент 1098. Сырые ядра, пересчёт порции по опубликованной величине.",
         "SCI-14a-manganese.md": "2026-12-12 · SR Legacy, FDC 173905, поле 1101. Хлопья на воде без соли, 150 г готового блюда.",
-        "SCI-14a-molybdenum.md": "2026-12-12 · SR Legacy. FDC 172421, нутриент 1003. Нет значения 1102. Пропуск отличается от нуля."
+        "SCI-14a-molybdenum.md": "2026-12-12 · SR Legacy. FDC 172421, нутриент 1003. Нет значения 1102. Пропуск отличается от нуля.",
+        "SCI-14b-omega3-ala.md": "2026-12-12 · SR Legacy. Проверка полей 1404, 1278 и 1272 у FDC 169414, 172336 и 175117. Раздельный учёт в г."
       }
     },
     "kz": {
@@ -556,7 +557,8 @@
         "SCI-14a-selenium.md": "2026-12-11 · Табл. 26, печатная стр. 68, селен, мкг. Женщины 19–50, беременность, лактация.",
         "SCI-14a-copper.md": "2026-12-12 · Таблица 26, стр. 68. Медь в мкг. Профили женщин, беременности и лактации.",
         "SCI-14a-manganese.md": "2026-12-12 · Стр. 68, таблица 26. В перечне минеральных веществ нет отдельного показателя марганца.",
-        "SCI-14a-molybdenum.md": "2026-12-12 · Таблица 26, с. 68. Отдельной нормы молибдена нет."
+        "SCI-14a-molybdenum.md": "2026-12-12 · Таблица 26, с. 68. Отдельной нормы молибдена нет.",
+        "SCI-14b-omega3-ala.md": "2026-12-12 · Рекомендации РК 2023, с. 24. Пищевые источники омега-3 и частота включения. Предложение о частоте не является нормой конкретной кислоты."
       }
     },
     "saturated": {
@@ -886,7 +888,8 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-04a-omega.md": "Introduction, Food, Table 1, Cardiovascular Disease, Cognitive Function",
-        "SCI-07h-foods.md": "Introduction, Food, Table 2. АЛК в чиа, каноле и грецких орехах"
+        "SCI-07h-foods.md": "Introduction, Food, Table 2. АЛК в чиа, каноле и грецких орехах",
+        "SCI-14b-omega3-ala.md": "2026-12-12 · Introduction, Table 1, Sources, CVD, Safety. Различия АЛК, ЭПК, ДГК, ограниченное превращение и источники."
       }
     },
     "cochraneO6": {
@@ -2915,6 +2918,176 @@
       "scope_by_package": {
         "SCI-14a-molybdenum.md": "Метаболические пути, реакция 11. Дальнейшее использование сульфата и выведение с мочой."
       }
+    },
+    "oLPI": {
+      "title": "Essential Fatty Acids",
+      "url": "https://lpi.oregonstate.edu/mic/other-nutrients/essential-fatty-acids",
+      "source_type": "academic_review",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Функции, удлинение, тканевое распределение, регулирование экспрессии генов и пероксидация. Обзор механизмов.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Функции, удлинение, тканевое распределение, регулирование экспрессии генов и пероксидация. Обзор механизмов."
+      },
+      "organization": "Linus Pauling Institute, Oregon State University"
+    },
+    "alaTracer": {
+      "title": "Metabolism of alpha-linolenic acid in humans.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16828546/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Изотопные исследования у людей, окисление, конверсия, вариабельность. Не использовать как калькулятор превращения.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Abstract. Изотопные исследования у людей, окисление, конверсия, вариабельность. Не использовать как калькулятор превращения."
+      },
+      "pmid": "16828546",
+      "doi": "10.1016/j.plefa.2006.05.013",
+      "publication_date": "2006 Sep",
+      "authors": "G C Burdge"
+    },
+    "alaFlax": {
+      "title": "Bioavailability of alpha-linolenic acid in subjects after ingestion of three different forms of flaxseed.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18689552/",
+      "source_type": "human_intervention",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Design, Results. Выпечка с льном, изменение АЛК плазмы в течение месяца. Маркер доступности.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Abstract, Design, Results. Выпечка с льном, изменение АЛК плазмы в течение месяца. Маркер доступности."
+      },
+      "pmid": "18689552",
+      "doi": "10.1080/07315724.2008.10719693",
+      "publication_date": "2008 Apr",
+      "authors": "J Alejandro Austria, Melanie N Richard, Mirna N Chahine, et al."
+    },
+    "alaPostMI": {
+      "title": "n-3 fatty acids and cardiovascular events after myocardial infarction.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20929341/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Methods, Results. Alpha Omega, 4837 участников после инфаркта, исходы за 40 месяцев.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Abstract, Methods, Results. Alpha Omega, 4837 участников после инфаркта, исходы за 40 месяцев."
+      },
+      "pmid": "20929341",
+      "doi": "10.1056/NEJMoa1003603",
+      "publication_date": "2010 Nov 18",
+      "authors": "Daan Kromhout, Erik J Giltay, Johanna M Geleijnse"
+    },
+    "oCochrane20": {
+      "title": "Omega-3 fatty acids for the primary and secondary prevention of cardiovascular disease.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32114706/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Main Results. Отдельные результаты по длинноцепочечным омега-3 и АЛК. Ограниченные сведения о самой рыбе.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Main Results. Отдельные результаты по длинноцепочечным омега-3 и АЛК. Ограниченные сведения о самой рыбе."
+      },
+      "pmid": "32114706",
+      "doi": "10.1002/14651858.CD003177.pub5",
+      "publication_date": "2020 02 29",
+      "authors": "Asmaa S Abdelhamid, Tracey J Brown, Julii S Brainard, et al."
+    },
+    "oVital": {
+      "title": "Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30415637/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Methods, Results. Первичная профилактика, составная конечная точка, длительность 5,3 года.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Abstract, Methods, Results. Первичная профилактика, составная конечная точка, длительность 5,3 года."
+      },
+      "pmid": "30415637",
+      "doi": "10.1056/NEJMoa1811403",
+      "publication_date": "2019 01 03",
+      "authors": "JoAnn E Manson, Nancy R Cook, I-Min Lee, et al."
+    },
+    "oAF26": {
+      "title": "Effects of Omega-3 Fatty Acid Treatment on Risk for Atrial Fibrillation: An Updated Meta-Analysis of 35 Trials including 114 592 Individuals.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42517224/",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Results и раскрытие интересов. Фибрилляция предсердий, подгруппы риска и доз, не порог для продуктов.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Abstract, Results и раскрытие интересов. Фибрилляция предсердий, подгруппы риска и доз, не порог для продуктов."
+      },
+      "pmid": "42517224",
+      "doi": "10.1161/CIRCEP.125.014785",
+      "publication_date": "2026 Aug",
+      "authors": "Nada R Abuknesha, James H O'Keefe, Frank Qian, et al."
+    },
+    "oSignals": {
+      "title": "n-3 PUFA and inflammation: from membrane to nucleus and from bench to bedside.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32624016/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Медиаторы из ЭПК и ДГК, сигнальные процессы и экспрессия генов. Не клиническая оценка пищевой порции.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Abstract. Медиаторы из ЭПК и ДГК, сигнальные процессы и экспрессия генов. Не клиническая оценка пищевой порции."
+      },
+      "pmid": "32624016",
+      "doi": "10.1017/S0029665120007077",
+      "publication_date": "2020 Nov",
+      "authors": "Philip C Calder"
+    },
+    "alaMarkers": {
+      "title": "Effect of dietary alpha-linolenic acid on blood inflammatory markers: a systematic review and meta-analysis of randomized controlled trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28275869/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Results. Сравнение АЛК и контроля по маркерам воспаления, ограничения переноса.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Abstract, Results. Сравнение АЛК и контроля по маркерам воспаления, ограничения переноса."
+      },
+      "pmid": "28275869",
+      "doi": "10.1007/s00394-017-1386-2",
+      "publication_date": "2018 Apr",
+      "authors": "Hang Su, Ruijie Liu, Ming Chang, et al."
+    },
+    "alaCohorts": {
+      "title": "Dietary intake and biomarkers of alpha linolenic acid and risk of all cause, cardiovascular, and cancer mortality: systematic review and dose-response meta-analysis of cohort studies.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34645650/",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Results. Наблюдательные данные о смертности от разных причин. Не доказывают причинность.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Abstract, Results. Наблюдательные данные о смертности от разных причин. Не доказывают причинность."
+      },
+      "pmid": "34645650",
+      "doi": "10.1136/bmj.n2213",
+      "publication_date": "2021 10 13",
+      "authors": "Sina Naghshi, Dagfinn Aune, Joseph Beyene, et al."
+    },
+    "alaMayo": {
+      "title": "Flaxseed. Is ground better than whole?",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/expert-answers/flaxseed/faq-20058354",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-omega3-ala.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Практическое объяснение про оболочку и прохождение целых семян, сопоставлено с исследованием биодоступности.",
+      "scope_by_package": {
+        "SCI-14b-omega3-ala.md": "Практическое объяснение про оболочку и прохождение целых семян, сопоставлено с исследованием биодоступности."
+      },
+      "organization": "Mayo Clinic"
     }
   },
   "pending": [

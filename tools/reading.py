@@ -1,5 +1,6 @@
 """Собрать текст для читателя из слоя B. --check не пишет файлы."""
 import argparse
+import csv
 from pathlib import Path
 import re
 
@@ -8,6 +9,7 @@ GROUPS = {
     'Витамины': ('SCI-02a-A-C-E-K.md', 'SCI-01-vitamin-d.md',
                  'SCI-02b-B1-B2-B3-B5.md', 'SCI-02c-B6-B7-B9-B12.md'),
     'Минералы': ('SCI-03b-trace-elements.md', 'SCI-03a-major-minerals.md'),
+    'Жирные кислоты': ('SCI-04a-omega.md',),
     'Орехи, семена и масла': ('SCI-07h-foods.md',),
     'Крупы и гарниры': ('SCI-07g-foods.md',),
     'Овощи': ('SCI-07e-foods.md',),
@@ -22,10 +24,10 @@ def cards(pkg):
         yield 'vit/D', 'Витамин D', body.strip()
         return
     for section in re.split(r'^## ', source, flags=re.M):
-        if section.startswith(('food/', 'vit/', 'nut/')):
+        if section.startswith(('food/', 'vit/', 'nut/', 'family/')):
             header, text = section.split('\n', 1)
             key, title = header.split(' · ', 1)
-            if key.startswith('nut/') and '**B · Для читателя.**' not in text:
+            if key.startswith(('nut/', 'family/')) and '**B · Для читателя.**' not in text:
                 continue
             body = text.split('**B · ')[1].split('**C · ')[0].split('** ', 1)[1].strip()
             if key.startswith('vit/'):
@@ -33,10 +35,26 @@ def cards(pkg):
             yield key, title, body
 
 
+def review_status(valid):
+    """Все маршруты веществ входят в ведомость, но читать можно только проверенные."""
+    expected = {key for key in valid if key.startswith(('vit/', 'nut/', 'family/'))}
+    status = {}
+    with (ROOT / 'completeness.tsv').open(encoding='utf-8', newline='') as stream:
+        for row in csv.DictReader(stream, delimiter='\t'):
+            key = row['target_id']
+            if key in status or row['completeness'] not in {'pending', 'in_progress', 'reviewed'}:
+                raise ValueError(f'Проверьте строку ведомости: {key}')
+            status[key] = row['completeness']
+            if status[key] == 'reviewed' and not (ROOT / row['package']).is_file():
+                raise ValueError(f'Отсутствует научный пакет для {key}')
+    if expected != status.keys():
+        raise ValueError(f'Расхождение с coverage.tsv: {sorted(expected ^ status.keys())}')
+    return {key for key, value in status.items() if value == 'reviewed'}
+
+
 def build():
     valid = {s.split('\t')[0] for s in (ROOT / 'coverage.tsv').read_text(encoding='utf-8').splitlines()}
-    reviewed = {s.split('\t')[0] for s in (ROOT / 'completeness.tsv').read_text(encoding='utf-8').splitlines()
-                if s.startswith(('vit/', 'nut/')) and s.split('\t')[1] == 'reviewed'}
+    reviewed = review_status(valid)
     seen = set()
     sources = []
     out = ['<!-- Сгенерировано tools/reading.py из B. Редактировать исходные пакеты. -->',
@@ -57,9 +75,12 @@ def build():
         sources.append(' · '.join(links))
         def sort_key(row):
             return re.sub(r'\d+', lambda m: m.group().zfill(3), row[1])
-        for key, title, body in sorted(entries, key=sort_key):
+        # В пакете жирных кислот сначала знакомим с семейством, затем с формами.
+        if group != 'Жирные кислоты':
+            entries.sort(key=sort_key)
+        for key, title, body in entries:
             if (key not in valid or key in seen or not body or
-                    re.search(r'USDA|claim_id|vit-[A-Z]-|(?:nut|food|topic|vit)/|\*\*[ABC] ·',body)):
+                    re.search(r'USDA|claim_id|vit-[A-Z]-|(?:nut|food|topic|vit|family)/|\*\*[ABC] ·',body)):
                 raise ValueError(key)
             seen.add(key)
             out += ['<details>\n<summary><b>'+title+'</b></summary>', body, '</details>']

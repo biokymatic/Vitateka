@@ -168,7 +168,7 @@ nut/1010	evidence_checked	written	brief_ready	planned	baseline_only	baseline_onl
 nut/1011	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-05c-starch-and-sugars.md
 nut/1012	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-05c-starch-and-sugars.md
 nut/1013	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-05c-starch-and-sugars.md
-nut/1404	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
+nut/1404	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-14b-omega3-ala.md
 nut/1278	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
 nut/1272	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
 nut/1316	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
@@ -183,7 +183,7 @@ nut/1210	evidence_checked	written	brief_ready	planned	baseline_only	baseline_onl
 nut/1213	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-05b-amino-acids.md
 nut/1214	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-05b-amino-acids.md
 nut/1219	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-05b-amino-acids.md
-family/omega3	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
+family/omega3	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-14b-omega3-ala.md
 family/omega6	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
 family/omega9	evidence_checked	written	brief_ready	planned	baseline_only	baseline_only	pending	SCI-04a-omega.md
 topic/vision	pending	pending	pending	legacy_only	baseline_only	baseline_only	pending	—
