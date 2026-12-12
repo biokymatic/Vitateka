@@ -39,7 +39,8 @@
         "SCI-14b-epa-dha.md": "2026-12-12 · SR Legacy. Поля 1278 и 1272 у FDC 175117, 171998 и 175155. г на 100 г готовой рыбы.",
         "SCI-14b-omega6-9.md": "2026-12-12 · USDA SR Legacy, 1316 и 1404 у 172336, 1292 и 1268 у 171413. У 171025 нет 1316. Поле 1258 для сравнения 171413 и 173430.",
         "SCI-14b-fat-classes.md": "2026-12-12 · USDA SR Legacy, поля 1258, 1292, 1293, 1079, 1316. Порции сливочного масла, канолы, авокадо, семечек и оливкового масла. Показатели авокадо относятся только к мякоти.",
-        "SCI-14b-protein-fat.md": "Ранее сверенный SR Legacy. Проверка импорта 171413, 171705, 172420 и 172421 по полям 1003, 1004, 1008 и 1051 в assets/data.js. Архив повторно не загружался."
+        "SCI-14b-protein-fat.md": "Ранее сверенный SR Legacy. Проверка импорта 171413, 171705, 172420 и 172421 по полям 1003, 1004, 1008 и 1051 в assets/data.js. Архив повторно не загружался.",
+        "SCI-14b-amino-acids.md": "Ранее сверенный SR Legacy, импорт в assets/data.js. Поля 1003, 1167, 1210, 1213, 1214, 1219 у 169757, 170686, 171413, 171477, 172217, 172421 и 172688. Обнаружены пропуски по аминокислотам у хлеба. Повторной загрузки архива не было."
       }
     },
     "kz": {
@@ -747,10 +748,11 @@
       "source_type": "Справочник для специалистов",
       "origin": "research/",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
-        "SCI-14a-B3-B5.md": "2026-12-06 · Introduction, Tryptophan, Groups, Health Risks"
+        "SCI-14a-B3-B5.md": "2026-12-06 · Introduction, Tryptophan, Groups, Health Risks",
+        "SCI-14b-amino-acids.md": "Introduction, Recommended Intakes и Sources of Niacin. Единицы, роль НАД и оценка 60 мг триптофана на 1 мг НЭ."
       }
     },
     "odsPantothenicAcid": {
@@ -1002,7 +1004,8 @@
       "accessed_at": "2026-12-12",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Functions, essential amino acids and everyday diet",
-        "SCI-14b-protein-fat.md": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей."
+        "SCI-14b-protein-fat.md": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей.",
+        "SCI-14b-amino-acids.md": "Essential amino acids и абзац о сочетании бобовых и зерновых в течение дня."
       },
       "organization": "MedlinePlus",
       "source_type": "clinical_education",
@@ -1061,10 +1064,15 @@
       "url": "https://iris.who.int/bitstream/handle/10665/43411/WHO_TRS_935_eng.pdf",
       "origin": "research/SCI-05b-amino-acids.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
-        "SCI-05b-amino-acids.md": "Table 23, indispensable amino acids, adult mean requirement in mg/kg/day; protein quality"
-      }
+        "SCI-05b-amino-acids.md": "Table 23, indispensable amino acids, adult mean requirement in mg/kg/day; protein quality",
+        "SCI-14b-amino-acids.md": "§8.1.1 и табл. 23, первый столбец Present estimates, мг/кг в сутки, отдельно от мг/г белка. Документ WHO TRS 935, PDF с параметром sequence="
+      },
+      "source_type": "expert_report",
+      "organization": "WHO, FAO, UNU",
+      "publication_date": "2007",
+      "checked_location": "§8.1.1 и табл. 23, первый столбец Present estimates, мг/кг в сутки, отдельно от мг/г белка. Документ WHO TRS 935, PDF с параметром sequence="
     },
     "trpMed": {
       "title": "MedlinePlus · Tryptophan",
@@ -1074,7 +1082,8 @@
       "accessed_at": "2026-12-12",
       "scope_by_package": {
         "SCI-05b-amino-acids.md": "Function, Food Sources",
-        "SCI-14b-protein-fat.md": "Function. Триптофан и синтез серотонина. Проверен адрес medlineplus.gov без www."
+        "SCI-14b-protein-fat.md": "Function. Триптофан и синтез серотонина. Проверен адрес medlineplus.gov без www.",
+        "SCI-14b-amino-acids.md": "Function. Рост и белки, синтез мелатонина, серотонина и ниацина. Редакция 30.04.2026."
       },
       "organization": "MedlinePlus",
       "source_type": "clinical_education",
@@ -1085,10 +1094,14 @@
       "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
       "origin": "research/SCI-05b-amino-acids.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
-        "SCI-05b-amino-acids.md": "Branched-chain amino acids: physiological role and limits of supplement evidence"
-      }
+        "SCI-05b-amino-acids.md": "Branched-chain amino acids: physiological role and limits of supplement evidence",
+        "SCI-14b-amino-acids.md": "Branched-chain amino acids, Efficacy, Safety. Энергетика мышц, синтез и оговорки об эффективности добавок."
+      },
+      "organization": "NIH Office of Dietary Supplements",
+      "source_type": "reference",
+      "checked_location": "Branched-chain amino acids, Efficacy, Safety. Энергетика мышц, синтез и оговорки об эффективности добавок."
     },
     "nnrCarb": {
       "title": "Carbohydrates — a scoping review for Nordic Nutrition Recommendations 2023",
@@ -4097,6 +4110,440 @@
       "checked_location": "Аннотация, Participants, Intervention, Results, Conflict of interest statement. Основной результат и поисковые подгруппы разделены. Авторы не заявили конкурирующих интересов.",
       "scope_by_package": {
         "SCI-14b-protein-fat.md": "Аннотация, Participants, Intervention, Results, Conflict of interest statement. Основной результат и поисковые подгруппы разделены. Авторы не заявили конкурирующих интересов."
+      }
+    },
+    "trpGut26": {
+      "title": "Tryptophan Metabolism in Digestive and Extra-Digestive Diseases: Mechanisms, Clinical Implications, and Therapeutic Perspectives",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42739021/",
+      "source_type": "narrative_review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2026-09-01",
+      "pmid": "42739021",
+      "doi": "10.3390/nu18172849",
+      "authors": "Ege Tohumcu et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Три пути метаболизма, рецептор AhR, мотильность кишечника и барьер. Преимущественно доклинические и ассоциативные данные, авторы не указали конфликтов.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Три пути метаболизма, рецептор AhR, мотильность кишечника и барьер. Преимущественно доклинические и ассоциативные данные, авторы не указали конфликтов."
+      }
+    },
+    "trpTransport": {
+      "title": "The ingestion of different dietary proteins by humans induces large changes in the plasma tryptophan ratio, a predictor of brain tryptophan uptake and serotonin synthesis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23395255/",
+      "source_type": "feeding_trial",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2013-12",
+      "pmid": "23395255",
+      "doi": "10.1016/j.clnu.2012.11.027",
+      "authors": "John D Fernstrom et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Methods и Results. Соотношение крупных нейтральных аминокислот в плазме шести мужчин, четыре часа. Без измерения сна.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Methods и Results. Соотношение крупных нейтральных аминокислот в плазме шести мужчин, четыре часа. Без измерения сна."
+      }
+    },
+    "trpSleep": {
+      "title": "The impact of tryptophan supplementation on sleep quality: a systematic review, meta-analysis, and meta-regression",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33942088/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2022-01-10",
+      "pmid": "33942088",
+      "doi": "10.1093/nutrit/nuab027",
+      "authors": "Clarinda N Sutanto, Wen Wei Loh, Jung Eun Kim",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Data sources, Data extraction и Data analysis. Количественный анализ по четырём публикациям. Неверная размерность у SMD в аннотации.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Data sources, Data extraction и Data analysis. Количественный анализ по четырём публикациям. Неверная размерность у SMD в аннотации."
+      }
+    },
+    "sleepAASM": {
+      "title": "Clinical Practice Guideline for the Pharmacologic Treatment of Chronic Insomnia in Adults: An American Academy of Sleep Medicine Clinical Practice Guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27998379/",
+      "source_type": "guideline",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2017-02-15",
+      "pmid": "27998379",
+      "doi": "10.5664/jcsm.6470",
+      "authors": "Michael J Sateia et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Recommendations, tryptophan. Слабая рекомендация против при хронической бессоннице у взрослых.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Recommendations, tryptophan. Слабая рекомендация против при хронической бессоннице у взрослых."
+      }
+    },
+    "trpDiet26": {
+      "title": "Nutritional intervention rich in tryptophan enhances sleep duration and reduces wakefulness during breast cancer treatment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42033145/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2026-04-25",
+      "pmid": "42033145",
+      "doi": "10.1080/1028415X.2026.2650633",
+      "authors": "Henriqueta Vieira Van Keulen et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Methods и Results, 50 женщин на химиотерапии. Различия по неделям отдельно от отсутствия различий в субъективной тяжести бессонницы.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Methods и Results, 50 женщин на химиотерапии. Различия по неделям отдельно от отсутствия различий в субъективной тяжести бессонницы."
+      }
+    },
+    "lysBio": {
+      "title": "Comprehensive Review of L-Lysine: Chemistry, Occurrence, and Physiological Roles",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40626529/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2026",
+      "pmid": "40626529",
+      "doi": "10.2174/0113892037381647250526073248",
+      "authors": "Mohd Hashim et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Роли в белках, поперечных связях коллагена, синтезе карнитина и модификациях гистонов. Статья не используется для обоснования добавок.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Роли в белках, поперечных связях коллагена, синтезе карнитина и модификациях гистонов. Статья не используется для обоснования добавок."
+      }
+    },
+    "lysFort": {
+      "title": "Lysine fortification of wheat flour improves selected indices of the nutritional status of predominantly cereal-eating families in Pakistan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15214256/",
+      "source_type": "controlled_trial",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2004-06",
+      "pmid": "15214256",
+      "doi": "10.1177/156482650402500202",
+      "authors": "Tajammal Hussain et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Две группы по 40 семей, три месяца, большая доля белка из пшеницы. Рост детей и иммунные маркеры.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Две группы по 40 семей, три месяца, большая доля белка из пшеницы. Рост детей и иммунные маркеры."
+      }
+    },
+    "lysSafety": {
+      "title": "Safety assessment of L-lysine oral intake: a systematic review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30661148/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2019-04",
+      "pmid": "30661148",
+      "doi": "10.1007/s00726-019-02697-3",
+      "authors": "Kohsuke Hayamizu et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. 71 исследование дополнительного лизина внутрь, желудочно-кишечные симптомы и ограничения расчёта безопасности.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. 71 исследование дополнительного лизина внутрь, желудочно-кишечные симптомы и ограничения расчёта безопасности."
+      }
+    },
+    "bcPath": {
+      "title": "Primary Roles of Branched Chain Amino Acids (BCAAs) and Their Metabolism in Physiology and Metabolic Disorders",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39795113/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2024-12-27",
+      "pmid": "39795113",
+      "doi": "10.3390/molecules30010056",
+      "authors": "Tomoki Bo, Junichi Fujii",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. BCAT и BCKDH, перенос азота, образование НАДН, различия печени и скелетных мышц.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. BCAT и BCKDH, перенос азота, образование НАДН, различия печени и скелетных мышц."
+      }
+    },
+    "bcEnzymes": {
+      "title": "Enzymes involved in branched-chain amino acid metabolism in humans",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28324172/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2017-03-21",
+      "pmid": "28324172",
+      "doi": "10.1007/s00726-017-2412-7",
+      "authors": "María M Adeva-Andany et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Разные продукты метаболизма лейцина, изолейцина и валина после первых общих ферментных реакций.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Разные продукты метаболизма лейцина, изолейцина и валина после первых общих ферментных реакций."
+      }
+    },
+    "bcBrain": {
+      "title": "Branched-Chain Amino Acids and Brain Metabolism",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28417264/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2017-04-18",
+      "pmid": "28417264",
+      "doi": "10.1007/s11064-017-2261-5",
+      "authors": "Justin E Sperringer, Adele Addington, Susan M Hutson",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Внепечёночный обмен азота, синтез медиаторов, mTOR и ограничения переноса наблюдений у мышей.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Внепечёночный обмен азота, синтез медиаторов, mTOR и ограничения переноса наблюдений у мышей."
+      }
+    },
+    "bcImmune": {
+      "title": "Branched-chain amino acids and immunity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16365100/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2006-01",
+      "pmid": "16365100",
+      "doi": "10.1093/jn/136.1.288S",
+      "authors": "Phillip C Calder",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Использование BCAA иммунными клетками. Клеточные и животные данные, внутривенное введение. Без клинической экстраполяции на пищу.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Использование BCAA иммунными клетками. Клеточные и животные данные, внутривенное введение. Без клинической экстраполяции на пищу."
+      }
+    },
+    "leuSignal": {
+      "title": "Leucine induced dephosphorylation of Sestrin2 promotes mTORC1 activation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27010498/",
+      "source_type": "mechanistic_study",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2016-03-21",
+      "pmid": "27010498",
+      "doi": "10.1016/j.cellsig.2016.03.008",
+      "authors": "Scot R Kimball et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Клеточная модель доступности лейцина и активности mTORC1 с участием Sestrin2. Не клинический эффект.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Клеточная модель доступности лейцина и активности mTORC1 с участием Sestrin2. Не клинический эффект."
+      }
+    },
+    "leuDrink": {
+      "title": "Leucine supplementation of a low-protein mixed macronutrient beverage enhances myofibrillar protein synthesis in young men: a double-blind, randomized trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24284442/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2014-02",
+      "pmid": "24284442",
+      "doi": "10.3945/ajcn.113.068775",
+      "authors": "Tyler A Churchward-Venne et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Design и Results. 40 молодых мужчин, пять вариантов напитка, острый ответ синтеза белка в течение 4,5 часа.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Design и Results. 40 молодых мужчин, пять вариантов напитка, острый ответ синтеза белка в течение 4,5 часа."
+      }
+    },
+    "leuLace": {
+      "title": "Effect of perindopril or leucine on physical performance in older people with sarcopenia: the LACE randomized controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35174663/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2022-02-16",
+      "pmid": "35174663",
+      "doi": "10.1002/jcsm.12934",
+      "authors": "LACE study group",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Methods и Results. Саркопения с 70 лет, функциональная батарея SPPB и масса мышц. Набор меньше целевого.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Methods и Results. Саркопения с 70 лет, функциональная батарея SPPB и масса мышц. Набор меньше целевого."
+      }
+    },
+    "leuCast26": {
+      "title": "Leucine supplementation does not attenuate the decline in daily muscle protein synthesis rates or preserve leg muscle mass during leg immobilization in young or older adults: a double-blind randomized trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41580240/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2026-01-22",
+      "pmid": "41580240",
+      "doi": "10.1016/j.ajcnut.2026.101205",
+      "authors": "Tyler A Churchward-Venne et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Methods, Results и Conflict of interest. Три дня иммобилизации одной ноги, 48 участников. Один автор указал связи с Friesland Campina и Arla Foods Ingredients.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Methods, Results и Conflict of interest. Три дня иммобилизации одной ноги, 48 участников. Один автор указал связи с Friesland Campina и Arla Foods Ingredients."
+      }
+    },
+    "valEndurance26": {
+      "title": "Branched-chain amino acid supplementation and endurance performance: reporting guidelines and systematic review of biochemical vs clinical evidence",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41655197/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2026-02-18",
+      "pmid": "41655197",
+      "doi": "10.1080/00913847.2026.2627863",
+      "authors": "Guilherme C Del Guerra et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Methods, Results и Conclusion. 15 исследований у спортсменов на выносливость, смеси BCAA или лейцин. Эффект изолированного валина отдельно не оценён.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Methods, Results и Conclusion. 15 исследований у спортсменов на выносливость, смеси BCAA или лейцин. Эффект изолированного валина отдельно не оценён."
+      }
+    },
+    "bcExercise25": {
+      "title": "The Effect of Oral Pure Branched-Chain Amino Acid Supplementation on Exercise Performance and Body Composition: A Systematic Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41346907/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2025-11-03",
+      "pmid": "41346907",
+      "doi": "10.7759/cureus.96017",
+      "authors": "Maxim Julea, Sohag N Saleh",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. 22 исследования, 511 участников, добавки BCAA без других компонентов. Болезненность и результативность разделены. Метаанализ ограничен риском смещения.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. 22 исследования, 511 участников, добавки BCAA без других компонентов. Болезненность и результативность разделены. Метаанализ ограничен риском смещения."
+      }
+    },
+    "bcRisk": {
+      "title": "The Association between Circulating Branched Chain Amino Acids and the Temporal Risk of Developing Type 2 Diabetes Mellitus: A Systematic Review & Meta-Analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36297095/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2022-10-20",
+      "pmid": "36297095",
+      "doi": "10.3390/nu14204411",
+      "authors": "Imran Ramzan et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Methods и Results, концентрация в крови до возникновения диабета в девяти исследованиях. Не оценка риска по граммам в рационе.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Аннотация. Methods и Results, концентрация в крови до возникновения диабета в девяти исследованиях. Не оценка риска по граммам в рационе."
+      }
+    },
+    "sleepNCCIH": {
+      "title": "Sleep Disorders and Complementary Health Approaches: Usefulness and Safety",
+      "url": "https://www.nccih.nih.gov/health/sleep-disorders-and-complementary-health-approaches",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "organization": "NIH NCCIH",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Безопасность и раздел о L-триптофане. Серотониновая токсичность при сочетании добавок с лекарствами.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Безопасность и раздел о L-триптофане. Серотониновая токсичность при сочетании добавок с лекарствами."
+      }
+    },
+    "ga1Med": {
+      "title": "Glutaric acidemia type I",
+      "url": "https://medlineplus.gov/genetics/condition/glutaric-acidemia-type-i/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "organization": "MedlinePlus Genetics",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Description и Causes, GCDH. Метаболизм лизина, гидроксилизина и триптофана. Редакция 01.09.2019.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Description и Causes, GCDH. Метаболизм лизина, гидроксилизина и триптофана. Редакция 01.09.2019."
+      }
+    },
+    "carnitineMed": {
+      "title": "Carnitine-acylcarnitine translocase deficiency",
+      "url": "https://medlineplus.gov/genetics/condition/carnitine-acylcarnitine-translocase-deficiency/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "organization": "MedlinePlus Genetics",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Causes. Физиологическая роль карнитина в переносе длинноцепочечных жирных кислот.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Causes. Физиологическая роль карнитина в переносе длинноцепочечных жирных кислот."
+      }
+    },
+    "collagenLinks": {
+      "title": "Biochemistry, Collagen Synthesis",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK507709/",
+      "source_type": "reference",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2026-06-18",
+      "organization": "StatPearls",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Introduction. Поперечные связи остатков лизина и гидроксилизина, прочность коллагеновых волокон.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Introduction. Поперечные связи остатков лизина и гидроксилизина, прочность коллагеновых волокон."
+      },
+      "authors": "Nader Rahimi, Marjorie V. Launico"
+    },
+    "msudMed": {
+      "title": "Maple syrup urine disease",
+      "url": "https://medlineplus.gov/genetics/condition/maple-syrup-urine-disease/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "organization": "MedlinePlus Genetics",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Description и Causes, три BCAA и нарушение расщепления. Редакция 01.07.2017.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Description и Causes, три BCAA и нарушение расщепления. Редакция 01.07.2017."
+      }
+    },
+    "msudCare": {
+      "title": "Maple syrup urine disease",
+      "url": "https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/maple-syrup-urine-disease/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "organization": "NHS England, Genomics Education Programme",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Management. Специализированная помощь и контроль концентраций. Редакция 25.02.2026.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Management. Специализированная помощь и контроль концентраций. Редакция 25.02.2026."
+      },
+      "authors": "Matthew Whitlock"
+    },
+    "valMeal": {
+      "title": "Intraduodenal Administration of L-Valine Has No Effect on Antropyloroduodenal Pressures, Plasma Cholecystokinin Concentrations or Energy Intake in Healthy, Lean Men",
+      "url": "https://www.mdpi.com/2072-6643/11/1/99/pdf?version=1546675971",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2019-01-05",
+      "pmid": "30621276",
+      "doi": "10.3390/nu11010099",
+      "authors": "Rachel A Elovaris et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Methods, Results и рис. 1. 12 мужчин, две дозы и контроль. Прямое введение в кишечник, исход по энергии следующей еды.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Abstract, Methods, Results и рис. 1. 12 мужчин, две дозы и контроль. Прямое введение в кишечник, исход по энергии следующей еды."
+      }
+    },
+    "lysColdTrial": {
+      "title": "Lysine prophylaxis in recurrent herpes simplex labialis: a double-blind, controlled crossover study",
+      "url": "https://medicaljournalssweden.se/actadv/article/view/10630",
+      "source_type": "controlled_trial",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "1980",
+      "pmid": "6153847",
+      "doi": "10.2340/00015555608587",
+      "authors": "N Milman, J Scheibel, O Jessen",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Оригинальная статья, Patients and methods и таблицы I–II. Чередование назначений, 65 завершивших. Число эпизодов и доля пациентов без рецидивов разделены.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Оригинальная статья, Patients and methods и таблицы I–II. Чередование назначений, 65 завершивших. Число эпизодов и доля пациентов без рецидивов разделены."
+      },
+      "full_text_url": "https://medicaljournalssweden.se/actadv/article/download/10630/14383"
+    },
+    "lysColdReview": {
+      "title": "Interventions for prevention of herpes simplex labialis (cold sores on the lips)",
+      "url": "https://www.cochrane.org/evidence/CD010095_measures-preventing-cold-sores",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-amino-acids.md",
+      "publication_date": "2015-08-07",
+      "pmid": "26252373",
+      "doi": "10.1002/14651858.CD010095.pub2",
+      "authors": "Chi C-C et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Cochrane. Search methods и Main results, только профилактика рецидивов. Поиск по 19.05.2015.",
+      "scope_by_package": {
+        "SCI-14b-amino-acids.md": "Cochrane. Search methods и Main results, только профилактика рецидивов. Поиск по 19.05.2015."
       }
     }
   },
