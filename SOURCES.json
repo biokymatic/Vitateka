@@ -591,11 +591,17 @@
         "SCI-14a-molybdenum.md": "2026-12-12 · Таблица 26, с. 68. Отдельной нормы молибдена нет.",
         "SCI-14b-omega3-ala.md": "2026-12-12 · Рекомендации РК 2023, с. 24. Пищевые источники омега-3 и частота включения. Предложение о частоте не является нормой конкретной кислоты.",
         "SCI-14b-protein-fat.md": "Таблица 24, печатная с. 66. Группа I, женщины 30–60 лет, КФА 1,4. Сверены энергия, белок и жиры для примера профиля f30.",
-        "SCI-14b-carbohydrate-fiber.md": "МР № 69-НҚ, §4.3, табл. 24 (женщины 30–60 лет, КФА 1,4, прибавки при беременности и кормлении) и табл. 4.4.1. В таблице для мужчин старше 50 лет 30 г, в следующем абзаце 31 г. Пересекаются границы 50 лет у женщин. Определение поля 1005 USDA с табл. 24 не отождествляем."
+        "SCI-14b-carbohydrate-fiber.md": "МР № 69-НҚ, §4.3, табл. 24 (женщины 30–60 лет, КФА 1,4, прибавки при беременности и кормлении) и табл. 4.4.1. В таблице для мужчин старше 50 лет 30 г, в следующем абзаце 31 г. Пересекаются границы 50 лет у женщин. Определение поля 1005 USDA с табл. 24 не отождествляем.",
+        "SCI-14b-water.md": "Приказ РК № 69-НҚ, §5.4. Потери и терморегуляция, диуретики. Описание средних потерь не задаёт цель для поля 1051.",
+        "SCI-14b-choline.md": "РК, таблица 29, столбец «Холин, г». Верхние уровни с разбивкой по возрасту, беременности и лактации. Не суточная цель."
       },
       "source_type": "national_reference",
       "organization": "МЗ РК",
-      "publication_date": "2023-06-09"
+      "publication_date": "2023-06-09",
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13",
+        "SCI-14b-choline.md": "2026-12-13"
+      }
     },
     "saturated": {
       "title": "ВОЗ · насыщенные жиры для взрослых и детей с 2 лет",
@@ -1034,7 +1040,11 @@
         "SCI-05a-plate-and-water.md": "Summary, total water from all sources, adults, pregnancy, lactation",
         "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-14b-water.md": "EFSA 2010, Abstract. Общая вода, умеренные условия, возраст, беременность, лактация. Суммарный ориентир, не предписание допивать разницу."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
       }
     },
     "fiberNiddk": {
@@ -1309,7 +1319,11 @@
       "status": "verified",
       "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-06d-choline.md": "Introduction, Tables 1–3, Deficiency, Nonalcoholic Fatty Liver Disease, Health Risks"
+        "SCI-06d-choline.md": "Introduction, Tables 1–3, Deficiency, Nonalcoholic Fatty Liver Disease, Health Risks",
+        "SCI-14b-choline.md": "Introduction, Tables 1 и 3, Choline Deficiency, Health, Health Risks, Medications. Формы, перенос, AI и UL США, группы риска и ограничения."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
       }
     },
     "lentilKitchen": {
@@ -5364,6 +5378,410 @@
       "checked_location": "Nutrient analysis of fruit and vegetables, Analytical report, с. 30. Sample 14, Broccoli (Calabrese), raw, Carbohydrates. Lactose <0,1 г/100 г. Самостоятельный образец. Не заменяет запись США, не устанавливает ноль.",
       "scope_by_package": {
         "SCI-14b-starch-sugars.md": "Nutrient analysis of fruit and vegetables, Analytical report, с. 30. Sample 14, Broccoli (Calabrese), raw, Carbohydrates. Lactose <0,1 г/100 г. Самостоятельный образец. Не заменяет запись США, не устанавливает ноль."
+      }
+    },
+    "nnrWater": {
+      "title": "NNR 2023 · Fluid and water balance",
+      "url": "https://pub.norden.org/nord2023-003/fluid-and-water-balance.html",
+      "organization": "Nordic Council of Ministers",
+      "publication_date": "2023",
+      "source_type": "guideline",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Main functions, Deficiency and risk groups, Recommendations. Объём, температура, отёки и гипонатриемия.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "Main functions, Deficiency and risk groups, Recommendations. Объём, температура, отёки и гипонатриемия."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "fluidBalance": {
+      "title": "Fluid and water balance: a scoping review for the Nordic Nutrition Recommendations 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38084150/",
+      "pmid": "38084150",
+      "doi": "10.29219/fnr.v67.9975",
+      "authors": "Per Ole Iversen et al.",
+      "publication_date": "2023-11-13",
+      "source_type": "scoping_review",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Вода в пище и напитках, метаболическое образование, потери, клеточный гомеостаз и давление.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "Abstract. Вода в пище и напитках, метаболическое образование, потери, клеточный гомеостаз и давление."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "bodyWater": {
+      "title": "About Body Water",
+      "url": "https://www.merckmanuals.com/home/kidney-disorders/water-balance/about-body-water",
+      "organization": "Merck Manual Consumer Version",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "About Body Water. Поступление через ЖКТ, испарение, осморегуляция, жажда и вазопрессин.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "About Body Water. Поступление через ЖКТ, испарение, осморегуляция, жажда и вазопрессин."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "waterCDC": {
+      "title": "About Water and Healthier Drinks",
+      "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html/",
+      "organization": "CDC",
+      "publication_date": "2026-03-05",
+      "source_type": "public_health_guidance",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Water and healthier drinks. Регуляция температуры, выведение, жара, источники воды и затруднение мышления при обезвоживании.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "Water and healthier drinks. Регуляция температуры, выведение, жара, источники воды и затруднение мышления при обезвоживании."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "waterNKF": {
+      "title": "Healthy Hydration and Your Kidneys",
+      "url": "https://www.kidney.org/kidney-topics/hydrate",
+      "organization": "National Kidney Foundation",
+      "publication_date": "2026-11-28",
+      "source_type": "patient_guidance",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Ограничение жидкости при снижении диуреза, поздних стадиях ХБП и диализе. Придерживаться назначения своей команды.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "Ограничение жидкости при снижении диуреза, поздних стадиях ХБП и диализе. Придерживаться назначения своей команды."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "dehydrationNHS": {
+      "title": "Dehydration",
+      "url": "https://www.nhs.uk/conditions/dehydration/",
+      "organization": "NHS",
+      "source_type": "patient_guidance",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Urgent advice и Immediate action required. Срочные признаки обезвоживания и шока. Телефон страны источника не переносится.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "Urgent advice и Immediate action required. Срочные признаки обезвоживания и шока. Телефон страны источника не переносится."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "waterExercise25": {
+      "title": "Chronic low water intake is associated with altered exercise-induced oxidative stress and immune cell responses: a cross-sectional study.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40899572/",
+      "pmid": "40899572",
+      "doi": "10.1080/15502783.2025.2551213",
+      "authors": "Minju Sim et al.",
+      "publication_date": "2025-12",
+      "source_type": "cross_sectional",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract, Methods и Results. Поперечная работа, реакция на нагрузку, n=26. Маркеры не заменяют исходы инфекций.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "Abstract, Methods и Results. Поперечная работа, реакция на нагрузку, n=26. Маркеры не заменяют исходы инфекций."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "waterSkin18": {
+      "title": "Does dietary fluid intake affect skin hydration in healthy humans? A systematic literature review.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29392767/",
+      "pmid": "29392767",
+      "doi": "10.1111/srt.12454",
+      "authors": "M Akdeniz et al.",
+      "publication_date": "2018-08",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract, Results и Conclusions. Шесть исследований, низкое качество данных о роговом слое.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "Abstract, Results и Conclusions. Шесть исследований, низкое качество данных о роговом слое."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "waterStones20": {
+      "title": "Water for preventing urinary stones",
+      "url": "https://www.cochrane.org/evidence/CD004292_increased-water-intake-preventing-urinary-stones",
+      "organization": "Cochrane",
+      "doi": "10.1002/14651858.CD004292.pub4",
+      "publication_date": "2020",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Main results. Один опыт вторичной профилактики, 220 рандомизированы, 199 в анализе. Низкая определённость.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "Main results. Один опыт вторичной профилактики, 220 рандомизированы, 199 в анализе. Низкая определённость."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "pushStones26": {
+      "title": "Prevention of urinary stones with hydration: a randomised clinical trial of an adherence intervention.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41864748/",
+      "pmid": "41864748",
+      "doi": "10.1016/S0140-6736(25)02637-6",
+      "authors": "Alana C Desai et al.",
+      "publication_date": "2026-03-21",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "PubMed Abstract, Methods, Findings и Funding. Двухлетняя программа поддержки питья против стандартной помощи. Есть пометка об исправлении PMID 42624152. Сам текст исправления не проверен.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "PubMed Abstract, Methods, Findings и Funding. Двухлетняя программа поддержки питья против стандартной помощи. Есть пометка об исправлении PMID 42624152. Сам текст исправления не проверен."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "waterUTI18": {
+      "title": "Effect of Increased Daily Water Intake in Premenopausal Women With Recurrent Urinary Tract Infections: A Randomized Clinical Trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30285042/",
+      "pmid": "30285042",
+      "doi": "10.1001/jamainternmed.2018.4204",
+      "authors": "Thomas M Hooton et al.",
+      "publication_date": "2018-11-01",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract, Methods, Results и Funding/Support в JAMA. Только женщины с рецидивами цистита и малым исходным питьём. Спонсор Danone Research.",
+      "full_text_url": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2705079",
+      "scope_by_package": {
+        "SCI-14b-water.md": "Abstract, Methods, Results и Funding/Support в JAMA. Только женщины с рецидивами цистита и малым исходным питьём. Спонсор Danone Research."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "waterTrials24": {
+      "title": "Outcomes in Randomized Clinical Trials Testing Changes in Daily Water Intake: A Systematic Review",
+      "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2827021",
+      "pmid": "39585691",
+      "doi": "10.1001/jamanetworkopen.2024.47621",
+      "authors": "Nizar Hakam et al.",
+      "publication_date": "2024-11-25",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-water.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Results и таблица испытаний, Clark 2018. Первичная конечная точка при ХБП. Поиск не охватывает PUSH 2026.",
+      "scope_by_package": {
+        "SCI-14b-water.md": "Results и таблица испытаний, Clark 2018. Первичная конечная точка при ХБП. Поиск не охватывает PUSH 2026."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-water.md": "2026-12-13"
+      }
+    },
+    "nnrCholine": {
+      "title": "NNR 2023 · Choline",
+      "url": "https://pub.norden.org/nord2023-003/choline.html",
+      "organization": "Nordic Council of Ministers",
+      "publication_date": "2023",
+      "source_type": "guideline",
+      "origin": "research/SCI-14b-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Main functions, Indicator for recommended intake, Main data gaps. Сборка и секреция ЛПОНП, хранение, неопределённость маркеров.",
+      "scope_by_package": {
+        "SCI-14b-choline.md": "Main functions, Indicator for recommended intake, Main data gaps. Сборка и секреция ЛПОНП, хранение, неопределённость маркеров."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
+      }
+    },
+    "chCell25": {
+      "title": "Cellular and organismal function of choline metabolism.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39779890/",
+      "pmid": "39779890",
+      "doi": "10.1038/s42255-024-01203-8",
+      "authors": "Timothy C Kenny et al.",
+      "publication_date": "2025-01",
+      "source_type": "review",
+      "origin": "research/SCI-14b-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Фосфолипиды, ацетилхолин, бетаин, метилирование и тканевые функции.",
+      "scope_by_package": {
+        "SCI-14b-choline.md": "Abstract. Фосфолипиды, ацетилхолин, бетаин, метилирование и тканевые функции."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
+      }
+    },
+    "chImmune26": {
+      "title": "Immunomodulatory Properties of Choline and its Dietary Forms throughout the Lifespan.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42379396/",
+      "pmid": "42379396",
+      "doi": "10.1016/j.tjnut.2026.101699",
+      "authors": "Tianna Rusnak et al.",
+      "publication_date": "2026-09",
+      "source_type": "narrative_review",
+      "origin": "research/SCI-14b-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Нарративный обзор клеточных, доклинических и клинических работ о барьере, клетках иммунитета и воспалении. Ограниченные данные у людей.",
+      "scope_by_package": {
+        "SCI-14b-choline.md": "Abstract. Нарративный обзор клеточных, доклинических и клинических работ о барьере, клетках иммунитета и воспалении. Ограниченные данные у людей."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
+      }
+    },
+    "chRedox00": {
+      "title": "Dietary choline restriction causes complex I dysfunction and increased H(2)O(2) generation in liver mitochondria",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10783322/",
+      "pmid": "10783322",
+      "doi": "10.1093/carcin/21.5.983",
+      "authors": "K Hensley et al.",
+      "publication_date": "2000-05",
+      "source_type": "animal_study",
+      "origin": "research/SCI-14b-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Дыхание и окислительный стресс в митохондриях печени крыс при лишении холина.",
+      "scope_by_package": {
+        "SCI-14b-choline.md": "Abstract. Дыхание и окислительный стресс в митохондриях печени крыс при лишении холина."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
+      }
+    },
+    "chDepletion07": {
+      "title": "Sex and menopausal status influence human dietary requirements for the nutrient choline.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17490963/",
+      "pmid": "17490963",
+      "doi": "10.1093/ajcn/85.5.1275",
+      "authors": "Leslie M Fischer et al.",
+      "publication_date": "2007-05",
+      "source_type": "controlled_feeding",
+      "origin": "research/SCI-14b-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract, Design, Results. 57 взрослых, контролируемое ограничение и восполнение. Рандомизировали фолиевую кислоту.",
+      "scope_by_package": {
+        "SCI-14b-choline.md": "Abstract, Design, Results. 57 взрослых, контролируемое ограничение и восполнение. Рандомизировали фолиевую кислоту."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
+      }
+    },
+    "chPreg25": {
+      "title": "Choline During Pregnancy and Child Neurodevelopment: A Systematic Review of Randomized Controlled Trials and Observational Studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40077755/",
+      "pmid": "40077755",
+      "doi": "10.3390/nu17050886",
+      "authors": "Jacqueline F Gould et al.",
+      "publication_date": "2025-02-28",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract, Results, Conclusions и Conflicts. Четыре РКИ, пять наблюдательных работ. Публикация предшествует Hunter 2026.",
+      "scope_by_package": {
+        "SCI-14b-choline.md": "Abstract, Results, Conclusions и Conflicts. Четыре РКИ, пять наблюдательных работ. Публикация предшествует Hunter 2026."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
+      }
+    },
+    "chAttention22": {
+      "title": "Prenatal choline supplementation improves child sustained attention: A 7-year follow-up of a randomized controlled feeding trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34962672/",
+      "pmid": "34962672",
+      "doi": "10.1096/fj.202101217R",
+      "authors": "Charlotte L Bahnfleth et al.",
+      "publication_date": "2022-01",
+      "source_type": "trial_follow_up",
+      "origin": "research/SCI-14b-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Тест удержания внимания в 7 лет, 20 детей, один из результатов при наблюдении после испытания питания.",
+      "scope_by_package": {
+        "SCI-14b-choline.md": "Abstract. Тест удержания внимания в 7 лет, 20 детей, один из результатов при наблюдении после испытания питания."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
+      }
+    },
+    "chPreg26": {
+      "title": "Prenatal maternal phosphatidylcholine and children's behavior and cognition through 4 years of age: a randomized clinical trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42896815/",
+      "pmid": "42896815",
+      "doi": "10.1016/j.ajog.2026.10.017",
+      "authors": "Sharon K Hunter et al.",
+      "publication_date": "2026-10-19",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract, Study Design и Results. Первичные и вторичные исходы у детей до четырёх лет. Фосфатидилхолин, существенные потери наблюдения.",
+      "scope_by_package": {
+        "SCI-14b-choline.md": "Abstract, Study Design и Results. Первичные и вторичные исходы у детей до четырёх лет. Фосфатидилхолин, существенные потери наблюдения."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
+      }
+    },
+    "chDiet17": {
+      "title": "Dietary Choline and Betaine and Risk of CVD: A Systematic Review and Meta-Analysis of Prospective Studies.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28686188/",
+      "pmid": "28686188",
+      "doi": "10.3390/nu9070711",
+      "authors": "Katie A Meyer et al.",
+      "publication_date": "2017-07-07",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Потребление с пищей и сердечно-сосудистые события в проспективных исследованиях.",
+      "scope_by_package": {
+        "SCI-14b-choline.md": "Abstract. Потребление с пищей и сердечно-сосудистые события в проспективных исследованиях."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
+      }
+    },
+    "chBlood23": {
+      "title": "Association of choline and betaine with the risk of cardiovascular disease and all-cause mortality: Meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37318151/",
+      "pmid": "37318151",
+      "doi": "10.1111/eci.14041",
+      "authors": "Qinglin Yang et al.",
+      "publication_date": "2023-10",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-choline.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Различия по концентрации в крови и связь с рисками, не доза в питании.",
+      "scope_by_package": {
+        "SCI-14b-choline.md": "Abstract. Различия по концентрации в крови и связь с рисками, не доза в питании."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-choline.md": "2026-12-13"
       }
     }
   },
