@@ -41,7 +41,8 @@
         "SCI-14b-fat-classes.md": "2026-12-12 · USDA SR Legacy, поля 1258, 1292, 1293, 1079, 1316. Порции сливочного масла, канолы, авокадо, семечек и оливкового масла. Показатели авокадо относятся только к мякоти.",
         "SCI-14b-protein-fat.md": "Ранее сверенный SR Legacy. Проверка импорта 171413, 171705, 172420 и 172421 по полям 1003, 1004, 1008 и 1051 в assets/data.js. Архив повторно не загружался.",
         "SCI-14b-amino-acids.md": "Ранее сверенный SR Legacy, импорт в assets/data.js. Поля 1003, 1167, 1210, 1213, 1214, 1219 у 169757, 170686, 171413, 171477, 172217, 172421 и 172688. Обнаружены пропуски по аминокислотам у хлеба. Повторной загрузки архива не было.",
-        "SCI-14b-carbohydrate-fiber.md": "Ранее проверенный импорт SR Legacy в assets/data.js. 170686, 173757, 173963. Граммы на 100 г для 1005, 1079, 2000 и пропуск 1009 у готовой гречки. Без повторной загрузки."
+        "SCI-14b-carbohydrate-fiber.md": "Ранее проверенный импорт SR Legacy в assets/data.js. 170686, 173757, 173963. Граммы на 100 г для 1005, 1079, 2000 и пропуск 1009 у готовой гречки. Без повторной загрузки.",
+        "SCI-14b-starch-sugars.md": "Проверенный ранее импорт USDA в assets/data.js. Поля 1005, 1009–1013, 1079 и 2000 у 169704, 170393, 174683, 171688, 172217 и 170686. Частоты по 133 формам. Архив заново не загружался."
       }
     },
     "kz": {
@@ -374,9 +375,16 @@
     "sugars": {
       "title": "ВОЗ · свободные сахара и кариес",
       "url": "https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/topics.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-12",
+      "source_type": "fact_sheet",
+      "publication_date": "2025-08-14",
+      "organization": "WHO",
+      "checked_location": "Key facts. Свободные сахара, кариес, подслащённые напитки у детей до 2 лет.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Key facts. Свободные сахара, кариес, подслащённые напитки у детей до 2 лет."
+      }
     },
     "hair": {
       "title": "Американская академия дерматологии · выпадение волос",
@@ -1130,7 +1138,8 @@
       "accessed_at": "2026-12-12",
       "scope_by_package": {
         "SCI-05c-starch-and-sugars.md": "Полный текст, Digestion, absorption and metabolism",
-        "SCI-14b-carbohydrate-fiber.md": "Введение и разделы Digestion, absorption and metabolism, Glycemic index and glycemic load. Прочитаны также в PMC, региональные нормы не заимствуются."
+        "SCI-14b-carbohydrate-fiber.md": "Введение и разделы Digestion, absorption and metabolism, Glycemic index and glycemic load. Прочитаны также в PMC, региональные нормы не заимствуются.",
+        "SCI-14b-starch-sugars.md": "Introduction, Digestion, absorption and metabolism и Glycemic index and glycemic load. Амилоза, амилопектин, гидролиз, перенос моносахаридов и запасы гликогена."
       },
       "authors": "Emily Sonestedt, Nina Cecilie Øverby",
       "publication_date": "2023-11-10",
@@ -1145,20 +1154,30 @@
       "url": "https://www.who.int/publications/i/item/9789241549028",
       "origin": "research/SCI-05c-starch-and-sugars.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
-        "SCI-05c-starch-and-sugars.md": "Recommendations and remarks: free sugars, strong vs conditional targets"
-      }
+        "SCI-05c-starch-and-sugars.md": "Recommendations and remarks: free sugars, strong vs conditional targets",
+        "SCI-14b-starch-sugars.md": "Executive summary, Recommendations и Remarks. Категория свободных сахаров и две разные по силе рекомендации. Учитывается источник."
+      },
+      "source_type": "guideline",
+      "publication_date": "2015-03-04",
+      "organization": "WHO",
+      "checked_location": "Executive summary, Recommendations и Remarks. Категория свободных сахаров и две разные по силе рекомендации. Учитывается источник.",
+      "recommendations_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK285538/"
     },
     "lactNiddk": {
       "title": "NIDDK · Definition & Facts for Lactose Intolerance",
       "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/definition-facts",
       "origin": "research/SCI-05c-starch-and-sugars.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
-        "SCI-05c-starch-and-sugars.md": "Malabsorption, symptoms and dose, distinction from milk allergy"
-      }
+        "SCI-05c-starch-and-sugars.md": "Malabsorption, symptoms and dose, distinction from milk allergy",
+        "SCI-14b-starch-sugars.md": "Definition & Facts, различие непереносимости и иммунной аллергии. Редакция февраль 2018."
+      },
+      "source_type": "health_education",
+      "organization": "NIDDK",
+      "checked_location": "Definition & Facts, различие непереносимости и иммунной аллергии. Редакция февраль 2018."
     },
     "nnrPhyto2023": {
       "title": "Nordic Nutrition Recommendations 2023 · Phytochemicals and antioxidants",
@@ -4589,7 +4608,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Carbohydrate и Food Energy, с. 12–13. Углеводы по разности включают волокна. Отдельное определение фракций. Методология, числовой импорт остаётся SR Legacy 2018.",
       "scope_by_package": {
-        "SCI-14b-carbohydrate-fiber.md": "Carbohydrate и Food Energy, с. 12–13. Углеводы по разности включают волокна. Отдельное определение фракций. Методология, числовой импорт остаётся SR Legacy 2018."
+        "SCI-14b-carbohydrate-fiber.md": "Carbohydrate и Food Energy, с. 12–13. Углеводы по разности включают волокна. Отдельное определение фракций. Методология, числовой импорт остаётся SR Legacy 2018.",
+        "SCI-14b-starch-sugars.md": "Методика SR28, первоначальный выпуск 2015, редакция май 2016. Carbohydrate, раздельные методы для сахаров, крахмала и итога по разности. Не устанавливает точную причину расхождения в образце молока."
       }
     },
     "glucosePhys": {
@@ -4604,7 +4624,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "StatPearls, Introduction и Cellular level. Гликоген, образование глюкозы, энергетический обмен. Дата обновления главы.",
       "scope_by_package": {
-        "SCI-14b-carbohydrate-fiber.md": "StatPearls, Introduction и Cellular level. Гликоген, образование глюкозы, энергетический обмен. Дата обновления главы."
+        "SCI-14b-carbohydrate-fiber.md": "StatPearls, Introduction и Cellular level. Гликоген, образование глюкозы, энергетический обмен. Дата обновления главы.",
+        "SCI-14b-starch-sugars.md": "Introduction. Гликолиз, образование и хранение глюкозы."
       }
     },
     "brainGlu": {
@@ -4620,7 +4641,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Введение. Нейроны, потребность в энергии, предшественники нейромедиаторов. Клиническую пользу сладких продуктов не оценивали.",
       "scope_by_package": {
-        "SCI-14b-carbohydrate-fiber.md": "Введение. Нейроны, потребность в энергии, предшественники нейромедиаторов. Клиническую пользу сладких продуктов не оценивали."
+        "SCI-14b-carbohydrate-fiber.md": "Введение. Нейроны, потребность в энергии, предшественники нейромедиаторов. Клиническую пользу сладких продуктов не оценивали.",
+        "SCI-14b-starch-sugars.md": "Введение. Нервная ткань, энергетические затраты и глюкоза."
       }
     },
     "pentose23": {
@@ -4636,7 +4658,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Введение и описание ветвей пентозофосфатного пути. Рибозо-5-фосфат, NADPH, лейкоциты и эритроциты. Разные биологические модели.",
       "scope_by_package": {
-        "SCI-14b-carbohydrate-fiber.md": "Введение и описание ветвей пентозофосфатного пути. Рибозо-5-фосфат, NADPH, лейкоциты и эритроциты. Разные биологические модели."
+        "SCI-14b-carbohydrate-fiber.md": "Введение и описание ветвей пентозофосфатного пути. Рибозо-5-фосфат, NADPH, лейкоциты и эритроциты. Разные биологические модели.",
+        "SCI-14b-starch-sugars.md": "Введение. Окислительная ветвь, биосинтез, защитные системы эритроцитов и лейкоцитов."
       }
     },
     "nnrFiber": {
@@ -4652,7 +4675,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Введение, таблица 1 и рисунок 1. Классы, источники, вязкость и ферментируемость.",
       "scope_by_package": {
-        "SCI-14b-carbohydrate-fiber.md": "Введение, таблица 1 и рисунок 1. Классы, источники, вязкость и ферментируемость."
+        "SCI-14b-carbohydrate-fiber.md": "Введение, таблица 1 и рисунок 1. Классы, источники, вязкость и ферментируемость.",
+        "SCI-14b-starch-sugars.md": "Таблица 1 и Fig. 1, устойчивый крахмал и ферментация. Разные методы измерения волокон."
       }
     },
     "fiberAlarm": {
@@ -4825,6 +4849,494 @@
       "scope_by_package": {
         "SCI-14b-carbohydrate-fiber.md": "Аннотация. С-реактивный белок, ИЛ-6 и неоднородные сдвиги остальных биомаркеров. Прямой антиоксидантный эффект не установлен."
       }
+    },
+    "whoIntrinsic": {
+      "title": "WHO calls on countries to reduce sugars intake among adults and children",
+      "url": "https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
+      "source_type": "guideline_summary",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2015-03-04",
+      "organization": "WHO",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Прямое уточнение к руководству. Сахара свежих плодов, овощей и естественные сахара молока.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Прямое уточнение к руководству. Сахара свежих плодов, овощей и естественные сахара молока."
+      }
+    },
+    "whoOral25": {
+      "title": "Oral health",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/oral-health",
+      "source_type": "fact_sheet",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2025-03-17",
+      "organization": "WHO",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Dental caries (tooth decay). Кислоты зубного налёта и свободные сахара.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Dental caries (tooth decay). Кислоты зубного налёта и свободные сахара."
+      }
+    },
+    "efsaSugar22": {
+      "title": "Tolerable Upper Intake Level for dietary sugars. Plain Language Summary",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2022-02/Annex-PLS-Sugars.pdf",
+      "source_type": "scientific_opinion_summary",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2022-02",
+      "doi": "10.2903/j.efsa.2022.7074",
+      "organization": "EFSA NDA Panel",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Приложение с резюме, определения и выводы. Отсутствие UL и безопасного уровня, DOI относится к основному заключению.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Приложение с резюме, определения и выводы. Отсутствие UL и безопасного уровня, DOI относится к основному заключению."
+      }
+    },
+    "siGen": {
+      "title": "Congenital sucrase-isomaltase deficiency",
+      "url": "https://medlineplus.gov/genetics/condition/congenital-sucrase-isomaltase-deficiency/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "MedlinePlus Genetics",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Description и Causes. Состав сахарозы, переваривание и нарушение роста. Обновлено 14.02.2023.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Description и Causes. Состав сахарозы, переваривание и нарушение роста. Обновлено 14.02.2023."
+      }
+    },
+    "sgltGen": {
+      "title": "Glucose-galactose malabsorption",
+      "url": "https://medlineplus.gov/genetics/condition/glucose-galactose-malabsorption/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "MedlinePlus Genetics",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Description и Causes. SLC5A1, кишечник, почки и риски у младенца. Обновлено 01.04.2020.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Description и Causes. SLC5A1, кишечник, почки и риски у младенца. Обновлено 01.04.2020."
+      }
+    },
+    "hfiGen": {
+      "title": "Hereditary fructose intolerance",
+      "url": "https://medlineplus.gov/genetics/condition/hereditary-fructose-intolerance/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "MedlinePlus Genetics",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Description и Causes. ALDOB, печень, различие с кишечной мальабсорбцией. Обновлено 01.06.2011. Для безопасности дополнено GeneReviews.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Description и Causes. ALDOB, печень, различие с кишечной мальабсорбцией. Обновлено 01.06.2011. Для безопасности дополнено GeneReviews."
+      }
+    },
+    "lactGen": {
+      "title": "Lactose intolerance",
+      "url": "https://medlineplus.gov/genetics/condition/lactose-intolerance/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "MedlinePlus Genetics",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Description. Врождённый дефицит и возрастное снижение лактазы. Обновлено 24.03.2023.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Description. Врождённый дефицит и возрастное снижение лактазы. Обновлено 24.03.2023."
+      }
+    },
+    "galGen": {
+      "title": "Galactosemia",
+      "url": "https://medlineplus.gov/genetics/condition/galactosemia/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "MedlinePlus Genetics",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Description, классическая галактоземия и неонатальные проявления. Обновлено 01.08.2015.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Description, классическая галактоземия и неонатальные проявления. Обновлено 01.08.2015."
+      }
+    },
+    "hfiReview": {
+      "title": "Hereditary Fructose Intolerance",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK333439/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2015-12-17",
+      "pmid": "26677512",
+      "authors": "Sommer Gaughan, Lachlan Ayres, Peter R Baker II",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "GeneReviews. Summary, Diagnosis, Management, Agents to avoid. Наследственное нарушение, опасность провокационной пробы, специальные ограничения. Редакция от 18.02.2021.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "GeneReviews. Summary, Diagnosis, Management, Agents to avoid. Наследственное нарушение, опасность провокационной пробы, специальные ограничения. Редакция от 18.02.2021."
+      }
+    },
+    "meterNiddk": {
+      "title": "Managing Diabetes",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "NIDDK",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Проверка глюкозы крови глюкометром, что отражает моментное значение.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Проверка глюкозы крови глюкометром, что отражает моментное значение."
+      }
+    },
+    "hypoNiddk": {
+      "title": "Low Blood Glucose (Hypoglycemia)",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "NIDDK",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Осложнения и How do I treat low blood glucose? Отдельно лекарства, замедляющие переваривание. Пересмотр июль 2021.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Осложнения и How do I treat low blood glucose? Отдельно лекарства, замедляющие переваривание. Пересмотр июль 2021."
+      }
+    },
+    "lactDiet": {
+      "title": "Eating, Diet, & Nutrition for Lactose Intolerance",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "NIDDK",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Размер порции, приём с пищей, йогурт и сыр, Calcium and Vitamin D. Пересмотр февраль 2018.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Размер порции, приём с пищей, йогурт и сыр, Calcium and Vitamin D. Пересмотр февраль 2018."
+      }
+    },
+    "lactSymptoms": {
+      "title": "Symptoms & Causes of Lactose Intolerance",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/symptoms-causes",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "NIDDK",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Симптомы и их причины, повреждение слизистой тонкой кишки и вторичная недостаточность. Пересмотр февраль 2018.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Симптомы и их причины, повреждение слизистой тонкой кишки и вторичная недостаточность. Пересмотр февраль 2018."
+      }
+    },
+    "hypoNHS": {
+      "title": "Low blood sugar (hypoglycaemia)",
+      "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "NHS",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "What to do if someone is unconscious. Ничего через рот при потере сознания. Британские номера служб не переносим. Пересмотр 03.08.2023.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "What to do if someone is unconscious. Ничего через рот при потере сознания. Британские номера служб не переносим. Пересмотр 03.08.2023."
+      }
+    },
+    "lactNHS": {
+      "title": "Lactose intolerance",
+      "url": "https://www.nhs.uk/conditions/lactose-intolerance/",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "organization": "NHS",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Различие с аллергией, Immediate action required. Отёк и затруднение дыхания.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Различие с аллергией, Immediate action required. Отёк и затруднение дыхания."
+      }
+    },
+    "milkAllergy26": {
+      "title": "Milk-Free Diet Guidance",
+      "url": "https://www.ruh.nhs.uk/For_Clinicians/departments_ruh/Paediatric/documents/PAEDS-045_Milk_Allergy_guideline.pdf",
+      "source_type": "clinical_guidance",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2026-01",
+      "organization": "Royal United Hospitals Bath NHS Foundation Trust",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "С. 5, Lactose Intolerance. В коровьем молоке без лактозы сохраняется белок. Педиатрический документ, указания по смесям не используются.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "С. 5, Lactose Intolerance. В коровьем молоке без лактозы сохраняется белок. Педиатрический документ, указания по смесям не используются."
+      }
+    },
+    "applePress26": {
+      "title": "Utilizing Apple Pomace in Meat Products: A Systematic Review and Meta-Analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13164446/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2026-04-29",
+      "pmid": "42121487",
+      "doi": "10.3390/foods15091545",
+      "authors": "Aigerim Koishybayeva et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Только Introduction, состав жмыха после получения сока. Никаких выводов о клиническом эффекте.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Только Introduction, состав жмыха после получения сока. Никаких выводов о клиническом эффекте."
+      }
+    },
+    "fructLiver22": {
+      "title": "Important Food Sources of Fructose-Containing Sugars and Non-Alcoholic Fatty Liver Disease: A Systematic Review and Meta-Analysis of Controlled Trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35889803/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2022-07-12",
+      "pmid": "35889803",
+      "doi": "10.3390/nu14142846",
+      "authors": "Danielle Lee et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Внутрипечёночные липиды, форма напитка, добавление энергии и равноэнергетическая замена.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Внутрипечёночные липиды, форма напитка, добавление энергии и равноэнергетическая замена."
+      }
+    },
+    "rice12": {
+      "title": "The effect of apparent amylose content and dietary fibre on the glycemic response of different varieties of cooked milled and brown rice.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22762237/",
+      "source_type": "human_feeding_study",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2012-07-04",
+      "pmid": "22762237",
+      "doi": "10.3109/09637486.2012.700922",
+      "authors": "Trinidad P Trinidad et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Порции риса разных сортов с равным количеством доступных углеводов. Малая выборка.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Порции риса разных сортов с равным количеством доступных углеводов. Малая выборка."
+      }
+    },
+    "dental22": {
+      "title": "Systematic Review of the Effect on Caries of Sugars Intake: Ten-Year Update.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35302414/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2022-03-18",
+      "pmid": "35302414",
+      "doi": "10.1177/00220345221082918",
+      "authors": "C J Moores et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Обновление оценки связи потребления сахаров и кариеса, качество данных по двум порогам.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Обновление оценки связи потребления сахаров и кариеса, качество данных по двум порогам."
+      }
+    },
+    "oralGlucose16": {
+      "title": "Dietary sugars versus glucose tablets for first-aid treatment of symptomatic hypoglycaemia in awake patients with diabetes: a systematic review and meta-analysis.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27644757/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2016-09-19",
+      "pmid": "27644757",
+      "doi": "10.1136/emermed-2015-205637",
+      "authors": "Jestin N Carlson et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Пациенты в сознании, эпизоды и облегчение симптомов через 15 минут.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Пациенты в сознании, эпизоды и облегчение симптомов через 15 минут."
+      }
+    },
+    "cognitionSugar21": {
+      "title": "Effect of glucose and sucrose on cognition in healthy humans: a systematic review and meta-analysis of interventional studies.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32585003/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2021-01-09",
+      "pmid": "32585003",
+      "doi": "10.1093/nutrit/nuaa036",
+      "authors": "Cristina Reche García et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Сравнение глюкозы и сахарозы с плацебо. Подгруппа с воспроизведением слов и риск смещения.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Сравнение глюкозы и сахарозы с плацебо. Подгруппа с воспроизведением слов и риск смещения."
+      }
+    },
+    "lactoseSR10": {
+      "title": "Systematic review: effective management strategies for lactose intolerance.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20404262/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2010-04-19",
+      "pmid": "20404262",
+      "doi": "10.7326/0003-4819-152-12-201006150-00241",
+      "authors": "Aasma Shaukat et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, Data synthesis и Limitations. Обзор по порогам переносимости, неоднородности и отличиям критериев.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация, Data synthesis и Limitations. Обзор по порогам переносимости, неоднородности и отличиям критериев."
+      }
+    },
+    "lactoseMilk95": {
+      "title": "A comparison of symptoms after the consumption of milk or lactose-hydrolyzed milk by people with self-reported severe lactose intolerance.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7776987/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "1995-07-06",
+      "pmid": "7776987",
+      "doi": "10.1056/NEJM199507063330101",
+      "authors": "F L Suarez et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, Methods и Results. Перекрёстное сравнение молока с завтраком, выраженность симптомов и частота эпизодов отдельно.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация, Methods и Results. Перекрёстное сравнение молока с завтраком, выраженность симптомов и частота эпизодов отдельно."
+      }
+    },
+    "lactReview19": {
+      "title": "Update on lactose malabsorption and intolerance: pathogenesis, diagnosis and clinical management.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31427404/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2019-08-19",
+      "pmid": "31427404",
+      "doi": "10.1136/gutjnl-2019-318404",
+      "authors": "Benjamin Misselwitz et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Гидролиз лактозы, симптомы, микробиота и висцеральная чувствительность.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Гидролиз лактозы, симптомы, микробиота и висцеральная чувствительность."
+      }
+    },
+    "typeSugar25": {
+      "title": "Dietary Sugar Intake and Incident Type 2 Diabetes Risk: A Systematic Review and Dose-Response Meta-Analysis of Prospective Cohort Studies.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40122386/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2025-03-21",
+      "pmid": "40122386",
+      "doi": "10.1016/j.advnut.2025.100413",
+      "authors": "Karen A Della Corte et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация и Conflict of interest. Когорты по напиткам, фруктозе и сахарозе. Наблюдательные связи, заявленные интересы отдельных авторов.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация и Conflict of interest. Когорты по напиткам, фруктозе и сахарозе. Наблюдательные связи, заявленные интересы отдельных авторов."
+      }
+    },
+    "fructInfl22": {
+      "title": "Effect of Important Food Sources of Fructose-Containing Sugars on Inflammatory Biomarkers: A Systematic Review and Meta-Analysis of Controlled Feeding Trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36235639/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2022-09-26",
+      "pmid": "36235639",
+      "doi": "10.3390/nu14193986",
+      "authors": "XinYe Qi et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Воспалительные маркеры отдельно по источникам, разным дизайнам и контролю энергии.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Воспалительные маркеры отдельно по источникам, разным дизайнам и контролю энергии."
+      }
+    },
+    "rsTrial15": {
+      "title": "The Therapeutic Potential of Resistant Starch in Modulation of Insulin Resistance, Endotoxemia, Oxidative Stress and Antioxidant Biomarkers in Women with Type 2 Diabetes: A Randomized Controlled Clinical Trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26655398/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2015-12-12",
+      "pmid": "26655398",
+      "doi": "10.1159/000441683",
+      "authors": "P Karimi et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Женщины с диабетом 2 типа, маркеры при приёме RS2, отдельные отрицательные результаты.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Женщины с диабетом 2 типа, маркеры при приёме RS2, отдельные отрицательные результаты."
+      }
+    },
+    "sucBeverage19": {
+      "title": "A randomized controlled trial contrasting the effects of 4 low-calorie sweeteners and sucrose on body weight in adults with overweight or obesity.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30997499/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2019-05-01",
+      "pmid": "30997499",
+      "doi": "10.1093/ajcn/nqy381",
+      "authors": "Kelly A Higgins, Richard D Mattes",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Разная энергия подслащённых напитков, изменения массы и отсутствие разницы по толерантности к глюкозе.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Разная энергия подслащённых напитков, изменения массы и отсутствие разницы по толерантности к глюкозе."
+      }
+    },
+    "starchForm21": {
+      "title": "The impact of starchy food structure on postprandial glycemic response and appetite: a systematic review with meta-analysis of randomized crossover trials",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34049391/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2021-08-02",
+      "pmid": "34049391",
+      "doi": "10.1093/ajcn/nqab098",
+      "authors": "Mingzhu Cai et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Строение крахмалистых продуктов и острые ответы глюкозы и инсулина у здоровых участников.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Строение крахмалистых продуктов и острые ответы глюкозы и инсулина у здоровых участников."
+      }
+    },
+    "starchLynch22": {
+      "title": "Cancer Prevention with Resistant Starch in Lynch Syndrome Patients in the CAPP2-Randomized Placebo Controlled Trial: Planned 10-Year Follow-up",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35878732/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2022-09-01",
+      "pmid": "35878732",
+      "doi": "10.1158/1940-6207.CAPR-22-0044",
+      "authors": "John C Mathers et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. Устойчивая фракция и плацебо при синдроме Линча. Раздельные исходы по локализациям.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация. Устойчивая фракция и плацебо при синдроме Линча. Раздельные исходы по локализациям."
+      }
+    },
+    "fructUrate21": {
+      "title": "Different Food Sources of Fructose-Containing Sugars and Fasting Blood Uric Acid Levels: A Systematic Review and Meta-Analysis of Controlled Feeding Trials",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34087940/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2021-08-07",
+      "pmid": "34087940",
+      "doi": "10.1093/jn/nxab144",
+      "authors": "Sabrina Ayoub-Charette et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, Results. Урат натощак, контроль энергии, различия источников.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Аннотация, Results. Урат натощак, контроль энергии, различия источников."
+      }
+    },
+    "fructBrain13": {
+      "title": "Effects of fructose vs glucose on regional cerebral blood flow in brain regions involved with appetite and reward pathways",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23280226/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2013-01-02",
+      "pmid": "23280226",
+      "doi": "10.1001/jama.2012.116975",
+      "authors": "Kathleen A Page et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Methods в PMC и Results в PubMed. Сравнение двух напитков, разные результаты локального и общего анализа.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Methods в PMC и Results в PubMed. Сравнение двух напитков, разные результаты локального и общего анализа."
+      },
+      "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4076145/"
     }
   },
   "pending": [
