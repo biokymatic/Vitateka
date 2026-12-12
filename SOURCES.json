@@ -37,7 +37,8 @@
         "SCI-14a-molybdenum.md": "2026-12-12 · SR Legacy. FDC 172421, нутриент 1003. Нет значения 1102. Пропуск отличается от нуля.",
         "SCI-14b-omega3-ala.md": "2026-12-12 · SR Legacy. Проверка полей 1404, 1278 и 1272 у FDC 169414, 172336 и 175117. Раздельный учёт в г.",
         "SCI-14b-epa-dha.md": "2026-12-12 · SR Legacy. Поля 1278 и 1272 у FDC 175117, 171998 и 175155. г на 100 г готовой рыбы.",
-        "SCI-14b-omega6-9.md": "2026-12-12 · USDA SR Legacy, 1316 и 1404 у 172336, 1292 и 1268 у 171413. У 171025 нет 1316. Поле 1258 для сравнения 171413 и 173430."
+        "SCI-14b-omega6-9.md": "2026-12-12 · USDA SR Legacy, 1316 и 1404 у 172336, 1292 и 1268 у 171413. У 171025 нет 1316. Поле 1258 для сравнения 171413 и 173430.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · USDA SR Legacy, поля 1258, 1292, 1293, 1079, 1316. Порции сливочного масла, канолы, авокадо, семечек и оливкового масла. Показатели авокадо относятся только к мякоти."
       }
     },
     "kz": {
@@ -880,7 +881,8 @@
       "scope_by_package": {
         "SCI-04a-omega.md": "главы 2, 3; семейства, незаменимость, биосинтез, отношение n-6/n-3",
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-14b-omega6-9.md": "2026-12-12 · Главы 2–3. Отношение n-6 к n-3 при достаточном поступлении обеих групп, цепи жирных кислот и синтез."
+        "SCI-14b-omega6-9.md": "2026-12-12 · Главы 2–3. Отношение n-6 к n-3 при достаточном поступлении обеих групп, цепи жирных кислот и синтез.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Гл. 2–3, классы, биосинтез и роль жиров."
       }
     },
     "omegaHP": {
@@ -916,7 +918,8 @@
       "scope_by_package": {
         "SCI-04a-omega.md": "Making Healthy Food Choices",
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-14b-omega6-9.md": "2026-12-12 · Источники мононенасыщенных жиров и примеры замены при приготовлении."
+        "SCI-14b-omega6-9.md": "2026-12-12 · Источники мононенасыщенных жиров и примеры замены при приготовлении.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Источники и замена насыщенных жиров мононенасыщенными, ЛПНП."
       }
     },
     "whoSfa": {
@@ -926,7 +929,8 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "scope_by_package": {
-        "SCI-04b-fat-classes.md": "Recommendations on intake and preferred replacement nutrients"
+        "SCI-04b-fat-classes.md": "Recommendations on intake and preferred replacement nutrients",
+        "SCI-14b-fat-classes.md": "2026-12-12 · WHO 2023, рекомендации по насыщенным и трансжирным кислотам, вид замены, условные и сильные рекомендации."
       }
     },
     "whoFatSummary": {
@@ -938,7 +942,8 @@
       "scope_by_package": {
         "SCI-04b-fat-classes.md": "aged 2 and over, 10% and 1% of total energy, replacements",
         "SCI-07h-foods.md": "WHO 2023, replacement of saturated and trans-fatty acids",
-        "SCI-14b-omega6-9.md": "2026-12-12 · Замена насыщенных жиров ненасыщенными из растительных источников. Без вывода о превосходстве отдельного масла."
+        "SCI-14b-omega6-9.md": "2026-12-12 · Замена насыщенных жиров ненасыщенными из растительных источников. Без вывода о превосходстве отдельного масла.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Проценты энергии и возраст от двух лет, источники для замены."
       }
     },
     "whoTrans": {
@@ -948,7 +953,8 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "scope_by_package": {
-        "SCI-04b-fat-classes.md": "Sources; partially hydrogenated oils, ruminant sources"
+        "SCI-04b-fat-classes.md": "Sources; partially hydrogenated oils, ruminant sources",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Sources. Промышленные и природные источники, частичное гидрирование."
       }
     },
     "efsaProtein": {
@@ -2937,7 +2943,8 @@
       "scope_by_package": {
         "SCI-14b-omega3-ala.md": "Функции, удлинение, тканевое распределение, регулирование экспрессии генов и пероксидация. Обзор механизмов.",
         "SCI-14b-epa-dha.md": "2026-12-12 · Фосфолипиды, зрение, развитие и регуляция экспрессии генов.",
-        "SCI-14b-omega6-9.md": "2026-12-12 · Формы, эйкозаноиды, конкуренция на стадиях превращения, кожа, регуляция экспрессии. Таблица AI США для линолевой кислоты."
+        "SCI-14b-omega6-9.md": "2026-12-12 · Формы, эйкозаноиды, конкуренция на стадиях превращения, кожа, регуляция экспрессии. Таблица AI США для линолевой кислоты.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Фосфолипиды, простаноиды, незаменимые кислоты, кожа и зрение."
       },
       "organization": "Linus Pauling Institute, Oregon State University"
     },
@@ -2950,7 +2957,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Abstract. Изотопные исследования у людей, окисление, конверсия, вариабельность. Не использовать как калькулятор превращения.",
       "scope_by_package": {
-        "SCI-14b-omega3-ala.md": "Abstract. Изотопные исследования у людей, окисление, конверсия, вариабельность. Не использовать как калькулятор превращения."
+        "SCI-14b-omega3-ala.md": "Abstract. Изотопные исследования у людей, окисление, конверсия, вариабельность. Не использовать как калькулятор превращения.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Окисление АЛК и ограниченность превращения."
       },
       "pmid": "16828546",
       "doi": "10.1016/j.plefa.2006.05.013",
@@ -3032,7 +3040,8 @@
       "checked_location": "Abstract, Results и раскрытие интересов. Фибрилляция предсердий, подгруппы риска и доз, не порог для продуктов.",
       "scope_by_package": {
         "SCI-14b-omega3-ala.md": "Abstract, Results и раскрытие интересов. Фибрилляция предсердий, подгруппы риска и доз, не порог для продуктов.",
-        "SCI-14b-epa-dha.md": "2026-12-12 · Подгруппы риска аритмии при приёме препаратов. Ограничения описаны в O3F-C3."
+        "SCI-14b-epa-dha.md": "2026-12-12 · Подгруппы риска аритмии при приёме препаратов. Ограничения описаны в O3F-C3.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Не переносить эффекты и риски высоких доз морских омега-3 на всю группу ПНЖК."
       },
       "pmid": "42517224",
       "doi": "10.1161/CIRCEP.125.014785",
@@ -3344,7 +3353,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Abstract. Международный консенсус 2024 по преждевременным родам, целевая группа низкого статуса.",
       "scope_by_package": {
-        "SCI-14b-epa-dha.md": "Abstract. Международный консенсус 2024 по преждевременным родам, целевая группа низкого статуса."
+        "SCI-14b-epa-dha.md": "Abstract. Международный консенсус 2024 по преждевременным родам, целевая группа низкого статуса.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Не переносить целевые группы для ДГК на сумму всех ПНЖК."
       },
       "pmid": "38070679",
       "doi": "10.1016/j.ajogmf.2023.101251",
@@ -3434,7 +3444,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Abstract. 33 синтеза, перекрытие, пищевые источники и биомаркеры, ограничения достоверности.",
       "scope_by_package": {
-        "SCI-14b-omega6-9.md": "Abstract. 33 синтеза, перекрытие, пищевые источники и биомаркеры, ограничения достоверности."
+        "SCI-14b-omega6-9.md": "Abstract. 33 синтеза, перекрытие, пищевые источники и биомаркеры, ограничения достоверности.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Различие конкретного масла и суммы ПНЖК, исходный жир и промежуточные исходы."
       },
       "pmid": "43092919",
       "doi": "10.3390/nu18223802",
@@ -3482,7 +3493,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Background и Summary. Линолеат в составе ацилцерамидов и барьер рогового слоя. Не клиническое испытание.",
       "scope_by_package": {
-        "SCI-14b-omega6-9.md": "Background и Summary. Линолеат в составе ацилцерамидов и барьер рогового слоя. Не клиническое испытание."
+        "SCI-14b-omega6-9.md": "Background и Summary. Линолеат в составе ацилцерамидов и барьер рогового слоя. Не клиническое испытание.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Участие линолевой кислоты в ацилцерамидах рогового слоя."
       },
       "pmid": "38035548",
       "doi": "10.1159/000535049",
@@ -3578,7 +3590,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Abstract. Олеиновая кислота и SCD1. Разграничение синтеза в тканях и поступления с пищей.",
       "scope_by_package": {
-        "SCI-14b-omega6-9.md": "Abstract. Олеиновая кислота и SCD1. Разграничение синтеза в тканях и поступления с пищей."
+        "SCI-14b-omega6-9.md": "Abstract. Олеиновая кислота и SCD1. Разграничение синтеза в тканях и поступления с пищей.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Эндогенное образование олеиновой кислоты из стеариновой."
       },
       "pmid": "31554181",
       "doi": "10.3390/nu11102283",
@@ -3686,10 +3699,168 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Стр. 16, cis-monounsaturated fatty acids. Отсутствие отдельного DRV, граница применимости в профиле.",
       "scope_by_package": {
-        "SCI-14b-omega6-9.md": "Стр. 16, cis-monounsaturated fatty acids. Отсутствие отдельного DRV, граница применимости в профиле."
+        "SCI-14b-omega6-9.md": "Стр. 16, cis-monounsaturated fatty acids. Отсутствие отдельного DRV, граница применимости в профиле.",
+        "SCI-14b-fat-classes.md": "2026-12-12 · Отсутствие отдельного DRV для цис-МНЖК."
       },
       "organization": "EFSA",
       "publication_date": "2017"
+    },
+    "sfRisk26": {
+      "title": "Effect of Interventions Aimed at Reducing or Modifying Saturated Fat Intake on Cholesterol, Mortality, and Major Cardiovascular Events : A Risk Stratified Systematic Review of Randomized Trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41397264/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Data synthesis, Limitations. Различия исходных рисков и замен, абсолютная оценка на 5 лет.",
+      "scope_by_package": {
+        "SCI-14b-fat-classes.md": "Data synthesis, Limitations. Различия исходных рисков и замен, абсолютная оценка на 5 лет."
+      },
+      "pmid": "41397264",
+      "doi": "10.7326/ANNALS-25-02229",
+      "publication_date": "2026 02",
+      "authors": "Jeremy P Steen, Kevin C Klatt, Yaping Chang, et al."
+    },
+    "sfIndividual": {
+      "title": "Impact of Replacement of Individual Dietary SFAs on Circulating Lipids and Other Biomarkers of Cardiometabolic Health: A Systematic Review and Meta-Analysis of Randomized Controlled Trials in Humans.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34849532/",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Изокалорийные замены пальмитиновой и стеариновой кислот. Неоднородность по ЛПНП и отсутствие устойчивого эффекта по СРБ.",
+      "scope_by_package": {
+        "SCI-14b-fat-classes.md": "Abstract. Изокалорийные замены пальмитиновой и стеариновой кислот. Неоднородность по ЛПНП и отсутствие устойчивого эффекта по СРБ."
+      },
+      "pmid": "34849532",
+      "doi": "10.1093/advances/nmab143",
+      "publication_date": "2022 08 01",
+      "authors": "Laury Sellem, Matthieu Flourakis, Kim G Jackson, et al."
+    },
+    "sfCell": {
+      "title": "The complex and important cellular and metabolic functions of saturated fatty acids.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20625935/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Ацилирование белков и регуляция экспрессии. Механистический обзор.",
+      "scope_by_package": {
+        "SCI-14b-fat-classes.md": "Abstract. Ацилирование белков и регуляция экспрессии. Механистический обзор."
+      },
+      "pmid": "20625935",
+      "doi": "10.1007/s11745-010-3444-x",
+      "publication_date": "2010 Oct",
+      "authors": "Philippe Legrand, Vincent Rioux"
+    },
+    "muSource": {
+      "title": "Monounsaturated fats from plant and animal sources in relation to risk of coronary heart disease among US men and women.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29566185/",
+      "source_type": "pooled_cohorts",
+      "origin": "research/SCI-14b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Design и Results. Источник МНЖК, клинические события и моделируемая замена.",
+      "scope_by_package": {
+        "SCI-14b-fat-classes.md": "Design и Results. Источник МНЖК, клинические события и моделируемая замена."
+      },
+      "pmid": "29566185",
+      "doi": "10.1093/ajcn/nqx004",
+      "publication_date": "2018 03 01",
+      "authors": "Geng Zong, Yanping Li, Laura Sampson, et al."
+    },
+    "fatDivas": {
+      "title": "Replacement of saturated with unsaturated fats had no impact on vascular function but beneficial effects on lipid biomarkers, E-selectin, and blood pressure: results from the randomized, controlled Dietary Intervention and VAScular function (DIVAS) study.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26016869/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Design и Results. DIVAS, первичная сосудистая точка и вторичные исходы по липидам.",
+      "scope_by_package": {
+        "SCI-14b-fat-classes.md": "Design и Results. DIVAS, первичная сосудистая точка и вторичные исходы по липидам."
+      },
+      "pmid": "26016869",
+      "doi": "10.3945/ajcn.114.097089",
+      "publication_date": "2015 Jul",
+      "authors": "Katerina Vafeiadou, Michelle Weech, Hana Altowaijri, et al."
+    },
+    "puReview": {
+      "title": "Polyunsaturated fatty acids for the primary and secondary prevention of cardiovascular disease.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30019767/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Main Results. 49 РКИ. Отдельно смертность и сердечно-сосудистые события, неопределённость.",
+      "scope_by_package": {
+        "SCI-14b-fat-classes.md": "Main Results. 49 РКИ. Отдельно смертность и сердечно-сосудистые события, неопределённость."
+      },
+      "pmid": "30019767",
+      "doi": "10.1002/14651858.CD012345.pub2",
+      "publication_date": "2018 07 18",
+      "authors": "Asmaa S Abdelhamid, Nicole Martin, Charlene Bridges, et al."
+    },
+    "fatUptake": {
+      "title": "Acyl chain length, saturation, and hydrophobicity modulate the efficiency of dietary fatty acid absorption in adult humans.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24008359/",
+      "source_type": "metabolic_study",
+      "origin": "research/SCI-14b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Отдельные кислоты и всасывание в опыте у взрослых. Не предназначено для поправок в дневнике.",
+      "scope_by_package": {
+        "SCI-14b-fat-classes.md": "Abstract. Отдельные кислоты и всасывание в опыте у взрослых. Не предназначено для поправок в дневнике."
+      },
+      "pmid": "24008359",
+      "doi": "10.1152/ajpgi.00258.2013",
+      "publication_date": "2013 Nov",
+      "authors": "Ryan L McKimmie, Linda Easter, Richard B Weinberg"
+    },
+    "tfReview": {
+      "title": "Intake of saturated and trans unsaturated fatty acids and risk of all cause mortality, cardiovascular disease, and type 2 diabetes: systematic review and meta-analysis of observational studies.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26268692/",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Results. Наблюдательные связи трансжиров с коронарными исходами и ограничение по источникам.",
+      "scope_by_package": {
+        "SCI-14b-fat-classes.md": "Results. Наблюдательные связи трансжиров с коронарными исходами и ограничение по источникам."
+      },
+      "pmid": "26268692",
+      "doi": "10.1136/bmj.h3978",
+      "publication_date": "2015 Aug 11",
+      "authors": "Russell J de Souza, Andrew Mente, Adriana Maroleanu, et al."
+    },
+    "fatGlucose": {
+      "title": "Effects of Saturated Fat, Polyunsaturated Fat, Monounsaturated Fat, and Carbohydrate on Glucose-Insulin Homeostasis: A Systematic Review and Meta-analysis of Randomised Controlled Feeding Trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27434027/",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Methods and findings. 102 исследования питания у взрослых, модель энергетической замены и маркеры обмена глюкозы.",
+      "scope_by_package": {
+        "SCI-14b-fat-classes.md": "Methods and findings. 102 исследования питания у взрослых, модель энергетической замены и маркеры обмена глюкозы."
+      },
+      "pmid": "27434027",
+      "doi": "10.1371/journal.pmed.1002087",
+      "publication_date": "2016 Jul",
+      "authors": "Fumiaki Imamura, Renata Micha, Jason H Y Wu, et al."
+    },
+    "puMed": {
+      "title": "Facts about polyunsaturated fats",
+      "url": "https://medlineplus.gov/ency/patientinstructions/000747.htm",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-fat-classes.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Группы жирных кислот, функции и пищевые источники. Детализация по справке LPI.",
+      "scope_by_package": {
+        "SCI-14b-fat-classes.md": "Группы жирных кислот, функции и пищевые источники. Детализация по справке LPI."
+      },
+      "organization": "MedlinePlus"
     }
   },
   "pending": [

@@ -9,7 +9,7 @@ GROUPS = {
     'Витамины': ('SCI-02a-A-C-E-K.md', 'SCI-01-vitamin-d.md',
                  'SCI-02b-B1-B2-B3-B5.md', 'SCI-02c-B6-B7-B9-B12.md'),
     'Минералы': ('SCI-03b-trace-elements.md', 'SCI-03a-major-minerals.md'),
-    'Жирные кислоты': ('SCI-04a-omega.md',),
+    'Жирные кислоты': ('SCI-04a-omega.md', 'SCI-04b-fat-classes.md'),
     'Орехи, семена и масла': ('SCI-07h-foods.md',),
     'Крупы и гарниры': ('SCI-07g-foods.md',),
     'Овощи': ('SCI-07e-foods.md',),
@@ -68,7 +68,7 @@ def build():
             batch = [e for e in cards(pkg) if e[0].startswith('food/') or e[0] in reviewed]
             if batch:
                 entries.extend(batch)
-                label = ', '.join(e[1] for e in batch) if group == 'Минералы' else group
+                label = ', '.join(e[1] for e in batch) if group in ('Минералы', 'Жирные кислоты') else group
                 if group == 'Витамины':
                     label = ', '.join(e[0][4:] for e in batch)
                 links.append(f'[{label}]({pkg})')
