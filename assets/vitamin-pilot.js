@@ -52,7 +52,7 @@ function pilotVitamin(id){
  const head='<header class="vit-cover"><div><span>'+scene.label+'</span><h1>Витамин '+id+'</h1></div>'+art+'</header>';
  const compare=deferredDetails('Сравнить продукты по порции',()=>
    (id==='A'?explain('Здесь витамин A выражен в мкг RAE. Для суточных норм Казахстана в дневнике используется другой расчёт.'): '')+
-   nutrientList(vitamins[id].fdc_nutrient_id,true));
+   nutrientList(vitamins[id].fdc_nutrient_id));
  const refs=more('Материалы и источники','<div class="stack">'+b.sources.map(([title,url])=>link(title,url)).join('')+
    '</div>'+sources(['fdc'])+edablock(D.eda.vitamins[id]));
  let top, practice, footer;

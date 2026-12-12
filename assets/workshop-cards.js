@@ -186,3 +186,132 @@ document.addEventListener('change',e=>{
   if (e.target.matches('[data-mag]'))
     current.magnesiumFoods=Array.from(document.querySelectorAll('[data-mag]:checked'),el=>Number(el.dataset.mag));
 });
+
+// Each example describes a specific food variant. Only the mass is editable.
+// The values and units come from the same records as the diary.
+const carbohydrateExamples = {
+  1005: {
+    vid:170686, grams:150, fields:[1005,1079,2000,1009],
+    links:[[['варёной гречки','food',170686]],[['крахмала','nut',1009],['глюкозы','nut',1011]]],
+    secondLinks:[[['клетчатки','nut',1079]]],
+    note:'Клетчатка и сахара входят в общую строку. Количество крахмала для этой гречки не указано. По остатку его точно не определить.',
+    question:'Как считают углеводы в справочнике?',
+    detail:'Из 100 г продукта вычитают массу воды, белка, жира, минерального остатка и, если он есть, спирта. Клетчатка остаётся в числе углеводов. Усвоится только часть этого количества. Инсулин помогает мышцам использовать глюкозу и запасать её.'
+  },
+  1079: {
+    vid:173757, grams:50, fields:[1079,1005],
+    links:[[['варёного нута','food',173757]],[['воду','nut',1051]]],
+    secondLinks:[[['чёрной смородины','food',173963]]],
+    note:'Укажите вес варёного нута в своей тарелке. Бульон и остальные ингредиенты супа сюда не входят.',
+    question:'Все волокна действуют одинаково?',
+    detail:'Одни волокна образуют с водой густой гель, другие бактерии кишечника легко расщепляют. Эти свойства могут сочетаться. В исследованиях при запоре некоторые добавки с волокнами помогали сделать стул регулярнее, но порой усиливали газообразование.'
+  },
+  1009: {
+    vid:169704, grams:150, fields:[1009,1011],
+    links:[[['бурого риса','food',169704],['Глюкозу','nut',1011]]],
+    note:'В рисе указано 0 г свободной глюкозы. Глюкоза, которая высвободится из крахмала при пищеварении, в эту строку не входит.',
+    related:1079,
+    question:'Что называют устойчивым крахмалом?',
+    detail:'Часть крахмала проходит через тонкую кишку без расщепления и ведёт себя как пищевые волокна. В толстой кишке её могут использовать бактерии. Сколько такого крахмала в этой порции, по общей цифре узнать нельзя.'
+  },
+  1010: {
+    vid:170393, grams:80, fields:[1010,2000],
+    links:[[['сырой моркови','food',170393]],[['глюкозу','nut',1011],['фруктозу','nut',1012]]],
+    note:'Здесь учтена сама морковь. В строку «Сахара, всего» уже входит её сахароза.',
+    question:'Что значит «без добавления сахара»?',
+    detail:'Если в сок не добавляли сахар, в нём всё равно есть сахара из плодов. ВОЗ относит их к свободным. К этой же группе относятся сахара мёда, сиропов и сахар, добавленный при приготовлении. Общее количество сахаров включает ещё и те, что находятся внутри целых плодов или в молоке.'
+  },
+  1011: {
+    vid:174683, grams:100, fields:[1011,1012,1010,2000],
+    links:[[['винограда','food',174683],['фруктоза','nut',1012],['сахарозы','nut',1010]],[['крахмала','nut',1009]]],
+    note:'Все значения относятся к ягодам. По этим граммам нельзя предсказать показание глюкометра или рассчитать дозу инсулина.'
+  },
+  1012: {
+    vid:171688, grams:150, fields:[1012,1079,2000],
+    links:[[['яблока с кожурой','food',171688],['клетчатки','nut',1079]]],
+    note:'Взвесьте съедобную часть яблока с кожурой. Для сока этот расчёт не подходит.',
+    related:1010,
+    question:'Всасывание и наследственная непереносимость',
+    detail:'Когда фруктоза не полностью всасывается в кишечнике, может появиться вздутие. При редкой наследственной непереносимости нарушена дальнейшая переработка фруктозы. Это опасно для печени и почек. При подозрении на такое заболевание нужна срочная консультация врача.'
+  },
+  1013: {
+    vid:172217, grams:200, fields:[1013,1005,1003],
+    links:[[['цельного молока','food',172217]]],
+    secondLinks:[[['молочные белки','nut',1003]]],
+    note:'Это обычное молоко. Даже безлактозное коровье молоко опасно при аллергии на молочный белок.',
+    question:'Почему лактозы больше, чем углеводов?',
+    detail:'Лактозу определяют отдельно, а общее количество углеводов получают по разности. Такие оценки могут расходиться. В этой записи расхождение есть уже в справочнике. Витатека показывает обе исходные оценки.'
+  }
+};
+
+function portionComposition(example, text) {
+  const g=portionGrams(text);
+  if (g===null) return safe(massError);
+  const rows=[{vid:example.vid,g}];
+  return example.fields.map(id=>{
+    const result=balance(rows,id);
+    const value=result.known ? balanceText(result.sum,2,false)+' '+amountUnit(id) : 'нет данных';
+    return '<span class="line"><span>'+safe(translations[id])+'</span><b class="num">'+safe(value)+'</b></span>';
+  }).join('');
+}
+
+function updateCarbohydratePortion(text) {
+  current.carbGrams=text;
+  $('#carb-result').innerHTML=portionComposition(carbohydrateExamples[current.id],text);
+}
+
+function openPortionMeal() {
+  const input=$('#carb-grams');
+  if (portionGrams(input.value)===null) {
+    input.focus();
+    return;
+  }
+  // Keep the original decimal text. Nothing is written before explicit confirmation.
+  eatForm(carbohydrateExamples[current.id].vid,null,input.value.trim());
+}
+
+function carbohydratePortion(id, example) {
+  const text=current.carbGrams===undefined ? String(example.grams) : current.carbGrams;
+  const target=stdFor(id);
+  const standard=selectedStandard(state.standard,state.activity);
+  const norm=target ? explain('Суточная норма для вашего профиля — '+num(target,2)+' г. '+standard.label+'.'+
+    (id==='1005'?' Сравнение с общими углеводами приблизительное.':'')) : '';
+  return foodrow(example.vid)+paper('Состав порции',
+    '<div class="measure-fields">'+entryField('carb-grams','Масса съедобной части, г','text',text,
+      'inputmode="decimal" maxlength="9" aria-describedby="carb-result"')+'</div>'+
+    '<output id="carb-result" for="carb-grams" aria-live="polite" aria-atomic="true">'+
+    portionComposition(example,text)+'</output><p>'+safe(example.note)+'</p>'+norm+
+    '<div class="actions">'+btn('Внести в дневник','portionMeal','','primary')+'</div>');
+}
+
+const broccoliLactoseNote='У сырой брокколи в американской таблице указано 0,21 г лактозы на 100 г, а в британском анализе другого образца — менее 0,1 г. Дневник использует американскую запись. По одной этой цифре исключать брокколи из рациона не стоит.';
+
+function carbohydrateFoods(id) {
+  const rows=rankedPortions(id), row=v=>portionRow(v,id);
+  if (id===1013) {
+    const dairy=v=>v.id===172217 || v.id===171257;
+    return paper('Молочные продукты',rows.filter(dairy).map(row).join(''))+
+      paper('Другие записи справочника',explain(broccoliLactoseNote)+
+        explain('Для хлеба приведён один промышленный образец. Уточните состав своего хлеба на упаковке.')+
+        rows.filter(v=>!dairy(v)).map(row).join(''));
+  }
+  return paper('Сравнить порции',
+    explain('Сверяйте вес и способ приготовления. Здесь показаны продукты, для которых указано количество больше нуля.'))+
+    rows.slice(0,3).map(row).join('')+
+    (rows.length>3?deferredDetails('Ещё продукты',()=>rows.slice(3).map(row).join('')):'');
+}
+
+function carbohydrateCard(id) {
+  const example=carbohydrateExamples[id], article=carbohydrateText[id], food=F[V[example.vid].food_id];
+  const [first,second]=article.sections;
+  const details=example.question ? more(example.question,workshopCopy(example.detail)+
+    (example.related?nutrientButton(example.related):'')) : '';
+  const inPortion=id==='1013';
+  const panels=[
+    {id:'role',title:'Обзор',html:workshopSection(first,example.links)+workshopSection(second,example.secondLinks)+(inPortion?'':details)},
+    {id:'portion',title:'Порция',html:carbohydratePortion(id,example)+(inPortion?details:'')},
+    {id:'foods',title:'Продукты',html:carbohydrateFoods(Number(id))}
+  ];
+  return '<article class="pilot-vit workshop-detail">'+workshopCover('Нутриенты',translations[id],
+    'food-'+food.id+'.webp',food.name,296,270)+workshopTabs(panels)+workshopReferences(article.sources)+'</article>';
+}

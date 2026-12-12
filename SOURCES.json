@@ -5337,6 +5337,34 @@
         "SCI-14b-starch-sugars.md": "Methods в PMC и Results в PubMed. Сравнение двух напитков, разные результаты локального и общего анализа."
       },
       "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4076145/"
+    },
+    "sr28Broccoli": {
+      "title": "USDA · сырая брокколи, стандартная таблица SR28",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg11.pdf#page=284",
+      "source_type": "food_composition",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2015",
+      "organization": "USDA Agricultural Research Service",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "NDB 11090, Broccoli, raw, Proximates, Lactose. 0,21 г/100 г, 9 точек, JA, код 6. Контроль старой строки SR, не независимое подтверждение для каждого образца.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "NDB 11090, Broccoli, raw, Proximates, Lactose. 0,21 г/100 г, 9 точек, JA, код 6. Контроль старой строки SR, не независимое подтверждение для каждого образца."
+      }
+    },
+    "ukBroccoli": {
+      "title": "Минздрав Великобритании · анализ свежих овощей, образец 14",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7b24aa40f0b66a2fc0572d/Nutrient_analysis_of_fruit_and_vegetables_-_Analytical_Report.pdf#page=30",
+      "source_type": "food_composition",
+      "origin": "research/SCI-14b-starch-sugars.md",
+      "publication_date": "2013-03",
+      "organization": "UK Department of Health",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Nutrient analysis of fruit and vegetables, Analytical report, с. 30. Sample 14, Broccoli (Calabrese), raw, Carbohydrates. Lactose <0,1 г/100 г. Самостоятельный образец. Не заменяет запись США, не устанавливает ноль.",
+      "scope_by_package": {
+        "SCI-14b-starch-sugars.md": "Nutrient analysis of fruit and vegetables, Analytical report, с. 30. Sample 14, Broccoli (Calabrese), raw, Carbohydrates. Lactose <0,1 г/100 г. Самостоятельный образец. Не заменяет запись США, не устанавливает ноль."
+      }
     }
   },
   "pending": [

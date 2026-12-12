@@ -308,6 +308,62 @@ def check_major_minerals(browser):
     print('Calcium label, magnesium shopping, real links, four widths, profile norms and returning to each selection passed')
 
 
+def check_carbohydrates(browser):
+    p = start(browser, width=320)
+    p.locator('.garden-tile', has_text='Нутриенты').click()
+    for key, grams, value in [(1005,150,'29,91'), (1079,50,'3,8'), (1009,150,'37,19'),
+                              (1010,80,'2,87'), (1011,100,'7,2'), (1012,150,'8,85'), (1013,200,'10,1')]:
+        p.locator(f'[data-route="nut"][data-id="{key}"]').click()
+        assert p.get_by_role('tab',selected=True).inner_text() == 'Обзор'
+        assert p.get_by_role('tabpanel').get_by_role('heading').count() == 2
+        for width in (320,360,390,430):
+            p.set_viewport_size({'width':width,'height':844})
+            for label in ('Обзор','Порция','Продукты'):
+                tab = p.get_by_role('tab', name=label, exact=True)
+                tab.click()
+                assert tab.bounding_box()['height'] >= 44
+                assert p.get_by_role('tabpanel').count() == 1
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if key != 1013:
+            p.get_by_text('Ещё продукты', exact=True).click()
+            p.locator('details[open] [data-route="food"]').first.wait_for(state='visible')
+        else:
+            assert p.get_by_text('Другие записи справочника',exact=True).is_visible()
+        p.set_viewport_size({'width':320,'height':844})
+        p.get_by_role('tab',name='Продукты').press('ArrowLeft')
+        mass = p.locator('#carb-grams')
+        result = p.locator('#carb-result')
+        assert mass.input_value() == str(grams)
+        assert result.locator('.num').first.inner_text() == value+' г'
+        mass.fill('0')
+        p.get_by_role('button',name='Внести в дневник').click()
+        assert 'Укажите массу' in result.inner_text() and not p.get_by_role('dialog').count()
+        mass.fill('62,5')
+        answer = result.inner_text()
+        p.get_by_role('tabpanel').locator('[data-route="food"]').click()
+        assert p.evaluate("current.p==='food' && window.atlasBack()")
+        assert mass.input_value()=='62,5' and result.inner_text()==answer
+        p.get_by_role('button',name='Внести в дневник').click()
+        assert p.locator('#grams').input_value()=='62,5'
+        p.get_by_role('button',name='Закрыть', exact=True).click()
+        assert p.evaluate('state.journal.length===0 && window.atlasBack()')
+    p.locator('#nav').get_by_role('button',name='Дневник').click()
+    p.locator('#day').fill('2025-01-12')
+    p.get_by_text('Как связаны углеводы и клетчатка',exact=True).click()
+    p.get_by_role('button',name='Клетчатка',exact=True).click()
+    p.get_by_role('tab',name='Порция').click()
+    p.locator('#carb-grams').fill('62,5')
+    p.get_by_role('button',name='Внести в дневник').click()
+    assert p.locator('#edate').input_value()=='2025-01-12'
+    p.get_by_role('button',name='Сохранить запись').click()
+    p.get_by_role('button',name='‹ Назад').click()
+    assert p.get_by_text('4,75 г',exact=True).is_visible()
+    p.reload()
+    assert p.evaluate("state.journal.length===1 && state.journal[0].vid===173757 && state.journal[0].g===62.5")
+    p.close()
+    print('Carbohydrates, four widths, editable servings, food Back, cancellation, selected day and reload passed')
+
+
 def check_diary_electrolytes(browser):
     p = start(browser, width=360)
     p.evaluate("""write(s=>{
@@ -450,6 +506,7 @@ if __name__ == '__main__':
             check_vitamins(browser)
             check_iron(browser)
             check_major_minerals(browser)
+            check_carbohydrates(browser)
             check_diary_electrolytes(browser)
             check_saved_data(browser)
             check_observation_history(browser)

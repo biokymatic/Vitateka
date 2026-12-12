@@ -87,10 +87,9 @@ function nutrientArticle(id){
  const category=minerals[key]?'Минералы':'Другие нутриенты';
  const chunks=(nutrientTexts[key]||'').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
  const refs=minerals[key]?['mininfo','fdc','kz']:['fdc','vit'];
- if([1009,1010,1011,1012,1013].includes(+key))refs.push('edasugar','who');
  if([1292,1293,1258,1316,1404,1278,1272].includes(+key))refs.push('edafats','omega');
  const picture=mineralPictures[key]?'food-'+mineralPictures[key]:'';
- const sourceFoods=Object.values(V).filter(v=>val(v,+key)>0).sort((a,b)=>val(b,+key)*b.portion_g-val(a,+key)*a.portion_g).slice(0,3).map(v=>v.id);
+ const sourceFoods=rankedPortions(+key).slice(0,3).map(v=>v.id);
  return front(category,name,picture)+
  paper('Что это и зачем нужно',prose(chunks[0]||name))+
  (chunks.length>1?paper('Что важно знать',prose(chunks.slice(1).join('').trim())):'')+

@@ -166,6 +166,97 @@ console.log('Passed protein and fat totals, niacin equivalents, four amino acids
  assert(partial.includes('≥ 46')&&!partial.includes('≥ 47')&&!partial.includes('из 1'));
 }
 console.log('Passed complete and incomplete bounds at 0 and 100 percent, daily and weekly, and the home summary.');
+{
+ const buckwheat={vid:170686,g:150}, chickpeas={vid:173757,g:50}, currants={vid:173963,g:100};
+ const milk={vid:172217,g:200}, broccoli={vid:170379,g:100}, grapes={vid:174683,g:100};
+ const portionCases=[
+  [1005,170686,150,[29.91,4.05,1.35,null],[1079,1009,1011]],
+  [1079,173757,50,[3.8,13.71],[1051]],
+  [1009,169704,150,[37.185,0],[1011,1079]],
+  [1010,170393,80,[2.872,3.792],[1011,1012]],
+  [1011,174683,100,[7.2,8.13,0.15,15.48],[1012,1010,1009]],
+  [1012,171688,150,[8.85,3.6,15.585],[1079,1010]],
+  [1013,172217,200,[10.1,9.56,6.3],[1003]]
+ ];
+ const original=store.get('list.nutrition.v1');
+ const main=()=>node('#main').firstChild.innerHTML;
+ assert.equal(run('Object.keys(carbohydrateText).length'),portionCases.length);
+ for(const [id,vid,g,expected,links] of portionCases){
+  run("go('nut',"+id+")");
+  const html=main(),example=run('carbohydrateExamples['+id+']');
+  assert.equal(example.vid,vid);
+  assert.equal(example.grams,g);
+  assert.equal(example.fields[0],id);
+  assert.equal(example.fields.length,expected.length);
+  assert(html.includes('src="food-'+vid+'.webp"'));
+  assert(html.includes('data-route="food" data-id="'+vid+'"'));
+  assert(!html.includes('undefined')&&!html.includes('NaN'));
+  assert.equal((html.match(/role="tab"/g)||[]).length,3);
+  assert.equal((html.match(/role="tabpanel"/g)||[]).length,3);
+  assert.equal((html.match(/<a href="https:\/\//g)||[]).length,run('carbohydrateText['+id+'].sources.length')+1);
+  for(const link of links)assert(html.includes('data-route="nut" data-id="'+link+'"'),id+' → '+link);
+  for(const {title} of run('carbohydrateText['+id+'].sections'))assert.equal(html.split(title).length,2);
+  const output=html.match(/<output id="carb-result"[^>]*>(.*?)<\/output>/)[1];
+  for(const [i,quantity] of expected.entries()){
+   const k=example.fields[i];
+   checkTotal([{vid,g}],k,quantity??0,quantity===null?0:1);
+   const value=quantity===null?'нет данных':quantity.toLocaleString('ru-RU',{maximumFractionDigits:2})+' г';
+   assert(output.includes('>'+run('translations['+k+']')+'</span><b class="num">'+value+'</b>'),id+' / '+k);
+  }
+  const foods=html.split('id="detail-nut-'+id+'-foods"')[1]+run("pendingSections.has('Ещё продукты')?pendingSections.get('Ещё продукты')():''");
+  const ids=Array.from(foods.matchAll(/data-route="food" data-id="(\d+)"/g),m=>Number(m[1]));
+  assert.deepEqual(ids,Array.from(run('rankedPortions('+id+').map(v=>v.id)')));
+  if(id===1013){
+   assert(foods.indexOf('Другие записи')>foods.indexOf('171257')&&foods.indexOf('Другие записи')<foods.indexOf('170379'));
+   assert(html.split('</section><section class="detail-panel"')[0].includes('срочно вызовите скорую помощь'));
+  }
+  if(id===1012)assert(html.split('</section><section class="detail-panel"')[0].includes('пробуя фруктозу, опасно'));
+  run('window.atlasBack()');
+ }
+ const carbs=dailyMetric(null,1005,[buckwheat]);
+ assert(carbs.includes('>29,91 г<')&&carbs.includes('>10%</b>')&&carbs.includes('data-id="1079"'));
+ assert(dailyMetric(null,1079,[buckwheat]).includes('>16%</b>'));
+ assert(component(1009,[buckwheat]).includes('нет данных'));
+ assert(component(1011,[{vid:169704,g:150}]).includes('>0 г<'));
+ assert(component(2000,[grapes]).includes('>15,48 г<'));
+ assert(component(2000,[grapes,currants]).includes('≥ 15,48 г'));
+ assert(!run("diary();pendingSections.get('Остальной состав')()").includes('Сахара, всего'));
+ for(const id of [1009,1010,1011,1012,1013,2000])assert(!component(id,[grapes]).includes('<b>'));
+ assert(component(1013,[milk]).includes('>10,1 г<')&&!component(1013,[milk]).includes('брокколи'));
+ assert(dailyMetric(null,1005,[milk]).includes('>9,56 г<'));
+ assert(component(1013,[broccoli]).includes('>0,21 г<')&&component(1013,[broccoli]).includes('менее 0,1 г'));
+ assert(run('food(170379)').includes('брокколи указана лактоза'));
+ checkPortion(chickpeas.vid,150,1079,11.4);
+
+ run("go('nut',1079);current.detailTab='portion'");
+ function change(value) {
+  const input=node('#carb-grams');
+  input.id='carb-grams';
+  input.value=value;
+  handlers.input({target:input});
+  return node('#carb-result').innerHTML;
+ }
+ for(const text of ['','0','-5','3.4.5','1e3','20000,1','" /><i>']){
+  assert(change(text).includes('Укажите массу'));
+  run('doAction.portionMeal()');
+  assert(!run('modal'));
+ }
+ run("go('food',173757);window.atlasBack()");
+ assert(!main().includes('<i>')&&main().includes('&quot; /&gt;&lt;i&gt;'));
+ assert(change('0,01').includes('&lt;0,01 г'));
+ assert(change('62,5').includes('>4,75 г<'));
+ assert.equal(change('62.5'),change('62,5'));
+ run("go('food',173757);window.atlasBack()");
+ assert.equal(run('current.detailTab'),'portion');
+ assert(main().includes('value="62,5"')&&main().includes('>4,75 г<'));
+ run('doAction.portionMeal()');
+ assert.equal(run('modal.vid'),173757);
+ assert(node('#overlay').innerHTML.includes('value="62,5"'));
+ run('closeSheet();window.atlasBack()');
+ assert.equal(store.get('list.nutrition.v1'),original);
+ assert.equal(run('state.journal.length'),1);
+}
+console.log('Passed seven carbohydrate articles, serving calculations, diary links, zero vs missing, editing, Back and cancel.');
 run("balanceRange='week'");assert(run('diary()').includes('из 7'));
 // Exercise the same deferred mineral section which opens in the diary.
 const mineralSection = () => run("diary();pendingSections.get('Минералы')()");
@@ -253,3 +344,28 @@ for(const raw of ['null','[]','42','{','{"journal":null}','{"shop":[null]}']){
 assert(run("readSnapshot(JSON.stringify({cycle:{day:{text:'утро'}}})).value.cycle.day.feelings.length===0"));
 assert(run("balance([{vid:42,g:25},{vid:171241,g:null},{vid:171241,g:30}],1093).known===1"));
 console.log('Passed damaged and legacy snapshot shapes and partial nutrient coverage.');
+
+// An earlier diary day survives the article round-trip. Saving once adds only that food.
+{
+ const oldCount=run('state.journal.length');
+ run("day='2025-01-12';go('diary','',true);go('nut',1079)");
+ node('#carb-grams').value='62,5';
+ run('doAction.portionMeal()');
+ const form=node('#overlay').innerHTML;
+ for(const key of ['edate','grams','etime']){
+  node('#'+key).value=form.match(new RegExp('id="'+key+'"[^>]*value="([^"]*)"'))[1];
+ }
+ assert.equal(node('#edate').value,'2025-01-12');
+ assert.equal(node('#grams').value,'62,5');
+ node('#mealvariant').value=String(run('modal.vid'));
+ node('#enote').value='';
+ call();
+ const saved=run("readSnapshot(localStorage.getItem('list.nutrition.v1')).value.journal");
+ assert.equal(saved.length,oldCount+1);
+ const entry=saved[saved.length-1];
+ assert.equal(entry.date,'2025-01-12');
+ assert.equal(entry.vid,173757);
+ assert.equal(entry.g,62.5);
+ checkTotal([entry],1079,4.75);
+}
+console.log('Passed selected diary day, decimal serving, explicit save and reading the saved record.');
