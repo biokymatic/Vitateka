@@ -33,7 +33,8 @@
         "SCI-14a-iodine.md": "2026-12-11 · Импорт USDA SR Legacy, FDC 172217. Для формы молока отсутствует поле 1100.",
         "SCI-14a-selenium.md": "2026-12-11 · Проверенная строка SR Legacy food/173424, поле 1103, значения на 100 г съедобной части.",
         "SCI-14a-copper.md": "2026-12-12 · SR Legacy, FDC 170162, нутриент 1098. Сырые ядра, пересчёт порции по опубликованной величине.",
-        "SCI-14a-manganese.md": "2026-12-12 · SR Legacy, FDC 173905, поле 1101. Хлопья на воде без соли, 150 г готового блюда."
+        "SCI-14a-manganese.md": "2026-12-12 · SR Legacy, FDC 173905, поле 1101. Хлопья на воде без соли, 150 г готового блюда.",
+        "SCI-14a-molybdenum.md": "2026-12-12 · SR Legacy. FDC 172421, нутриент 1003. Нет значения 1102. Пропуск отличается от нуля."
       }
     },
     "kz": {
@@ -554,7 +555,8 @@
         "SCI-14a-iodine.md": "2026-12-11 · Таблица 26, столбец йода в мкг. Женщины 19–50 лет, беременность и лактация.",
         "SCI-14a-selenium.md": "2026-12-11 · Табл. 26, печатная стр. 68, селен, мкг. Женщины 19–50, беременность, лактация.",
         "SCI-14a-copper.md": "2026-12-12 · Таблица 26, стр. 68. Медь в мкг. Профили женщин, беременности и лактации.",
-        "SCI-14a-manganese.md": "2026-12-12 · Стр. 68, таблица 26. В перечне минеральных веществ нет отдельного показателя марганца."
+        "SCI-14a-manganese.md": "2026-12-12 · Стр. 68, таблица 26. В перечне минеральных веществ нет отдельного показателя марганца.",
+        "SCI-14a-molybdenum.md": "2026-12-12 · Таблица 26, с. 68. Отдельной нормы молибдена нет."
       }
     },
     "saturated": {
@@ -861,7 +863,8 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "scope_by_package": {
-        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes"
+        "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
+        "SCI-14a-molybdenum.md": "2026-12-12 · Introduction, Food, Recommended Intakes, Deficiency, Health Risks, Interactions. Источники, почвы, ферменты, нормативы США."
       }
     },
     "faoFat": {
@@ -2827,6 +2830,90 @@
       "checked_location": "Удержание воды и поведение матрикса под нагрузкой. Биомеханика хряща, без вывода об эффекте добавок.",
       "scope_by_package": {
         "SCI-14a-manganese.md": "Удержание воды и поведение матрикса под нагрузкой. Биомеханика хряща, без вывода об эффекте добавок."
+      }
+    },
+    "moLPI": {
+      "title": "Linus Pauling Institute. Molybdenum",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/molybdenum",
+      "source_type": "academic_review",
+      "origin": "research/SCI-14a-molybdenum.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Function, Deficiency, Disease Prevention. Серосодержащие аминокислоты, сульфитоксидаза, случай парентерального питания, Linxian.",
+      "scope_by_package": {
+        "SCI-14a-molybdenum.md": "Function, Deficiency, Disease Prevention. Серосодержащие аминокислоты, сульфитоксидаза, случай парентерального питания, Linxian."
+      }
+    },
+    "moTurnlund": {
+      "title": "Turnlund et al. Molybdenum absorption, excretion, and retention studied with stable isotopes in young men at five intakes of dietary molybdenum",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7572711/",
+      "source_type": "metabolic_study",
+      "origin": "research/SCI-14a-molybdenum.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Четверо мужчин, пять периодов по 24 дня, баланс и выведение с мочой.",
+      "scope_by_package": {
+        "SCI-14a-molybdenum.md": "Abstract. Четверо мужчин, пять периодов по 24 дня, баланс и выведение с мочой."
+      }
+    },
+    "moTPN": {
+      "title": "Abumrad et al. Amino acid intolerance during prolonged total parenteral nutrition reversed by molybdate therapy (1981)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6795919/",
+      "source_type": "case_report",
+      "origin": "research/SCI-14a-molybdenum.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Библиографическая запись. Клинические подробности проверены по обзорам NIH ODS и LPI, случай приобретённого дефицита.",
+      "scope_by_package": {
+        "SCI-14a-molybdenum.md": "Библиографическая запись. Клинические подробности проверены по обзорам NIH ODS и LPI, случай приобретённого дефицита."
+      }
+    },
+    "moGenes": {
+      "title": "GeneReviews. Molybdenum Cofactor Deficiency",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK575630/",
+      "source_type": "clinical_reference",
+      "origin": "research/SCI-14a-molybdenum.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Summary, Clinical Characteristics, Management. Генетическое нарушение синтеза кофактора и варианты течения.",
+      "scope_by_package": {
+        "SCI-14a-molybdenum.md": "Summary, Clinical Characteristics, Management. Генетическое нарушение синтеза кофактора и варианты течения."
+      }
+    },
+    "moFDA26": {
+      "title": "FDA. NULIBRY (fosdenopterin), prescribing information (2026)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/214018s003lbl.pdf",
+      "source_type": "regulatory_label",
+      "origin": "research/SCI-14a-molybdenum.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Разделы 1, 12.1, 14, таблица 4. Только MoCD типа A и историческое сравнение по генотипу.",
+      "scope_by_package": {
+        "SCI-14a-molybdenum.md": "Разделы 1, 12.1, 14, таблица 4. Только MoCD типа A и историческое сравнение по генотипу."
+      }
+    },
+    "moLinxian": {
+      "title": "Effects of Nutrition Intervention on Total and Cancer Mortality. 25-Year Post-trial Follow-up of the 5.25-Year Linxian Nutrition Intervention Trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29617851/",
+      "source_type": "trial_followup",
+      "origin": "research/SCI-14a-molybdenum.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract, Methods, Results. Фактор C включал одновременно витамин C и молибден. Смертность и подгруппы.",
+      "scope_by_package": {
+        "SCI-14a-molybdenum.md": "Abstract, Methods, Results. Фактор C включал одновременно витамин C и молибден. Смертность и подгруппы."
+      }
+    },
+    "moSulfur": {
+      "title": "Dealing with methionine/homocysteine sulfur. Cysteine metabolism to taurine and inorganic sulfur",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2901774/",
+      "source_type": "review",
+      "origin": "research/SCI-14a-molybdenum.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Метаболические пути, реакция 11. Дальнейшее использование сульфата и выведение с мочой.",
+      "scope_by_package": {
+        "SCI-14a-molybdenum.md": "Метаболические пути, реакция 11. Дальнейшее использование сульфата и выведение с мочой."
       }
     }
   },
