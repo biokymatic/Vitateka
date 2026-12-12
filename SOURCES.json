@@ -93,7 +93,11 @@
       "accessed_at": "2026-12-01",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
-        "SCI-14a-AD.md": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/ · Introduction, Health (CARET), Risks, Interactions"
+        "SCI-14a-AD.md": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/ · Introduction, Health (CARET), Risks, Interactions",
+        "SCI-14b-carotenoids.md": "NIH ODS, Introduction, Recommended Intakes, Cancer, Health Risks. Провитамин A, пищевая форма и RAE, ATBC, CARET, Physicians’ Health Study."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
       }
     },
     "fat": {
@@ -110,7 +114,11 @@
       "doi": "10.1093/nutrit/nuab098",
       "publication_date": "2022-03-10",
       "scope_by_package": {
-        "SCI-14b-protein-fat.md": "Аннотация, Study selection и Results. 12 РКИ по доступности каротиноидов, отдельно 27 работ in vitro."
+        "SCI-14b-protein-fat.md": "Аннотация, Study selection и Results. 12 РКИ по доступности каротиноидов, отдельно 27 работ in vitro.",
+        "SCI-14b-carotenoids.md": "Abstract, Results и Conclusions. Жир и доступность каротиноидов. 12 РКИ и 27 исследований in vitro."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
       }
     },
     "iron": {
@@ -593,14 +601,16 @@
         "SCI-14b-protein-fat.md": "Таблица 24, печатная с. 66. Группа I, женщины 30–60 лет, КФА 1,4. Сверены энергия, белок и жиры для примера профиля f30.",
         "SCI-14b-carbohydrate-fiber.md": "МР № 69-НҚ, §4.3, табл. 24 (женщины 30–60 лет, КФА 1,4, прибавки при беременности и кормлении) и табл. 4.4.1. В таблице для мужчин старше 50 лет 30 г, в следующем абзаце 31 г. Пересекаются границы 50 лет у женщин. Определение поля 1005 USDA с табл. 24 не отождествляем.",
         "SCI-14b-water.md": "Приказ РК № 69-НҚ, §5.4. Потери и терморегуляция, диуретики. Описание средних потерь не задаёт цель для поля 1051.",
-        "SCI-14b-choline.md": "РК, таблица 29, столбец «Холин, г». Верхние уровни с разбивкой по возрасту, беременности и лактации. Не суточная цель."
+        "SCI-14b-choline.md": "РК, таблица 29, столбец «Холин, г». Верхние уровни с разбивкой по возрасту, беременности и лактации. Не суточная цель.",
+        "SCI-14b-carotenoids.md": "РК, раздел о витамине A, примечание к таблице норм. Один ретиноловый эквивалент и 6 мкг бета-каротина. Не приписывать этому примечанию весь расчёт приложения."
       },
       "source_type": "national_reference",
       "organization": "МЗ РК",
       "publication_date": "2023-06-09",
       "checked_at_by_package": {
         "SCI-14b-water.md": "2026-12-13",
-        "SCI-14b-choline.md": "2026-12-13"
+        "SCI-14b-choline.md": "2026-12-13",
+        "SCI-14b-carotenoids.md": "2026-12-13"
       }
     },
     "saturated": {
@@ -1195,7 +1205,13 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "checked_location": "Main functions; Dietary reference values; Deficiency and risk groups",
-      "limitations": "Общие рекомендации; не отдельные нормы каротиноидов и не доказательство эффективности добавок."
+      "limitations": "Общие рекомендации; не отдельные нормы каротиноидов и не доказательство эффективности добавок.",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "Dietary reference values. Отдельной общей цели для этих пигментов не задано."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
     },
     "neiAredsFAQ": {
       "title": "National Eye Institute · AREDS/AREDS2 Frequently Asked Questions",
@@ -1205,7 +1221,11 @@
       "checked_location": "AREDS and AREDS2 formulation components; How do lutein and zeaxanthin compare to beta-carotene?; What is the risk of lung cancer from taking beta-carotene?",
       "limitations": "Клиническая формула при определённых стадиях AMD; не профилактическая рекомендация здоровому населению.",
       "scope_by_package": {
-        "SCI-14a-zinc.md": "2026-12-11 · Who should take the supplements? AREDS and AREDS2 results, применимость комбинированной формулы при ВМД."
+        "SCI-14a-zinc.md": "2026-12-11 · Who should take the supplements? AREDS and AREDS2 results, применимость комбинированной формулы при ВМД.",
+        "SCI-14b-carotenoids.md": "NEI, AREDS/AREDS2, стадии ВМД и состав. Не переносить пользу специальной формулы на первичную профилактику или продукты."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
       }
     },
     "macular2021": {
@@ -1215,16 +1235,38 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "checked_location": "Abstract; Introduction; Methods; Table 2",
-      "limitations": "Оптическая плотность макулярного пигмента — промежуточный показатель; данных о пищевых дозах недостаточно. Не выводить норму потребления."
+      "limitations": "Оптическая плотность макулярного пигмента — промежуточный показатель; данных о пищевых дозах недостаточно. Не выводить норму потребления.",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "Повторная проверка Abstract, PMID 34157098. Оптическая плотность пигмента у здоровых взрослых, исход отличен от остроты зрения."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
     },
     "lyco1997": {
       "title": "Gärtner, Stahl, Sies · Lycopene is more bioavailable from tomato paste than from fresh tomatoes (1997)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/9209178/",
       "pmid": "9209178",
-      "status": "discovered",
-      "accessed_at": "2026-12-01",
-      "checked_location": "Индексированный фрагмент аннотации; полный текст недоступен (403), PubMed при открытии не отдал текст",
-      "limitations": "Не использовать количественные результаты/сравнение как проверенное утверждение; кандидат на последующую сверку."
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "PubMed, Abstract, PMID 9209178. Свежие томаты и паста, разовые порции по 23 мг ликопина с 15 г масла, ответ хиломикронов.",
+      "limitations": "Проверена аннотация. Нет оценки исходов заболеваний, универсального множителя для варки и отдельной записи для томатной пасты. Полный текст не проверен.",
+      "prior_check": {
+        "status": "discovered",
+        "accessed_at": "2026-12-01",
+        "checked_location": "Индексированный фрагмент аннотации; полный текст недоступен (403), PubMed при открытии не отдал текст",
+        "limitations": "Не использовать количественные результаты/сравнение как проверенное утверждение; кандидат на последующую сверку."
+      },
+      "doi": "10.1093/ajcn/66.1.116",
+      "authors": "C Gärtner, W Stahl, H Sies",
+      "publication_date": "1997-07",
+      "source_type": "clinical_trial",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "PubMed, Abstract, PMID 9209178. Свежие томаты и паста, разовые порции по 23 мг ликопина с 15 г масла, ответ хиломикронов."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
     },
     "redoxSies2020": {
       "title": "Helmut Sies · Findings in redox biology: From H2O2 to oxidative stress (2020)",
@@ -1464,7 +1506,11 @@
       "scope_by_package": {
         "SCI-07d-spinach-and-carrots.md": "Bioavailability, Biological activities",
         "SCI-07e-foods.md": "Absorption and metabolism, food matrix, fat, provitamin A",
-        "SCI-07f-foods.md": "Absorption and metabolism, fat in a meal"
+        "SCI-07f-foods.md": "Absorption and metabolism, fat in a meal",
+        "SCI-14b-carotenoids.md": "LPI, Absorption and metabolism, Biological activities. Мицеллы, липопротеины, ферменты, окисление, клеточные модели, зрение и границы выводов об иммунитете."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
       }
     },
     "edaRaspberry": {
@@ -3367,12 +3413,17 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Methods, Interventions, Results. Прогрессирование макулярной дегенерации. Доверительный интервал 98,7%.",
       "scope_by_package": {
-        "SCI-14b-epa-dha.md": "Methods, Interventions, Results. Прогрессирование макулярной дегенерации. Доверительный интервал 98,7%."
+        "SCI-14b-epa-dha.md": "Methods, Interventions, Results. Прогрессирование макулярной дегенерации. Доверительный интервал 98,7%.",
+        "SCI-14b-carotenoids.md": "JAMA, Abstract, Design и Results. Первичное сравнение Л+З против плацебо при фоновом составе, 98,7% ДИ. Вторичная рандомизация по бета-каротину."
       },
       "pmid": "23644932",
       "doi": "10.1001/jama.2013.4997",
       "publication_date": "2013 May 15",
-      "authors": "Age-Related Eye Disease Study 2 Research Group, Emily Y Chew, Traci E Clemons, et al."
+      "authors": "Age-Related Eye Disease Study 2 Research Group, Emily Y Chew, Traci E Clemons, et al.",
+      "full_text_url": "https://jamanetwork.com/journals/jama/fullarticle/1684847",
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
     },
     "dhaAlzheimer": {
       "title": "Docosahexaenoic acid supplementation and cognitive decline in Alzheimer disease: a randomized trial.",
@@ -5782,6 +5833,156 @@
       },
       "checked_at_by_package": {
         "SCI-14b-choline.md": "2026-12-13"
+      }
+    },
+    "placenta19": {
+      "title": "Quantification of Lutein + Zeaxanthin Presence in Human Placenta and Correlations with Blood Levels and Maternal Dietary Intake.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30634589/",
+      "pmid": "30634589",
+      "doi": "10.3390/nu11010134",
+      "authors": "Melissa Thoene et al.",
+      "publication_date": "2019-01-10",
+      "source_type": "cross_sectional",
+      "origin": "research/SCI-14b-carotenoids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Поперечное исследование 82 пар, состав плаценты и показатели крови. Не сравнение вмешательств.",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "Abstract. Поперечное исследование 82 пар, состав плаценты и показатели крови. Не сравнение вмешательств."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
+    },
+    "lycoRisk23": {
+      "title": "The Effects of Lycopene and Tomato Consumption on Cardiovascular Risk Factors in Adults: A Grade Assessment Systematic Review and Meta-analysis.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37496241/",
+      "pmid": "37496241",
+      "doi": "10.2174/1381612829666230726112510",
+      "authors": "Mohammad Zamani et al.",
+      "publication_date": "2023",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-carotenoids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. 34 исследования, MDA и сердечно-сосудистые факторы риска.",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "Abstract. 34 исследования, MDA и сердечно-сосудистые факторы риска."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
+    },
+    "lycoReviews26": {
+      "title": "Role of lycopene from tomato on cardiovascular risk: an umbrella review of systematic reviews and meta-analyses of intervention studies.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41369612/",
+      "pmid": "41369612",
+      "doi": "10.1039/d5fo04213e",
+      "authors": "Yea-Eun Nam et al.",
+      "publication_date": "2026-01-26",
+      "source_type": "umbrella_review",
+      "origin": "research/SCI-14b-carotenoids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Девять обзоров, разнородность данных о давлении и липидах. Не независимая репликация предыдущих испытаний.",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "Abstract. Девять обзоров, разнородность данных о давлении и липидах. Не независимая репликация предыдущих испытаний."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
+    },
+    "lycoCancer25": {
+      "title": "Dietary intake of tomato and lycopene, blood levels of lycopene, and risk of total and specific cancers in adults: a systematic review and dose-response meta-analysis of prospective cohort studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40013157/",
+      "pmid": "40013157",
+      "doi": "10.3389/fnut.2025.1516048",
+      "authors": "Arghavan Balali et al.",
+      "publication_date": "2025-02-12",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-carotenoids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Отдельные оценки потребления и концентрации в крови. Наблюдательные данные.",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "Abstract. Отдельные оценки потребления и концентрации в крови. Наблюдательные данные."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
+    },
+    "lycoProstate11": {
+      "title": "Lycopene for the prevention of prostate cancer",
+      "url": "https://www.cochrane.org/evidence/CD008007_lycopene-prevention-prostate-cancer",
+      "organization": "Cochrane · Ilic D, Forbes KM, Hassed C",
+      "doi": "10.1002/14651858.CD008007.pub2",
+      "publication_date": "2011-11",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-carotenoids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Main results и Authors’ conclusions. Малые РКИ, неоднородность, высокий риск смещения и отсутствие данных о смертности.",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "Main results и Authors’ conclusions. Малые РКИ, неоднородность, высокий риск смещения и отсутствие данных о смертности."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
+    },
+    "aredsFollow22": {
+      "title": "Long-term Outcomes of Adding Lutein/Zeaxanthin and ω-3 Fatty Acids to the AREDS Supplements on Age-Related Macular Degeneration Progression: AREDS2 Report 28",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35653117/",
+      "pmid": "35653117",
+      "doi": "10.1001/jamaophthalmol.2022.1640",
+      "authors": "AREDS2 Research Group",
+      "publication_date": "2022-07-01",
+      "source_type": "trial_follow_up",
+      "origin": "research/SCI-14b-carotenoids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract и Conflict of interest. Продолжение AREDS2 с предложением всем обновлённой формулы, наблюдение до десяти лет.",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "Abstract и Conflict of interest. Продолжение AREDS2 с предложением всем обновлённой формулы, наблюдение до десяти лет."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
+    },
+    "aredsCog15": {
+      "title": "Effect of Omega-3 Fatty Acids, Lutein/Zeaxanthin, or Other Nutrient Supplementation on Cognitive Function: The AREDS2 Randomized Clinical Trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26305649/",
+      "pmid": "26305649",
+      "doi": "10.1001/jama.2015.9677",
+      "authors": "Emily Y Chew et al.",
+      "publication_date": "2015-08-25",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-carotenoids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Abstract. Дополнительное исследование AREDS2, 3501 участник прошёл тестирование, изменение суммарной оценки.",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "Abstract. Дополнительное исследование AREDS2, 3501 участник прошёл тестирование, изменение суммарной оценки."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
+      }
+    },
+    "amdReview23": {
+      "title": "Antioxidant vitamin and mineral supplements for slowing the progression of age-related macular degeneration",
+      "url": "https://www.cochrane.org/evidence/CD000254_do-antioxidant-vitamin-and-mineral-supplements-slow-down-progression-age-related-macular",
+      "organization": "Cochrane · Evans JR, Lawrenson JG",
+      "doi": "10.1002/14651858.CD000254.pub5",
+      "publication_date": "2023-09",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-carotenoids.md",
+      "status": "verified",
+      "accessed_at": "2026-12-13",
+      "checked_location": "Main results, каротиноиды отдельно от комбинированной формулы. В оценке прогрессирования использовано одно испытание. Низкая определённость.",
+      "scope_by_package": {
+        "SCI-14b-carotenoids.md": "Main results, каротиноиды отдельно от комбинированной формулы. В оценке прогрессирования использовано одно испытание. Низкая определённость."
+      },
+      "checked_at_by_package": {
+        "SCI-14b-carotenoids.md": "2026-12-13"
       }
     }
   },
