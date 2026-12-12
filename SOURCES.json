@@ -36,7 +36,8 @@
         "SCI-14a-manganese.md": "2026-12-12 · SR Legacy, FDC 173905, поле 1101. Хлопья на воде без соли, 150 г готового блюда.",
         "SCI-14a-molybdenum.md": "2026-12-12 · SR Legacy. FDC 172421, нутриент 1003. Нет значения 1102. Пропуск отличается от нуля.",
         "SCI-14b-omega3-ala.md": "2026-12-12 · SR Legacy. Проверка полей 1404, 1278 и 1272 у FDC 169414, 172336 и 175117. Раздельный учёт в г.",
-        "SCI-14b-epa-dha.md": "2026-12-12 · SR Legacy. Поля 1278 и 1272 у FDC 175117, 171998 и 175155. г на 100 г готовой рыбы."
+        "SCI-14b-epa-dha.md": "2026-12-12 · SR Legacy. Поля 1278 и 1272 у FDC 175117, 171998 и 175155. г на 100 г готовой рыбы.",
+        "SCI-14b-omega6-9.md": "2026-12-12 · USDA SR Legacy, 1316 и 1404 у 172336, 1292 и 1268 у 171413. У 171025 нет 1316. Поле 1258 для сравнения 171413 и 173430."
       }
     },
     "kz": {
@@ -878,7 +879,8 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-04a-omega.md": "главы 2, 3; семейства, незаменимость, биосинтез, отношение n-6/n-3",
-        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-14b-omega6-9.md": "2026-12-12 · Главы 2–3. Отношение n-6 к n-3 при достаточном поступлении обеих групп, цепи жирных кислот и синтез."
       }
     },
     "omegaHP": {
@@ -901,7 +903,8 @@
       "status": "verified",
       "accessed_at": "2026-12-01",
       "scope_by_package": {
-        "SCI-04a-omega.md": "Main results and certainty of evidence; 19 RCTs"
+        "SCI-04a-omega.md": "Main results and certainty of evidence; 19 RCTs",
+        "SCI-14b-omega6-9.md": "2026-12-12 · Main Results. 19 РКИ, длительность, смертность и сердечно-сосудистые события. Низкая уверенность в оценках."
       }
     },
     "mufaMed": {
@@ -912,7 +915,8 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-04a-omega.md": "Making Healthy Food Choices",
-        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-14b-omega6-9.md": "2026-12-12 · Источники мононенасыщенных жиров и примеры замены при приготовлении."
       }
     },
     "whoSfa": {
@@ -933,7 +937,8 @@
       "accessed_at": "2026-12-01",
       "scope_by_package": {
         "SCI-04b-fat-classes.md": "aged 2 and over, 10% and 1% of total energy, replacements",
-        "SCI-07h-foods.md": "WHO 2023, replacement of saturated and trans-fatty acids"
+        "SCI-07h-foods.md": "WHO 2023, replacement of saturated and trans-fatty acids",
+        "SCI-14b-omega6-9.md": "2026-12-12 · Замена насыщенных жиров ненасыщенными из растительных источников. Без вывода о превосходстве отдельного масла."
       }
     },
     "whoTrans": {
@@ -2931,7 +2936,8 @@
       "checked_location": "Функции, удлинение, тканевое распределение, регулирование экспрессии генов и пероксидация. Обзор механизмов.",
       "scope_by_package": {
         "SCI-14b-omega3-ala.md": "Функции, удлинение, тканевое распределение, регулирование экспрессии генов и пероксидация. Обзор механизмов.",
-        "SCI-14b-epa-dha.md": "2026-12-12 · Фосфолипиды, зрение, развитие и регуляция экспрессии генов."
+        "SCI-14b-epa-dha.md": "2026-12-12 · Фосфолипиды, зрение, развитие и регуляция экспрессии генов.",
+        "SCI-14b-omega6-9.md": "2026-12-12 · Формы, эйкозаноиды, конкуренция на стадиях превращения, кожа, регуляция экспрессии. Таблица AI США для линолевой кислоты."
       },
       "organization": "Linus Pauling Institute, Oregon State University"
     },
@@ -3418,6 +3424,272 @@
         "SCI-14b-epa-dha.md": "Сырая и приготовленная рыба при беременности."
       },
       "organization": "FDA"
+    },
+    "o6Umbrella26": {
+      "title": "Seed Oils, Dietary Linoleic Acid, and Omega-6 Biomarkers in Adult Health: An Umbrella Review of Systematic Reviews and Meta-Analyses.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43092919/",
+      "source_type": "umbrella_review",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. 33 синтеза, перекрытие, пищевые источники и биомаркеры, ограничения достоверности.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Abstract. 33 синтеза, перекрытие, пищевые источники и биомаркеры, ограничения достоверности."
+      },
+      "pmid": "43092919",
+      "doi": "10.3390/nu18223802",
+      "publication_date": "2026 Nov 16",
+      "authors": "Vicente Javier Clemente-Suárez, Rodrigo Yáñez-Sepúlveda, José Francisco López-Gil, et al."
+    },
+    "laStatus26": {
+      "title": "Effect of Dietary Linoleic Acid Intake on Eicosapentaenoic Acid Status and Lipoxygenase-Mediated Oxylipin Biosynthesis in Healthy Adults: A Randomized Controlled Trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42280457/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Methods, Results. Линолевая кислота и значения ЭПК и арахидоновой кислоты в плазме. Конечные точки лабораторные.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Methods, Results. Линолевая кислота и значения ЭПК и арахидоновой кислоты в плазме. Конечные точки лабораторные."
+      },
+      "pmid": "42280457",
+      "doi": "10.3390/nu18111814",
+      "publication_date": "2026 Jun 04",
+      "authors": "Susan Sergeant, Linda H Easter, Tammy Mustin, et al."
+    },
+    "o6Force": {
+      "title": "Biomarkers of Dietary Omega-6 Fatty Acids and Incident Cardiovascular Disease and Mortality.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30971107/",
+      "source_type": "pooled_cohorts",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Results. 30 когорт, маркеры жирных кислот и сердечно-сосудистые исходы.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Results. 30 когорт, маркеры жирных кислот и сердечно-сосудистые исходы."
+      },
+      "pmid": "30971107",
+      "doi": "10.1161/CIRCULATIONAHA.118.038908",
+      "publication_date": "2019 05 21",
+      "authors": "Matti Marklund, Jason H Y Wu, Fumiaki Imamura, et al."
+    },
+    "laBarrier": {
+      "title": "Linoleate-Containing Acylglucosylceramide, Acylceramide, and Events Associated with Formation of the Epidermal Permeability Barrier.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38035548/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Background и Summary. Линолеат в составе ацилцерамидов и барьер рогового слоя. Не клиническое испытание.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Background и Summary. Линолеат в составе ацилцерамидов и барьер рогового слоя. Не клиническое испытание."
+      },
+      "pmid": "38035548",
+      "doi": "10.1159/000535049",
+      "publication_date": "2023",
+      "authors": "Philip W Wertz"
+    },
+    "laSkinCase": {
+      "title": "Essential fatty acid deficiency while a patient receiving fat regimen total parenteral nutrition.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22707694/",
+      "source_type": "case_report",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Клиническое наблюдение на полном парентеральном питании с недостаточностью незаменимых жирных кислот.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Abstract. Клиническое наблюдение на полном парентеральном питании с недостаточностью незаменимых жирных кислот."
+      },
+      "pmid": "22707694",
+      "doi": "10.1136/bcr.07.2011.4475",
+      "publication_date": "2012 Jun 14",
+      "authors": "Wanjarus Roongpisuthipong, Pariya Phanachet, Chulaporn Roongpisuthipong, et al."
+    },
+    "laMarkers": {
+      "title": "Dietary linoleic acid intake and blood inflammatory markers: a systematic review and meta-analysis of randomized controlled trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28752873/",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Methods и Results. 30 РКИ, белки острой фазы и цитокины, ограничения подгрупп.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Methods и Results. 30 РКИ, белки острой фазы и цитокины, ограничения подгрупп."
+      },
+      "pmid": "28752873",
+      "doi": "10.1039/c7fo00433h",
+      "publication_date": "2017 Sep 20",
+      "authors": "Hang Su, Ruijie Liu, Ming Chang, et al."
+    },
+    "laToAA": {
+      "title": "Increasing dietary linoleic acid does not increase tissue arachidonic acid content in adults consuming Western-type diets: a systematic review.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21663641/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Results. Линолевая и арахидоновая кислоты в фосфолипидах у взрослых, зависимость от фонового рациона.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Results. Линолевая и арахидоновая кислоты в фосфолипидах у взрослых, зависимость от фонового рациона."
+      },
+      "pmid": "21663641",
+      "doi": "10.1186/1743-7075-8-36",
+      "publication_date": "2011 Jun 10",
+      "authors": "Brian S Rett, Jay Whelan"
+    },
+    "laLipids": {
+      "title": "Effects of Dietary Linoleic Acid on Blood Lipid Profiles: A Systematic Review and Meta-Analysis of 40 Randomized Controlled Trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37297374/",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Влияние на ЛПНП и ЛПВП в сравнении с другими жирами. Маркеры и гетерогенность.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Abstract. Влияние на ЛПНП и ЛПВП в сравнении с другими жирами. Маркеры и гетерогенность."
+      },
+      "pmid": "37297374",
+      "doi": "10.3390/foods12112129",
+      "publication_date": "2023 May 25",
+      "authors": "Qiong Wang, Hui Zhang, Qingzhe Jin, et al."
+    },
+    "laDiabetes": {
+      "title": "Omega-6 fatty acid biomarkers and incident type 2 diabetes: pooled analysis of individual-level data for 39 740 adults from 20 prospective cohort studies.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29032079/",
+      "source_type": "pooled_cohorts",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Findings. Биомаркеры и возникновение диабета 2 типа, наблюдательный дизайн.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Findings. Биомаркеры и возникновение диабета 2 типа, наблюдательный дизайн."
+      },
+      "pmid": "29032079",
+      "doi": "10.1016/S2213-8587(17)30307-8",
+      "publication_date": "2017 12",
+      "authors": "Jason H Y Wu, Matti Marklund, Fumiaki Imamura, et al."
+    },
+    "o9Synthesis": {
+      "title": "Role of Oleic Acid in the Gut-Liver Axis: From Diet to the Regulation of Its Synthesis via Stearoyl-CoA Desaturase 1 (SCD1).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31554181/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Олеиновая кислота и SCD1. Разграничение синтеза в тканях и поступления с пищей.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Abstract. Олеиновая кислота и SCD1. Разграничение синтеза в тканях и поступления с пищей."
+      },
+      "pmid": "31554181",
+      "doi": "10.3390/nu11102283",
+      "publication_date": "2019 Sep 24",
+      "authors": "Elena Piccinin, Marica Cariello, Stefania De Santis, et al."
+    },
+    "o9Lipids26": {
+      "title": "The effect of oleic acid enriched diets on glucose and lipid metabolism: a systematic review and meta-analysis.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41851879/",
+      "source_type": "meta_analysis",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. 26 РКИ, критерии высокоолеинового рациона и результаты по ЛПНП и глюкозе.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Abstract. 26 РКИ, критерии высокоолеинового рациона и результаты по ЛПНП и глюкозе."
+      },
+      "pmid": "41851879",
+      "doi": "10.1186/s12986-026-01110-7",
+      "publication_date": "2026 Mar 18",
+      "authors": "Haixia Xu, Xiuxiu Xu, Mohammad Hassan Sohouli"
+    },
+    "o9Predimed18": {
+      "title": "Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29897866/",
+      "source_type": "trial_reanalysis",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Исправленная публикация 2018 года. Methods и Results, нарушения распределения, скорректированный анализ. Оценивался весь рацион.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Исправленная публикация 2018 года. Methods и Results, нарушения распределения, скорректированный анализ. Оценивался весь рацион."
+      },
+      "pmid": "29897866",
+      "doi": "10.1056/NEJMoa1800389",
+      "publication_date": "2018 Jun 21",
+      "authors": "Ramón Estruch, Emilio Ros, Jordi Salas-Salvadó, et al."
+    },
+    "o9Oils": {
+      "title": "An olive oil-rich diet results in higher concentrations of LDL cholesterol and a higher number of LDL subfraction particles than rapeseed oil and sunflower oil diets.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11108723/",
+      "source_type": "randomized_crossover",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Трёхнедельные рационы, разные растительные масла, показатели липопротеинов.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Abstract. Трёхнедельные рационы, разные растительные масла, показатели липопротеинов."
+      },
+      "pmid": "11108723",
+      "publication_date": "2000 Dec",
+      "authors": "A Pedersen, M W Baumstark, P Marckmann, et al."
+    },
+    "o6Flow": {
+      "title": "Regulation of blood flow by prostaglandins.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15320520/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Простагландины и локальный кровоток. Не испытание масла.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Abstract. Простагландины и локальный кровоток. Не испытание масла."
+      },
+      "pmid": "15320520",
+      "doi": "10.2174/1570161043476410",
+      "publication_date": "2004 Apr",
+      "authors": "R Boushel, H Langberg, N Risum, et al."
+    },
+    "laWater": {
+      "title": "Stratum Corneum Lipids: Their Role for the Skin Barrier Function in Healthy Subjects and Atopic Dermatitis Patients.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26844894/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Устройство рогового слоя и ограничение потери воды.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Abstract. Устройство рогового слоя и ограничение потери воды."
+      },
+      "pmid": "26844894",
+      "doi": "10.1159/000441540",
+      "publication_date": "2016",
+      "authors": "Jeroen van Smeden, Joke A Bouwstra"
+    },
+    "o9Membrane": {
+      "title": "Membrane composition and dynamics: a target of bioactive virgin olive oil constituents.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24440426/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Abstract. Мембраны, эндогенный синтез, разделение выводов об оливковом масле и кислоте.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Abstract. Мембраны, эндогенный синтез, разделение выводов об оливковом масле и кислоте."
+      },
+      "pmid": "24440426"
+    },
+    "efaDRVs": {
+      "title": "Dietary Reference Values for nutrients. Summary report",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf",
+      "source_type": "reference_values",
+      "origin": "research/SCI-14b-omega6-9.md",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Стр. 16, cis-monounsaturated fatty acids. Отсутствие отдельного DRV, граница применимости в профиле.",
+      "scope_by_package": {
+        "SCI-14b-omega6-9.md": "Стр. 16, cis-monounsaturated fatty acids. Отсутствие отдельного DRV, граница применимости в профиле."
+      },
+      "organization": "EFSA",
+      "publication_date": "2017"
     }
   },
   "pending": [
