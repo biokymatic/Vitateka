@@ -30,7 +30,8 @@
         "SCI-14a-sodium.md": "2026-12-11 · food_nutrient.csv, ранее сверенный импорт. food/171241, поле 1093, 819 мг на 100 г.",
         "SCI-14a-chloride.md": "2026-12-11 · Ранее сверенная food_nutrient.csv и импорт. Для food/171241 отсутствует значение поля 1088. Не подставлять 0 или расчёт по натрию.",
         "SCI-14a-zinc.md": "2026-12-11 · Существующая сверка USDA SR Legacy, FDC 170556, поле 1095, сухие ядра.",
-        "SCI-14a-iodine.md": "2026-12-11 · Импорт USDA SR Legacy, FDC 172217. Для формы молока отсутствует поле 1100."
+        "SCI-14a-iodine.md": "2026-12-11 · Импорт USDA SR Legacy, FDC 172217. Для формы молока отсутствует поле 1100.",
+        "SCI-14a-selenium.md": "2026-12-11 · Проверенная строка SR Legacy food/173424, поле 1103, значения на 100 г съедобной части."
       }
     },
     "kz": {
@@ -548,7 +549,8 @@
         "SCI-14a-chloride.md": "2026-12-11 · Таблица 26, стр. 68. В оригинале заголовок графы «Хлор», г. Женщины 19–50 — 2,3 г/сут.",
         "SCI-14a-potassium.md": "2026-12-11 · Таблица 26, стр. 68. Заголовок «Калий», мг. Женщины 19–50 лет — 2500 мг/сут.",
         "SCI-14a-zinc.md": "2026-12-11 · Таблица 26. Цинк в мг, женщины 19–50, беременность и лактация.",
-        "SCI-14a-iodine.md": "2026-12-11 · Таблица 26, столбец йода в мкг. Женщины 19–50 лет, беременность и лактация."
+        "SCI-14a-iodine.md": "2026-12-11 · Таблица 26, столбец йода в мкг. Женщины 19–50 лет, беременность и лактация.",
+        "SCI-14a-selenium.md": "2026-12-11 · Табл. 26, печатная стр. 68, селен, мкг. Женщины 19–50, беременность, лактация."
       }
     },
     "saturated": {
@@ -818,7 +820,8 @@
       "accessed_at": "2026-12-01",
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
-        "SCI-06b-redox-balance.md": "Introduction; Assessing selenium status (selenoproteins, GPx3)"
+        "SCI-06b-redox-balance.md": "Introduction; Assessing selenium status (selenoproteins, GPx3)",
+        "SCI-14a-selenium.md": "2026-12-11 · Introduction, Sources of Selenium, Selenium Deficiency, Health Risks. Исходная обеспеченность и вариабельность содержания."
       }
     },
     "atlasCopper": {
@@ -2515,7 +2518,8 @@
       "accessed_at": "2026-12-11",
       "checked_location": "Introduction, Iodine Status, Sources of Iodine, Pregnancy, Health Risks и Interactions.",
       "scope_by_package": {
-        "SCI-14a-iodine.md": "Introduction, Iodine Status, Sources of Iodine, Pregnancy, Health Risks и Interactions."
+        "SCI-14a-iodine.md": "Introduction, Iodine Status, Sources of Iodine, Pregnancy, Health Risks и Interactions.",
+        "SCI-14a-selenium.md": "2026-12-11 · Introduction. Йод в составе гормонов, связь с ранее проверенной карточкой."
       }
     },
     "iEndo": {
@@ -2576,6 +2580,102 @@
       "checked_location": "Abstract, Results, Limitations. Восемь независимых когорт, сводная оценка и неоднородность.",
       "scope_by_package": {
         "SCI-14a-iodine.md": "Abstract, Results, Limitations. Восемь независимых когорт, сводная оценка и неоднородность."
+      }
+    },
+    "seLPI": {
+      "title": "Linus Pauling Institute · Selenium",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/selenium",
+      "source_type": "университетский научный справочник",
+      "origin": "research/SCI-14a-selenium.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Function. Selenoproteins, glutathione peroxidases, deiodinases, selenoprotein P.",
+      "scope_by_package": {
+        "SCI-14a-selenium.md": "Function. Selenoproteins, glutathione peroxidases, deiodinases, selenoprotein P."
+      }
+    },
+    "seUL23": {
+      "title": "EFSA · Tolerable upper intake level for selenium (2023)",
+      "url": "https://doi.org/10.2903/j.efsa.2023.7704",
+      "source_type": "научное заключение",
+      "origin": "research/SCI-14a-selenium.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Derivation of UL, таблица допустимых верхних уровней, избыток и алопеция.",
+      "scope_by_package": {
+        "SCI-14a-selenium.md": "Derivation of UL, таблица допустимых верхних уровней, избыток и алопеция."
+      }
+    },
+    "seGO11": {
+      "title": "Marcocci et al. · Selenium and the course of mild Graves’ orbitopathy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21591944/",
+      "source_type": "рандомизированное клиническое исследование",
+      "origin": "research/SCI-14a-selenium.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Methods, Results. Три группы, 159 участников, глазной статус и качество жизни через 6 месяцев.",
+      "scope_by_package": {
+        "SCI-14a-selenium.md": "Methods, Results. Три группы, 159 участников, глазной статус и качество жизни через 6 месяцев."
+      }
+    },
+    "seGO25": {
+      "title": "SeGOSS · Selenium vs Control for Graves Ophthalmopathy in a Selenium-Sufficient Area (2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40014353/",
+      "source_type": "рандомизированное клиническое исследование",
+      "origin": "research/SCI-14a-selenium.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Первичный исход GO-QOL через 6 месяцев, ограничение открытого исследования.",
+      "scope_by_package": {
+        "SCI-14a-selenium.md": "Первичный исход GO-QOL через 6 месяцев, ограничение открытого исследования."
+      }
+    },
+    "seGO26": {
+      "title": "Efficacy of Selenium Supplementation in Graves’ Orbitopathy (2026)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42355878/",
+      "source_type": "систематический обзор РКИ",
+      "origin": "research/SCI-14a-selenium.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Meta-analysis, trial sequential analysis. Клиническая активность, качество жизни и неоднородность.",
+      "scope_by_package": {
+        "SCI-14a-selenium.md": "Meta-analysis, trial sequential analysis. Клиническая активность, качество жизни и неоднородность."
+      }
+    },
+    "seGRASS": {
+      "title": "GRASS · Selenium supplementation in individuals with newly diagnosed Graves’ hyperthyroidism (2026)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41384622/",
+      "source_type": "рандомизированное клиническое исследование",
+      "origin": "research/SCI-14a-selenium.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Methods, Results, Discussion. Первичный исход отсутствия ремиссии.",
+      "scope_by_package": {
+        "SCI-14a-selenium.md": "Methods, Results, Discussion. Первичный исход отсутствия ремиссии."
+      }
+    },
+    "seCATALYST": {
+      "title": "CATALYST · Selenium supplementation and placebo are equally effective in improving quality of life in patients with hypothyroidism (2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38215286/",
+      "source_type": "рандомизированное клиническое исследование",
+      "origin": "research/SCI-14a-selenium.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Primary outcome, ThyPRO, сравнение на фоне левотироксина, 12 месяцев.",
+      "scope_by_package": {
+        "SCI-14a-selenium.md": "Primary outcome, ThyPRO, сравнение на фоне левотироксина, 12 месяцев."
+      }
+    },
+    "seCancer": {
+      "title": "Cochrane · Selenium for preventing cancer (2018)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29376219/",
+      "source_type": "систематический обзор",
+      "origin": "research/SCI-14a-selenium.md",
+      "status": "verified",
+      "accessed_at": "2026-12-11",
+      "checked_location": "Main results, Authors’ conclusions. РКИ профилактики рака и ограничения при изначально низкой обеспеченности.",
+      "scope_by_package": {
+        "SCI-14a-selenium.md": "Main results, Authors’ conclusions. РКИ профилактики рака и ограничения при изначально низкой обеспеченности."
       }
     }
   },
