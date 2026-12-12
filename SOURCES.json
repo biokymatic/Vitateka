@@ -40,7 +40,8 @@
         "SCI-14b-omega6-9.md": "2026-12-12 · USDA SR Legacy, 1316 и 1404 у 172336, 1292 и 1268 у 171413. У 171025 нет 1316. Поле 1258 для сравнения 171413 и 173430.",
         "SCI-14b-fat-classes.md": "2026-12-12 · USDA SR Legacy, поля 1258, 1292, 1293, 1079, 1316. Порции сливочного масла, канолы, авокадо, семечек и оливкового масла. Показатели авокадо относятся только к мякоти.",
         "SCI-14b-protein-fat.md": "Ранее сверенный SR Legacy. Проверка импорта 171413, 171705, 172420 и 172421 по полям 1003, 1004, 1008 и 1051 в assets/data.js. Архив повторно не загружался.",
-        "SCI-14b-amino-acids.md": "Ранее сверенный SR Legacy, импорт в assets/data.js. Поля 1003, 1167, 1210, 1213, 1214, 1219 у 169757, 170686, 171413, 171477, 172217, 172421 и 172688. Обнаружены пропуски по аминокислотам у хлеба. Повторной загрузки архива не было."
+        "SCI-14b-amino-acids.md": "Ранее сверенный SR Legacy, импорт в assets/data.js. Поля 1003, 1167, 1210, 1213, 1214, 1219 у 169757, 170686, 171413, 171477, 172217, 172421 и 172688. Обнаружены пропуски по аминокислотам у хлеба. Повторной загрузки архива не было.",
+        "SCI-14b-carbohydrate-fiber.md": "Ранее проверенный импорт SR Legacy в assets/data.js. 170686, 173757, 173963. Граммы на 100 г для 1005, 1079, 2000 и пропуск 1009 у готовой гречки. Без повторной загрузки."
       }
     },
     "kz": {
@@ -581,8 +582,12 @@
         "SCI-14a-manganese.md": "2026-12-12 · Стр. 68, таблица 26. В перечне минеральных веществ нет отдельного показателя марганца.",
         "SCI-14a-molybdenum.md": "2026-12-12 · Таблица 26, с. 68. Отдельной нормы молибдена нет.",
         "SCI-14b-omega3-ala.md": "2026-12-12 · Рекомендации РК 2023, с. 24. Пищевые источники омега-3 и частота включения. Предложение о частоте не является нормой конкретной кислоты.",
-        "SCI-14b-protein-fat.md": "Таблица 24, печатная с. 66. Группа I, женщины 30–60 лет, КФА 1,4. Сверены энергия, белок и жиры для примера профиля f30."
-      }
+        "SCI-14b-protein-fat.md": "Таблица 24, печатная с. 66. Группа I, женщины 30–60 лет, КФА 1,4. Сверены энергия, белок и жиры для примера профиля f30.",
+        "SCI-14b-carbohydrate-fiber.md": "МР № 69-НҚ, §4.3, табл. 24 (женщины 30–60 лет, КФА 1,4, прибавки при беременности и кормлении) и табл. 4.4.1. В таблице для мужчин старше 50 лет 30 г, в следующем абзаце 31 г. Пересекаются границы 50 лет у женщин. Определение поля 1005 USDA с табл. 24 не отождествляем."
+      },
+      "source_type": "national_reference",
+      "organization": "МЗ РК",
+      "publication_date": "2023-06-09"
     },
     "saturated": {
       "title": "ВОЗ · насыщенные жиры для взрослых и детей с 2 лет",
@@ -1029,35 +1034,49 @@
       "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Fiber, water, gradual change",
         "SCI-07a-lentils-and-pepper.md": "Fiber and liquids, gradual changes",
         "SCI-07e-foods.md": "SCI-07e: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса"
-      }
+        "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
+        "SCI-14b-carbohydrate-fiber.md": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018."
+      },
+      "source_type": "health_education",
+      "organization": "NIDDK",
+      "checked_location": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018."
     },
     "carbMed": {
       "title": "MedlinePlus · Carbohydrates",
       "url": "https://medlineplus.gov/carbohydrates.html",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
-        "SCI-05a-plate-and-water.md": "Types of carbohydrates"
-      }
+        "SCI-05a-plate-and-water.md": "Types of carbohydrates",
+        "SCI-14b-carbohydrate-fiber.md": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024."
+      },
+      "source_type": "health_education",
+      "organization": "MedlinePlus",
+      "checked_location": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024."
     },
     "whoCarb": {
       "title": "WHO · Carbohydrate intake for adults and children (2023)",
       "url": "https://www.who.int/publications/i/item/9789240073593",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
-        "SCI-05a-plate-and-water.md": "Carbohydrate sources and naturally occurring dietary fibre; numerical recommendations also in whoFatSummary"
-      }
+        "SCI-05a-plate-and-water.md": "Carbohydrate sources and naturally occurring dietary fibre; numerical recommendations also in whoFatSummary",
+        "SCI-14b-carbohydrate-fiber.md": "Recommendations and supporting information, пункты 1, 4–5 и обоснование. Преимущественные источники углеводов с 2 лет, естественные волокна у взрослых и детей."
+      },
+      "source_type": "guideline",
+      "organization": "WHO",
+      "publication_date": "2023-07-17",
+      "checked_location": "Recommendations and supporting information, пункты 1, 4–5 и обоснование. Преимущественные источники углеводов с 2 лет, естественные волокна у взрослых и детей.",
+      "recommendations_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK594788/"
     },
     "whoAmino": {
       "title": "WHO/FAO/UNU · Protein and amino acid requirements in human nutrition, TRS 935 (2007)",
@@ -1108,10 +1127,18 @@
       "url": "https://foodandnutritionresearch.net/index.php/fnr/article/view/10226",
       "origin": "research/SCI-05c-starch-and-sugars.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
-        "SCI-05c-starch-and-sugars.md": "Полный текст, Digestion, absorption and metabolism"
-      }
+        "SCI-05c-starch-and-sugars.md": "Полный текст, Digestion, absorption and metabolism",
+        "SCI-14b-carbohydrate-fiber.md": "Введение и разделы Digestion, absorption and metabolism, Glycemic index and glycemic load. Прочитаны также в PMC, региональные нормы не заимствуются."
+      },
+      "authors": "Emily Sonestedt, Nina Cecilie Øverby",
+      "publication_date": "2023-11-10",
+      "pmid": "38084156",
+      "doi": "10.29219/fnr.v67.10226",
+      "source_type": "scoping_review",
+      "checked_location": "Введение и разделы Digestion, absorption and metabolism, Glycemic index and glycemic load. Прочитаны также в PMC, региональные нормы не заимствуются.",
+      "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10710865/"
     },
     "whoSugars": {
       "title": "WHO · Guideline: sugars intake for adults and children (2015)",
@@ -1292,12 +1319,16 @@
       "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
       "origin": "research/SCI-07a-lentils-and-pepper.md",
       "status": "verified",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-12",
       "scope_by_package": {
         "SCI-07a-lentils-and-pepper.md": "Healthy eating, carbohydrate counting",
         "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-07g-foods.md": "Plate method, carbs including beans. Не прогноз гликемии"
-      }
+        "SCI-07g-foods.md": "Plate method, carbs including beans. Не прогноз гликемии",
+        "SCI-14b-carbohydrate-fiber.md": "Healthy eating, время еды и Carb counting. Пропуск приёма пищи на инсулине или препаратах сульфонилмочевины."
+      },
+      "source_type": "health_education",
+      "organization": "NIDDK",
+      "checked_location": "Healthy eating, время еды и Carb counting. Пропуск приёма пищи на инсулине или препаратах сульфонилмочевины."
     },
     "eggFDA": {
       "title": "FDA · What You Need to Know About Egg Safety",
@@ -3918,7 +3949,8 @@
       "accessed_at": "2026-12-12",
       "checked_location": "StatPearls. Proteins, Lipids, переваривание и метаболизм. Нормы из этой главы не переносим.",
       "scope_by_package": {
-        "SCI-14b-protein-fat.md": "StatPearls. Proteins, Lipids, переваривание и метаболизм. Нормы из этой главы не переносим."
+        "SCI-14b-protein-fat.md": "StatPearls. Proteins, Lipids, переваривание и метаболизм. Нормы из этой главы не переносим.",
+        "SCI-14b-carbohydrate-fiber.md": "Carbohydrates. Классы, роль в энергообмене, общий коэффициент для усвояемой части."
       },
       "authors": "Alyssa L. Morris, Shamim S. Mohiuddin"
     },
@@ -4544,6 +4576,254 @@
       "checked_location": "Cochrane. Search methods и Main results, только профилактика рецидивов. Поиск по 19.05.2015.",
       "scope_by_package": {
         "SCI-14b-amino-acids.md": "Cochrane. Search methods и Main results, только профилактика рецидивов. Поиск по 19.05.2015."
+      }
+    },
+    "sr28Carb": {
+      "title": "USDA National Nutrient Database for Standard Reference, Release 28, Documentation and User Guide",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/sr28/sr28_doc.pdf",
+      "source_type": "data_documentation",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2015",
+      "organization": "USDA Agricultural Research Service",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Carbohydrate и Food Energy, с. 12–13. Углеводы по разности включают волокна. Отдельное определение фракций. Методология, числовой импорт остаётся SR Legacy 2018.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Carbohydrate и Food Energy, с. 12–13. Углеводы по разности включают волокна. Отдельное определение фракций. Методология, числовой импорт остаётся SR Legacy 2018."
+      }
+    },
+    "glucosePhys": {
+      "title": "Physiology, Glucose",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK545201/",
+      "source_type": "reference",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2024-04-30",
+      "pmid": "31424785",
+      "authors": "Paris J Hantzidiamantis, Ayoola O Awosika, Sarah L Lappin",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "StatPearls, Introduction и Cellular level. Гликоген, образование глюкозы, энергетический обмен. Дата обновления главы.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "StatPearls, Introduction и Cellular level. Гликоген, образование глюкозы, энергетический обмен. Дата обновления главы."
+      }
+    },
+    "brainGlu": {
+      "title": "Sugar for the brain: the role of glucose in physiological and pathological brain function",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900881/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2013-08-20",
+      "pmid": "23968694",
+      "doi": "10.1016/j.tins.2013.07.001",
+      "authors": "Philipp Mergenthaler et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Введение. Нейроны, потребность в энергии, предшественники нейромедиаторов. Клиническую пользу сладких продуктов не оценивали.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Введение. Нейроны, потребность в энергии, предшественники нейромедиаторов. Клиническую пользу сладких продуктов не оценивали."
+      }
+    },
+    "pentose23": {
+      "title": "The pentose phosphate pathway in health and disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11251397/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2023-08-23",
+      "pmid": "37612403",
+      "doi": "10.1038/s42255-023-00863-2",
+      "authors": "Tara TeSlaa et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Введение и описание ветвей пентозофосфатного пути. Рибозо-5-фосфат, NADPH, лейкоциты и эритроциты. Разные биологические модели.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Введение и описание ветвей пентозофосфатного пути. Рибозо-5-фосфат, NADPH, лейкоциты и эритроциты. Разные биологические модели."
+      }
+    },
+    "nnrFiber": {
+      "title": "Dietary fiber – a scoping review for Nordic Nutrition Recommendations 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10619389/",
+      "source_type": "scoping_review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2023-10-18",
+      "pmid": "37920675",
+      "doi": "10.29219/fnr.v67.9979",
+      "authors": "Harald Carlsen, Anne-Maria Pajari",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Введение, таблица 1 и рисунок 1. Классы, источники, вязкость и ферментируемость.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Введение, таблица 1 и рисунок 1. Классы, источники, вязкость и ферментируемость."
+      }
+    },
+    "fiberAlarm": {
+      "title": "Symptoms & Causes of Constipation",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/symptoms-causes",
+      "source_type": "clinical_education",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "organization": "NIDDK",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "When should I see a doctor? Тревожные симптомы при запоре, возможные причины. Пересмотр в мае 2018.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "When should I see a doctor? Тревожные симптомы при запоре, возможные причины. Пересмотр в мае 2018."
+      }
+    },
+    "psylliumMed": {
+      "title": "Psyllium",
+      "url": "https://medlineplus.gov/druginfo/meds/a601104.html",
+      "source_type": "drug_information",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "organization": "MedlinePlus",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "How should this medicine be used? и What special precautions should I follow? Жидкость, дисфагия, непроходимость, проверка лекарств. Пересмотр 15.11.2026.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "How should this medicine be used? и What special precautions should I follow? Жидкость, дисфагия, непроходимость, проверка лекарств. Пересмотр 15.11.2026."
+      }
+    },
+    "scfa26": {
+      "title": "Dietary fiber, gut microbiota, and host immunity: the immunomodulatory roles of short-chain fatty acids.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42996856/",
+      "source_type": "review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2026-10-23",
+      "pmid": "42996856",
+      "doi": "10.3389/fnut.2026.1941474",
+      "authors": "Xiaoli Hou et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Обзор, аннотация. Метаболиты микробиоты, питание эпителия и механизмы регуляции иммунного ответа. Без вывода о заболеваниях.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Обзор, аннотация. Метаболиты микробиоты, питание эпителия и механизмы регуляции иммунного ответа. Без вывода о заболеваниях."
+      }
+    },
+    "fiberPreg26": {
+      "title": "Maternal macronutrient intake and gestational diabetes: systematic review of prospective observational studies and dose-response meta-analyses.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41963985/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2026-04-11",
+      "pmid": "41963985",
+      "doi": "10.1186/s12916-026-04748-5",
+      "authors": "Cameron D Young et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, Methods и Results. Ассоциации с гестационным диабетом, отдельный результат для волокон. Высокая неоднородность.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Аннотация, Methods и Results. Ассоциации с гестационным диабетом, отдельный результат для волокон. Высокая неоднородность."
+      }
+    },
+    "carbQuality19": {
+      "title": "Carbohydrate quality and human health: a series of systematic reviews and meta-analyses.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30638909/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2019-01-10",
+      "pmid": "30638909",
+      "doi": "10.1016/S0140-6736(18)31809-9",
+      "authors": "Andrew Reynolds et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, Findings. Наблюдательные исходы отдельно от факторов риска в испытаниях. В PubMed отмечена поправка, учитываем только направления, сверенные также по WHO 2023.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Аннотация, Findings. Наблюдательные исходы отдельно от факторов риска в испытаниях. В PubMed отмечена поправка, учитываем только направления, сверенные также по WHO 2023."
+      }
+    },
+    "lowCarb22": {
+      "title": "Low-carbohydrate versus balanced-carbohydrate diets for reducing weight and cardiovascular risk.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35088407/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2022-01-28",
+      "pmid": "35088407",
+      "doi": "10.1002/14651858.CD013334.pub2",
+      "authors": "Celeste E Naude et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация PubMed и Cochrane, Main results. Масса через 1–2 года, раздельные группы по диабету и выбывание.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Аннотация PubMed и Cochrane, Main results. Масса через 1–2 года, раздельные группы по диабету и выбывание."
+      },
+      "summary_url": "https://www.cochrane.org/evidence/CD013334_low-carbohydrate-diets-or-balanced-carbohydrate-diets-which-works-better-weight-loss-and-heart"
+    },
+    "fiberConst22": {
+      "title": "The Effect of Fiber Supplementation on Chronic Constipation in Adults: An Updated Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35816465/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2022-10-06",
+      "pmid": "35816465",
+      "doi": "10.1093/ajcn/nqac184",
+      "authors": "Alice van der Schoot et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, Results. Ответ на лечение, частота стула, газообразование, неоднородность препаратов волокон.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Аннотация, Results. Ответ на лечение, частота стула, газообразование, неоднородность препаратов волокон."
+      }
+    },
+    "fiberMood24": {
+      "title": "Fiber intake and fiber intervention in depression and anxiety: a systematic review and meta-analysis of observational studies and randomized controlled trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38007616/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2024-12-01",
+      "pmid": "38007616",
+      "doi": "10.1093/nutrit/nuad143",
+      "authors": "Hajara Aslam et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, Data analysis. Сравнение наблюдательных ассоциаций и испытаний добавок против плацебо.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Аннотация, Data analysis. Сравнение наблюдательных ассоциаций и испытаний добавок против плацебо."
+      }
+    },
+    "fiberIBS09": {
+      "title": "Soluble or insoluble fibre in irritable bowel syndrome in primary care? Randomised placebo controlled trial.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19713235/",
+      "source_type": "randomized_trial",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2009-08-27",
+      "pmid": "19713235",
+      "doi": "10.1136/bmj.b3154",
+      "authors": "C J Bijkerk et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, Interventions и Results. Псиллиум, отруби и плацебо. Сроки, ухудшение симптомов и досрочный выход.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Аннотация, Interventions и Results. Псиллиум, отруби и плацебо. Сроки, ухудшение симптомов и досрочный выход."
+      }
+    },
+    "fiberLipids23": {
+      "title": "Soluble Fiber Supplementation and Serum Lipid Profile: A Systematic Review and Dose-Response Meta-Analysis of Randomized Controlled Trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36796439/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2023-02-02",
+      "pmid": "36796439",
+      "doi": "10.1016/j.advnut.2023.01.005",
+      "authors": "Abed Ghavami et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация, результаты на 5 г растворимых волокон в добавках. Исход — ЛПНП, не события.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Аннотация, результаты на 5 г растворимых волокон в добавках. Исход — ЛПНП, не события."
+      }
+    },
+    "fiberMarkers26": {
+      "title": "Effect of dietary fibre supplementation on metabolic endotoxemia: a systematic review and meta-analysis of randomised clinical trials.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41837582/",
+      "source_type": "systematic_review",
+      "origin": "research/SCI-14b-carbohydrate-fiber.md",
+      "publication_date": "2026-03-16",
+      "pmid": "41837582",
+      "doi": "10.1080/09637486.2026.2644867",
+      "authors": "Yazan Ranneh et al.",
+      "status": "verified",
+      "accessed_at": "2026-12-12",
+      "checked_location": "Аннотация. С-реактивный белок, ИЛ-6 и неоднородные сдвиги остальных биомаркеров. Прямой антиоксидантный эффект не установлен.",
+      "scope_by_package": {
+        "SCI-14b-carbohydrate-fiber.md": "Аннотация. С-реактивный белок, ИЛ-6 и неоднородные сдвиги остальных биомаркеров. Прямой антиоксидантный эффект не установлен."
       }
     }
   },
