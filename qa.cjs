@@ -184,6 +184,25 @@ console.log('Passed complete and incomplete bounds at 0 and 100 percent, daily a
  ];
  const original=store.get('list.nutrition.v1');
  const main=()=>node('#main').firstChild.innerHTML;
+ const secondPortions={
+  1005:[173757,50,[13.71,3.8,2.4,null]], 1079:[170686,150,[4.05,29.91]],
+  1009:[170686,150,[null,0.3]], 1010:[174683,100,[0.15,15.48]],
+  1011:[169704,150,[0,0,0.36,0.36]], 1012:[174683,100,[8.13,0.9,15.48]],
+  1013:[171257,20,[0.682,0.926,0.488]]
+ };
+ const gramsLabel=value=>value===null?'нет данных':value.toLocaleString('ru-RU',{maximumFractionDigits:2})+' г';
+ function checkServing(output,fields,vid,g,values,other) {
+  const name=run('F[V['+vid+'].food_id].name');
+  assert(output.includes('>'+run('translations['+fields[0]+']')+'</strong>'));
+  assert(output.includes('Ещё в порции · '+name+'</strong>'));
+  const numbers=Array.from(output.matchAll(/<b class="num">([^<]+)<\/b>/g),m=>m[1]);
+  assert.deepEqual(numbers,[values[0],other,...values.slice(1)].map(gramsLabel));
+  for(const [i,value] of values.entries()){
+   const k=fields[i];
+   checkTotal([{vid,g}],k,value??0,value===null?0:1);
+   if(i>0)assert(output.includes('>'+run('translations['+k+']')+'</span><b class="num">'+gramsLabel(value)+'</b>'));
+  }
+ }
  for(const [id,vid,g,expected,links] of portionCases){
   run("go('nut',"+id+")");
   const html=main(),example=run('portionExamples['+id+']');
@@ -200,11 +219,33 @@ console.log('Passed complete and incomplete bounds at 0 and 100 percent, daily a
   for(const link of links)assert(html.includes('data-route="nut" data-id="'+link+'"'),id+' → '+link);
   for(const {title} of run('portionText['+id+'].sections'))assert.equal(html.split(title).length,2);
   const output=html.match(/<output id="portion-result"[^>]*>(.*?)<\/output>/)[1];
-  for(const [i,quantity] of expected.entries()){
-   const k=example.fields[i];
-   checkTotal([{vid,g}],k,quantity??0,quantity===null?0:1);
-   const value=quantity===null?'нет данных':quantity.toLocaleString('ru-RU',{maximumFractionDigits:2})+' г';
-   assert(output.includes('>'+run('translations['+k+']')+'</span><b class="num">'+value+'</b>'),id+' / '+k);
+  const [other,weight,values]=secondPortions[id];
+  assert.equal(example.compare.vid,other);
+  assert.equal(example.compare.grams,weight);
+  checkServing(output,example.fields,vid,g,expected,values[0]);
+  run('doAction.chooseServing("'+other+'")');
+  assert.equal(node('#portion-grams').value,String(weight));
+  checkServing(node('#portion-result').innerHTML,example.fields,other,weight,values,expected[0]);
+  if(id===1005||id===1079){
+   const depth=run('stack.length'), next=id===1005?1079:1005;
+   run('doAction.chooseServing("'+vid+'")');
+   change('80,5');
+   run('doAction.chooseServing("'+other+'")');
+   change('62,5');
+   run('doAction.switchPortionNutrient()');
+   assert.equal(run('current.id'),String(next));
+   assert.equal(run('current.detailTab'),'portion');
+   assert(main().includes('value="62,5"')&&main().includes('80,5 г'));
+   assert(main().includes('data-id="'+other+'" aria-pressed="true"'));
+   assert(main().includes('>'+(id===1005?'4,75':'12,46')+' г</b>'));
+   run('doAction.switchPortionNutrient()');
+   assert.equal(run('current.id'),String(id));
+   assert.equal(run('stack.length'),depth);
+   assert(main().includes('value="62,5"')&&main().includes('80,5 г'));
+  } else {
+   const row=component(id,[{vid,g},{vid:0,g:100}]);
+   assert(row.includes('data-route="nut" data-id="'+id+'"')&&row.includes('1 из 2'));
+   assert(!row.includes('class="track')&&!row.includes('%')&&!row.includes('Выберите группу'));
   }
   const foods=html.split('id="detail-nut-'+id+'-foods"')[1]+run("pendingSections.has('Ещё продукты')?pendingSections.get('Ещё продукты')():''");
   const ids=Array.from(foods.matchAll(/data-route="food" data-id="(\d+)"/g),m=>Number(m[1]));
@@ -327,10 +368,9 @@ console.log('Passed complete and incomplete bounds at 0 and 100 percent, daily a
   assert(absent && component(id,[{vid:absent.id,g:50}]).includes('нет данных'));
  }
  assert.equal(store.get('list.nutrition.v1'),original);
- assert.equal(store.get('list.nutrition.v1'),original);
  assert.equal(run('state.journal.length'),1);
 }
-console.log('Passed seven carbohydrate articles, serving calculations, diary links, zero vs missing, editing, Back and cancel.');
+console.log('Passed 12 serving pairs, totals and fibre toggle, diary links, zero vs missing, editing, Back and cancel.');
 run("balanceRange='week'");assert(run('diary()').includes('из 7'));
 // Exercise the same deferred mineral section which opens in the diary.
 const mineralSection = () => run("diary();pendingSections.get('Минералы')()");
@@ -422,8 +462,16 @@ console.log('Passed damaged and legacy snapshot shapes and partial nutrient cove
 // An earlier diary day survives the article round-trip. Saving once adds only that food.
 {
  const oldCount=run('state.journal.length');
- run("day='2025-01-12';go('diary','',true);go('nut',1079)");
- node('#portion-grams').value='62,5';
+ run("day='2025-01-12';go('diary','',true);go('nut',1005);current.detailTab='portion'");
+ const mass=node('#portion-grams');
+ mass.value='80,5';
+ handlers.input({target:mass});
+ run('doAction.chooseServing("173757")');
+ mass.value='62,5';
+ handlers.input({target:mass});
+ run('doAction.switchPortionNutrient()');
+ assert.equal(run('current.id'),'1079');
+ assert.equal(run('state.journal.length'),oldCount);
  run('doAction.portionMeal()');
  const form=node('#overlay').innerHTML;
  for(const key of ['edate','grams','etime']){
@@ -441,6 +489,8 @@ console.log('Passed damaged and legacy snapshot shapes and partial nutrient cove
  assert.equal(entry.vid,173757);
  assert.equal(entry.g,62.5);
  checkTotal([entry],1079,4.75);
+ checkTotal([entry],1005,17.1375);
+ checkTotal([entry],1009,0,0);
 }
 console.log('Passed selected diary day, decimal serving, explicit save and reading the saved record.');
 

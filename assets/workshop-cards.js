@@ -233,56 +233,61 @@ const portionExamples = {
     related:1106
   },
   1005: {
-    vid:170686, grams:150, fields:[1005,1079,2000,1009],
+    vid:170686, grams:150, compare:{vid:173757,grams:50}, fields:[1005,1079,2000,1009],
     links:[[['варёной гречки','food',170686]],[['крахмала','nut',1009],['глюкозы','nut',1011]]],
     secondLinks:[[['клетчатки','nut',1079]]],
-    note:'Клетчатка и сахара входят в общую строку. Количество крахмала для этой гречки не указано. По остатку его точно не определить.',
+    note:'В обеих порциях клетчатка и сахара уже входят в общее количество углеводов. Данных о крахмале нет. Вычислить его точно по остатку нельзя.',
     question:'Как считают углеводы в справочнике?',
     detail:'Из 100 г продукта вычитают массу воды, белка, жира, минерального остатка и, если он есть, спирта. Клетчатка остаётся в числе углеводов. Усвоится только часть этого количества. Инсулин помогает мышцам использовать глюкозу и запасать её.'
   },
   1079: {
-    vid:173757, grams:50, fields:[1079,1005],
+    vid:173757, grams:50, compare:{vid:170686,grams:150}, fields:[1079,1005],
     links:[[['варёного нута','food',173757]],[['воду','nut',1051]]],
     secondLinks:[[['чёрной смородины','food',173963]]],
-    note:'Укажите вес варёного нута в своей тарелке. Бульон и остальные ингредиенты супа сюда не входят.',
+    note:'Взвесьте готовую гречку или варёный нут. Если вы добавили нут в суп, укажите только вес нута без бульона.',
     question:'Все волокна действуют одинаково?',
     detail:'Одни волокна образуют с водой густой гель, другие бактерии кишечника легко расщепляют. Эти свойства могут сочетаться. В исследованиях при запоре некоторые добавки с волокнами помогали сделать стул регулярнее, но порой усиливали газообразование.'
   },
   1009: {
-    vid:169704, grams:150, fields:[1009,1011],
+    vid:169704, grams:150, compare:{vid:170686,grams:150}, fields:[1009,1011],
     links:[[['бурого риса','food',169704],['Глюкозу','nut',1011]]],
-    note:'В рисе указано 0 г свободной глюкозы. Глюкоза, которая высвободится из крахмала при пищеварении, в эту строку не входит.',
+    note:'Для гречки количество крахмала неизвестно. В рисе указано 0 г свободной глюкозы. При пищеварении из крахмала ещё образуется глюкоза.',
+    diaryNote:'Если в справочнике нет данных о крахмале, по остатку углеводов его не вычисляем.',
     related:1079,
     question:'Что называют устойчивым крахмалом?',
     detail:'Часть крахмала проходит через тонкую кишку без расщепления и ведёт себя как пищевые волокна. В толстой кишке её могут использовать бактерии. Сколько такого крахмала в этой порции, по общей цифре узнать нельзя.'
   },
   1010: {
-    vid:170393, grams:80, fields:[1010,2000],
+    vid:170393, grams:80, compare:{vid:174683,grams:100}, fields:[1010,2000],
     links:[[['сырой моркови','food',170393]],[['глюкозу','nut',1011],['фруктозу','nut',1012]]],
-    note:'Здесь учтена сама морковь. В строку «Сахара, всего» уже входит её сахароза.',
+    note:'Сравните сахарозу со строкой «Сахара, всего». В винограде сахарозы мало, основная часть сахаров приходится на глюкозу и фруктозу.',
+    diaryNote:'Сахароза входит в общую сумму сахаров. Она есть и в самой моркови.',
     question:'Что значит «без добавления сахара»?',
     detail:'Если в сок не добавляли сахар, в нём всё равно есть сахара из плодов. ВОЗ относит их к свободным. К этой же группе относятся сахара мёда, сиропов и сахар, добавленный при приготовлении. Общее количество сахаров включает ещё и те, что находятся внутри целых плодов или в молоке.'
   },
   1011: {
-    vid:174683, grams:100, fields:[1011,1012,1010,2000],
+    vid:174683, grams:100, compare:{vid:169704,grams:150}, fields:[1011,1012,1010,2000],
     links:[[['винограда','food',174683],['фруктоза','nut',1012],['сахарозы','nut',1010]],[['крахмала','nut',1009]]],
-    note:'Все значения относятся к ягодам. По этим граммам нельзя предсказать показание глюкометра или рассчитать дозу инсулина.'
+    note:'В строке «Глюкоза» учтена глюкоза, уже содержащаяся в еде. По этим граммам нельзя предсказать показание глюкометра или рассчитать дозу инсулина.',
+    diaryNote:'Здесь учтена только глюкоза, которая уже была в продуктах до пищеварения.'
   },
   1012: {
-    vid:171688, grams:150, fields:[1012,1079,2000],
+    vid:171688, grams:150, compare:{vid:174683,grams:100}, fields:[1012,1079,2000],
     links:[[['яблока с кожурой','food',171688],['клетчатки','nut',1079]]],
-    note:'Взвесьте съедобную часть яблока с кожурой. Для сока этот расчёт не подходит.',
+    note:'Взвесьте дольки яблока с кожурой или ягоды винограда без веточек. Для сока этот расчёт не подходит.',
+    diaryNote:'По количеству фруктозы нельзя узнать, сколько сахара добавили в блюдо.',
     related:1010,
     question:'Всасывание и наследственная непереносимость',
     detail:'Когда фруктоза не полностью всасывается в кишечнике, может появиться вздутие. При редкой наследственной непереносимости нарушена дальнейшая переработка фруктозы. Это опасно для печени и почек. При подозрении на такое заболевание нужна срочная консультация врача.'
   },
   1013: {
-    vid:172217, grams:200, fields:[1013,1005,1003],
+    vid:172217, grams:200, compare:{vid:171257,grams:20}, fields:[1013,1005,1003],
     links:[[['цельного молока','food',172217]]],
     secondLinks:[[['молочные белки','nut',1003]]],
-    note:'Это обычное молоко. Даже безлактозное коровье молоко опасно при аллергии на молочный белок.',
-    question:'Почему лактозы больше, чем углеводов?',
-    detail:'Лактозу определяют отдельно, а общее количество углеводов получают по разности. Такие оценки могут расходиться. В этой записи расхождение есть уже в справочнике. Витатека показывает обе исходные оценки.'
+    note:'Для сравнения взяты цельное молоко и сметана. Даже безлактозное коровье молоко опасно при аллергии на молочный белок.',
+    diaryNote:'Количество лактозы зависит от продукта и размера порции. Переносимость индивидуальна.',
+    question:'Почему в молоке лактозы больше, чем углеводов?',
+    detail:'Лактозу определяют отдельно, а общее количество углеводов получают по разности. Такие оценки могут расходиться. У цельного молока эти цифры расходятся уже в справочнике. Витатека показывает обе исходные оценки.'
   }
 };
 
@@ -312,8 +317,8 @@ function portionComposition(example, text) {
   function line(label, value, extra='') {
     return '<span class="line'+extra+'"><span>'+safe(label)+'</span><b class="num">'+safe(value)+'</b></span>';
   }
-  if (!example.compare) return example.fields.map(id=>
-    line(translations[id],portionQuantity(serving.vid,g,id))).join('');
+  const details=example.fields.slice(1).map(key=>
+    line(translations[key],portionQuantity(serving.vid,g,key))).join('');
   const id=example.fields[0], other=serving===example ? example.compare : example;
   function compareRow(item, mass, extra) {
     const grams=portionGrams(mass);
@@ -322,7 +327,8 @@ function portionComposition(example, text) {
     return line(label,portionQuantity(item.vid,grams,id),extra);
   }
   return '<strong>'+safe(translations[id])+'</strong>'+compareRow(serving,text)+
-    compareRow(other,servingMass(other),' comparison');
+    compareRow(other,servingMass(other),' comparison')+
+    (details?'<strong class="portion-extras">Ещё в порции · '+safe(F[V[serving.vid].food_id].name)+'</strong>'+details:'');
 }
 
 function updatePortionMass(text) {
@@ -351,6 +357,18 @@ function chooseServing(id) {
   $('#portion-result').innerHTML=portionComposition(example,text);
 }
 
+// One comparison, two views. Switching views never pushes another history entry.
+const pairedNutrient = {1005:'1079',1079:'1005'};
+function switchPortionNutrient() {
+  const next=pairedNutrient[current.id];
+  if (current.p!=='nut' || !next) return;
+  current.portionVid=selectedServing(portionExamples[current.id]).vid;
+  current.id=next;
+  current.detailTab='portion';
+  redraw();
+  $('#portion-switch').focus();
+}
+
 function openPortionMeal() {
   const input=$('#portion-grams');
   if (portionGrams(input.value)===null) {
@@ -367,15 +385,19 @@ function portionPanel(id, example) {
   const standard=selectedStandard(state.standard,state.activity);
   const norm=target ? explain('Суточная норма для вашего профиля — '+num(target,2)+' '+amountUnit(id)+'. '+standard.label+'.'+
     (id==='1005'?' Сравнение с общими углеводами приблизительное.':'')) : '';
-  const options=example.compare ? '<div id="portion-options" class="vit-options" role="group" aria-label="Выбрать продукт">'+
-    [example,example.compare].map(({vid})=>'<button type="button" data-do="chooseServing" data-id="'+vid+
-      '" aria-pressed="'+(vid===serving.vid)+'">'+safe(F[V[vid].food_id].name)+'</button>').join('')+'</div>' : '';
+  // Keep the food buttons in the same order when switching between fibre and total carbohydrate.
+  const choices=id==='1079' ? [example.compare,example] : [example,example.compare];
+  const options='<div id="portion-options" class="vit-options" role="group" aria-label="Выбрать продукт">'+
+    choices.map(({vid})=>'<button type="button" data-do="chooseServing" data-id="'+vid+
+      '" aria-pressed="'+(vid===serving.vid)+'">'+safe(F[V[vid].food_id].name)+'</button>').join('')+'</div>';
+  const toggle=pairedNutrient[id] ? '<button id="portion-switch" type="button" data-do="switchPortionNutrient">'+
+    (id==='1005'?'Сравнить по клетчатке':'Сравнить по углеводам')+'</button>' : '';
   return options+'<div id="portion-food">'+foodrow(serving.vid)+'</div>'+paper('Состав порции',
     '<div class="measure-fields">'+entryField('portion-grams','Масса съедобной части, г','text',text,
       'inputmode="decimal" maxlength="9" aria-describedby="portion-result"')+'</div>'+
     '<output id="portion-result" for="portion-grams" aria-live="polite" aria-atomic="true">'+
-    portionComposition(example,text)+'</output><p>'+safe(example.note)+'</p>'+norm+
-    (example.compare?'<small id="portion-confirm">'+safe(confirmationText(serving))+'</small>':'')+
+    portionComposition(example,text)+'</output>'+toggle+'<p>'+safe(example.note)+'</p>'+norm+
+    '<small id="portion-confirm">'+safe(confirmationText(serving))+'</small>'+
     '<div class="actions">'+btn('Внести в дневник','portionMeal','','primary')+'</div>');
 }
 

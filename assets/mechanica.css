@@ -153,7 +153,9 @@
 #portion-result .line {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .6rem;line-height:1.45}
 #portion-result .comparison {font-size:.94rem;color:#48502d}
 #portion-result .num {color:inherit;white-space:normal;overflow-wrap:anywhere}
-#portion-options button,.metric.quantity .substance-link {min-height:44px}
+#portion-result .portion-extras {display:block;margin-top:.55rem;font-size:.95rem}
+#portion-switch {width:100%;margin-bottom:.6rem}
+#portion-options button,#portion-switch,.metric.quantity .substance-link {min-height:44px}
 .metric.quantity .row {flex-wrap:wrap;gap:.25rem .65rem}
 .metric.quantity .substance-link {text-align:left;font-size:inherit}
 .metric.quantity small {display:block;line-height:1.45}

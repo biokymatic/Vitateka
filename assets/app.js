@@ -340,7 +340,8 @@ function metric(k,name,u,target,rows,days,profile){
   // No meaningful denominator. The number is still useful when only some entries have data.
   const coverage=partial?' · записей с данными — '+r.known+' из '+r.total:'';
   return '<div class="metric quantity"><div class="row">'+route('<strong>'+safe(name)+'</strong>','nut',k,'substance-link')+
-   '<span class="num">'+safe(amount)+'</span></div><small>'+safe(context.diaryNote+coverage)+'</small></div>';
+   '<span class="num">'+safe(amount)+'</span></div><small>'+safe(context.diaryNote+coverage)+'</small>'+
+   carbohydrateBalanceHelp(k,rows)+'</div>';
  }
  const track=pct!==null?'<div class="track"><div class="fill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div>':'<div class="track '+(r.total?'unknown':'vacant')+'"></div>';
  return '<div class="metric '+(cap?'limit':'')+'"><div class="row"><strong>'+safe(name)+'</strong><span class="num">'+safe(amount)+'</span></div>'+track+'<div class="metric-foot"><small>'+safe(note)+'</small>'+(pct!==null?'<b>'+safe(balancePercent(pct,partial))+(cap?' предела':'')+'</b>':'')+'</div>'+mineralBalanceHelp(String(k),profile,r.known,r.total)+carbohydrateBalanceHelp(k,rows)+'</div>';
@@ -435,6 +436,7 @@ function redraw(){const y=window.scrollY;render();window.scrollTo(0,y)}
 const doAction={
  detailTab:selectDetailTab,
  chooseServing,
+ switchPortionNutrient,
  portionMeal:openPortionMeal,
  vitPortion:changeVitaminPortion,
  brand:()=>current.p==='home'?appearance.open():go('home','',true),

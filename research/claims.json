@@ -236,6 +236,418 @@
         "topic/vision": "Разграничить специальную формулу и обычное питание. Отдельная карточка ВМД не создана."
       },
       "review_hash": "2725b0eb1163e138bd5c64b2d9c993167727b4beb80a450744056d06cb54d46e"
+    },
+    {
+      "claim_id": "CHO-D2",
+      "target_id": "nut/1005",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Углеводы по разности уже включают пищевые волокна. Поле 2000 не показывает добавленные сахара.",
+      "portions": [
+        {
+          "route": "food/170686",
+          "grams": 150,
+          "amount": 29.91,
+          "unit": "г",
+          "additional": {
+            "1079": 4.05,
+            "2000": 1.35,
+            "1009": null
+          },
+          "missing_reason": "Поле 1009 для этой формы отсутствует в SR Legacy. Восстановить количество крахмала по разности нельзя."
+        },
+        {
+          "route": "food/173757",
+          "grams": 50,
+          "amount": 13.71,
+          "unit": "г",
+          "additional": {
+            "1079": 3.8,
+            "2000": 2.4,
+            "1009": null
+          },
+          "missing_reason": "Поле 1009 для этой формы отсутствует в SR Legacy. Восстановить количество крахмала по разности нельзя."
+        }
+      ],
+      "review_hash": "6a631c1c164f9ec31f9a04e7f76b192084f94a4812a8451bfb0e86da7e8d61f3"
+    },
+    {
+      "claim_id": "CHO-06",
+      "target_id": "nut/1005",
+      "system": "Обмен глюкозы",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "nnrCarb",
+        "normTables"
+      ],
+      "evidence": "established",
+      "limit": "Роль инсулина не позволяет оценить инсулинорезистентность по составу блюда.",
+      "topics": {
+        "topic/insulin": "Проверить роль инсулина без диагностических выводов по одной порции."
+      },
+      "review_hash": "84ce5e91ed4c855c52b8d41798448ef3e86dc37877ae9c2b55034287fec10d39"
+    },
+    {
+      "claim_id": "CHO-C2",
+      "target_id": "nut/1005",
+      "system": "Регуляция гликемии",
+      "claim_type": "caution_or_harm",
+      "source_ids": [
+        "diabetesMeals"
+      ],
+      "evidence": "established",
+      "limit": "При оценке риска пропуска еды важны лекарства и время приёма.",
+      "topics": {
+        "topic/t2": "Не предлагать человеку на сахароснижающей терапии менять режим по шкале углеводов."
+      },
+      "review_hash": "0df7f1c1d0e4bea15b422405eda37a98e0741e74e8c40064f009a058e41ab4dd"
+    },
+    {
+      "claim_id": "FBR-D1",
+      "target_id": "nut/1079",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Масса готовых продуктов. Клетчатка учитывается также в общей строке углеводов.",
+      "portions": [
+        {
+          "route": "food/173757",
+          "grams": 50,
+          "amount": 3.8,
+          "unit": "г",
+          "additional": {
+            "1005": 13.71
+          }
+        },
+        {
+          "route": "food/170686",
+          "grams": 150,
+          "amount": 4.05,
+          "unit": "г",
+          "additional": {
+            "1005": 29.91
+          }
+        }
+      ],
+      "review_hash": "cf14fbc76a62f7aefd9f64aa22d278c585396530645abf44de0a6245d919ef93"
+    },
+    {
+      "claim_id": "FBR-C1",
+      "target_id": "nut/1079",
+      "system": "Кишечник",
+      "claim_type": "treatment_evidence",
+      "source_ids": [
+        "fiberConst22"
+      ],
+      "evidence": "supported",
+      "limit": "Данные об отдельных добавках у взрослых с хроническим запором не задают порцию бобовых.",
+      "topics": {
+        "topic/constip": "Разделить постепенную смену рациона и эффекты конкретных добавок."
+      },
+      "review_hash": "4d644344c5f0187b5dec92783fc73d75bbefc34f3e76cbb5cc7d1144b1f4c16d"
+    },
+    {
+      "claim_id": "FBR-C3",
+      "target_id": "nut/1079",
+      "system": "Беременность",
+      "claim_type": "risk_association",
+      "source_ids": [
+        "fiberPreg26"
+      ],
+      "evidence": "supported",
+      "limit": "Наблюдаемая связь с риском гестационного диабета не доказывает профилактический эффект.",
+      "topics": {
+        "topic/gestdiabetes": "Различать риск развития и питание при уже установленном диагнозе."
+      },
+      "review_hash": "a4ad9a21d9fdd7caaef1f002dd035ab5384f6b8da804917ba6262a5f3a2e691c"
+    },
+    {
+      "claim_id": "ST-1",
+      "target_id": "nut/1009",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "В рисе явно указан ноль глюкозы. Данные о крахмале гречки отсутствуют.",
+      "portions": [
+        {
+          "route": "food/169704",
+          "grams": 150,
+          "amount": 37.185,
+          "unit": "г",
+          "additional": {
+            "1011": 0
+          }
+        },
+        {
+          "route": "food/170686",
+          "grams": 150,
+          "amount": null,
+          "unit": "г",
+          "additional": {
+            "1011": 0.3
+          },
+          "missing_reason": "Поле 1009 для этой формы отсутствует в SR Legacy. Восстановить количество крахмала по разности нельзя."
+        }
+      ],
+      "review_hash": "0b92b9ae478e72bcd0bad61848a29980612385e07d5a4c916d7800e48e89e432"
+    },
+    {
+      "claim_id": "STA-C1",
+      "target_id": "nut/1009",
+      "system": "Пищеварение",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "starchForm21",
+        "rice12"
+      ],
+      "evidence": "supported",
+      "limit": "Структура продукта влияет на ответ после еды. По общей массе крахмала не вывести индивидуальную кривую глюкозы.",
+      "review_hash": "8493275c8c88cc706ee903be986b5df1b874a530979596e090cf288859b4acf5"
+    },
+    {
+      "claim_id": "SU-1",
+      "target_id": "nut/1010",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Сахароза составляет лишь часть суммарных сахаров. Источник добавленного сахара по этим полям не установить.",
+      "portions": [
+        {
+          "route": "food/170393",
+          "grams": 80,
+          "amount": 2.872,
+          "unit": "г",
+          "additional": {
+            "2000": 3.792
+          }
+        },
+        {
+          "route": "food/174683",
+          "grams": 100,
+          "amount": 0.15,
+          "unit": "г",
+          "additional": {
+            "2000": 15.48
+          }
+        }
+      ],
+      "review_hash": "0d9f0c59ca40c26f1b9b9d6dd3f759aaa0c47b9fef38f412d936d371d93f4ec2"
+    },
+    {
+      "claim_id": "SUC-C2",
+      "target_id": "nut/1010",
+      "system": "Кишечник",
+      "claim_type": "caution_or_harm",
+      "source_ids": [
+        "siGen"
+      ],
+      "evidence": "established",
+      "limit": "По реакции на сладкую еду нельзя установить врождённую недостаточность сахаразы-изомальтазы.",
+      "review_hash": "aa1f44b8c4ad4243267d8bf8176c434acda4fc78451e399af547d7f20a065a37"
+    },
+    {
+      "claim_id": "GL-1",
+      "target_id": "nut/1011",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Взвешивается продукт. Указано содержание глюкозы до пищеварения. Показатель глюкометра из этих чисел не следует.",
+      "portions": [
+        {
+          "route": "food/174683",
+          "grams": 100,
+          "amount": 7.2,
+          "unit": "г",
+          "additional": {
+            "1012": 8.13,
+            "1010": 0.15,
+            "2000": 15.48
+          }
+        },
+        {
+          "route": "food/169704",
+          "grams": 150,
+          "amount": 0,
+          "unit": "г",
+          "additional": {
+            "1012": 0,
+            "1010": 0.36,
+            "2000": 0.36
+          }
+        }
+      ],
+      "review_hash": "f917b7dc652867a19d5d6498ec5d777707aee91fa004bd2dc52148c861262400"
+    },
+    {
+      "claim_id": "GLU-C1",
+      "target_id": "nut/1011",
+      "system": "Регуляция гликемии",
+      "claim_type": "guideline_indication",
+      "source_ids": [
+        "hypoNiddk",
+        "hypoNHS"
+      ],
+      "evidence": "established",
+      "limit": "Различать помощь человеку в сознании, способному глотать, и неотложную ситуацию. Пример порции не служит инструкцией.",
+      "topics": {
+        "topic/t2": "Не переносить пищевую рекомендацию на неотложную помощь при гипогликемии."
+      },
+      "review_hash": "a78a48db42cd4d7d691173547a679ed2af522b0a0239bb9b4b75ad9e4556da0d"
+    },
+    {
+      "claim_id": "FR-1",
+      "target_id": "nut/1012",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Сравнение относится к съедобной части целых плодов. Для сока нужны свои данные.",
+      "portions": [
+        {
+          "route": "food/171688",
+          "grams": 150,
+          "amount": 8.85,
+          "unit": "г",
+          "additional": {
+            "1079": 3.6,
+            "2000": 15.585
+          }
+        },
+        {
+          "route": "food/174683",
+          "grams": 100,
+          "amount": 8.13,
+          "unit": "г",
+          "additional": {
+            "1079": 0.9,
+            "2000": 15.48
+          }
+        }
+      ],
+      "review_hash": "ea1b6ea9e8736267a95c8d9d1a3a37578a6ac2e4bf966c4a9483a41e2a774381"
+    },
+    {
+      "claim_id": "FRU-C4",
+      "target_id": "nut/1012",
+      "system": "Наследственные нарушения обмена",
+      "claim_type": "caution_or_harm",
+      "source_ids": [
+        "hfiReview"
+      ],
+      "evidence": "established",
+      "limit": "Не предлагать пробу с фруктозой при подозрении на наследственную непереносимость.",
+      "review_hash": "136b60a0c6c4f6a305860b96c52d5f7d705293b1071ab9f1ce40ea8067f91c43"
+    },
+    {
+      "claim_id": "LACT-1",
+      "target_id": "nut/1013",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Сопоставляются две конкретные молочные формы. В записи молока отдельно определённая лактоза превышает углеводы по разности. Сохраняем оба значения.",
+      "portions": [
+        {
+          "route": "food/172217",
+          "grams": 200,
+          "amount": 10.1,
+          "unit": "г",
+          "additional": {
+            "1005": 9.56,
+            "1003": 6.3
+          }
+        },
+        {
+          "route": "food/171257",
+          "grams": 20,
+          "amount": 0.682,
+          "unit": "г",
+          "additional": {
+            "1005": 0.926,
+            "1003": 0.488
+          }
+        }
+      ],
+      "review_hash": "3b91a9ab3b6001c4f3f6432613d14e8fe7e8866bc91fa27c9901683ab2e91d21"
+    },
+    {
+      "claim_id": "LAC-C3",
+      "target_id": "nut/1013",
+      "system": "Аллергия",
+      "claim_type": "caution_or_harm",
+      "source_ids": [
+        "milkAllergy26",
+        "lactNHS"
+      ],
+      "evidence": "established",
+      "limit": "Уменьшение лактозы не гарантирует безопасности при аллергии на молочный белок.",
+      "review_hash": "55792f07ba338873c25504ab2ca89ad13f8090a1fcdadb46e02d5776314d7610"
+    },
+    {
+      "claim_id": "SUG-FREE",
+      "target_id": "nut/1010",
+      "system": "Сахара в рационе",
+      "claim_type": "guideline_indication",
+      "source_ids": [
+        "whoSugars",
+        "whoIntrinsic",
+        "sugars"
+      ],
+      "evidence": "established",
+      "limit": "Источник и способ приготовления определяют принадлежность к свободным сахарам. Поле 2000 охватывает более широкий круг.",
+      "topics": {
+        "topic/juice": "Учитывать сахара сока и без подслащивания.",
+        "topic/sweetdrinks": "Различать свободные, добавленные и суммарные сахара."
+      },
+      "also_applies_to": [
+        "nut/1011",
+        "nut/1012",
+        "nut/1013"
+      ],
+      "review_hash": "7d475306664c3595530f20d3d888c8007e8f0e0800a488f1e5fc76a5deec168e"
+    },
+    {
+      "claim_id": "SUG-DENT",
+      "target_id": "nut/1010",
+      "system": "Зубы",
+      "claim_type": "prevention_evidence",
+      "source_ids": [
+        "whoOral25",
+        "sugars",
+        "dental22"
+      ],
+      "evidence": "supported",
+      "limit": "Данные касаются свободных сахаров и кариеса. Нельзя приписывать отдельной молекуле риск по числу граммов в порции.",
+      "topics": {
+        "topic/teeth": "Проверить смысл совета о частоте употребления сладкого.",
+        "topic/candy": "Учитывать контакт зубов со свободными сахарами.",
+        "topic/desserts": "Не давать гарантии защиты от кариеса по порции десерта."
+      },
+      "also_applies_to": [
+        "nut/1011",
+        "nut/1012"
+      ],
+      "review_hash": "3dcd01e0ad1d2f52e22b52e5d8910c4c34300fad34f6d582d8d73eb335428586"
     }
   ]
 }
