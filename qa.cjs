@@ -5,6 +5,10 @@ const context=vm.createContext({console,setTimeout:()=>1,clearTimeout(){},docume
 const scripts=[...fs.readFileSync(path.join(base,'index.html'),'utf8').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)];
 for(const [,file] of scripts)vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),context);
 const run=s=>vm.runInContext(s,context);
+const impact=process.argv[2]==='--impact';
+if(impact && !process.argv[3])throw Error('Укажите claim_id или маршрут');
+require('./tools/claims.cjs')(run('({T,V,portionExamples,portionText,amountUnit,balance,food,kitchen:window.foodKitchen})'),impact?process.argv[3]:null);
+if(impact)process.exit(0);
 const call=action=>handlers.submit({preventDefault(){}});
 const rows=run('Object.values(V)');
 for(const v of rows){const html=run('food('+v.id+')');assert(html.includes('food-'+v.food_id+'.webp'));assert(!html.includes('>undefined<'));for(const file of html.matchAll(/src="([^"]+)"/g))assert(fs.existsSync(path.join(base,file[1])));}

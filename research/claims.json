@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "claims": [
+    {
+      "claim_id": "WAT-D1",
+      "target_id": "nut/1051",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Учитывается вода в записанной форме. Питьевой остаток неизвестен.",
+      "portions": [
+        {
+          "route": "food/168409",
+          "grams": 100,
+          "amount": 95.23,
+          "unit": "г"
+        },
+        {
+          "route": "food/170686",
+          "grams": 150,
+          "amount": 113.445,
+          "unit": "г"
+        }
+      ],
+      "review_hash": "04206297bd1940a3f41948d265538f4c1ac2f152fad857d09b9c9f645bb0b3e6"
+    },
+    {
+      "claim_id": "WAT-C7",
+      "target_id": "nut/1051",
+      "system": "Почки",
+      "claim_type": "caution_or_harm",
+      "source_ids": [
+        "waterNKF",
+        "nnrWater"
+      ],
+      "evidence": "established",
+      "limit": "При назначенном ограничении жидкости не давать универсальную цель.",
+      "topics": {
+        "topic/renal": "Отделить выведение воды от общей рекомендации пить больше.",
+        "topic/kidney": "Назначение зависит от состояния и диализа. Не предлагать допивать разницу."
+      },
+      "review_hash": "dbf177856fb1561be6493bbfb959b1a23dc81a197e60a7147a892eb889f78405"
+    },
+    {
+      "claim_id": "CHL-D1",
+      "target_id": "nut/1180",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Общий холин в съедобной порции. Значение не определяет статус человека.",
+      "portions": [
+        {
+          "route": "food/173424",
+          "grams": 50,
+          "amount": 146.9,
+          "unit": "мг"
+        },
+        {
+          "route": "food/173757",
+          "grams": 150,
+          "amount": 64.2,
+          "unit": "мг"
+        }
+      ],
+      "topics": {
+        "topic/lact": "Проверено упоминание яйца как пищевого источника холина. Другие утверждения требуют отдельной проверки."
+      },
+      "review_hash": "37c1533dfffebde15a40cb74e123c5e99294f840da324c8a5b2c8292da5e1302"
+    },
+    {
+      "claim_id": "CHL-C7",
+      "target_id": "nut/1180",
+      "system": "Печень",
+      "claim_type": "treatment_evidence",
+      "source_ids": [
+        "cholineODS"
+      ],
+      "evidence": "uncertain",
+      "limit": "Недостаточно данных для назначения холина всем с жировой болезнью печени.",
+      "topics": {
+        "topic/fatliver": "Не подменять оценку причин стеатоза выводом о дефиците холина."
+      },
+      "review_hash": "fa6e487ddc6e85d104b24ce40649fdfb056a7266d5e21581ab3d1087bfae52b4"
+    },
+    {
+      "claim_id": "BCR-D1",
+      "target_id": "nut/1107",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv",
+        "a",
+        "normTables"
+      ],
+      "evidence": "established",
+      "limit": "Поле 1107. РЭ уже включает вклад пигмента при полном составе. RAE отдельно.",
+      "portions": [
+        {
+          "route": "food/170393",
+          "grams": 80,
+          "amount": 6628,
+          "unit": "мкг"
+        },
+        {
+          "route": "food/168462",
+          "grams": 40,
+          "amount": 2250.4,
+          "unit": "мкг"
+        }
+      ],
+      "review_hash": "38e933cac554fcd6a2f0d0417710d20da754c5457379d6d5200b1bfacbd0ce60"
+    },
+    {
+      "claim_id": "BCR-01",
+      "target_id": "nut/1107",
+      "system": "Обмен ретиноидов",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "carotOSU"
+      ],
+      "evidence": "established",
+      "limit": "Степень превращения пищевого пигмента индивидуальна.",
+      "topics": {
+        "topic/gest": "Провитамин в овощах отличается от готового ретинола в печени. Не переносить предупреждение с одной формы на другую."
+      },
+      "review_hash": "ac6f85e9e7da2ff566429df5fac2e7a335f0e55a11e9bcda8b07c06fd8df7535"
+    },
+    {
+      "claim_id": "BCR-05",
+      "target_id": "nut/1107",
+      "system": "Зрение",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "a"
+      ],
+      "evidence": "established",
+      "limit": "Функция через витамин A, по симптому дефицит не устанавливают.",
+      "topics": {
+        "topic/vision": "Карточка о зрении упоминает сумеречное зрение. Не обещать его улучшения после порции моркови."
+      },
+      "review_hash": "2403f62411456b284ef978060b6e4e15cab61b3994eb8bc48db722fa8ad45a1d"
+    },
+    {
+      "claim_id": "BCR-C1",
+      "target_id": "nut/1107",
+      "system": "Лёгкие",
+      "claim_type": "caution_or_harm",
+      "source_ids": [
+        "a"
+      ],
+      "evidence": "established",
+      "limit": "Высокая доза добавки в испытании у курящих мужчин. Не распространять на овощи.",
+      "review_hash": "1239e3e00523291de5e5729c932528445bcc1323cf4420979e062c48ccfc8897"
+    },
+    {
+      "claim_id": "LYC-D1",
+      "target_id": "nut/1122",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Отдельные формы. Нельзя применять множитель к соусу.",
+      "portions": [
+        {
+          "route": "food/170457",
+          "grams": 120,
+          "amount": 3087.6,
+          "unit": "мкг"
+        },
+        {
+          "route": "food/167765",
+          "grams": 180,
+          "amount": 8157.6,
+          "unit": "мкг"
+        }
+      ],
+      "review_hash": "5daa8868aa3f4d8be7111a423017e1d047d7bd4073b6d4e3aa8d3b77519c28bb"
+    },
+    {
+      "claim_id": "LYC-C5",
+      "target_id": "nut/1122",
+      "system": "Профилактика рака простаты",
+      "claim_type": "prevention_evidence",
+      "source_ids": [
+        "lycoProstate11"
+      ],
+      "evidence": "uncertain",
+      "limit": "Малые РКИ, недостаточная определённость. Не превращать ассоциацию в обещание защиты.",
+      "review_hash": "ac0392ea5ea6b2b91a8f304f2106f55a3321e57d2c4c1dd0dac75ebbd4d09819"
+    },
+    {
+      "claim_id": "LZX-D1",
+      "target_id": "nut/1123",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Только сумма пигментов. Деление на доли не поддержано.",
+      "portions": [
+        {
+          "route": "food/168462",
+          "grams": 40,
+          "amount": 4879.2,
+          "unit": "мкг"
+        },
+        {
+          "route": "food/173424",
+          "grams": 50,
+          "amount": 176.5,
+          "unit": "мкг"
+        }
+      ],
+      "review_hash": "9365d410be31d99ca1ffd7c46b122466d55c2df2db88acba15b505af9d6a0924"
+    },
+    {
+      "claim_id": "LZX-C6",
+      "target_id": "nut/1123",
+      "system": "Зрение",
+      "claim_type": "guideline_indication",
+      "source_ids": [
+        "neiAredsFAQ"
+      ],
+      "evidence": "established",
+      "limit": "AREDS2 относится к определённым стадиям ВМД. Не переносить на продукты.",
+      "topics": {
+        "topic/vision": "Разграничить специальную формулу и обычное питание. Отдельная карточка ВМД не создана."
+      },
+      "review_hash": "2725b0eb1163e138bd5c64b2d9c993167727b4beb80a450744056d06cb54d46e"
+    }
+  ]
+}
