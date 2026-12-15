@@ -63,7 +63,7 @@ function checkDefinition(claim, code, line, lines) {
   const heading = before.filter(s=>s.startsWith('## ')).pop();
   const section = heading ? before.slice(before.lastIndexOf(heading)) : before;
   const header = section.find(s=>s.startsWith('A · nut/')) || heading || section.find(s=>s.includes(' · A · '));
-  const route = header?.match(/ · (nut\/\d+)(?:\.| · |$)/)?.[1];
+  const route = header?.match(/(?: · |target_id )(nut\/\d+|family\/omega[369])(?:\.| · |$)/)?.[1];
   assert.equal(route,claim.target_id,code+'проверьте маршрут раздела');
   if (claim.claim_type==='composition') {
     assert(line.startsWith('**'+code+'established.'),code);
@@ -95,7 +95,8 @@ function definition(claim, file) {
 }
 
 function checkAmounts(app, item, fields, id) {
-  const {route,grams,amount,unit,additional={},missing_reason:reason} = item;
+  const {route,grams,amount,unit,additional={},additional_units:units={},missing_reason:reason} = item;
+  assert(Object.keys(units).every(key=>Object.hasOwn(additional,key)),id+' · единица без поля');
   const values = {[fields[0]]:amount,...additional};
   assert(!Object.hasOwn(additional,fields[0]),id+' · повтор главного показателя');
   assert.deepEqual(Object.keys(values).sort(),Array.from(fields,String).sort(),id+' · поля состава '+route);
@@ -105,7 +106,7 @@ function checkAmounts(app, item, fields, id) {
   for (const field of fields) {
     const expected = values[field];
     const result = app.balance([{vid,g:grams}],field);
-    assert.equal(unit,app.amountUnit(field),id+' · единица '+field);
+    assert.equal(units[field] ?? unit,app.amountUnit(field),id+' · единица '+field);
     const matches = expected===null ? result.known===0 && app.V[vid].values[field]==null :
       result.known===1 && Number.isFinite(expected) && Math.abs(result.sum-expected)<1e-9;
     assert(matches,id+' · состав '+route+' · '+field);
@@ -118,27 +119,55 @@ function inspect(claim, app) {
   assert(review && review.completeness==='reviewed' && review.package===coverage.get(target).package,id+' · '+target);
   const basis = definition(claim,review.package);
   const key = target.split('/')[1];
+  const guide = app.nutrientGuides[target];
+  const article = guide || app.portionText[key];
+  assert(article,id+' · нет подключённой карточки');
   const linked = {};
+  // A family explains which rows to read. It has no food quantity of its own.
+  if (target.startsWith('family/')) {
+    assert(guide && claim.claim_type!=='composition',id+' · нельзя суммировать семейство');
+    const forms = app.omegaFamilies[key].forms;
+    for (const field of forms) {
+      const route = 'nut/'+field;
+      assert(app.nutrientGuides[route] && reviews.get(route)?.completeness==='reviewed',id+' · '+route);
+      linked[route] = app.nutrientGuides[route].sections;
+    }
+  }
   for (const route of claim.also_applies_to||[]) {
     const other = reviews.get(route), otherKey = route.split('/')[1];
     assert(route.startsWith('nut/') && other?.completeness==='reviewed' && other.package===review.package &&
       coverage.get(route)?.package===review.package && app.portionText[otherKey],id+' · '+route);
     linked[route] = [app.portionText[otherKey].sections,app.portionExamples[otherKey]];
   }
+  // Other articles may quote an example without becoming separate diary indicators.
+  for (const [route,note] of Object.entries(claim.quoted_in||{})) {
+    const other = app.nutrientGuides[route];
+    assert(claim.claim_type==='composition' && route!==target && !linked[route] && other &&
+      reviews.get(route)?.completeness==='reviewed' && note.trim(),id+' · зависимый текст '+route);
+    linked[route] = other.sections;
+  }
   // Only a food composition record may establish a numerical food link.
   if (claim.claim_type==='composition') {
     assert(claim.evidence==='established' && !claim.also_applies_to && claim.source_ids.includes('csv'),id+' · состав');
     const example = app.portionExamples[key];
-    assert(example && example.compare && example.fields[0]===+key,id+' · активная пара');
-    const items = [example,example.compare];
-    assert.equal(claim.portions.length,items.length,id);
+    assert(Array.isArray(claim.portions) && claim.portions.length,id+' · примеры состава');
+    if (!guide) {
+      assert(example?.compare && example.fields[0]===+key,id+' · активная пара');
+      assert.equal(claim.portions.length,2,id);
+    }
     for (const [i,item] of claim.portions.entries()) {
       const {route,grams,amount,unit} = item;
-      const {vid,grams:actual} = items[i];
-      assert(route==='food/'+vid && !linked[route] && coverage.has(route),id+' · '+route);
+      const vid = Number(route.split('/')[1]);
+      assert(route==='food/'+vid && !linked[route] && coverage.has(route) && app.V[vid],id+' · '+route);
+      // Static text may mention one or several foods, without editable comparison controls.
+      if (!guide) {
+        const shown = i===0 ? example : example.compare;
+        assert(vid===shown.vid && grams===shown.grams,id+' · отображаемая порция '+route);
+      }
       assert(basis.line.match(/food\/\d+/g)?.includes(route),id+' · нет пищевого примера в слое A '+route);
-      assert(grams===actual && grams>0 && unit===app.amountUnit(+key),id+' · масса или единица '+route);
-      checkAmounts(app,item,example.fields,id);
+      assert(Number.isFinite(grams) && grams>0 && unit===app.amountUnit(+key),id+' · масса или единица '+route);
+      const fields = guide ? [+key,...Object.keys(item.additional||{}).map(Number)] : example.fields;
+      checkAmounts(app,item,fields,id);
       // The full food composition lists published fields only.
       if (amount!==null) assert(app.food(vid).includes('data-route="nut" data-id="'+key+'"'),route+' → '+target);
       const variant = app.V[vid];
@@ -152,24 +181,65 @@ function inspect(claim, app) {
     assert(route.startsWith('topic/') && coverage.has(route) && topic && note.trim(),id+' · '+route);
     linked[route] = topic;
   }
-  const article = app.portionText[key];
-  assert(article,id+' · нет подключённой карточки');
+  const context = guide ? guide.sources : app.portionExamples[key];
   const hash = createHash('sha256').update(JSON.stringify(
-    [id,target,attributes,review.package,basis,article.sections,app.portionExamples[key],linked])).digest('hex');
+    [id,target,attributes,review.package,basis,article.sections,context,linked])).digest('hex');
   return {id,target,hash,previous,routes:Object.keys(linked),file:review.package};
 }
 
-module.exports = function checkClaims(app, query) {
+// Compare the inventory with the running app, including every food variant.
+function checkInventory(app) {
+  const groups = {
+    vit:Object.keys(app.vitamins), nut:app.ids, family:Object.keys(app.omegaFamilies),
+    food:Object.keys(app.V), topic:Object.keys(app.T)
+  };
+  const routes = Object.entries(groups).flatMap(([kind,keys])=>keys.map(key=>kind+'/'+key));
+  assert.deepEqual(routes.sort(),[...coverage.keys()].sort(),'Расхождение приложения и coverage.tsv');
+  const substances = routes.filter(route=>/^(vit|nut|family)\//.test(route));
+  assert.deepEqual(substances,[...reviews.keys()].sort(),'Расхождение приложения и completeness.tsv');
+}
+
+function reportCoverage(app) {
+  const rows = [...coverage.values()];
+  console.log('Маршруты · всего / проверены исходные тезисы / ждут проверки / новый текст в приложении');
+  for (const group of ['vit','nut','family','food','topic','все']) {
+    const items = rows.filter(row=>group==='все' || row.target_id.startsWith(group+'/'));
+    const count = (field,...values)=>items.filter(row=>values.includes(row[field])).length;
+    console.log(group,items.length,count('science','evidence_checked'),count('science','pending'),
+      count('integration','pilot','text_integrated'));
+  }
+  // Count distinct indexed claims, never duplicate a dependency for repeated portions.
+  const queue = new Map();
+  for (const claim of index.claims) {
+    const routes = [...(claim.portions||[]).map(p=>p.route),...Object.keys(claim.topics||{})];
+    for (const route of routes) {
+      if (coverage.get(route).science!=='pending') continue;
+      if (!queue.has(route)) queue.set(route,new Set());
+      queue.get(route).add(claim.claim_id);
+    }
+  }
+  console.log('Карточки в ожидании, связанные с реестром SCI-14c · число тезисов и коды');
+  for (const [route,codes] of [...queue].sort(([a,x],[b,y])=>y.size-x.size || a.localeCompare(b))) {
+    const [kind,key]=route.split('/');
+    const v=app.V[key];
+    const label=kind==='food' ? app.F[v.food_id].name+' · '+v.form : app.T[key].title;
+    console.log(route, label, '·', codes.size, [...codes].join(', '));
+  }
+}
+
+module.exports = function checkClaims(app, query, showCoverage=false) {
+  checkInventory(app);
   assert.equal(index.version,1);
-  const seen = new Set(), pairs = new Set(), stale = [];
+  const seen = new Set(), targets = new Set(), compositions = new Set(), stale = [];
   let found = 0;
   for (const entry of index.claims) {
     const {id,target,hash,previous,routes,file} = inspect(entry,app);
     assert(!seen.has(id),'Повтор claim_id '+id);
     seen.add(id);
+    targets.add(target);
     if (entry.claim_type==='composition') {
-      assert(!pairs.has(target),'Повтор порций '+target);
-      pairs.add(target);
+      assert(!compositions.has(target),'Повтор порций '+target);
+      compositions.add(target);
     }
     if (query && [id,target,...routes].includes(query)) {
       ++found;
@@ -178,9 +248,18 @@ module.exports = function checkClaims(app, query) {
     }
     if (hash!==previous) stale.push([id,target,...routes].join(' '));
   }
-  const active = Object.entries(app.portionExamples).filter(([,s])=>s.compare).map(([id])=>'nut/'+id);
-  assert.deepEqual([...pairs].sort(),active.sort(),'Не все сравнения привязаны к проверенному составу');
+  const pairs = Object.keys(app.portionExamples).map(key=>'nut/'+key);
+  const active = [...pairs,...Object.keys(app.nutrientGuides)];
+  for (const route of Object.keys(app.nutrientGuides)) {
+    assert.equal(coverage.get(route)?.integration,'text_integrated','Статус текста '+route);
+  }
+  const expected = [...reviews.values()].filter(row=>row.package.startsWith('SCI-14b-')).map(row=>row.target_id);
+  assert.deepEqual(active.sort(),expected.sort(),'Проверьте охват SCI-14b в приложении');
+  assert.deepEqual([...targets].sort(),expected,'Не все карточки связаны с тезисами SCI-14c');
+  assert.deepEqual([...compositions].sort(),expected.filter(route=>route.startsWith('nut/')),
+    'Проверьте все числовые маршруты и исключите двойной учёт семейств');
   if (query) assert(found,'Нет связей для '+query);
   if (stale.length) throw Error('Перечитайте изменившиеся тезисы и зависимости SCI-14c\n'+stale.join('\n'));
-  if (!query) console.log('Passed '+seen.size+' indexed claims and '+pairs.size+' paired food comparisons.');
+  if (showCoverage) reportCoverage(app);
+  else if (!query) console.log('Passed '+seen.size+' indexed claims for '+targets.size+' routes, '+compositions.size+' composition checks and '+pairs.length+' editable pairs.');
 };

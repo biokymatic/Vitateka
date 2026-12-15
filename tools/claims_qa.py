@@ -1,0 +1,90 @@
+"""Проверки отказов SCI-14c. Все искажения выполняются во временной копии."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ClaimChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.copy = Path(tmp.name)
+        for name in ('assets', 'research'):
+            shutil.copytree(ROOT / name, cls.copy / name)
+        (cls.copy / 'tools').mkdir()
+        for name in ('SOURCES.json', 'qa.cjs', 'tools/claims.cjs'):
+            shutil.copyfile(ROOT / name, cls.copy / name)
+
+    def run_catalog(self, *args):
+        return subprocess.run(['node', 'qa.cjs', *args], cwd=self.copy,
+                              text=True, encoding='utf-8', capture_output=True, timeout=30)
+
+    def reject(self, name, change, expected):
+        path = self.copy / name
+        before = path.read_text(encoding='utf-8')
+        after = change(before)
+        self.assertNotEqual(before, after)
+        try:
+            path.write_text(after, encoding='utf-8')
+            result = self.run_catalog('--coverage')
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(expected, result.stderr)
+        finally:
+            path.write_text(before, encoding='utf-8')
+
+    def corrupt(self, code, edit, expected):
+        def change(text):
+            db = json.loads(text)
+            row, = (r for r in db['claims'] if r['claim_id'] == code)
+            edit(row)
+            return json.dumps(db, ensure_ascii=False)
+        self.reject('research/claims.json', change, expected)
+
+    def test_reports(self):
+        result = self.run_catalog('--coverage')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('все ', result.stdout)
+        for route, codes in [('family/omega9', ['SF-D1', 'MU-D1', 'O9F-01']),
+                             ('food/172421', ['PR-D1', 'AA-LYS', 'TFAT-D1']),
+                             ('nut/1404', ['O3F-01', 'ALA-D1'])]:
+            with self.subTest(route=route):
+                result = self.run_catalog('--impact', route)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                for code in codes:
+                    self.assertIn(code+' ', result.stdout)
+
+    def test_mixed_units(self):
+        self.corrupt('TFAT-D1', lambda r: r['portions'][0].pop('additional_units'), 'единица 1008')
+        self.corrupt('AA-TRP', lambda r: r['portions'][0]['additional_units'].update({'1167':'г'}),
+                     'единица 1167')
+
+    def test_missing_is_not_zero(self):
+        def replace_with_zero(row):
+            portion = row['portions'][1]
+            portion.pop('missing_reason')
+            portion['amount'] = 0
+        self.corrupt('ALA-D1', replace_with_zero, 'состав food/169414')
+        self.corrupt('AA-VAL', lambda r: r['portions'][2].update(amount=None, missing_reason='пропуск'),
+                     'состав food/171413')
+
+    def test_form_and_scope(self):
+        self.corrupt('PR-D1', lambda r: r['portions'][0].update(route='food/172421'), 'состав food/172421')
+        self.corrupt('LE-C2', lambda r: r.update(portions=[{}]), 'клинический тезис нельзя')
+        self.corrupt('O6F-01', lambda r: r.update(target_id='family/omega9'), 'маршрут раздела')
+        self.corrupt('SF-D1', lambda r: r.update(quoted_in={'nut/0':'ошибка'}), 'зависимый текст')
+
+    def test_changed_text_and_inventory(self):
+        self.reject('assets/carbohydrate-text.js', lambda s: s.replace('Чем заправить тёплую фасоль',
+                    'Изменённая статья'), 'SF-D1 nut/1258 family/omega9')
+        self.reject('research/coverage.tsv', lambda s: s.replace('food/172420\t','food/999999\t'),
+                    'Расхождение приложения и coverage.tsv')
+
+
+if __name__ == '__main__':
+    unittest.main()

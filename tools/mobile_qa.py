@@ -308,6 +308,61 @@ def check_major_minerals(browser):
     print('Calcium label, magnesium shopping, real links, four widths, profile norms and returning to each selection passed')
 
 
+def check_nutrient_guides(browser):
+    p = start(browser, width=320)
+    p.locator('.garden-tile', has_text='Нутриенты').click()
+    guides = p.evaluate('nutrientGuides')
+    assert len(guides) == 16
+    def follow(page, key):
+        p.locator(f'main [data-route="{page}"][data-id="{key}"]').first.click()
+    initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
+    for route, guide in guides.items():
+        page, key = route.split('/')
+        family = {'1404':'omega3','1278':'omega3','1272':'omega3','1316':'omega6'}.get(key)
+        if family:
+            follow('family', family)
+        follow(page, key)
+        main = p.locator('main')
+        assert main.locator('h1').count() == 1
+        assert not main.get_by_role('tab').count()
+        copy = main.text_content()
+        for section in guide['sections']:
+            assert all(copy.count(part) == 1 for part in [section['title'], *section['paragraphs']])
+        anchors = main.locator('button.inline-link')
+        for index in range(anchors.count()):
+            link = anchors.nth(index)
+            target = link.get_attribute('data-route') + '/' + link.get_attribute('data-id')
+            link.click()
+            assert p.evaluate("current.p+'/'+current.id") == target
+            assert p.evaluate('window.atlasBack()') and main.text_content() == copy
+        main.get_by_text('Материалы и источники', exact=True).click()
+        assert main.locator('a[href^="https://"]').count() == len(guide['sources']) + 1
+        if page == 'nut':
+            main.get_by_text('Сравнить продукты по порции', exact=True).click()
+            main.locator('details[data-section] [data-route="food"]').first.wait_for()
+        for width in (320, 360, 390, 430):
+            p.set_viewport_size({'width':width, 'height':844})
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert p.evaluate('window.atlasBack()')
+        if family:
+            assert p.evaluate('window.atlasBack()')
+    assert p.evaluate("localStorage.getItem('list.nutrition.v1')") == initial
+    follow('nut','1003')
+    follow('food','172420')
+    assert p.evaluate('current.id') == '172420'
+    p.locator('main [data-do="form"][data-id="172421"]').click()
+    p.locator('main [data-do="eat"]').click()
+    assert p.locator('#mealvariant').input_value() == '172421'
+    p.locator('#grams').fill('150')
+    p.get_by_role('button', name='Сохранить запись').click()
+    p.reload()
+    p.locator('#nav [data-id="diary"]').click()
+    assert p.evaluate('state.journal.length===1 && state.journal[0].vid===172421 && state.journal[0].g===150')
+    assert p.get_by_text('13,53 г', exact=True).is_visible()
+    p.close()
+    print('Nutrient guides, directions, four widths and one cooked lentil entry passed')
+
+
 def check_carbohydrates(browser):
     p = start(browser, width=320)
     p.locator('.garden-tile', has_text='Нутриенты').click()
@@ -607,6 +662,7 @@ if __name__ == '__main__':
             check_vitamins(browser)
             check_iron(browser)
             check_major_minerals(browser)
+            check_nutrient_guides(browser)
             check_carbohydrates(browser)
             check_paired_servings(browser)
             check_diary_electrolytes(browser)

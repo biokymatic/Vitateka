@@ -85,17 +85,18 @@ atlasData.sources.magnesiumODS={title:'NIH ODS · магний',url:'https://ods
 function nutrientArticle(id){
  const key=String(id),name=translations[key]||(D.nutrient_dictionary[key]||{}).name||'Нутриент';
  const category=minerals[key]?'Минералы':'Другие нутриенты';
+ const guide=nutrientGuides['nut/'+key];
  const chunks=(nutrientTexts[key]||'').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[];
  const refs=minerals[key]?['mininfo','fdc','kz']:['fdc','vit'];
- if([1292,1293,1258,1316,1404,1278,1272].includes(+key))refs.push('edafats','omega');
  const picture=mineralPictures[key]?'food-'+mineralPictures[key]:'';
  const sourceFoods=rankedPortions(+key).slice(0,3).map(v=>v.id);
  return front(category,name,picture)+
- paper('Что это и зачем нужно',prose(chunks[0]||name))+
- (chunks.length>1?paper('Что важно знать',prose(chunks.slice(1).join('').trim())):'')+
+ (guide?guideSections(guide):
+  paper('Что это и зачем нужно',prose(chunks[0]||name))+
+  (chunks.length>1?paper('Что важно знать',prose(chunks.slice(1).join('').trim())):''))+
  '<h2>Пищевые источники</h2>'+(sourceFoods.length?sourceFoods.map(v=>foodrow(v)).join(''):explain('В каталоге пока нет количественных измерений для этого вещества.'))+
  deferredDetails('Сравнить продукты по порции',()=>nutrientList(+key))+
- more('Материалы и источники',sources(refs));
+ (guide?workshopReferences(guide.sources):more('Материалы и источники',sources(refs)));
 }
 function topicArticle(id){
  const t=T[id],related=Array.from(new Set(D.crosslinks.filter(p=>p.includes(id)).map(p=>p[0]===id?p[1]:p[0])));

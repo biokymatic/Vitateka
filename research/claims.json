@@ -648,6 +648,812 @@
         "nut/1012"
       ],
       "review_hash": "3dcd01e0ad1d2f52e22b52e5d8910c4c34300fad34f6d582d8d73eb335428586"
+    },
+    {
+      "claim_id": "PR-D1",
+      "target_id": "nut/1003",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Разные формы чечевицы. Выход готовой порции по двум записям не рассчитывается.",
+      "portions": [
+        {
+          "route": "food/172420",
+          "grams": 100,
+          "amount": 24.63,
+          "unit": "г",
+          "additional": {
+            "1051": 8.26
+          }
+        },
+        {
+          "route": "food/172421",
+          "grams": 150,
+          "amount": 13.53,
+          "unit": "г",
+          "additional": {
+            "1051": 104.46
+          }
+        }
+      ],
+      "review_hash": "4fbe4c641caa3ad05238bc12f64e6191e6d6685d165971e90581f6d196475009"
+    },
+    {
+      "claim_id": "PR-01",
+      "target_id": "nut/1003",
+      "system": "Пищеварение",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "macroBio",
+        "aaMed"
+      ],
+      "evidence": "established",
+      "limit": "Девять незаменимых аминокислот поступают с пищей. По массе белка нельзя восстановить их состав.",
+      "review_hash": "a56e32840db0c9a39a05c8ef1745609cb06912b6e1e716d285627dc7614d6d3b"
+    },
+    {
+      "claim_id": "PR-07",
+      "target_id": "nut/1003",
+      "system": "Обновление тканей",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "proTypes"
+      ],
+      "evidence": "established",
+      "limit": "Роль белка в обновлении тканей не предсказывает прирост силы.",
+      "topics": {
+        "topic/muscles": "Проверить смысл примеров с бобовыми и рыбой и разграничение количества белка и силы мышц."
+      },
+      "review_hash": "21c77ca5be2ac0cce408ed1a223160cc6f40f44003c1cd0e059f2146724ae35a"
+    },
+    {
+      "claim_id": "PR-C3",
+      "target_id": "nut/1003",
+      "system": "Почки",
+      "claim_type": "guideline_indication",
+      "source_ids": [
+        "ckd"
+      ],
+      "evidence": "established",
+      "limit": "При хронической болезни почек потребность зависит в том числе от диализа. Норма профиля не подменяет назначения.",
+      "topics": {
+        "topic/kidney": "Сверить границы применения общих рекомендаций о белке.",
+        "topic/renal": "Сведения о функции почек не служат основанием ограничивать пищевой белок всем."
+      },
+      "review_hash": "2496cbb0026f7d610cb7b19c6445f52a5a0608888222c86b0a06997f1525ddc8"
+    },
+    {
+      "claim_id": "PR-C4",
+      "target_id": "nut/1003",
+      "system": "Питательный статус",
+      "claim_type": "caution_or_harm",
+      "source_ids": [
+        "proPEU",
+        "lossNHS"
+      ],
+      "evidence": "established",
+      "limit": "По одному дню нельзя установить недостаточность питания. Непреднамеренная потеря веса требует оценки.",
+      "review_hash": "1aaf4ba751f6e3f91844922d8f2c01501ee91795b6b3b27494be7323c6bd27b2"
+    },
+    {
+      "claim_id": "TFAT-D1",
+      "target_id": "nut/1004",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Для масла берём энергию из 1008, отдельно считаем вклад жиров остальных ингредиентов.",
+      "portions": [
+        {
+          "route": "food/171413",
+          "grams": 5,
+          "amount": 5,
+          "unit": "г",
+          "additional": {
+            "1008": 44.2
+          },
+          "additional_units": {
+            "1008": "ккал"
+          }
+        },
+        {
+          "route": "food/172421",
+          "grams": 150,
+          "amount": 0.57,
+          "unit": "г",
+          "additional": {
+            "1008": 174
+          },
+          "additional_units": {
+            "1008": "ккал"
+          }
+        }
+      ],
+      "review_hash": "b57777be45086bc41a82ffa9c4d264718a113f693abf89583f75916d71fd6d07"
+    },
+    {
+      "claim_id": "TFAT-09",
+      "target_id": "nut/1004",
+      "system": "Всасывание",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "fatMed",
+        "fat",
+        "dressing17"
+      ],
+      "evidence": "established",
+      "limit": "Не вычислять долю усвоения по количеству заправки.",
+      "topics": {
+        "topic/vision": "Кулинарный пример с морковью не гарантирует изменения зрения."
+      },
+      "review_hash": "008120ff76b704b738ab10ba7e971a0a77b75c2e536d650abd52fe3c71775dd0"
+    },
+    {
+      "claim_id": "TFAT-C2",
+      "target_id": "nut/1004",
+      "system": "Каротиноиды",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "fat",
+        "dressing17"
+      ],
+      "evidence": "supported",
+      "limit": "Результат исследований доступности каротиноидов не задаёт обязательный объём масла.",
+      "review_hash": "1d3452709c4323d79718c8eb8e970c296b669677c38750b82aafb0635f09268b"
+    },
+    {
+      "claim_id": "O3F-01",
+      "target_id": "family/omega3",
+      "system": "Жирные кислоты",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "omegaHP",
+        "oLPI"
+      ],
+      "evidence": "established",
+      "limit": "Семейство объединяет несколько кислот. Сумма трёх строк не исчерпывает его состав.",
+      "review_hash": "aab01a1b363fb3c0cbdc44d838da7d9be0b0be5e13967dc3ca0f423f90c49d81"
+    },
+    {
+      "claim_id": "O3F-C2",
+      "target_id": "family/omega3",
+      "system": "Сердце и сосуды",
+      "claim_type": "no_benefit_or_uncertain",
+      "source_ids": [
+        "oVital"
+      ],
+      "evidence": "supported",
+      "limit": "При первичной профилактике в VITAL не показано значимого снижения частоты основного комбинированного исхода. Вывод касается изученного препарата.",
+      "topics": {
+        "topic/heart": "Пищевые примеры отличать от результатов профилактического применения добавки."
+      },
+      "review_hash": "95ac9f51d315233f49baa7a2689202d092066735acbc0f7bdb2457e670981b22"
+    },
+    {
+      "claim_id": "ALA-D1",
+      "target_id": "nut/1404",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "АЛК в каноле дана в граммах. В 5 г масла около 457 мг. Количество в семенах льна по сумме 18:3 неизвестно.",
+      "portions": [
+        {
+          "route": "food/172336",
+          "grams": 5,
+          "amount": 0.45685,
+          "unit": "г"
+        },
+        {
+          "route": "food/169414",
+          "grams": 10,
+          "amount": null,
+          "unit": "г",
+          "missing_reason": "Нет отдельной строки 1404. Общая строка 18:3 не определяет принадлежность к омега-3."
+        }
+      ],
+      "review_hash": "f73037a8442ab41083b38d1fbb63a54d7c519c3e1939939d44539916e8fe083e",
+      "quoted_in": {
+        "family/omega3": "В сравнении льна и рыбы оговорено отсутствие точного значения АЛК у льна."
+      }
+    },
+    {
+      "claim_id": "ALA-C1",
+      "target_id": "nut/1404",
+      "system": "Усвоение",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "alaFlax"
+      ],
+      "evidence": "supported",
+      "limit": "Изменение АЛК плазмы при помоле не позволяет вычислить прибавку ЭПК или ДГК для конкретного завтрака.",
+      "review_hash": "04dd6577978624a9cfcae42336b386e7a7f8b3e9ca4c2eaf47c9975eb13fb351"
+    },
+    {
+      "claim_id": "EPA-D1",
+      "target_id": "nut/1278",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Сравнение приготовленных сухим жаром филе. Для солёной рыбы нужна отдельная запись.",
+      "portions": [
+        {
+          "route": "food/175117",
+          "grams": 100,
+          "amount": 0.909,
+          "unit": "г",
+          "additional": {
+            "1272": 1.105
+          }
+        },
+        {
+          "route": "food/171998",
+          "grams": 100,
+          "amount": 0.411,
+          "unit": "г",
+          "additional": {
+            "1272": 1.429
+          }
+        }
+      ],
+      "review_hash": "4d4eae1982e22ddc7898c448b6e15c3a007a7be907f3390724f371065c73002d"
+    },
+    {
+      "claim_id": "EPA-02",
+      "target_id": "nut/1278",
+      "system": "Иммунный ответ",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "oSignals",
+        "oLPI"
+      ],
+      "evidence": "established",
+      "limit": "Механизм передачи сигналов не позволяет обещать, что рыба ускорит заживление.",
+      "review_hash": "0284e08aee333bb4d8bacf77cec76236834a2b490ee0198567a412c401bfa6a5"
+    },
+    {
+      "claim_id": "DHA-D1",
+      "target_id": "nut/1272",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Один бутерброд с половиной филе и целое филе нельзя учитывать одновременно.",
+      "portions": [
+        {
+          "route": "food/171998",
+          "grams": 50,
+          "amount": 0.7145,
+          "unit": "г"
+        },
+        {
+          "route": "food/175155",
+          "grams": 100,
+          "amount": 0.52,
+          "unit": "г"
+        }
+      ],
+      "review_hash": "522b42afc1db58cf1ebf6a661d8a6a8b04b4d1cc4fc75af182725ba97db8c0a7"
+    },
+    {
+      "claim_id": "DHA-01",
+      "target_id": "nut/1272",
+      "system": "Сетчатка",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "dhaRetina",
+        "oLPI"
+      ],
+      "evidence": "established",
+      "limit": "Распределение липидов в сетчатке не доказывает улучшения зрения после еды.",
+      "topics": {
+        "topic/vision": "Разделить роль ДГК и роль витамина A в зрении."
+      },
+      "review_hash": "108c2b1b1d07234181625d5e53897ede210d1dbe44472aef4806de6cf30c7c1d"
+    },
+    {
+      "claim_id": "DHA-09",
+      "target_id": "nut/1272",
+      "system": "Питание во время беременности",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "omegaHP",
+        "oFishFDA",
+        "oFishCook"
+      ],
+      "evidence": "established",
+      "limit": "Учитывать вид рыбы, местные ограничения на улов и приготовление. По АЛК не оценивать индивидуальное образование ДГК.",
+      "topics": {
+        "topic/gest": "При упоминании рыбы проверить вид и термическую обработку. В текущем тексте рассматриваются другие источники витамина A."
+      },
+      "review_hash": "69046be11e6f67d614f5cd183aaedd143206f9268a385d4f831da28d61120622"
+    },
+    {
+      "claim_id": "O6F-01",
+      "target_id": "family/omega6",
+      "system": "Жирные кислоты",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "faoFat",
+        "oLPI"
+      ],
+      "evidence": "established",
+      "limit": "Линолевая кислота представляет лишь одну из кислот семейства омега-6.",
+      "review_hash": "b1d66c9a210a1e1654a27a35d52f9e316da448ce98161cae8ba293f9ce3e2501"
+    },
+    {
+      "claim_id": "O6F-09",
+      "target_id": "family/omega6",
+      "system": "Жирные кислоты",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "faoFat",
+        "laStatus26"
+      ],
+      "evidence": "established",
+      "limit": "Отношение двух семейств не показывает, сколько каждой кислоты человек получил.",
+      "review_hash": "6151872e8f51628e43561d4c741a4feee8ebb8bde0f72e57530ff414b48c4cd3"
+    },
+    {
+      "claim_id": "O6F-C3",
+      "target_id": "family/omega6",
+      "system": "Обмен липидов",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "laStatus26"
+      ],
+      "evidence": "supported",
+      "limit": "Результат по маркерам плазмы не определяет оптимальное отношение масел в рационе.",
+      "review_hash": "e452179f82707a6cd30d12af48d0d798d1b11ce6e0cd0d9e29018899056c191e"
+    },
+    {
+      "claim_id": "LA-D1",
+      "target_id": "nut/1316",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Для канолы различать две самостоятельные строки. Для подсолнечного масла долю из названия не использовать.",
+      "portions": [
+        {
+          "route": "food/172336",
+          "grams": 5,
+          "amount": 0.932,
+          "unit": "г",
+          "additional": {
+            "1404": 0.45685
+          }
+        },
+        {
+          "route": "food/171025",
+          "grams": 5,
+          "amount": null,
+          "unit": "г",
+          "missing_reason": "Нет поля 1316. Описание образца с приблизительной долей не заменяет значение."
+        }
+      ],
+      "review_hash": "f2ede9cb1845b4f7be0f6e0df07f0620ee7de955f2ee3623447a49d474b18a4d"
+    },
+    {
+      "claim_id": "LA-07",
+      "target_id": "nut/1316",
+      "system": "Кожа",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "laBarrier",
+        "laWater"
+      ],
+      "evidence": "established",
+      "limit": "Участие в формировании барьера не служит показанием лечить сухость кожи маслом.",
+      "topics": {
+        "topic/skin": "Проверить разграничение механизмов защиты кожи и результата у конкретного человека."
+      },
+      "review_hash": "ea223c66bfe9a45b40f71a5816744e6b0ffccddd9f5ca868544b657b3489c44c"
+    },
+    {
+      "claim_id": "LA-C2",
+      "target_id": "nut/1316",
+      "system": "Воспаление",
+      "claim_type": "no_benefit_or_uncertain",
+      "source_ids": [
+        "laMarkers"
+      ],
+      "evidence": "supported",
+      "limit": "По этому обзору нельзя утверждать, что линолевая кислота неизменно усиливает или уменьшает воспаление.",
+      "review_hash": "3a2ad4a9967f28f9f31f4d2cc7910be8e9fac4355b9f8b39fac002da2bb8c444"
+    },
+    {
+      "claim_id": "O9F-01",
+      "target_id": "family/omega9",
+      "system": "Обмен липидов",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "o9Synthesis",
+        "faoFat"
+      ],
+      "evidence": "established",
+      "limit": "Олеиновая кислота входит в группу мононенасыщенных. Поле 1292 шире этого вещества.",
+      "review_hash": "d3fc3b2623d1b7aa8502cf473573970e9c958f53e010c0bb3889af4f43542c94"
+    },
+    {
+      "claim_id": "O9F-C3",
+      "target_id": "family/omega9",
+      "system": "Сердце и сосуды",
+      "claim_type": "prevention_evidence",
+      "source_ids": [
+        "o9Predimed18"
+      ],
+      "evidence": "supported",
+      "limit": "Оценивался средиземноморский рацион. Эффект одной жирной кислоты не выделен.",
+      "topics": {
+        "topic/heart": "Избегать обещаний профилактики от отдельной ложки масла."
+      },
+      "review_hash": "9f88adcd2391025ec4e29e57638e9b505121d934da9176b363218d015264d32c"
+    },
+    {
+      "claim_id": "SF-D1",
+      "target_id": "nut/1258",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Одинаковая масса разных жиров не означает равную калорийность. Доля предела считается для всего рациона.",
+      "portions": [
+        {
+          "route": "food/173430",
+          "grams": 10,
+          "amount": 5.0489,
+          "unit": "г"
+        },
+        {
+          "route": "food/172336",
+          "grams": 5,
+          "amount": 0.36825,
+          "unit": "г"
+        },
+        {
+          "route": "food/171413",
+          "grams": 5,
+          "amount": 0.6904,
+          "unit": "г"
+        }
+      ],
+      "review_hash": "4b28f38656965a2fb987c14c0548ccce14863f652d388a9e2c564214a2bb73d6",
+      "quoted_in": {
+        "family/omega9": "К тёплой фасоли сравниваются по 5 г сливочного и оливкового масла по полю 1258."
+      }
+    },
+    {
+      "claim_id": "SF-C3",
+      "target_id": "nut/1258",
+      "system": "Питание населения",
+      "claim_type": "guideline_indication",
+      "source_ids": [
+        "whoSfa"
+      ],
+      "evidence": "established",
+      "limit": "Важна замена насыщенных жиров. Доля от энергии не задаёт цель заполнить шкалу.",
+      "topics": {
+        "topic/ldl": "Сохранить уточнение о продукте замены.",
+        "topic/desserts": "Не выводить количество трансжиров из насыщенных жиров.",
+        "topic/fatliver": "Замена части жиров не определяет индивидуальную цель лечения."
+      },
+      "review_hash": "d4d8ff798398692213f595f14fa9c303e017e4247670e45f1f0c639c91473ff2"
+    },
+    {
+      "claim_id": "MU-D1",
+      "target_id": "nut/1292",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Мононенасыщенные жиры и клетчатка приведены для мякоти авокадо. Олеиновая кислота отдельно не рассчитана.",
+      "portions": [
+        {
+          "route": "food/171705",
+          "grams": 70,
+          "amount": 6.8593,
+          "unit": "г",
+          "additional": {
+            "1079": 4.69
+          }
+        },
+        {
+          "route": "food/171413",
+          "grams": 5,
+          "amount": 3.64805,
+          "unit": "г"
+        }
+      ],
+      "review_hash": "0ef623dce6581f9fb401498792b9120bade024e03f9b20a18a1d4e5f1db46177",
+      "quoted_in": {
+        "family/omega9": "Вся сумма мононенасыщенных жиров не равна количеству омега-9."
+      }
+    },
+    {
+      "claim_id": "MU-01",
+      "target_id": "nut/1292",
+      "system": "Жирные кислоты",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "faoFat",
+        "o9Synthesis"
+      ],
+      "evidence": "established",
+      "limit": "Класс описывает число двойных связей. По нему неизвестна масса омега-9.",
+      "review_hash": "f86db5b62fc2116435bbe007db70239a08274a65872c3932d298d50d84e81983"
+    },
+    {
+      "claim_id": "MU-C1",
+      "target_id": "nut/1292",
+      "system": "Сердце и сосуды",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "fatDivas"
+      ],
+      "evidence": "supported",
+      "limit": "Вторичный исход по ЛПНП в DIVAS не оценивает число предотвращённых инфарктов.",
+      "topics": {
+        "topic/ldl": "Различать замены в рационе, липиды крови и исходы заболеваний."
+      },
+      "review_hash": "0af5ce8b1ffda2ecb67df77fa0a0053403ca80b717cfb015498e523b9482d0c1"
+    },
+    {
+      "claim_id": "PU-D1",
+      "target_id": "nut/1293",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Из суммы полиненасыщенных жиров нельзя вычислить массу линолевой кислоты.",
+      "portions": [
+        {
+          "route": "food/170562",
+          "grams": 20,
+          "amount": 4.6274,
+          "unit": "г",
+          "additional": {
+            "1316": null
+          },
+          "missing_reason": "В записи семечек доступно поле 1293, а поле 1316 отсутствует."
+        }
+      ],
+      "review_hash": "b2b15f86dac1818800a5bfce0b2c423d1b03a1a8e90f2457be1c818efc62eb99"
+    },
+    {
+      "claim_id": "PU-01",
+      "target_id": "nut/1293",
+      "system": "Жирные кислоты",
+      "claim_type": "physiological_role",
+      "source_ids": [
+        "faoFat",
+        "puMed"
+      ],
+      "evidence": "established",
+      "limit": "Общая сумма не определяет долю каждой жирной кислоты.",
+      "review_hash": "f83f90304e16581414401680c783a45b5a7278f07403049fe13d05755645c02a"
+    },
+    {
+      "claim_id": "PU-C1",
+      "target_id": "nut/1293",
+      "system": "Сердце и сосуды",
+      "claim_type": "no_benefit_or_uncertain",
+      "source_ids": [
+        "puReview"
+      ],
+      "evidence": "uncertain",
+      "limit": "Неопределённость эффекта по событиям не даёт оснований прогнозировать пользу порции.",
+      "review_hash": "2f7ffc32a926be3f4e5429ba2982fcfd5d993d52f3be372d681d564718c9bbd7"
+    },
+    {
+      "claim_id": "AA-TRP",
+      "target_id": "nut/1210",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "В составе триптофан хранится в граммах, ниацин в миллиграммах. Ниациновый эквивалент требует обоих полей.",
+      "portions": [
+        {
+          "route": "food/171477",
+          "grams": 100,
+          "amount": 0.362,
+          "unit": "г",
+          "additional": {
+            "1167": 13.712
+          },
+          "additional_units": {
+            "1167": "мг"
+          }
+        }
+      ],
+      "review_hash": "b60e3b44b7f88bf3bed10d5494c30489024943c2a0a98e50ce523ee720144122"
+    },
+    {
+      "claim_id": "TR-C2",
+      "target_id": "nut/1210",
+      "system": "Нервная система",
+      "claim_type": "caution_or_harm",
+      "source_ids": [
+        "sleepNCCIH"
+      ],
+      "evidence": "established",
+      "limit": "Лекарственное взаимодействие относится к добавкам L-триптофана. Не распространять предупреждение на обычный ужин.",
+      "review_hash": "7c90159255c82f8be3eff553b9d7ad80edf9962dc276a8b0babfd9f32210fb43"
+    },
+    {
+      "claim_id": "AA-LEU",
+      "target_id": "nut/1213",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Не прибавлять отдельно массу лейцина к белку молока.",
+      "portions": [
+        {
+          "route": "food/172217",
+          "grams": 200,
+          "amount": 0.598,
+          "unit": "г",
+          "additional": {
+            "1003": 6.3
+          }
+        }
+      ],
+      "review_hash": "69c9a29c331f1f163beb962a07adedfd7c164f4aa2832c3cacd0b6801524dea8"
+    },
+    {
+      "claim_id": "LE-C2",
+      "target_id": "nut/1213",
+      "system": "Мышцы",
+      "claim_type": "no_benefit_or_uncertain",
+      "source_ids": [
+        "leuLace"
+      ],
+      "evidence": "supported",
+      "limit": "В испытании LACE не выявили убедительного преимущества по подвижности. Это отдельный исход от краткосрочного синтеза белка.",
+      "topics": {
+        "topic/muscles": "Не предсказывать силу по количеству лейцина в молоке."
+      },
+      "review_hash": "a4e7ef8eb6e9f6c03b9318d1352f6183f09df77d9056bcd4ee046c54afe55985"
+    },
+    {
+      "claim_id": "AA-LYS",
+      "target_id": "nut/1214",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Масса лизина на тарелке не определяет усвояемость. Смешанный гарнир проверяется отдельно.",
+      "portions": [
+        {
+          "route": "food/169757",
+          "grams": 150,
+          "amount": 0.1455,
+          "unit": "г",
+          "additional": {
+            "1003": 4.035
+          }
+        },
+        {
+          "route": "food/172421",
+          "grams": 150,
+          "amount": 0.945,
+          "unit": "г",
+          "additional": {
+            "1003": 13.53
+          }
+        }
+      ],
+      "review_hash": "f93cc62013d9e326db8cb4e610b56d6bf5c6de7cc4667f3138285590ea276f5e",
+      "quoted_in": {
+        "nut/1003": "При изменении белка готовой чечевицы проверить сравнение с сухой формой."
+      }
+    },
+    {
+      "claim_id": "LY-C2",
+      "target_id": "nut/1214",
+      "system": "Инфекции",
+      "claim_type": "no_benefit_or_uncertain",
+      "source_ids": [
+        "lysColdTrial",
+        "lysColdReview"
+      ],
+      "evidence": "uncertain",
+      "limit": "Результаты испытания добавки для профилактики рецидивов не устанавливают эффект при активном эпизоде или от пищевого источника.",
+      "review_hash": "eeede8d4c8c6da6f48ad62476b45e8399b547f89b0cc69e1d08b8d464e2b3f71"
+    },
+    {
+      "claim_id": "AA-VAL",
+      "target_id": "nut/1219",
+      "system": "Состав пищи",
+      "claim_type": "composition",
+      "source_ids": [
+        "csv"
+      ],
+      "evidence": "established",
+      "limit": "Количество валина из гречки даёт нижнюю границу. Белок хлеба известен отдельно. У масла опубликован ноль.",
+      "portions": [
+        {
+          "route": "food/170686",
+          "grams": 150,
+          "amount": 0.2595,
+          "unit": "г",
+          "additional": {
+            "1003": 5.07
+          }
+        },
+        {
+          "route": "food/172688",
+          "grams": 40,
+          "amount": null,
+          "unit": "г",
+          "additional": {
+            "1003": 4.98
+          },
+          "missing_reason": "В этой записи хлеба отсутствует значение для поля 1219. Известную массу белка не используем для оценки валина."
+        },
+        {
+          "route": "food/171413",
+          "grams": 5,
+          "amount": 0,
+          "unit": "г"
+        }
+      ],
+      "review_hash": "92f5dd9ce7a8b151f3fd729218831c1809c12196d9d853ee0faa2f3a81fc04cc"
+    },
+    {
+      "claim_id": "VA-C1",
+      "target_id": "nut/1219",
+      "system": "Физическая нагрузка",
+      "claim_type": "no_benefit_or_uncertain",
+      "source_ids": [
+        "valEndurance26"
+      ],
+      "evidence": "supported",
+      "limit": "Обзор смесей BCAA и лейцина не доказывает устойчивого преимущества по выносливости и не изолирует валин.",
+      "topics": {
+        "topic/muscles": "Белок в продуктах не приравнивать к спортивным добавкам."
+      },
+      "review_hash": "90a01cd89f1ff946df93ccfe8ebe523d77d292afb4fffac69bc60d3695106b72"
+    },
+    {
+      "claim_id": "VA-C2",
+      "target_id": "nut/1219",
+      "system": "Восстановление после нагрузки",
+      "claim_type": "treatment_evidence",
+      "source_ids": [
+        "bcExercise25"
+      ],
+      "evidence": "uncertain",
+      "limit": "Субъективное уменьшение болезненности при приёме смеси не позволяет обещать действие отдельного валина.",
+      "review_hash": "55500d3135f0e3e486189901246e530e069172a39152a2db58bd8230d6611b5e"
     }
   ]
 }

@@ -5,10 +5,12 @@ const context=vm.createContext({console,setTimeout:()=>1,clearTimeout(){},docume
 const scripts=[...fs.readFileSync(path.join(base,'index.html'),'utf8').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)];
 for(const [,file] of scripts)vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),context);
 const run=s=>vm.runInContext(s,context);
-const impact=process.argv[2]==='--impact';
+const impact=process.argv[2]==='--impact', coverageReport=process.argv[2]==='--coverage';
 if(impact && !process.argv[3])throw Error('Укажите claim_id или маршрут');
-require('./tools/claims.cjs')(run('({T,V,portionExamples,portionText,amountUnit,balance,food,kitchen:window.foodKitchen})'),impact?process.argv[3]:null);
-if(impact)process.exit(0);
+const catalog=run(`({T,V,F,vitamins,ids:[...core,...extraNutrients,...mineralIds],omegaFamilies,
+ portionExamples,portionText,nutrientGuides,amountUnit,balance,food,kitchen:window.foodKitchen})`);
+require('./tools/claims.cjs')(catalog,impact?process.argv[3]:null,coverageReport);
+if(impact || coverageReport)process.exit(0);
 const call=action=>handlers.submit({preventDefault(){}});
 const rows=run('Object.values(V)');
 for(const v of rows){const html=run('food('+v.id+')');assert(html.includes('food-'+v.food_id+'.webp'));assert(!html.includes('>undefined<'));for(const file of html.matchAll(/src="([^"]+)"/g))assert(fs.existsSync(path.join(base,file[1])));}
@@ -371,7 +373,64 @@ console.log('Passed complete and incomplete bounds at 0 and 100 percent, daily a
  assert.equal(run('state.journal.length'),1);
 }
 console.log('Passed 12 serving pairs, totals and fibre toggle, diary links, zero vs missing, editing, Back and cancel.');
+// Тексты SCI-14b в прежнем каркасе. Проверяем, что виден полный текст, а ссылки ведут к нужной форме.
+{
+ const saved=store.get('list.nutrition.v1');
+ const guides=run('nutrientGuides');
+ const families={omega3:[1404,1278,1272],omega6:[1316],omega9:[1292]};
+ const expected=[1003,1004,1404,1278,1272,1316,1258,1292,1293,1210,1213,1214,1219].map(k=>'nut/'+k)
+  .concat(Object.keys(families).map(k=>'family/'+k));
+ assert.deepEqual(Object.keys(guides).sort(),expected.sort());
+ let anchors=0;
+ for(const [route,guide] of Object.entries(guides)){
+  const [page,key]=route.split('/');
+  run("go('"+page+"','"+key+"')");
+  const html=node('#main').firstChild.innerHTML;
+  const text=html.replace(/<[^>]*>/g,'');
+  assert(!/undefined|NaN|claim_id|\*\*/.test(html),route);
+  assert.equal((html.match(/<h1>/g)||[]).length,1);
+  assert(!html.includes('role="tab"')&&!html.includes('id="portion-grams"'),route);
+  for(const section of guide.sections){
+   for(const part of [section.title,...section.paragraphs])assert.equal(text.split(part).length,2,route+' · '+part);
+   for(const [word,to,id] of section.links.flat()){
+    assert(html.includes('data-route="'+to+'" data-id="'+id+'">'+word+'</button>'),route+' → '+word);
+    run("go('"+to+"','"+id+"')");
+    if(to==='food')assert(node('#main').firstChild.innerHTML.includes(run('V['+id+'].form')));
+    assert(run('window.atlasBack()'));
+    assert.equal(node('#main').firstChild.innerHTML,html,route+' · возврат');
+    anchors++;
+   }
+  }
+  assert(html.includes('Материалы и источники'));
+  assert.equal((html.match(/<a href="https:\/\//g)||[]).length,guide.sources.length+1);
+  for(const [label,url] of guide.sources)assert(html.includes('href="'+url+'">'+label+'</a>'));
+  if(page==='nut'){
+   const list=run("pendingSections.get('Сравнить продукты по порции')()");
+   const ids=Array.from(list.matchAll(/data-route="food" data-id="(\d+)"/g),m=>+m[1]);
+   assert.deepEqual(ids,Array.from(run('rankedPortions('+key+').map(v=>v.id)')));
+  }else{
+   const forms=html.split('<div class="chip">')[1].split('</div>')[0];
+   assert.deepEqual(Array.from(forms.matchAll(/data-route="nut" data-id="(\d+)"/g),m=>+m[1]),families[key]);
+   assert(!run("diary();pendingSections.get('Другие компоненты пищи')()").includes('data-id="'+key+'"'));
+   checkTotal([{vid:175117,g:100}],key,0,0);
+  }
+  run('window.atlasBack()');
+ }
+ assert.equal(store.get('list.nutrition.v1'),saved);
+ checkTotal([{vid:173430,g:5},{vid:172336,g:5}],1258,2.8927);
+ checkTotal([{vid:171998,g:50},{vid:171998,g:50}],1272,1.429);
+ checkPortion(171705,70,1079,4.69);
+ checkTotal([{vid:172336,g:5},{vid:169414,g:10}],1404,0.45685,1);
+ assert(component(1404,[{vid:169414,g:10}]).includes('нет данных'));
+ assert(component(1316,[{vid:170562,g:20}]).includes('нет данных'));
+ assert(component(1293,[{vid:170562,g:20}]).includes('>4,63 г<'));
+ assert(run("nutrient(1003).includes('С началом диализа')"));
+ assert(run("nutrient(1210).includes('Это предупреждение относится к добавкам')"));
+ assert(run("nutrient(1272).includes('хорошо приготовленную рыбу')"));
+ console.log('Passed '+expected.length+' integrated texts, '+anchors+' anchors, quantities, family routes and read-only navigation.');
+}
 run("balanceRange='week'");assert(run('diary()').includes('из 7'));
+assert(component(1293,[{vid:170562,g:20}]).includes('>0,66 г<')); // среднее за неделю
 // Exercise the same deferred mineral section which opens in the diary.
 const mineralSection = () => run("diary();pendingSections.get('Минералы')()");
 const savedStandard = run('state.standard'), savedProfile = run('state.profile');
@@ -393,7 +452,6 @@ assert(!run("mineralBalanceHelp('1088',null,2,2)"));
 run("state.standard="+JSON.stringify(savedStandard)+";state.profile="+JSON.stringify(savedProfile));
 const p=JSON.parse(store.get('list.nutrition.v1'));assert(p.journal.length===1&&p.shop.length===1&&p.profile);
 console.log('Passed',rows.length,'food variants,',topics.length,'topics, 120 images, all nutrients, search, back stack, meal entry, purchases, saved state and daily/weekly/partial/missing calculations. Fe',iron,'mg for 150g,',fraction.toFixed(2),'percent.');
-for(const family of ['omega3','omega6','omega9'])assert(run('familyPage('+JSON.stringify(family)+')').includes('Материалы и источники'));
 assert(run('!T.bleeding && T.menses.title==="Ритм цикла"'));
 assert(run('Object.values(V).every(v=>v.topic_ids.every(id=>!!T[id]))'));
 assert(run("food(169097).includes('data-route=\"vit\" data-id=\"C\"') && food(169097).includes('data-route=\"food\" data-id=\"172421\"')"));
