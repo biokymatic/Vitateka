@@ -15,6 +15,7 @@ GROUPS = {
     'Крахмал и сахара': ('SCI-05c-starch-and-sugars.md',),
     'Аминокислоты': ('SCI-05b-amino-acids.md',),
     'Жирные кислоты': ('SCI-04a-omega.md', 'SCI-04b-fat-classes.md'),
+    'Продукты из примеров дневника': ('SCI-07i-foods.md',),
     'Орехи, семена и масла': ('SCI-07h-foods.md',),
     'Крупы и гарниры': ('SCI-07g-foods.md',),
     'Овощи': ('SCI-07e-foods.md',),
@@ -89,7 +90,11 @@ def build():
                 raise ValueError(key)
             seen.add(key)
             out += ['<details>\n<summary><b>'+title+'</b></summary>', body, '</details>']
-    if len(seen) != 40 + len(reviewed) or not reviewed <= seen:
+    packages = {name for group in GROUPS.values() for name in group}
+    with (ROOT / 'coverage.tsv').open(encoding='utf-8', newline='') as stream:
+        foods = {r['target_id'] for r in csv.DictReader(stream, delimiter='\t')
+                 if r['target_id'].startswith('food/') and r['package'] in packages}
+    if seen != reviewed | foods or len(foods) < 51:
         raise ValueError(len(seen))
     out.append('## Материалы и источники')
     out.extend(sources)

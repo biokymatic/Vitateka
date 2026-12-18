@@ -14,9 +14,17 @@
     "fdc": {
       "title": "USDA FoodData Central · SR Legacy, выпуск апреля 2018 г.",
       "url": "https://fdc.nal.usda.gov/download-datasets/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-19",
+      "organization": "USDA, Agricultural Research Service",
+      "checked_location": "Download Datasets, SR Legacy, April 2018. Страница выпуска, без повторной загрузки архива.",
+      "scope_by_package": {
+        "SCI-07i-foods.md": "Download Datasets, SR Legacy, April 2018. Страница выпуска, без повторной загрузки архива."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
+      }
     },
     "csv": {
       "title": "USDA · исходный архив SR Legacy, CSV",
@@ -42,7 +50,11 @@
         "SCI-14b-protein-fat.md": "Ранее сверенный SR Legacy. Проверка импорта 171413, 171705, 172420 и 172421 по полям 1003, 1004, 1008 и 1051 в assets/data.js. Архив повторно не загружался.",
         "SCI-14b-amino-acids.md": "Ранее сверенный SR Legacy, импорт в assets/data.js. Поля 1003, 1167, 1210, 1213, 1214, 1219 у 169757, 170686, 171413, 171477, 172217, 172421 и 172688. Обнаружены пропуски по аминокислотам у хлеба. Повторной загрузки архива не было.",
         "SCI-14b-carbohydrate-fiber.md": "Ранее проверенный импорт SR Legacy в assets/data.js. 170686, 173757, 173963. Граммы на 100 г для 1005, 1079, 2000 и пропуск 1009 у готовой гречки. Без повторной загрузки.",
-        "SCI-14b-starch-sugars.md": "Проверенный ранее импорт USDA в assets/data.js. Поля 1005, 1009–1013, 1079 и 2000 у 169704, 170393, 174683, 171688, 172217 и 170686. Частоты по 133 формам. Архив заново не загружался."
+        "SCI-14b-starch-sugars.md": "Проверенный ранее импорт USDA в assets/data.js. Поля 1005, 1009–1013, 1079 и 2000 у 169704, 170393, 174683, 171688, 172217 и 170686. Частоты по 133 формам. Архив заново не загружался.",
+        "SCI-07i-foods.md": "Ранее сверенный импорт SR Legacy, 11 FDC ID в таблицах состава пакета. Повторный пересчёт из values на 100 г выбранной формы, включая отсутствие отдельных ключей."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "kz": {
@@ -115,10 +127,12 @@
       "publication_date": "2022-03-10",
       "scope_by_package": {
         "SCI-14b-protein-fat.md": "Аннотация, Study selection и Results. 12 РКИ по доступности каротиноидов, отдельно 27 работ in vitro.",
-        "SCI-14b-carotenoids.md": "Abstract, Results и Conclusions. Жир и доступность каротиноидов. 12 РКИ и 27 исследований in vitro."
+        "SCI-14b-carotenoids.md": "Abstract, Results и Conclusions. Жир и доступность каротиноидов. 12 РКИ и 27 исследований in vitro.",
+        "SCI-07i-foods.md": "PMID 34897461. Резюме, 27 работ in vitro и 12 РКИ. Совместный приём жира и каротиноидов, биодоступность. Без оптимальной дозы заправки или клинического вывода."
       },
       "checked_at_by_package": {
-        "SCI-14b-carotenoids.md": "2026-12-13"
+        "SCI-14b-carotenoids.md": "2026-12-13",
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "iron": {
@@ -163,7 +177,11 @@
       "checked_location": "Introduction, Assessing Vitamin D Status, Vitamin D Deficiency, Food, Health Risks, Interactions; tables 2–4",
       "limitations": "Нормы FNB; перенос в дневник РК не предусмотрен.",
       "scope_by_package": {
-        "SCI-14a-AD.md": "Introduction, Health, Groups at risk"
+        "SCI-14a-AD.md": "Introduction, Health, Groups at risk",
+        "SCI-07i-foods.md": "Introduction. Всасывание кальция. Наличие D проверяется отдельно для каждого образца."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "b7": {
@@ -197,7 +215,11 @@
       "accessed_at": "2026-12-01",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
-        "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Groups at Risk, Health, Interactions"
+        "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Groups at Risk, Health, Interactions",
+        "SCI-07i-foods.md": "Introduction. Формирование эритроцитов и функции нервной системы."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "plan": {
@@ -552,9 +574,17 @@
       "title": "USDA FoodData Central · Data Documentation",
       "url": "https://fdc.nal.usda.gov/data-documentation/",
       "scope": "Типы данных и происхождение показателей состава",
-      "status": "discovered",
+      "status": "verified",
       "origin": "Подготовка методологии; найден официальный источник, полный текст и применимость к конкретным тезисам требуют проверки",
-      "accessed_at": null
+      "accessed_at": "2026-12-19",
+      "organization": "USDA, Agricultural Research Service",
+      "checked_location": "Data Documentation, тип SR Legacy и ссылка на документацию. Страница описывает набор, не отдельные числа.",
+      "scope_by_package": {
+        "SCI-07i-foods.md": "Data Documentation, тип SR Legacy и ссылка на документацию. Страница описывает набор, не отдельные числа."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
+      }
     },
     "method-cochrane": {
       "title": "Cochrane Handbook · Chapter 14",
@@ -654,7 +684,11 @@
         "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07h-foods.md": "Introduction, nerve and muscle function",
-        "SCI-14a-magnesium.md": "2026-12-08 · Introduction, Food, Deficiency, Health Risks, Interactions. Верхний уровень США относится к препаратам и добавкам."
+        "SCI-14a-magnesium.md": "2026-12-08 · Introduction, Food, Deficiency, Health Risks, Interactions. Верхний уровень США относится к препаратам и добавкам.",
+        "SCI-07i-foods.md": "Introduction. Магний участвует в работе мышц и нервов."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "dGuideline": {
@@ -781,7 +815,11 @@
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-14a-B3-B5.md": "2026-12-06 · Introduction, Tryptophan, Groups, Health Risks",
-        "SCI-14b-amino-acids.md": "Introduction, Recommended Intakes и Sources of Niacin. Единицы, роль НАД и оценка 60 мг триптофана на 1 мг НЭ."
+        "SCI-14b-amino-acids.md": "Introduction, Recommended Intakes и Sources of Niacin. Единицы, роль НАД и оценка 60 мг триптофана на 1 мг НЭ.",
+        "SCI-07i-foods.md": "Introduction, Recommended Intakes, Sources. Расчёт НЭ из ниацина и триптофана, условность соотношения 60 к 1."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "odsPantothenicAcid": {
@@ -819,9 +857,13 @@
       "accessed_at": "2026-12-08",
       "scope_by_package": {
         "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
-        "SCI-14a-calcium.md": "2026-12-08 · Introduction, Calcium Status, Food, Groups at Risk, Health Risks, Interactions."
+        "SCI-14a-calcium.md": "2026-12-08 · Introduction, Calcium Status, Food, Groups at Risk, Health Risks, Interactions.",
+        "SCI-07i-foods.md": "Introduction. Минеральная основа костей и зубов, работа мышц."
       },
-      "checked_location": "Introduction, Calcium Status, Food, Groups at Risk, Health Risks, Interactions."
+      "checked_location": "Introduction, Calcium Status, Food, Groups at Risk, Health Risks, Interactions.",
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
+      }
     },
     "atlasPhosphorus": {
       "title": "Phosphorus · функции, источники и питание",
@@ -945,7 +987,11 @@
         "SCI-04a-omega.md": "Introduction, Food, Table 1, Cardiovascular Disease, Cognitive Function",
         "SCI-07h-foods.md": "Introduction, Food, Table 2. АЛК в чиа, каноле и грецких орехах",
         "SCI-14b-omega3-ala.md": "2026-12-12 · Introduction, Table 1, Sources, CVD, Safety. Различия АЛК, ЭПК, ДГК, ограниченное превращение и источники.",
-        "SCI-14b-epa-dha.md": "2026-12-12 · Introduction, Sources, Cardiovascular Disease, Pregnancy, Cognitive Function. Пищевые формы и ограничения переноса выводов испытаний."
+        "SCI-14b-epa-dha.md": "2026-12-12 · Introduction, Sources, Cardiovascular Disease, Pregnancy, Cognitive Function. Пищевые формы и ограничения переноса выводов испытаний.",
+        "SCI-07i-foods.md": "Introduction, Sources, Table 2. АЛК в семенах льна, ЭПК и ДГК в рыбе, различия кормления. Мембраны, ДГК в сетчатке. Не переносить цифры таблицы в импорт."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "cochraneO6": {
@@ -969,7 +1015,11 @@
         "SCI-04a-omega.md": "Making Healthy Food Choices",
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-14b-omega6-9.md": "2026-12-12 · Источники мононенасыщенных жиров и примеры замены при приготовлении.",
-        "SCI-14b-fat-classes.md": "2026-12-12 · Источники и замена насыщенных жиров мононенасыщенными, ЛПНП."
+        "SCI-14b-fat-classes.md": "2026-12-12 · Источники и замена насыщенных жиров мононенасыщенными, ЛПНП.",
+        "SCI-07i-foods.md": "Источники мононенасыщенных жиров и раздел Making Healthy Food Choices. Авокадо как компонент бутерброда."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "whoSfa": {
@@ -993,7 +1043,11 @@
         "SCI-04b-fat-classes.md": "aged 2 and over, 10% and 1% of total energy, replacements",
         "SCI-07h-foods.md": "WHO 2023, replacement of saturated and trans-fatty acids",
         "SCI-14b-omega6-9.md": "2026-12-12 · Замена насыщенных жиров ненасыщенными из растительных источников. Без вывода о превосходстве отдельного масла.",
-        "SCI-14b-fat-classes.md": "2026-12-12 · Проценты энергии и возраст от двух лет, источники для замены."
+        "SCI-14b-fat-classes.md": "2026-12-12 · Проценты энергии и возраст от двух лет, источники для замены.",
+        "SCI-07i-foods.md": "Абзацы о замене насыщенных жиров растительными ненасыщенными. Направление замены в рационе, без обещаний исходов на порцию."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "whoTrans": {
@@ -1034,11 +1088,15 @@
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Functions, essential amino acids and everyday diet",
         "SCI-14b-protein-fat.md": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей.",
-        "SCI-14b-amino-acids.md": "Essential amino acids и абзац о сочетании бобовых и зерновых в течение дня."
+        "SCI-14b-amino-acids.md": "Essential amino acids и абзац о сочетании бобовых и зерновых в течение дня.",
+        "SCI-07i-foods.md": "Functions, Essential amino acids. Аминокислоты для белков и восстановления тканей. Лейцин, триптофан и валин поступают с пищей."
       },
       "organization": "MedlinePlus",
       "source_type": "clinical_education",
-      "checked_location": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей."
+      "checked_location": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей.",
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
+      }
     },
     "efsaWater": {
       "title": "EFSA · Dietary Reference Values for water (2010)",
@@ -1070,11 +1128,15 @@
         "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-14b-carbohydrate-fiber.md": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018."
+        "SCI-14b-carbohydrate-fiber.md": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
+        "SCI-07i-foods.md": "What should I eat and drink, whole grains и liquids. Цельнозерновой хлеб, клетчатка и питьё."
       },
       "source_type": "health_education",
       "organization": "NIDDK",
-      "checked_location": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018."
+      "checked_location": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
+      }
     },
     "carbMed": {
       "title": "MedlinePlus · Carbohydrates",
@@ -1193,11 +1255,15 @@
       "accessed_at": "2026-12-12",
       "scope_by_package": {
         "SCI-05c-starch-and-sugars.md": "Malabsorption, symptoms and dose, distinction from milk allergy",
-        "SCI-14b-starch-sugars.md": "Definition & Facts, различие непереносимости и иммунной аллергии. Редакция февраль 2018."
+        "SCI-14b-starch-sugars.md": "Definition & Facts, различие непереносимости и иммунной аллергии. Редакция февраль 2018.",
+        "SCI-07i-foods.md": "Definition & Facts. Молочный сахар, разница между непереносимостью и иммунной реакцией."
       },
       "source_type": "health_education",
       "organization": "NIDDK",
-      "checked_location": "Definition & Facts, различие непереносимости и иммунной аллергии. Редакция февраль 2018."
+      "checked_location": "Definition & Facts, различие непереносимости и иммунной аллергии. Редакция февраль 2018.",
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
+      }
     },
     "nnrPhyto2023": {
       "title": "Nordic Nutrition Recommendations 2023 · Phytochemicals and antioxidants",
@@ -1422,7 +1488,11 @@
       "status": "verified",
       "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-07b-eggs-chickpeas-soy.md": "Major food allergens: egg and soybean"
+        "SCI-07b-eggs-chickpeas-soy.md": "Major food allergens: egg and soybean",
+        "SCI-07i-foods.md": "Food Allergies, Major Food Allergens. Рыба, молоко и пшеница. Без переноса правил маркировки США."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "levoMed": {
@@ -1586,7 +1656,11 @@
       "accessed_at": "2026-12-03",
       "checked_location": "Gluten, cross-contact, oats",
       "scope_by_package": {
-        "SCI-07g-foods.md": "Gluten, cross-contact, oats"
+        "SCI-07g-foods.md": "Gluten, cross-contact, oats",
+        "SCI-07i-foods.md": "What foods and drinks contain gluten. Пшеница при целиакии, продукт с обычной пшеничной мукой."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "kiwiHayward": {
@@ -3130,12 +3204,16 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Abstract, Design, Results. Выпечка с льном, изменение АЛК плазмы в течение месяца. Маркер доступности.",
       "scope_by_package": {
-        "SCI-14b-omega3-ala.md": "Abstract, Design, Results. Выпечка с льном, изменение АЛК плазмы в течение месяца. Маркер доступности."
+        "SCI-14b-omega3-ala.md": "Abstract, Design, Results. Выпечка с льном, изменение АЛК плазмы в течение месяца. Маркер доступности.",
+        "SCI-07i-foods.md": "PMID 18689552. Резюме, Design и Results. АЛК плазмы при употреблении выпечки с молотыми и целыми семенами. Дозу исследования не переносить на рецепт."
       },
       "pmid": "18689552",
       "doi": "10.1080/07315724.2008.10719693",
       "publication_date": "2008 Apr",
-      "authors": "J Alejandro Austria, Melanie N Richard, Mirna N Chahine, et al."
+      "authors": "J Alejandro Austria, Melanie N Richard, Mirna N Chahine, et al.",
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
+      }
     },
     "alaPostMI": {
       "title": "n-3 fatty acids and cardiovascular events after myocardial infarction.",
@@ -4674,7 +4752,11 @@
       "checked_location": "Carbohydrate и Food Energy, с. 12–13. Углеводы по разности включают волокна. Отдельное определение фракций. Методология, числовой импорт остаётся SR Legacy 2018.",
       "scope_by_package": {
         "SCI-14b-carbohydrate-fiber.md": "Carbohydrate и Food Energy, с. 12–13. Углеводы по разности включают волокна. Отдельное определение фракций. Методология, числовой импорт остаётся SR Legacy 2018.",
-        "SCI-14b-starch-sugars.md": "Методика SR28, первоначальный выпуск 2015, редакция май 2016. Carbohydrate, раздельные методы для сахаров, крахмала и итога по разности. Не устанавливает точную причину расхождения в образце молока."
+        "SCI-14b-starch-sugars.md": "Методика SR28, первоначальный выпуск 2015, редакция май 2016. Carbohydrate, раздельные методы для сахаров, крахмала и итога по разности. Не устанавливает точную причину расхождения в образце молока.",
+        "SCI-07i-foods.md": "Carbohydrate, страницы 20–21 PDF. Метод разности и раздельное определение фракций. Это справка о методе, не дополнительный импорт."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "glucosePhys": {
@@ -5074,7 +5156,11 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Размер порции, приём с пищей, йогурт и сыр, Calcium and Vitamin D. Пересмотр февраль 2018.",
       "scope_by_package": {
-        "SCI-14b-starch-sugars.md": "Размер порции, приём с пищей, йогурт и сыр, Calcium and Vitamin D. Пересмотр февраль 2018."
+        "SCI-14b-starch-sugars.md": "Размер порции, приём с пищей, йогурт и сыр, Calcium and Vitamin D. Пересмотр февраль 2018.",
+        "SCI-07i-foods.md": "Eating, Diet, & Nutrition. Индивидуальная переносимость, уменьшение количества лактозы."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "lactSymptoms": {
@@ -5127,7 +5213,11 @@
       "accessed_at": "2026-12-12",
       "checked_location": "С. 5, Lactose Intolerance. В коровьем молоке без лактозы сохраняется белок. Педиатрический документ, указания по смесям не используются.",
       "scope_by_package": {
-        "SCI-14b-starch-sugars.md": "С. 5, Lactose Intolerance. В коровьем молоке без лактозы сохраняется белок. Педиатрический документ, указания по смесям не используются."
+        "SCI-14b-starch-sugars.md": "С. 5, Lactose Intolerance. В коровьем молоке без лактозы сохраняется белок. Педиатрический документ, указания по смесям не используются.",
+        "SCI-07i-foods.md": "Milk-Free Diet Guidance, стр. 5 PDF. В безлактозном коровьем молоке остаётся молочный белок. Без переноса педиатрических схем."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "applePress26": {
@@ -5983,6 +6073,100 @@
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13"
+      }
+    },
+    "foodTemps": {
+      "title": "FoodSafety.gov · температура внутри рыбы и птицы",
+      "organization": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+      "publication_date": null,
+      "source_type": "safety_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07i-foods.md",
+      "accessed_at": "2026-12-19",
+      "checked_location": "Safe Minimum Internal Temperature Chart, строки Seafood и Chicken, turkey, and other poultry. Последняя рецензия 21.11.2024.",
+      "limitations": "Температура внутри сырого продукта при готовке. Для разогрева остатков у таблицы другая строка.",
+      "scope_by_package": {
+        "SCI-07i-foods.md": "Safe Minimum Internal Temperature Chart, строки Seafood и Chicken, turkey, and other poultry. Последняя рецензия 21.11.2024."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
+      }
+    },
+    "foodSteps": {
+      "title": "FoodSafety.gov · приготовление и хранение",
+      "organization": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "publication_date": null,
+      "source_type": "safety_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07i-foods.md",
+      "accessed_at": "2026-12-19",
+      "checked_location": "Clean, Separate, Cook, Chill. Последняя рецензия 18.09.2023.",
+      "limitations": "Бытовые меры для скоропортящейся пищи. Маркировка и условия хранения конкретной упаковки проверяются отдельно.",
+      "scope_by_package": {
+        "SCI-07i-foods.md": "Clean, Separate, Cook, Chill. Последняя рецензия 18.09.2023."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
+      }
+    },
+    "linseedBfr": {
+      "title": "BfR · молотые семена льна и приготовление",
+      "organization": "Bundesinstitut für Risikobewertung",
+      "url": "https://www.bfr.bund.de/en/notification/hydrocyanic-acid-and-cadmium-in-linseeds/",
+      "publication_date": "2026-06-16",
+      "source_type": "risk_assessment",
+      "status": "verified",
+      "origin": "research/SCI-07i-foods.md",
+      "accessed_at": "2026-12-19",
+      "checked_location": "Communication No. 034/2026, разделы о сыром молотом льне, детях и нагревании.",
+      "limitations": "Вывод о сыром помоле для маленьких детей. Оценки количества для взрослых не переносить на детей. Нагревание не устраняет кадмий.",
+      "scope_by_package": {
+        "SCI-07i-foods.md": "Communication No. 034/2026, разделы о сыром молотом льне, детях и нагревании.",
+        "SCI-14b-omega3-ala.md": "Communication No. 034/2026, разделы о сыром молотом льне, детях и нагревании."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-14b-omega3-ala.md": "2026-12-19"
+      }
+    },
+    "linseedLabel": {
+      "title": "ЕС · маркировка льна для приготовления",
+      "organization": "European Commission",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj/eng",
+      "publication_date": "2023-04-25",
+      "source_type": "regulation",
+      "status": "verified",
+      "origin": "research/SCI-07i-foods.md",
+      "accessed_at": "2026-12-19",
+      "checked_location": "Regulation (EU) 2023/915, исходное приложение I, 2.3.2, предупреждение на некоторых упаковках льна.",
+      "limitations": "Только пример маркировки для варки и выпечки. Это первоначальная редакция акта ЕС с изменениями, не оценка действующих правовых требований Казахстана.",
+      "scope_by_package": {
+        "SCI-07i-foods.md": "Regulation (EU) 2023/915, исходное приложение I, 2.3.2, предупреждение на некоторых упаковках льна.",
+        "SCI-14b-omega3-ala.md": "Regulation (EU) 2023/915, исходное приложение I, 2.3.2, предупреждение на некоторых упаковках льна."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-14b-omega3-ala.md": "2026-12-19"
+      }
+    },
+    "namedOils": {
+      "title": "ФАО и ВОЗ · виды подсолнечного масла",
+      "organization": "Codex Alimentarius Commission",
+      "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/tr/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXS+210-1999%2FCXS_210e.pdf#page=4",
+      "publication_date": null,
+      "source_type": "food_standard",
+      "status": "verified",
+      "origin": "research/SCI-07i-foods.md",
+      "accessed_at": "2026-12-19",
+      "checked_location": "CXS 210-1999. Описание подсолнечных масел и раздел Essential composition and quality factors, high-oleic acid sunflower oil.",
+      "limitations": "Разные типы масла. Критерий стандарта не использовать для расчёта состава марки.",
+      "scope_by_package": {
+        "SCI-07i-foods.md": "CXS 210-1999. Описание подсолнечных масел и раздел Essential composition and quality factors, high-oleic acid sunflower oil."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
       }
     }
   },
