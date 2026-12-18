@@ -308,6 +308,61 @@ def check_major_minerals(browser):
     print('Calcium label, magnesium shopping, real links, four widths, profile norms and returning to each selection passed')
 
 
+def check_food_guides(browser):
+    p = start(browser, width=320)
+    main = p.locator('main')
+    catalog = p.locator('#nav [data-id="catalog"]')
+    catalog.click()
+    initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
+    guides = p.evaluate("foodGuides")
+    assert len(guides) >= 11
+
+    def open_food(key):
+        main.locator(f'.food-tile[data-id="{key}"]').click()
+        assert p.evaluate('current.id') == key
+
+    for key, guide in guides.items():
+        open_food(key)
+        main.locator('[data-do="portion"][data-id="serv"]').click()
+        text = main.inner_text()
+        for part in [guide['title'], *guide['paragraphs']]:
+            assert main.text_content().count(part) == 1, (key, part)
+        links = main.locator('button.inline-link, .kitchen [data-route="food"]')
+        assert links.count() >= sum(map(len, guide['links'])) + 1
+        for i in range(links.count()):
+            button = links.nth(i)
+            dest = button.get_attribute('data-route') + '/' + button.get_attribute('data-id')
+            button.click()
+            assert p.evaluate("current.p+'/'+current.id") == dest
+            assert p.evaluate("window.atlasBack() && portion==='serv'")
+            assert main.inner_text() == text
+        section = main.get_by_text('Материалы и источники', exact=True)
+        section.click()
+        urls = main.locator('details[open] a').evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')
+        assert all(urls.count(url) == 1 for _, url in guide['sources'])
+        for size in (320, 360, 390, 430):
+            p.set_viewport_size({'width': size, 'height': 844})
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert p.evaluate("window.atlasBack() && current.p==='catalog'")
+    assert p.evaluate("localStorage.getItem('list.nutrition.v1')") == initial
+    for key, grams in [('171998', '50'), ('172217', '200')]:
+        catalog.click()
+        open_food(key)
+        main.locator('[data-do="eat"]').click()
+        assert p.locator('#mealvariant').input_value() == key
+        p.locator('#grams').fill(grams)
+        p.locator('#eatform button[type=submit]').click()
+    p.reload()
+    assert p.evaluate("""state.journal.length===2 &&
+        state.journal.some(e=>e.vid==171998 && e.g===50) &&
+        state.journal.some(e=>e.vid==172217 && e.g===200) &&
+        balance(state.journal,'D').known===1 && balance(state.journal,'D').sum===0.2""")
+    p.locator('#nav [data-id="diary"]').click()
+    assert '19,02 г' in main.inner_text()
+    p.close()
+    print('Food guides, inline links, servings, mixed meal and reload passed')
+
+
 def check_nutrient_guides(browser):
     p = start(browser, width=320)
     p.locator('.garden-tile', has_text='Нутриенты').click()
@@ -663,6 +718,7 @@ if __name__ == '__main__':
             check_iron(browser)
             check_major_minerals(browser)
             check_nutrient_guides(browser)
+            check_food_guides(browser)
             check_carbohydrates(browser)
             check_paired_servings(browser)
             check_diary_electrolytes(browser)

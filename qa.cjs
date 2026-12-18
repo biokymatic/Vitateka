@@ -8,7 +8,7 @@ const run=s=>vm.runInContext(s,context);
 const impact=process.argv[2]==='--impact', coverageReport=process.argv[2]==='--coverage';
 if(impact && !process.argv[3])throw Error('Укажите claim_id или маршрут');
 const catalog=run(`({T,V,F,vitamins,ids:[...core,...extraNutrients,...mineralIds],omegaFamilies,
- portionExamples,portionText,nutrientGuides,amountUnit,balance,food,kitchen:window.foodKitchen})`);
+ portionExamples,portionText,nutrientGuides,foodGuides,amountUnit,balance,food,kitchen:window.foodKitchen})`);
 require('./tools/claims.cjs')(catalog,impact?process.argv[3]:null,coverageReport);
 if(impact || coverageReport)process.exit(0);
 const call=action=>handlers.submit({preventDefault(){}});
@@ -42,6 +42,54 @@ function checkTotal(entries, nutrient, expected, known=entries.length) {
 }
 function checkPortion(vid, g, nutrient, expected) {
  checkTotal([{vid,g}],nutrient,expected);
+}
+// SCI-07i. The story and pairing use the same food variant as the diary.
+{
+ const saved = store.get('list.nutrition.v1');
+ const screen = () => node('#main').firstChild.innerHTML;
+ let anchors = 0;
+ for(const [id,guide] of Object.entries(catalog.foodGuides)){
+  const v = catalog.V[id], partner = catalog.kitchen[v.food_id].with;
+  run("go('food',"+id+");doAction.portion('serv')");
+  const html = screen(), text = html.replace(/<[^>]*>/g,'');
+  assert.equal((html.match(/<h1>/g)||[]).length,1,id);
+  assert(html.includes('Чем полезен') && html.includes('С чем сочетать'));
+  assert(!text.includes(v.portion_summary) && !/undefined|NaN|claim_id|\*\*/.test(text),id);
+  for(const part of [guide.title,...guide.paragraphs]){
+   assert.equal(text.split(part).length,2,id+' · '+part);
+  }
+  for(const [word,page,key] of guide.links.flat()){
+   assert(html.includes('class="inline-link" data-route="'+page+'" data-id="'+key+'">'+word+'</button>'),id+' · '+word);
+   run('go('+JSON.stringify(page)+','+JSON.stringify(key)+')');
+   assert.equal(run('current.p+"/"+current.id'),page+'/'+key);
+   assert(run('window.atlasBack()') && run('portion')==='serv' && screen()===html,id+' · возврат');
+   anchors++;
+  }
+  assert(html.split('class="kitchen paper"')[1].split('</section>')[0].includes('data-route="food" data-id="'+partner+'"'));
+  const links = html.split('<summary>Материалы и источники</summary>')[1];
+  for(const [,url] of guide.sources){
+   assert.equal(links.split('href="'+url.replaceAll('&','&amp;')+'"').length,2,id+' · '+url);
+  }
+  for(const action of ['eat','buy','price']){
+   assert(html.includes('data-do="'+action+'" data-id="'+id+'"'),id+' · '+action);
+  }
+  run("doAction.portion('100')");
+  assert(screen().includes('Порция '+v.portion_g+' г'));
+  assert(run('window.atlasBack()'));
+ }
+ const toast=[{vid:171705,g:70},{vid:172688,g:35}];
+ checkTotal(toast,1079,6.79);
+ checkPortion(172688,40,1079,2.4);
+ checkPortion(171998,50,1272,0.7145);
+ checkPortion(175155,75,1272,0.39);
+ checkPortion(173430,5,1258,2.52445);
+ checkPortion(171477,100,'B3',13.712+362/60);
+ checkTotal([{vid:171998,g:50},{vid:172217,g:200}],'D',0.2,1);
+ checkTotal([{vid:175155,g:75},{vid:175117,g:100}],'D',5.4,1);
+ const flax='Маленьким детям сырой молотый лён давать не следует.';
+ assert(catalog.food(169414).includes(flax) && run("nutrient('1404')").includes(flax));
+ assert.equal(store.get('list.nutrition.v1'),saved);
+ console.log('Passed '+Object.keys(catalog.foodGuides).length+' food guides, '+anchors+' authored links, references, return and mixed portions.');
 }
 checkPortion(170162,25,1098,0.54875); // медь в мг
 checkPortion(173905,150,1101,0.87);

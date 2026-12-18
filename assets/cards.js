@@ -61,6 +61,7 @@ function foodSynergy(v){
  else if(v.interaction_ids.includes('b9-b12')){pair=[1177,1178];foods=[172421,173424];txt='Фолаты и B12 нужны для образования клеток крови. Бобовые дают фолаты, а яйца и рыба — B12. Их удобно учитывать в рационе за несколько дней.';ref=['b9','b12'];}
  else if(v.interaction_ids.includes('zn-a')){pair=[1095,1106];foods=[170556,170393];txt='Цинк участвует в обмене витамина A. Семечки и морковь можно соединить в салате. Для обычной еды не нужна точная пропорция этих веществ.';ref=['zinc','a'];}
  else return {html:'',refs:[]};
+ if(id===171025)txt='Бета-каротин есть и в других овощах. Сравните их состав по обычной порции.';
  return {html:paper('Сочетание веществ',prose(txt)+foodLinks(foods)),refs:ref};
 }
 function vitaminContext(id){

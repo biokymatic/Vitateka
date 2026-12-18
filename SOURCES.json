@@ -106,10 +106,12 @@
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-14a-AD.md": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/ · Introduction, Health (CARET), Risks, Interactions",
-        "SCI-14b-carotenoids.md": "NIH ODS, Introduction, Recommended Intakes, Cancer, Health Risks. Провитамин A, пищевая форма и RAE, ATBC, CARET, Physicians’ Health Study."
+        "SCI-14b-carotenoids.md": "NIH ODS, Introduction, Recommended Intakes, Cancer, Health Risks. Провитамин A, пищевая форма и RAE, ATBC, CARET, Physicians’ Health Study.",
+        "SCI-07i-foods.md": "Introduction и Sources. Бета-каротин среди провитаминов A. Без количественного переноса на морковь или масло."
       },
       "checked_at_by_package": {
-        "SCI-14b-carotenoids.md": "2026-12-13"
+        "SCI-14b-carotenoids.md": "2026-12-13",
+        "SCI-07i-foods.md": "2026-12-19"
       }
     },
     "fat": {
@@ -279,9 +281,18 @@
     "bone": {
       "title": "NHS · питание для костей, в том числе после менопаузы",
       "url": "https://www.nhs.uk/live-well/bone-health/food-for-strong-bones/",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-19",
+      "organization": "NHS",
+      "source_type": "public_health_guidance",
+      "checked_location": "Food for strong bones. Разделы Calcium и Vitamin D. Молочные продукты и йогурт как источники кальция, роль D. Рецензия NHS 25.04.2024. Без переноса норм Великобритании.",
+      "scope_by_package": {
+        "SCI-07i-foods.md": "Food for strong bones. Разделы Calcium и Vitamin D. Молочные продукты и йогурт как источники кальция, роль D. Рецензия NHS 25.04.2024. Без переноса норм Великобритании."
+      },
+      "checked_at_by_package": {
+        "SCI-07i-foods.md": "2026-12-19"
+      }
     },
     "soy": {
       "title": "Систематический обзор рандомизированных исследований · изофлавоны и четыре маркера эстрогенного действия в постменопаузе",

@@ -22,9 +22,10 @@ python tools/reading.py --check
 python tools/vitamin_pilot.py --check
 python tools/mineral_pilot.py --check
 python tools/carbohydrates.py --check
+python tools/foods.py --check
 ```
 
-После правки исследовательского текста в слое B обновите соответствующие файлы той же командой без `--check`. Для карточек с редактируемой порцией нужны `reading.py` и `carbohydrates.py`. Второй генератор сохранил прежнее имя и теперь собирает также воду, холин и каротиноиды. Порции приложение пересчитывает по выбранной форме из `assets/data.js`.
+После правки исследовательского текста в слое B обновите соответствующие файлы той же командой без `--check`. Для карточек с редактируемой порцией нужны `reading.py` и `carbohydrates.py`. Для продуктов из [SCI-07i](research/SCI-07i-foods.md) используйте `reading.py` и `foods.py`. При изменении примера проверьте его связи командой `node qa.cjs --impact food/171998`, указав нужный идентификатор формы. Порядок содержательной проверки описан в [SCI-14c](research/SCI-14c-claims.md). Порции приложение пересчитывает по выбранной форме из `assets/data.js`.
 
 ## Сборка
 

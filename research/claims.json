@@ -588,7 +588,7 @@
           }
         }
       ],
-      "review_hash": "faf4f4d35253b8c3852403e48e15405ce5b87adedf4d14a8232cd046851bad0a"
+      "review_hash": "4b0222096efac7f4f5c6584a2f15c3839cf9e2077c88dca26023d3fcba2a46ec"
     },
     {
       "claim_id": "LAC-C3",
@@ -817,7 +817,7 @@
       ],
       "evidence": "established",
       "limit": "Семейство объединяет несколько кислот. Сумма трёх строк не исчерпывает его состав.",
-      "review_hash": "aab01a1b363fb3c0cbdc44d838da7d9be0b0be5e13967dc3ca0f423f90c49d81"
+      "review_hash": "3c2945755f7abbb8fbe23ceacf2df48e720eca77a6b053033989290d5d2ce32c"
     },
     {
       "claim_id": "O3F-C2",
@@ -832,7 +832,7 @@
       "topics": {
         "topic/heart": "Пищевые примеры отличать от результатов профилактического применения добавки."
       },
-      "review_hash": "95ac9f51d315233f49baa7a2689202d092066735acbc0f7bdb2457e670981b22"
+      "review_hash": "8fdd38dee3a6295ba7112d8a3654ee94c2eb5417c1731973fd00b2e2fe985d12"
     },
     {
       "claim_id": "ALA-D1",
@@ -859,7 +859,7 @@
           "missing_reason": "Нет отдельной строки 1404. Общая строка 18:3 не определяет принадлежность к омега-3."
         }
       ],
-      "review_hash": "80d0c3c9c527cd5321381e21fcde2dbda1d4c45cebd125445a43c605ed97dc89",
+      "review_hash": "b4228012d1ea73d557aa4b0ff5f44e6e575bee64acb04bdb2eba9f1fc6881810",
       "quoted_in": {
         "family/omega3": "В сравнении льна и рыбы оговорено отсутствие точного значения АЛК у льна."
       }
@@ -874,7 +874,7 @@
       ],
       "evidence": "supported",
       "limit": "Изменение АЛК плазмы при помоле не позволяет вычислить прибавку ЭПК или ДГК для конкретного завтрака.",
-      "review_hash": "04dd6577978624a9cfcae42336b386e7a7f8b3e9ca4c2eaf47c9975eb13fb351"
+      "review_hash": "a2c60b2a4ba1f399a597e359f846eef1152296871217fdb1419fd8a2613c2d6b"
     },
     {
       "claim_id": "EPA-D1",
@@ -906,7 +906,7 @@
           }
         }
       ],
-      "review_hash": "da51b17ef27d8e74f31615a5bf8e49fa15d199799c96f475080be6eebf99366a"
+      "review_hash": "bb335027de16041cae0e784b610758d83b2e1e798ebf63610b225ce362a87f7b"
     },
     {
       "claim_id": "EPA-02",
@@ -945,7 +945,7 @@
           "unit": "г"
         }
       ],
-      "review_hash": "75f5bd3410b9a4487954ab7b2cffb56ff3a913a3ef2df22a13da5fb8960f052d"
+      "review_hash": "b0e606f4911f93512fc5f5640bc541c175e54379ed2f2855614d3b71e3b438d1"
     },
     {
       "claim_id": "DHA-01",
@@ -991,7 +991,7 @@
       ],
       "evidence": "established",
       "limit": "Линолевая кислота представляет лишь одну из кислот семейства омега-6.",
-      "review_hash": "b1d66c9a210a1e1654a27a35d52f9e316da448ce98161cae8ba293f9ce3e2501"
+      "review_hash": "38972457b6d5a4bdc0c49f1827d9ded1207305e904b677bf8c58bcfb02ac2c4d"
     },
     {
       "claim_id": "O6F-09",
@@ -1004,7 +1004,7 @@
       ],
       "evidence": "established",
       "limit": "Отношение двух семейств не показывает, сколько каждой кислоты человек получил.",
-      "review_hash": "6151872e8f51628e43561d4c741a4feee8ebb8bde0f72e57530ff414b48c4cd3"
+      "review_hash": "a538713875fc5726e57c226c79bc15197b77ac0ac59863d8967af046a04241bb"
     },
     {
       "claim_id": "O6F-C3",
@@ -1016,7 +1016,7 @@
       ],
       "evidence": "supported",
       "limit": "Результат по маркерам плазмы не определяет оптимальное отношение масел в рационе.",
-      "review_hash": "e452179f82707a6cd30d12af48d0d798d1b11ce6e0cd0d9e29018899056c191e"
+      "review_hash": "46ac877fd89e34dd234bef3c322cf5b713d8fee9bb4cb1cc7ee8e1dfd6a91421"
     },
     {
       "claim_id": "LA-D1",
@@ -1046,7 +1046,7 @@
           "missing_reason": "Нет поля 1316. Описание образца с приблизительной долей не заменяет значение."
         }
       ],
-      "review_hash": "fbdb1dddb170971a38710cb6a3ac289873dbbe63b6e0a9fe05cad81496609af4"
+      "review_hash": "c1c6fe307a71df5fae06a276d7ffa9815b1aebe1e1aed72015e2004c34c08241"
     },
     {
       "claim_id": "LA-07",
@@ -1134,7 +1134,7 @@
           "unit": "г"
         }
       ],
-      "review_hash": "63d83eca219d36dbcec99ae3bf1497761681aa150dad892d7764d6d8982914fc",
+      "review_hash": "5feddf8c3e17fd8012aa747ffc935704355654e0e3d022b90b2506d2fdd84688",
       "quoted_in": {
         "family/omega9": "К тёплой фасоли сравниваются по 5 г сливочного и оливкового масла по полю 1258."
       }
@@ -1183,7 +1183,7 @@
           "unit": "г"
         }
       ],
-      "review_hash": "aba1266f289bf755313fee80335e87417a4d05fe34febaa3631f782e6eb2a04d",
+      "review_hash": "95bab0ed3037431902713417a438127f490673414fa8e3d0ebbed24633caef91",
       "quoted_in": {
         "family/omega9": "Вся сумма мононенасыщенных жиров не равна количеству омега-9."
       }
@@ -1238,7 +1238,7 @@
           "missing_reason": "В записи семечек доступно поле 1293, а поле 1316 отсутствует."
         }
       ],
-      "review_hash": "b2b15f86dac1818800a5bfce0b2c423d1b03a1a8e90f2457be1c818efc62eb99"
+      "review_hash": "ac75bfb65c7de2625ca8ced1081acc498b343ef4d4f286390e37a7ed66cc111f"
     },
     {
       "claim_id": "PU-01",
@@ -1251,7 +1251,7 @@
       ],
       "evidence": "established",
       "limit": "Общая сумма не определяет долю каждой жирной кислоты.",
-      "review_hash": "f83f90304e16581414401680c783a45b5a7278f07403049fe13d05755645c02a"
+      "review_hash": "a8fabc63c4cf3c9a62bf4929e7025aed5b7f420b7f87a21f79c597653fb351f6"
     },
     {
       "claim_id": "PU-C1",
@@ -1263,7 +1263,7 @@
       ],
       "evidence": "uncertain",
       "limit": "Неопределённость эффекта по событиям не даёт оснований прогнозировать пользу порции.",
-      "review_hash": "2f7ffc32a926be3f4e5429ba2982fcfd5d993d52f3be372d681d564718c9bbd7"
+      "review_hash": "ff237b45ba79fb4dd3bb2425e60b3c7fb9938f83c532e7f6dbfda6f987f58a3a"
     },
     {
       "claim_id": "AA-TRP",
@@ -1289,7 +1289,7 @@
           }
         }
       ],
-      "review_hash": "7b88e2b96a71329500719f7057991d0556543dea3bd05fc192c8ee6379928b31"
+      "review_hash": "ab7fcebacee3c557be780fa64a34d630ddc8817ced892f90fe3454f5ec8b4469"
     },
     {
       "claim_id": "TR-C2",
@@ -1324,7 +1324,7 @@
           }
         }
       ],
-      "review_hash": "90219ab9fa97adcfc71ac7a994d8c0ce8599d00ddc07b616d20e74c4c6d3d23e"
+      "review_hash": "36abf364ba9c064899767d69e19f1f9ce0648d7126f66a260c6f7cb430cc5429"
     },
     {
       "claim_id": "LE-C2",
@@ -1426,7 +1426,7 @@
           "unit": "г"
         }
       ],
-      "review_hash": "32104cb31202ff4d84da29f3b0495ea6b9bd5ffe03c1484edc9fcf28c561f84a"
+      "review_hash": "b6bd924d64b13a3d5749896a02bfe754e8a3afa4b42b8393f2c511d6059a325d"
     },
     {
       "claim_id": "VA-C1",

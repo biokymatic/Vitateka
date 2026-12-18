@@ -31,7 +31,7 @@ GUIDES = {
     'nut/1003': (PLATE, 'aaMed proTypes macroBio ckd lossNHS'),
     'nut/1004': (PLATE, 'fatMed fat macroBio normTables whoTotal'),
     'family/omega3': (OMEGA, 'omegaHP oLPI oSignals'),
-    'nut/1404': (OMEGA, 'omegaHP alaFlax oLPI'),
+    'nut/1404': (OMEGA, 'omegaHP alaFlax oLPI linseedBfr linseedLabel'),
     'nut/1278': (OMEGA, 'omegaHP oSignals oAvailability'),
     'nut/1272': (OMEGA, 'omegaHP dhaRetina dhaLight oFishFDA oFishCook'),
     'family/omega6': (OMEGA, 'faoFat oLPI o6Flow laStatus26'),
@@ -159,8 +159,8 @@ LABELS = {
 }
 
 
-def bind_links(key, sections, routes):
-    pending = dict(ANCHORS[key])
+def bind_links(key, sections, routes, anchors):
+    pending = dict(anchors)
     for section in sections:
         section['links'] = []
         for paragraph in section['paragraphs']:
@@ -198,7 +198,7 @@ def build():
         sections = [dict(title=title, paragraphs=copy.strip().split('\n\n'))
                     for title, copy in zip(parts[1::2], parts[2::2])]
         if key in GUIDES:
-            bind_links(key, sections, routes)
+            bind_links(key, sections, routes, ANCHORS[key])
         links = []
         for ref in refs.split():
             source = sources[ref]

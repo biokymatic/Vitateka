@@ -59,6 +59,22 @@ class ClaimChecks(unittest.TestCase):
                 for code in codes:
                     self.assertIn(code+' ', result.stdout)
 
+    def test_food_guides(self):
+        pkg = 'research/SCI-07i-foods.md'
+        self.reject(pkg, lambda s: s.replace('| 1114 | Витамин D | мкг | пропуск | пропуск |',
+                                             '| 1114 | Витамин D | мкг | 0 | 0 |', 1),
+                    'food/171998 · поле 1114 · на 100 г')
+        self.reject(pkg, lambda s: s.replace('| 5,05 | 10,1 |', '| 5,05 | 10,2 |', 1),
+                    'food/172217 · поле 1013 · порция')
+        self.reject(pkg, lambda s: s.replace('Пара food/167746 ', 'Пара food/171705 ', 1),
+                    'food/171998 · пара продуктов')
+        self.reject('assets/food-text.js', lambda s: s.replace('715 мг ДГК', '715 г ДГК', 1),
+                    'food/171998 · проверьте текст продукта')
+        self.reject('research/coverage.tsv', lambda s: s.replace(
+            'food/169414\tevidence_checked\twritten\tbrief_ready\tplanned\ttext_integrated',
+            'food/169414\tevidence_checked\twritten\tbrief_ready\tplanned\tbaseline_only'),
+            'Проверьте охват текстов продуктов')
+
     def test_mixed_units(self):
         self.corrupt('TFAT-D1', lambda r: r['portions'][0].pop('additional_units'), 'единица 1008')
         self.corrupt('AA-TRP', lambda r: r['portions'][0]['additional_units'].update({'1167':'г'}),

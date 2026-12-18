@@ -172,6 +172,7 @@ function inspect(claim, app) {
       if (amount!==null) assert(app.food(vid).includes('data-route="nut" data-id="'+key+'"'),route+' → '+target);
       const variant = app.V[vid];
       linked[route] = [variant.form,variant.portion_summary,app.kitchen[variant.food_id],foodSection(route)];
+      if (app.foodGuides[vid]) linked[route].push(app.foodGuides[vid]);
     }
   } else {
     assert(!claim.portions,id+' · клинический тезис нельзя переносить на порцию');
@@ -185,6 +186,45 @@ function inspect(claim, app) {
   const hash = createHash('sha256').update(JSON.stringify(
     [id,target,attributes,review.package,basis,article.sections,context,linked])).digest('hex');
   return {id,target,hash,previous,routes:Object.keys(linked),file:review.package};
+}
+
+// Compare the published form and every row of its research table with the offline copy and diary.
+function checkFoodGuides(app) {
+  const expected = [...coverage.values()].filter(r=>r.target_id.startsWith('food/') &&
+    r.integration==='text_integrated').map(r=>r.target_id);
+  assert.deepEqual(Object.keys(app.foodGuides).map(id=>'food/'+id).sort(),expected.sort(),
+    'Проверьте охват текстов продуктов');
+  for (const route of expected) {
+    const vid = Number(route.split('/')[1]);
+    const v = app.V[vid], guide = app.foodGuides[vid], article = foodSection(route);
+    assert(article.includes('FDC '+vid+', '+v.form+'. Съедобная порция '+v.portion_g+' г.'),
+      route+' · форма или порция');
+    assert(article.includes('Пара food/'+app.kitchen[v.food_id].with+' '),route+' · пара продуктов');
+    const header = '| Поле | Показатель | Единица | На 100 г | На '+v.portion_g+' г |';
+    const table = article.split('\n\n').find(s=>s.startsWith(header));
+    assert(table,route+' · таблица состава');
+    const fields = new Set();
+    for (const line of table.split('\n').slice(2)) {
+      const cells = line.split('|').map(s=>s.trim());
+      const [,key,,unit,per100,perServing] = cells;
+      assert(cells.length===7 && /^\d+$/.test(key) && !fields.has(key),route+' · строка '+line);
+      fields.add(key);
+      const label = route+' · поле '+key;
+      assert.equal(app.amountUnit(Number(key)),unit,label+' · единица');
+      const result = app.balance([{vid,g:v.portion_g}],Number(key));
+      if (per100==='пропуск') {
+        assert(perServing==='пропуск' && v.values[key]==null && !result.known,label+' · пропуск');
+      } else {
+        assert([per100,perServing].every(n=>/^\d+(,\d+)?$/.test(n)),label+' · число');
+        assert.equal(v.values[key],Number(per100.replace(',','.')),label+' · на 100 г');
+        assert(result.known===1 && Math.abs(result.sum-Number(perServing.replace(',','.')))<1e-9,
+          label+' · порция');
+      }
+    }
+    const body = article.split('**B · ')[1].split('**C · ')[0].trim();
+    assert(fields.size && body===guide.title+'.** '+guide.paragraphs.join('\n\n'),
+      route+' · проверьте текст продукта');
+  }
 }
 
 // Compare the inventory with the running app, including every food variant.
@@ -229,6 +269,7 @@ function reportCoverage(app) {
 
 module.exports = function checkClaims(app, query, showCoverage=false) {
   checkInventory(app);
+  checkFoodGuides(app);
   assert.equal(index.version,1);
   const seen = new Set(), targets = new Set(), compositions = new Set(), stale = [];
   let found = 0;
