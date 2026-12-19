@@ -22,12 +22,14 @@
       "scope_by_package": {
         "SCI-07i-foods.md": "Download Datasets, SR Legacy, April 2018. Страница выпуска, без повторной загрузки архива.",
         "SCI-07j-fish.md": "Download Datasets, SR Legacy, April 2018. Проверена запись выпуска.",
-        "SCI-07k-dairy.md": "Download Datasets, SR Legacy, April 2018. Проверена запись выпуска."
+        "SCI-07k-dairy.md": "Download Datasets, SR Legacy, April 2018. Проверена запись выпуска.",
+        "SCI-07l-eggs-poultry-liver.md": "Download Datasets, выпуск SR Legacy, April 2018, строка CSV."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
-        "SCI-07k-dairy.md": "2026-12-19"
+        "SCI-07k-dairy.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "csv": {
@@ -57,12 +59,14 @@
         "SCI-14b-starch-sugars.md": "Проверенный ранее импорт USDA в assets/data.js. Поля 1005, 1009–1013, 1079 и 2000 у 169704, 170393, 174683, 171688, 172217 и 170686. Частоты по 133 формам. Архив заново не загружался.",
         "SCI-07i-foods.md": "Ранее сверенный импорт SR Legacy, 11 FDC ID в таблицах состава пакета. Повторный пересчёт из values на 100 г выбранной формы, включая отсутствие отдельных ключей.",
         "SCI-07j-fish.md": "Повторный расчёт из ранее сверенного импорта SR Legacy по FDC ID и полям из таблиц A. Без повторной выгрузки архива.",
-        "SCI-07k-dairy.md": "Повторный расчёт из ранее сверенного импорта SR Legacy по FDC ID и полям из таблиц A. Без повторной выгрузки архива."
+        "SCI-07k-dairy.md": "Повторный расчёт из ранее сверенного импорта SR Legacy по FDC ID и полям из таблиц A. Без повторной выгрузки архива.",
+        "SCI-07l-eggs-poultry-liver.md": "Ранее проверенный импорт SR Legacy, семь FDC ID из таблиц A. Повторная проверка полей по действующей базе и расчёт на порцию. Без повторной загрузки архива."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
-        "SCI-07k-dairy.md": "2026-12-19"
+        "SCI-07k-dairy.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "kz": {
@@ -115,11 +119,13 @@
       "scope_by_package": {
         "SCI-14a-AD.md": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/ · Introduction, Health (CARET), Risks, Interactions",
         "SCI-14b-carotenoids.md": "NIH ODS, Introduction, Recommended Intakes, Cancer, Health Risks. Провитамин A, пищевая форма и RAE, ATBC, CARET, Physicians’ Health Study.",
-        "SCI-07i-foods.md": "Introduction и Sources. Бета-каротин среди провитаминов A. Без количественного переноса на морковь или масло."
+        "SCI-07i-foods.md": "Introduction и Sources. Бета-каротин среди провитаминов A. Без количественного переноса на морковь или масло.",
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction, Recommended Intakes, Sources и Health Risks from Excessive Vitamin A. Ретинол и каротиноиды, RAE, готовый витамин A в печени и риск избытка."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "fat": {
@@ -154,7 +160,11 @@
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-07a-lentils-and-pepper.md": "Food Sources; factors affecting nonheme iron absorption",
-        "SCI-14a-iron.md": "2026-12-07 · Introduction, Sources, Groups at Risk, Health Risks, Interactions"
+        "SCI-14a-iron.md": "2026-12-07 · Introduction, Sources, Groups at Risk, Health Risks, Interactions",
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Iron Deficiency. Железо в составе гемоглобина. Концентрация в продукте не определяет клинический диагноз или количество всосавшегося железа."
+      },
+      "checked_at_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "zinc": {
@@ -231,11 +241,13 @@
       "scope_by_package": {
         "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Groups at Risk, Health, Interactions",
         "SCI-07i-foods.md": "Introduction. Формирование эритроцитов и функции нервной системы.",
-        "SCI-07j-fish.md": "NIH ODS, Introduction. Нервная система и формирование эритроцитов, без расчёта усвоенного количества."
+        "SCI-07j-fish.md": "NIH ODS, Introduction. Нервная система и формирование эритроцитов, без расчёта усвоенного количества.",
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction. Образование эритроцитов и работа нервной системы. Масса в порции не определяет статус человека."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
-        "SCI-07j-fish.md": "2026-12-19"
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "plan": {
@@ -253,10 +265,12 @@
       "accessed_at": "2026-12-04",
       "checked_location": "NHS Foods to avoid in pregnancy, meat and poultry, liver and liver products. Для vit-A-3 проверено только предупреждение о печени при беременности.",
       "scope_by_package": {
-        "SCI-07k-dairy.md": "NHS, Cheese, milk and other dairy, пастеризованные мягкие сыры, в том числе фета и моцарелла. Британская рекомендация для беременности."
+        "SCI-07k-dairy.md": "NHS, Cheese, milk and other dairy, пастеризованные мягкие сыры, в том числе фета и моцарелла. Британская рекомендация для беременности.",
+        "SCI-07l-eggs-poultry-liver.md": "NHS, Meat and poultry. Высокое содержание витамина A в печени и рекомендация избегать печени и продуктов из неё при беременности. На все субпродукты этот раздел не распространяли."
       },
       "checked_at_by_package": {
-        "SCI-07k-dairy.md": "2026-12-19"
+        "SCI-07k-dairy.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "milk": {
@@ -621,12 +635,14 @@
       "scope_by_package": {
         "SCI-07i-foods.md": "Data Documentation, тип SR Legacy и ссылка на документацию. Страница описывает набор, не отдельные числа.",
         "SCI-07j-fish.md": "Data Documentation, типы наборов и final release SR Legacy. Это справка о наборе.",
-        "SCI-07k-dairy.md": "Data Documentation, типы наборов и final release SR Legacy. Это справка о наборе."
+        "SCI-07k-dairy.md": "Data Documentation, типы наборов и final release SR Legacy. Это справка о наборе.",
+        "SCI-07l-eggs-poultry-liver.md": "Data Documentation, таблица типов данных, SR Legacy final release April 2018."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
-        "SCI-07k-dairy.md": "2026-12-19"
+        "SCI-07k-dairy.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "method-cochrane": {
@@ -888,7 +904,11 @@
       "accessed_at": "2026-12-01",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
-        "SCI-14a-B6-B7.md": "2026-12-06 · Introduction, PMS, Nausea, Safety"
+        "SCI-14a-B6-B7.md": "2026-12-06 · Introduction, PMS, Nausea, Safety",
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction. Участие ферментов с витамином B6 в обмене белков."
+      },
+      "checked_at_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "atlasCalcium": {
@@ -1143,14 +1163,16 @@
         "SCI-14b-protein-fat.md": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей.",
         "SCI-14b-amino-acids.md": "Essential amino acids и абзац о сочетании бобовых и зерновых в течение дня.",
         "SCI-07i-foods.md": "Functions, Essential amino acids. Аминокислоты для белков и восстановления тканей. Лейцин, триптофан и валин поступают с пищей.",
-        "SCI-07j-fish.md": "MedlinePlus, Function. Аминокислоты из белков пищи и восстановление тканей."
+        "SCI-07j-fish.md": "MedlinePlus, Function. Аминокислоты из белков пищи и восстановление тканей.",
+        "SCI-07l-eggs-poultry-liver.md": "MedlinePlus, Function. Аминокислоты в составе белка и обновление тканей."
       },
       "organization": "MedlinePlus",
       "source_type": "clinical_education",
       "checked_location": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей.",
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
-        "SCI-07j-fish.md": "2026-12-19"
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "efsaWater": {
@@ -1483,10 +1505,12 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-06d-choline.md": "Introduction, Tables 1–3, Deficiency, Nonalcoholic Fatty Liver Disease, Health Risks",
-        "SCI-14b-choline.md": "Introduction, Tables 1 и 3, Choline Deficiency, Health, Health Risks, Medications. Формы, перенос, AI и UL США, группы риска и ограничения."
+        "SCI-14b-choline.md": "Introduction, Tables 1 и 3, Choline Deficiency, Health, Health Risks, Medications. Формы, перенос, AI и UL США, группы риска и ограничения.",
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Table 2, Egg, hard boiled. Фосфолипиды мембран, пример 147 мг холина в целом крупном яйце."
       },
       "checked_at_by_package": {
-        "SCI-14b-choline.md": "2026-12-13"
+        "SCI-14b-choline.md": "2026-12-13",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "lentilKitchen": {
@@ -1533,7 +1557,11 @@
       "status": "verified",
       "accessed_at": "2026-12-03",
       "scope_by_package": {
-        "SCI-07b-eggs-chickpeas-soy.md": "Storing, Cooking, Serving; hard-cooked eggs"
+        "SCI-07b-eggs-chickpeas-soy.md": "Storing, Cooking, Serving; hard-cooked eggs",
+        "SCI-07l-eggs-poultry-liver.md": "FDA, Storing, Cooking, Serving. Яйцо вкрутую в холодильнике, срок в одну неделю, плотные белок и желток, пастеризованные яйца для блюд без полного нагрева."
+      },
+      "checked_at_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "allergenFDA": {
@@ -1546,12 +1574,14 @@
         "SCI-07b-eggs-chickpeas-soy.md": "Major food allergens: egg and soybean",
         "SCI-07i-foods.md": "Food Allergies, Major Food Allergens. Рыба, молоко и пшеница. Без переноса правил маркировки США.",
         "SCI-07j-fish.md": "FDA, Major Food Allergens. Рыба и молоко. Только перечень, без переноса требований США к этикетке.",
-        "SCI-07k-dairy.md": "FDA, Major Food Allergens. Рыба и молоко. Только перечень, без переноса требований США к этикетке."
+        "SCI-07k-dairy.md": "FDA, Major Food Allergens. Рыба и молоко. Только перечень, без переноса требований США к этикетке.",
+        "SCI-07l-eggs-poultry-liver.md": "FDA, Major Food Allergens. Яйца входят в перечень. Правила маркировки США не переносить на местную упаковку."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
-        "SCI-07k-dairy.md": "2026-12-19"
+        "SCI-07k-dairy.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "levoMed": {
@@ -1636,10 +1666,12 @@
         "SCI-07d-spinach-and-carrots.md": "Bioavailability, Biological activities",
         "SCI-07e-foods.md": "Absorption and metabolism, food matrix, fat, provitamin A",
         "SCI-07f-foods.md": "Absorption and metabolism, fat in a meal",
-        "SCI-14b-carotenoids.md": "LPI, Absorption and metabolism, Biological activities. Мицеллы, липопротеины, ферменты, окисление, клеточные модели, зрение и границы выводов об иммунитете."
+        "SCI-14b-carotenoids.md": "LPI, Absorption and metabolism, Biological activities. Мицеллы, липопротеины, ферменты, окисление, клеточные модели, зрение и границы выводов об иммунитете.",
+        "SCI-07l-eggs-poultry-liver.md": "Linus Pauling Institute, Carotenoids, пигменты макулы. Лютеин и зеаксантин. Без заявления об улучшении зрения от блюда."
       },
       "checked_at_by_package": {
-        "SCI-14b-carotenoids.md": "2026-12-13"
+        "SCI-14b-carotenoids.md": "2026-12-13",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "edaRaspberry": {
@@ -6157,11 +6189,13 @@
       "limitations": "Температура внутри сырого продукта при готовке. Для разогрева остатков у таблицы другая строка.",
       "scope_by_package": {
         "SCI-07i-foods.md": "Safe Minimum Internal Temperature Chart, строки Seafood и Chicken, turkey, and other poultry. Последняя рецензия 21.11.2024.",
-        "SCI-07j-fish.md": "FoodSafety.gov, Seafood, Fish (whole or filet). Приготовление сырой рыбы, 63 °C внутри. Разогрев готовой еды рассматривается отдельно."
+        "SCI-07j-fish.md": "FoodSafety.gov, Seafood, Fish (whole or filet). Приготовление сырой рыбы, 63 °C внутри. Разогрев готовой еды рассматривается отдельно.",
+        "SCI-07l-eggs-poultry-liver.md": "FoodSafety.gov, Chicken, turkey, and other poultry, включая breast и giblets, 74 °C. В строках Eggs различаются целое яйцо и блюда с яйцами."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
-        "SCI-07j-fish.md": "2026-12-19"
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "foodSteps": {
@@ -6178,12 +6212,14 @@
       "scope_by_package": {
         "SCI-07i-foods.md": "Clean, Separate, Cook, Chill. Последняя рецензия 18.09.2023.",
         "SCI-07j-fish.md": "Separate, Cook, Chill. Разделение сырой и готовой пищи, измерение температуры и охлаждение скоропортящихся продуктов.",
-        "SCI-07k-dairy.md": "Separate, Cook, Chill. Разделение сырой и готовой пищи, измерение температуры и охлаждение скоропортящихся продуктов."
+        "SCI-07k-dairy.md": "Separate, Cook, Chill. Разделение сырой и готовой пищи, измерение температуры и охлаждение скоропортящихся продуктов.",
+        "SCI-07l-eggs-poultry-liver.md": "FoodSafety.gov, Separate, Cook и Chill. Чистая доска, термометр в самой толстой части, охлаждение скоропортящихся продуктов в пределах двух часов либо одного в жару."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
-        "SCI-07k-dairy.md": "2026-12-19"
+        "SCI-07k-dairy.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     },
     "linseedBfr": {
@@ -6242,6 +6278,80 @@
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19"
+      }
+    },
+    "liverEFSA24": {
+      "title": "EFSA · витамин A, печень и планирование беременности",
+      "organization": "EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA)",
+      "url": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2024.8814",
+      "publication_date": "2024-06-06",
+      "source_type": "scientific_opinion",
+      "status": "verified",
+      "origin": "research/SCI-07l-eggs-poultry-liver.md",
+      "accessed_at": "2026-12-19",
+      "checked_location": "Scientific opinion on the tolerable upper intake level for preformed vitamin A and β-carotene. EFSA Journal 22(6), e8814. §§ 1.4, 3.8.1 и Abstract. Коэффициенты РЭ, верхний уровень для готового витамина A, совет для планирующих беременность и беременных. В § 3.8.1 названы и другие субпродукты.",
+      "limitations": "Европейская оценка риска. Общая предосторожность для категории субпродуктов не означает одинаковое содержание ретинола в печени и сердце. Верхний уровень не предназначен для диагноза по одной порции.",
+      "doi": "10.2903/j.efsa.2024.8814",
+      "pmid": "38846679",
+      "scope_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "Scientific opinion on the tolerable upper intake level for preformed vitamin A and β-carotene. EFSA Journal 22(6), e8814. §§ 1.4, 3.8.1 и Abstract. Коэффициенты РЭ, верхний уровень для готового витамина A, совет для планирующих беременность и беременных. В § 3.8.1 названы и другие субпродукты."
+      },
+      "checked_at_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+      }
+    },
+    "liverCDC": {
+      "title": "CDC · приготовление куриной печени",
+      "organization": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/restaurant-food-safety/communication-resources/cooking-chicken-liver.html",
+      "publication_date": null,
+      "source_type": "safety_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07l-eggs-poultry-liver.md",
+      "accessed_at": "2026-12-19",
+      "checked_location": "Cooking Chicken Liver. Cook the inside of the liver to 165°F и Bacteria inside + partial cooking. На странице указано 19.08.2026. Важна температура внутри и проверка термометром.",
+      "limitations": "Безопасность куриной печени, включая сырьё для паштета. Не использовать этот материал для оценки витаминного состава или температуры других видов мяса.",
+      "scope_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "Cooking Chicken Liver. Cook the inside of the liver to 165°F и Bacteria inside + partial cooking. На странице указано 19.08.2026. Важна температура внутри и проверка термометром."
+      },
+      "checked_at_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+      }
+    },
+    "offalFSA": {
+      "title": "FSA · как прогреть субпродукты",
+      "organization": "Food Standards Agency, UK",
+      "url": "https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food",
+      "publication_date": "2017-12-18",
+      "source_type": "safety_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07l-eggs-poultry-liver.md",
+      "accessed_at": "2026-12-19",
+      "checked_location": "Cooking your food, §§ 2.2, 3 и 4.2. Прогрев всей толщи печени и субпродуктов. Один из режимов в центре продукта — 75 °C в течение 30 секунд.",
+      "limitations": "Пример сочетания температуры и времени из британской рекомендации. Это температура внутри продукта. Для птицы в пакете отдельно применена таблица FoodSafety.gov.",
+      "scope_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "Cooking your food, §§ 2.2, 3 и 4.2. Прогрев всей толщи печени и субпродуктов. Один из режимов в центре продукта — 75 °C в течение 30 секунд."
+      },
+      "checked_at_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+      }
+    },
+    "meatYieldUSDA": {
+      "title": "USDA · почему при готовке меняется масса",
+      "organization": "USDA Agricultural Research Service, Nutrient Data Laboratory",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/retn/USDA_CookingYields_MeatPoultry02.pdf",
+      "publication_date": null,
+      "source_type": "data_documentation",
+      "status": "verified",
+      "origin": "research/SCI-07l-eggs-poultry-liver.md",
+      "accessed_at": "2026-12-19",
+      "checked_location": "USDA Table of Cooking Yields for Meat and Poultry, Release 2, September 2014. Введение и расчёт выхода по сырой и готовой массе. Потери воды и жира, поглощение воды.",
+      "limitations": "Изменение массы зависит от отруба и приготовления. Не выводить универсальный коэффициент или сохранность нутриента из двух независимых строк SR Legacy.",
+      "scope_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "USDA Table of Cooking Yields for Meat and Poultry, Release 2, September 2014. Введение и расчёт выхода по сырой и готовой массе. Потери воды и жира, поглощение воды."
+      },
+      "checked_at_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
       }
     }
   },
