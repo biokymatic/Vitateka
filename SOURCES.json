@@ -20,10 +20,14 @@
       "organization": "USDA, Agricultural Research Service",
       "checked_location": "Download Datasets, SR Legacy, April 2018. Страница выпуска, без повторной загрузки архива.",
       "scope_by_package": {
-        "SCI-07i-foods.md": "Download Datasets, SR Legacy, April 2018. Страница выпуска, без повторной загрузки архива."
+        "SCI-07i-foods.md": "Download Datasets, SR Legacy, April 2018. Страница выпуска, без повторной загрузки архива.",
+        "SCI-07j-fish.md": "Download Datasets, SR Legacy, April 2018. Проверена запись выпуска.",
+        "SCI-07k-dairy.md": "Download Datasets, SR Legacy, April 2018. Проверена запись выпуска."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "csv": {
@@ -51,10 +55,14 @@
         "SCI-14b-amino-acids.md": "Ранее сверенный SR Legacy, импорт в assets/data.js. Поля 1003, 1167, 1210, 1213, 1214, 1219 у 169757, 170686, 171413, 171477, 172217, 172421 и 172688. Обнаружены пропуски по аминокислотам у хлеба. Повторной загрузки архива не было.",
         "SCI-14b-carbohydrate-fiber.md": "Ранее проверенный импорт SR Legacy в assets/data.js. 170686, 173757, 173963. Граммы на 100 г для 1005, 1079, 2000 и пропуск 1009 у готовой гречки. Без повторной загрузки.",
         "SCI-14b-starch-sugars.md": "Проверенный ранее импорт USDA в assets/data.js. Поля 1005, 1009–1013, 1079 и 2000 у 169704, 170393, 174683, 171688, 172217 и 170686. Частоты по 133 формам. Архив заново не загружался.",
-        "SCI-07i-foods.md": "Ранее сверенный импорт SR Legacy, 11 FDC ID в таблицах состава пакета. Повторный пересчёт из values на 100 г выбранной формы, включая отсутствие отдельных ключей."
+        "SCI-07i-foods.md": "Ранее сверенный импорт SR Legacy, 11 FDC ID в таблицах состава пакета. Повторный пересчёт из values на 100 г выбранной формы, включая отсутствие отдельных ключей.",
+        "SCI-07j-fish.md": "Повторный расчёт из ранее сверенного импорта SR Legacy по FDC ID и полям из таблиц A. Без повторной выгрузки архива.",
+        "SCI-07k-dairy.md": "Повторный расчёт из ранее сверенного импорта SR Legacy по FDC ID и полям из таблиц A. Без повторной выгрузки архива."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "kz": {
@@ -180,10 +188,14 @@
       "limitations": "Нормы FNB; перенос в дневник РК не предусмотрен.",
       "scope_by_package": {
         "SCI-14a-AD.md": "Introduction, Health, Groups at risk",
-        "SCI-07i-foods.md": "Introduction. Всасывание кальция. Наличие D проверяется отдельно для каждого образца."
+        "SCI-07i-foods.md": "Introduction. Всасывание кальция. Наличие D проверяется отдельно для каждого образца.",
+        "SCI-07j-fish.md": "NIH ODS, Introduction и Sources of Vitamin D. Роль в усвоении кальция. При отсутствии 1114 нет числового вывода о порции.",
+        "SCI-07k-dairy.md": "NIH ODS, Introduction и Sources of Vitamin D. Роль в усвоении кальция. При отсутствии 1114 нет числового вывода о порции."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "b7": {
@@ -218,10 +230,12 @@
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Groups at Risk, Health, Interactions",
-        "SCI-07i-foods.md": "Introduction. Формирование эритроцитов и функции нервной системы."
+        "SCI-07i-foods.md": "Introduction. Формирование эритроцитов и функции нервной системы.",
+        "SCI-07j-fish.md": "NIH ODS, Introduction. Нервная система и формирование эритроцитов, без расчёта усвоенного количества."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19"
       }
     },
     "plan": {
@@ -237,7 +251,13 @@
       "status": "verified",
       "origin": "assets/data.js",
       "accessed_at": "2026-12-04",
-      "checked_location": "NHS Foods to avoid in pregnancy, meat and poultry, liver and liver products. Для vit-A-3 проверено только предупреждение о печени при беременности."
+      "checked_location": "NHS Foods to avoid in pregnancy, meat and poultry, liver and liver products. Для vit-A-3 проверено только предупреждение о печени при беременности.",
+      "scope_by_package": {
+        "SCI-07k-dairy.md": "NHS, Cheese, milk and other dairy, пастеризованные мягкие сыры, в том числе фета и моцарелла. Британская рекомендация для беременности."
+      },
+      "checked_at_by_package": {
+        "SCI-07k-dairy.md": "2026-12-19"
+      }
     },
     "milk": {
       "title": "CDC · питание при грудном вскармливании",
@@ -288,10 +308,14 @@
       "source_type": "public_health_guidance",
       "checked_location": "Food for strong bones. Разделы Calcium и Vitamin D. Молочные продукты и йогурт как источники кальция, роль D. Рецензия NHS 25.04.2024. Без переноса норм Великобритании.",
       "scope_by_package": {
-        "SCI-07i-foods.md": "Food for strong bones. Разделы Calcium и Vitamin D. Молочные продукты и йогурт как источники кальция, роль D. Рецензия NHS 25.04.2024. Без переноса норм Великобритании."
+        "SCI-07i-foods.md": "Food for strong bones. Разделы Calcium и Vitamin D. Молочные продукты и йогурт как источники кальция, роль D. Рецензия NHS 25.04.2024. Без переноса норм Великобритании.",
+        "SCI-07j-fish.md": "NHS, Calcium и Vitamin D, примеры источников для блока о сочетании. Без расчётов по категории продукта.",
+        "SCI-07k-dairy.md": "NHS, Calcium и Vitamin D, примеры источников для блока о сочетании. Без расчётов по категории продукта."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "soy": {
@@ -536,9 +560,13 @@
       "accessed_at": "2026-12-11",
       "scope_by_package": {
         "SCI-03a-major-minerals.md": "Overview / Recommendations",
-        "SCI-14a-sodium.md": "2026-12-11 · Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых."
+        "SCI-14a-sodium.md": "2026-12-11 · Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых.",
+        "SCI-07k-dairy.md": "ВОЗ, Sodium and salt converter, эквивалент 400 мг натрия на 1 г соли. Не определяет массу добавленной соли или содержание хлорида."
       },
-      "checked_location": "Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых."
+      "checked_location": "Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых.",
+      "checked_at_by_package": {
+        "SCI-07k-dairy.md": "2026-12-19"
+      }
     },
     "dadali": {
       "title": "Лекторий ГЦОЗ · В. А. Дадали о витаминах и микроэлементах",
@@ -591,10 +619,14 @@
       "organization": "USDA, Agricultural Research Service",
       "checked_location": "Data Documentation, тип SR Legacy и ссылка на документацию. Страница описывает набор, не отдельные числа.",
       "scope_by_package": {
-        "SCI-07i-foods.md": "Data Documentation, тип SR Legacy и ссылка на документацию. Страница описывает набор, не отдельные числа."
+        "SCI-07i-foods.md": "Data Documentation, тип SR Legacy и ссылка на документацию. Страница описывает набор, не отдельные числа.",
+        "SCI-07j-fish.md": "Data Documentation, типы наборов и final release SR Legacy. Это справка о наборе.",
+        "SCI-07k-dairy.md": "Data Documentation, типы наборов и final release SR Legacy. Это справка о наборе."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "method-cochrane": {
@@ -869,11 +901,15 @@
       "scope_by_package": {
         "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-14a-calcium.md": "2026-12-08 · Introduction, Calcium Status, Food, Groups at Risk, Health Risks, Interactions.",
-        "SCI-07i-foods.md": "Introduction. Минеральная основа костей и зубов, работа мышц."
+        "SCI-07i-foods.md": "Introduction. Минеральная основа костей и зубов, работа мышц.",
+        "SCI-07j-fish.md": "NIH ODS, Calcium, Introduction и Sources of Calcium, Food, Table 2. Функции мышц, молочные продукты, сардины с костями. Прочитана страница /factsheets/calcium-HealthProfessional/. Величины для порций взяты из импорта, усвоенное количество не рассчитывалось.",
+        "SCI-07k-dairy.md": "NIH ODS, Calcium, Introduction и Sources of Calcium, Food, Table 2. Функции мышц, молочные продукты, сардины с костями. Прочитана страница /factsheets/calcium-HealthProfessional/. Величины для порций взяты из импорта, усвоенное количество не рассчитывалось."
       },
       "checked_location": "Introduction, Calcium Status, Food, Groups at Risk, Health Risks, Interactions.",
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "atlasPhosphorus": {
@@ -885,9 +921,13 @@
       "accessed_at": "2026-12-09",
       "scope_by_package": {
         "SCI-03a-major-minerals.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
-        "SCI-14a-phosphorus.md": "2026-12-09 · Introduction, Food, Deficiency, Groups at Risk, Refeeding Syndrome. Уточнены источники фосфора и различия между типами рационов."
+        "SCI-14a-phosphorus.md": "2026-12-09 · Introduction, Food, Deficiency, Groups at Risk, Refeeding Syndrome. Уточнены источники фосфора и различия между типами рационов.",
+        "SCI-07k-dairy.md": "NIH ODS, Introduction, фосфор в составе костей и зубов. Без рекомендаций для людей с болезнями почек."
       },
-      "checked_location": "Introduction, Food, Deficiency, Groups at Risk, Refeeding Syndrome. Уточнены источники фосфора и различия между типами рационов."
+      "checked_location": "Introduction, Food, Deficiency, Groups at Risk, Refeeding Syndrome. Уточнены источники фосфора и различия между типами рационов.",
+      "checked_at_by_package": {
+        "SCI-07k-dairy.md": "2026-12-19"
+      }
     },
     "atlasPotassium": {
       "title": "Potassium · функции, источники и питание",
@@ -999,10 +1039,12 @@
         "SCI-07h-foods.md": "Introduction, Food, Table 2. АЛК в чиа, каноле и грецких орехах",
         "SCI-14b-omega3-ala.md": "2026-12-12 · Introduction, Table 1, Sources, CVD, Safety. Различия АЛК, ЭПК, ДГК, ограниченное превращение и источники.",
         "SCI-14b-epa-dha.md": "2026-12-12 · Introduction, Sources, Cardiovascular Disease, Pregnancy, Cognitive Function. Пищевые формы и ограничения переноса выводов испытаний.",
-        "SCI-07i-foods.md": "Introduction, Sources, Table 2. АЛК в семенах льна, ЭПК и ДГК в рыбе, различия кормления. Мембраны, ДГК в сетчатке. Не переносить цифры таблицы в импорт."
+        "SCI-07i-foods.md": "Introduction, Sources, Table 2. АЛК в семенах льна, ЭПК и ДГК в рыбе, различия кормления. Мембраны, ДГК в сетчатке. Не переносить цифры таблицы в импорт.",
+        "SCI-07j-fish.md": "NIH ODS, Introduction и Sources of Omega-3s, Food. ЭПК и ДГК в составе мембран, различия между рыбами. Строка о сардинах в томатном соусе не использована для расчёта консервов в масле."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19"
       }
     },
     "cochraneO6": {
@@ -1100,13 +1142,15 @@
         "SCI-05a-plate-and-water.md": "Functions, essential amino acids and everyday diet",
         "SCI-14b-protein-fat.md": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей.",
         "SCI-14b-amino-acids.md": "Essential amino acids и абзац о сочетании бобовых и зерновых в течение дня.",
-        "SCI-07i-foods.md": "Functions, Essential amino acids. Аминокислоты для белков и восстановления тканей. Лейцин, триптофан и валин поступают с пищей."
+        "SCI-07i-foods.md": "Functions, Essential amino acids. Аминокислоты для белков и восстановления тканей. Лейцин, триптофан и валин поступают с пищей.",
+        "SCI-07j-fish.md": "MedlinePlus, Function. Аминокислоты из белков пищи и восстановление тканей."
       },
       "organization": "MedlinePlus",
       "source_type": "clinical_education",
       "checked_location": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей.",
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19"
       }
     },
     "efsaWater": {
@@ -1500,10 +1544,14 @@
       "accessed_at": "2026-12-03",
       "scope_by_package": {
         "SCI-07b-eggs-chickpeas-soy.md": "Major food allergens: egg and soybean",
-        "SCI-07i-foods.md": "Food Allergies, Major Food Allergens. Рыба, молоко и пшеница. Без переноса правил маркировки США."
+        "SCI-07i-foods.md": "Food Allergies, Major Food Allergens. Рыба, молоко и пшеница. Без переноса правил маркировки США.",
+        "SCI-07j-fish.md": "FDA, Major Food Allergens. Рыба и молоко. Только перечень, без переноса требований США к этикетке.",
+        "SCI-07k-dairy.md": "FDA, Major Food Allergens. Рыба и молоко. Только перечень, без переноса требований США к этикетке."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "levoMed": {
@@ -3636,9 +3684,13 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Таблица Best Choices, выбор видов по ртути при беременности. Рекомендации США.",
       "scope_by_package": {
-        "SCI-14b-epa-dha.md": "Таблица Best Choices, выбор видов по ртути при беременности. Рекомендации США."
+        "SCI-14b-epa-dha.md": "Таблица Best Choices, выбор видов по ртути при беременности. Рекомендации США.",
+        "SCI-07j-fish.md": "FDA/EPA, таблица видов Atlantic mackerel и King mackerel, вопрос What about fish caught by family or friends? Рекомендации для беременности, кормления грудью и детей в США. Данных по водоёмам Казахстана здесь нет."
       },
-      "organization": "FDA/EPA"
+      "organization": "FDA/EPA",
+      "checked_at_by_package": {
+        "SCI-07j-fish.md": "2026-12-19"
+      }
     },
     "dhaEarly26": {
       "title": "DHA: Nutritional Programming During the First 1000 Days of Life.",
@@ -4764,10 +4816,12 @@
       "scope_by_package": {
         "SCI-14b-carbohydrate-fiber.md": "Carbohydrate и Food Energy, с. 12–13. Углеводы по разности включают волокна. Отдельное определение фракций. Методология, числовой импорт остаётся SR Legacy 2018.",
         "SCI-14b-starch-sugars.md": "Методика SR28, первоначальный выпуск 2015, редакция май 2016. Carbohydrate, раздельные методы для сахаров, крахмала и итога по разности. Не устанавливает точную причину расхождения в образце молока.",
-        "SCI-07i-foods.md": "Carbohydrate, страницы 20–21 PDF. Метод разности и раздельное определение фракций. Это справка о методе, не дополнительный импорт."
+        "SCI-07i-foods.md": "Carbohydrate, страницы 20–21 PDF. Метод разности и раздельное определение фракций. Это справка о методе, не дополнительный импорт.",
+        "SCI-07k-dairy.md": "USDA SR28, стр. PDF 16 и 20. Раздельные позиции Sugars, total и Lactose, определение общих сахаров. Справка о терминах. Числа из SR Legacy."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "glucosePhys": {
@@ -5168,10 +5222,12 @@
       "checked_location": "Размер порции, приём с пищей, йогурт и сыр, Calcium and Vitamin D. Пересмотр февраль 2018.",
       "scope_by_package": {
         "SCI-14b-starch-sugars.md": "Размер порции, приём с пищей, йогурт и сыр, Calcium and Vitamin D. Пересмотр февраль 2018.",
-        "SCI-07i-foods.md": "Eating, Diet, & Nutrition. Индивидуальная переносимость, уменьшение количества лактозы."
+        "SCI-07i-foods.md": "Eating, Diet, & Nutrition. Индивидуальная переносимость, уменьшение количества лактозы.",
+        "SCI-07k-dairy.md": "NIDDK, How should I change my diet if I have lactose intolerance?, подраздел Foods that contain lactose. Переносимость индивидуальна, среди примеров йогурт и твёрдые сыры."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "lactSymptoms": {
@@ -5225,10 +5281,12 @@
       "checked_location": "С. 5, Lactose Intolerance. В коровьем молоке без лактозы сохраняется белок. Педиатрический документ, указания по смесям не используются.",
       "scope_by_package": {
         "SCI-14b-starch-sugars.md": "С. 5, Lactose Intolerance. В коровьем молоке без лактозы сохраняется белок. Педиатрический документ, указания по смесям не используются.",
-        "SCI-07i-foods.md": "Milk-Free Diet Guidance, стр. 5 PDF. В безлактозном коровьем молоке остаётся молочный белок. Без переноса педиатрических схем."
+        "SCI-07i-foods.md": "Milk-Free Diet Guidance, стр. 5 PDF. В безлактозном коровьем молоке остаётся молочный белок. Без переноса педиатрических схем.",
+        "SCI-07k-dairy.md": "NHS, Milk-Free Diet Guidance, стр. 5. Молочный белок и лактоза. Только различие аллергии и непереносимости, без детских схем питания."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "applePress26": {
@@ -6098,10 +6156,12 @@
       "checked_location": "Safe Minimum Internal Temperature Chart, строки Seafood и Chicken, turkey, and other poultry. Последняя рецензия 21.11.2024.",
       "limitations": "Температура внутри сырого продукта при готовке. Для разогрева остатков у таблицы другая строка.",
       "scope_by_package": {
-        "SCI-07i-foods.md": "Safe Minimum Internal Temperature Chart, строки Seafood и Chicken, turkey, and other poultry. Последняя рецензия 21.11.2024."
+        "SCI-07i-foods.md": "Safe Minimum Internal Temperature Chart, строки Seafood и Chicken, turkey, and other poultry. Последняя рецензия 21.11.2024.",
+        "SCI-07j-fish.md": "FoodSafety.gov, Seafood, Fish (whole or filet). Приготовление сырой рыбы, 63 °C внутри. Разогрев готовой еды рассматривается отдельно."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19"
       }
     },
     "foodSteps": {
@@ -6116,10 +6176,14 @@
       "checked_location": "Clean, Separate, Cook, Chill. Последняя рецензия 18.09.2023.",
       "limitations": "Бытовые меры для скоропортящейся пищи. Маркировка и условия хранения конкретной упаковки проверяются отдельно.",
       "scope_by_package": {
-        "SCI-07i-foods.md": "Clean, Separate, Cook, Chill. Последняя рецензия 18.09.2023."
+        "SCI-07i-foods.md": "Clean, Separate, Cook, Chill. Последняя рецензия 18.09.2023.",
+        "SCI-07j-fish.md": "Separate, Cook, Chill. Разделение сырой и готовой пищи, измерение температуры и охлаждение скоропортящихся продуктов.",
+        "SCI-07k-dairy.md": "Separate, Cook, Chill. Разделение сырой и готовой пищи, измерение температуры и охлаждение скоропортящихся продуктов."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-07k-dairy.md": "2026-12-19"
       }
     },
     "linseedBfr": {

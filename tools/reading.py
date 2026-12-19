@@ -16,6 +16,8 @@ GROUPS = {
     'Аминокислоты': ('SCI-05b-amino-acids.md',),
     'Жирные кислоты': ('SCI-04a-omega.md', 'SCI-04b-fat-classes.md'),
     'Продукты из примеров дневника': ('SCI-07i-foods.md',),
+    'Рыба': ('SCI-07j-fish.md',),
+    'Йогурт и сыры': ('SCI-07k-dairy.md',),
     'Орехи, семена и масла': ('SCI-07h-foods.md',),
     'Крупы и гарниры': ('SCI-07g-foods.md',),
     'Овощи': ('SCI-07e-foods.md',),
@@ -94,7 +96,7 @@ def build():
     with (ROOT / 'coverage.tsv').open(encoding='utf-8', newline='') as stream:
         foods = {r['target_id'] for r in csv.DictReader(stream, delimiter='\t')
                  if r['target_id'].startswith('food/') and r['package'] in packages}
-    if seen != reviewed | foods or len(foods) < 51:
+    if seen != reviewed | foods or len(foods) < 63:
         raise ValueError(len(seen))
     out.append('## Материалы и источники')
     out.extend(sources)
