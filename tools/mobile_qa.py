@@ -315,19 +315,19 @@ def check_food_guides(browser):
     catalog.click()
     initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
     guides = p.evaluate("foodGuides")
-    assert len(guides) >= 11
+    assert len(guides) >= 23
 
-    def open_food(key):
-        main.locator(f'.food-tile[data-id="{key}"]').click()
-        assert p.evaluate('current.id') == key
+    def open_food(page, key):
+        page.locator(f'main .food-tile[data-id="{key}"]').click()
+        assert page.evaluate('current.id') == key
 
     for key, guide in guides.items():
-        open_food(key)
+        open_food(p, key)
         main.locator('[data-do="portion"][data-id="serv"]').click()
         text = main.inner_text()
         for part in [guide['title'], *guide['paragraphs']]:
             assert main.text_content().count(part) == 1, (key, part)
-        links = main.locator('button.inline-link, .kitchen [data-route="food"]')
+        links = main.locator('button.inline-link, .kitchen [data-route="food"], .paper .chip [data-route="food"]')
         assert links.count() >= sum(map(len, guide['links'])) + 1
         for i in range(links.count()):
             button = links.nth(i)
@@ -345,13 +345,17 @@ def check_food_guides(browser):
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert p.evaluate("window.atlasBack() && current.p==='catalog'")
     assert p.evaluate("localStorage.getItem('list.nutrition.v1')") == initial
-    for key, grams in [('171998', '50'), ('172217', '200')]:
-        catalog.click()
-        open_food(key)
-        main.locator('[data-do="eat"]').click()
-        assert p.locator('#mealvariant').input_value() == key
-        p.locator('#grams').fill(grams)
-        p.locator('#eatform button[type=submit]').click()
+
+    def add_meal(page, key, grams):
+        page.locator('#nav [data-id="catalog"]').click()
+        open_food(page, key)
+        page.locator('main [data-do="eat"]').click()
+        assert page.locator('#mealvariant').input_value() == key
+        page.locator('#grams').fill(grams)
+        page.locator('#eatform button[type=submit]').click()
+
+    add_meal(p, '171998', '50')
+    add_meal(p, '172217', '200')
     p.reload()
     assert p.evaluate("""state.journal.length===2 &&
         state.journal.some(e=>e.vid==171998 && e.g===50) &&
@@ -359,6 +363,22 @@ def check_food_guides(browser):
         balance(state.journal,'D').known===1 && balance(state.journal,'D').sum===0.2""")
     p.locator('#nav [data-id="diary"]').click()
     assert '19,02 г' in main.inner_text()
+    p.close()
+    # Отдельное хранилище, чтобы витамин D поступал только из горбуши.
+    p = start(browser, width=320)
+    main = p.locator('main')
+    add_meal(p, '172001', '100')
+    add_meal(p, '173726', '100')
+    for reload_page in (False, True):
+        if reload_page:
+            p.reload()
+        p.locator('#nav [data-id="diary"]').click()
+        panel = main.locator('details[data-section="Витамины"]')
+        panel.locator('summary').click()
+        row = panel.locator('.metric').filter(has=p.get_by_text('Витамин D', exact=True))
+        assert '≥ 13 мкг' in row.inner_text()
+        assert 'записей с данными — 1 из 2' in row.inner_text()
+        assert p.evaluate("balance(state.journal,'B12').known===1 && balance(state.journal,1272).known===2")
     p.close()
     print('Food guides, inline links, servings, mixed meal and reload passed')
 

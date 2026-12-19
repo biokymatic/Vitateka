@@ -59,6 +59,30 @@ class ClaimChecks(unittest.TestCase):
                 for code in codes:
                     self.assertIn(code+' ', result.stdout)
 
+    def test_food_links(self):
+        for key, targets in [('171284', {'169414', '171284', '170845'}), ('170845', {'170845', '171284'}),
+                             ('169246', {'171956', '173726'}), ('172001', {'172001', '173726'})]:
+            result = self.run_catalog('--impact', 'food/'+key)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            hits = [line.split()[1] for line in result.stdout.splitlines() if line.startswith('SCI-07 ')]
+            self.assertEqual(len(hits), len(set(hits)))
+            self.assertTrue({'food/'+target for target in targets} <= set(hits), hits)
+
+    def test_food_checks(self):
+        self.reject('research/SCI-07k-dairy.md',
+                    lambda s: s.replace('[lactDiet] ', '', 1),
+                    'food/171284 · адреса источников')
+        self.reject('research/SCI-07k-dairy.md',
+                    lambda s: s.replace('nut/1087, food/170845', 'nut/1087, food/170848', 1),
+                    'food/171284 · переход food/170845')
+        self.reject('research/SCI-07k-dairy.md',
+                    lambda s: s.replace('| 1013 | Лактоза | г | 0 | 0 |',
+                                        '| 1013 | Лактоза | г | пропуск | пропуск |', 1),
+                    'food/170845 · поле 1013 · пропуск')
+        self.reject('research/SCI-07j-fish.md',
+                    lambda s: s.replace('324,7 |', '325 |', 1),
+                    'food/175139 · поле 1087 · порция')
+
     def test_food_guides(self):
         pkg = 'research/SCI-07i-foods.md'
         self.reject(pkg, lambda s: s.replace('| 1114 | Витамин D | мкг | пропуск | пропуск |',

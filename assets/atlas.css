@@ -1,7 +1,7 @@
 @font-face{font-family:AtlasBook;font-weight:700;font-style:normal;src:url(book-bold.woff) format('woff');font-display:block}
 @font-face{font-family:AtlasBook;font-weight:400;font-style:normal;src:url(book-regular.woff) format('woff');font-display:block}
 @font-face{font-family:AtlasBook;font-weight:400;font-style:italic;src:url(book-italic.woff) format('woff');font-display:block}
-:root{--ink:#343722;--muted:#5c6050;--rose:#485c31;--sage:#526240;--paper:#faf8ee;--white:#fffdf7;--line:#dcdccf;--display:AtlasBook,Georgia,serif;color:var(--ink)}
+:root{--ink:#343722;--muted:#5c6050;--rose:#485c31;--sage:#526240;--paper:#faf8ee;--white:#fffdf7;--line:#dcdccf;--display:AtlasBook,Georgia,"Noto Serif","DejaVu Serif",serif;color:var(--ink)}
 html{background:#f6f5e9}
 body{background-color:#f7f3e6;background-image:url(paper-grain.png),linear-gradient(160deg,#f9deca 0%,#fdf2df 28%,#f5f0dd 60%,#d6e9df 100%);background-attachment:scroll,fixed;color:var(--ink);font-family:Roboto,"Noto Sans",Arial,sans-serif;line-height:1.5}
 #head,main{max-width:740px;padding-left:clamp(16px,4vw,30px);padding-right:clamp(16px,4vw,30px)}

@@ -43,7 +43,7 @@ function checkTotal(entries, nutrient, expected, known=entries.length) {
 function checkPortion(vid, g, nutrient, expected) {
  checkTotal([{vid,g}],nutrient,expected);
 }
-// SCI-07i. The story and pairing use the same food variant as the diary.
+// SCI-07i–k. The story and pairing use the same food variant as the diary.
 {
  const saved = store.get('list.nutrition.v1');
  const screen = () => node('#main').firstChild.innerHTML;
@@ -86,6 +86,39 @@ function checkPortion(vid, g, nutrient, expected) {
  checkPortion(171477,100,'B3',13.712+362/60);
  checkTotal([{vid:171998,g:50},{vid:172217,g:200}],'D',0.2,1);
  checkTotal([{vid:175155,g:75},{vid:175117,g:100}],'D',5.4,1);
+ // Порции из статей до округления. У минтая часть полей не заполнена.
+ checkPortion(172001,75,'D',9.75);
+ checkPortion(174185,180-50,1003,29.718);
+ checkPortion(175139,85/2,1087,162.35);
+ const fish=[{vid:172001,g:100},{vid:173726,g:100}];
+ checkTotal(fish,'D',13,1);
+ checkTotal(fish,'B12',4.73,1);
+ checkTotal(fish,1272,0.6266);
+ checkTotal(fish,1278,0.3226);
+ const vitaminD=run("metric('D','Витамин D','мкг',15,"+JSON.stringify(fish)+",1)");
+ assert(vitaminD.includes('≥ 13 мкг') && vitaminD.includes('записей с данными — 1 из 2'));
+ // Сопоставление в двух направлениях. 1013 отсутствует у йогурта и равен нулю у моцареллы.
+ checkPortion(171284,125,2000,5.825);
+ checkPortion(171284,125,1087,151.25);
+ checkPortion(170845,30,1087,151.5);
+ checkPortion(171284,125,1093,57.5);
+ checkPortion(170845,30,1093,145.8);
+ checkTotal([{vid:171284,g:125},{vid:170845,g:30}],1013,0,1);
+ checkPortion(170848,30/4,1087,88.8);
+ checkPortion(170848,30/4,1093,88.125);
+ checkPortion(171241,30,1091,163.8);
+ checkPortion(171241,30,1093,245.7);
+ checkPortion(173420,30/2,1093,170.85);
+ // В подсказках о витамине D для молочных продуктов доступны только рыбы с данными.
+ for(const id of [172217,171284,171241,170845,170848,173420]){
+  const links=run('foodSynergy(V['+id+']).html');
+  const ids=Array.from(links.matchAll(/data-route="food" data-id="(\d+)"/g),m=>m[1]);
+  assert(ids.includes('172001') && ids.every(key=>catalog.V[key].values[1114]>0),id);
+ }
+ for(const id of [175155,171998,175120]){
+  checkTotal([{vid:id,g:100}],'D',0,0);
+  assert(run('foodSynergy(V['+id+']).html').includes('data-route="food" data-id="172001"'),id);
+ }
  const flax='Маленьким детям сырой молотый лён давать не следует.';
  assert(catalog.food(169414).includes(flax) && run("nutrient('1404')").includes(flax));
  assert.equal(store.get('list.nutrition.v1'),saved);

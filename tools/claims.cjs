@@ -200,6 +200,22 @@ function checkFoodGuides(app) {
     assert(article.includes('FDC '+vid+', '+v.form+'. Съедобная порция '+v.portion_g+' г.'),
       route+' · форма или порция');
     assert(article.includes('Пара food/'+app.kitchen[v.food_id].with+' '),route+' · пара продуктов');
+    const basis = article.split('**B · ')[0];
+    const refs = new Set(Array.from(basis.matchAll(/\[(\w+)\]/g),m=>m[1]));
+    const urls = [];
+    for (const key of refs) {
+      const source = sources[key], file = coverage.get(route).package;
+      assert(source?.status==='verified' && source.url.startsWith('https://') &&
+        source.scope_by_package?.[file],route+' · источник '+key);
+      if (key!=='csv') urls.push(source.url);
+    }
+    assert(refs.has('csv') && urls.length,route+' · основания текста');
+    assert.deepEqual(Array.from(guide.sources,([,url])=>url),urls,route+' · адреса источников');
+    const plan = article.split('**C · ')[1].match(/\b(?:food|nut|vit|family|topic)\/\w+/g) || [];
+    for (const [,kind,key] of guide.links.flat()) {
+      const dest = kind+'/'+key;
+      assert(coverage.has(dest) && dest!==route && plan.includes(dest),route+' · переход '+dest);
+    }
     const header = '| Поле | Показатель | Единица | На 100 г | На '+v.portion_g+' г |';
     const table = article.split('\n\n').find(s=>s.startsWith(header));
     assert(table,route+' · таблица состава');
@@ -225,6 +241,25 @@ function checkFoodGuides(app) {
     assert(fields.size && body===guide.title+'.** '+guide.paragraphs.join('\n\n'),
       route+' · проверьте текст продукта');
   }
+}
+
+// Direct links in edited articles are useful for review but are not new scientific claims.
+function reportFoodLinks(app, query) {
+  let matches = 0;
+  for (const [id,guide] of Object.entries(app.foodGuides)) {
+    const route = 'food/'+id;
+    const partner = 'food/'+app.kitchen[app.V[id].food_id].with;
+    const mentions = guide.links.flat().some(([,kind,key])=>kind+'/'+key===query);
+    const reasons = [];
+    if (query===route) reasons.push('сама карточка');
+    if (mentions) reasons.push('ссылка в тексте');
+    if (query===partner) reasons.push('кулинарная пара');
+    if (reasons.length) {
+      console.log('SCI-07',route,coverage.get(route).package,'·',reasons.join(', '));
+      matches++;
+    }
+  }
+  return matches;
 }
 
 // Compare the inventory with the running app, including every food variant.
@@ -299,7 +334,10 @@ module.exports = function checkClaims(app, query, showCoverage=false) {
   assert.deepEqual([...targets].sort(),expected,'Не все карточки связаны с тезисами SCI-14c');
   assert.deepEqual([...compositions].sort(),expected.filter(route=>route.startsWith('nut/')),
     'Проверьте все числовые маршруты и исключите двойной учёт семейств');
-  if (query) assert(found,'Нет связей для '+query);
+  if (query) {
+    const articles = reportFoodLinks(app,query);
+    assert(found || articles,'Нет связей для '+query);
+  }
   if (stale.length) throw Error('Перечитайте изменившиеся тезисы и зависимости SCI-14c\n'+stale.join('\n'));
   if (showCoverage) reportCoverage(app);
   else if (!query) console.log('Passed '+seen.size+' indexed claims for '+targets.size+' routes, '+compositions.size+' composition checks and '+pairs.length+' editable pairs.');
