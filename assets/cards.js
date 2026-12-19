@@ -71,7 +71,7 @@ function foodSynergy(v){
  else if(v.interaction_ids.includes('zn-a')){pair=[1095,1106];foods=[170556,170393];txt='Цинк участвует в обмене витамина A. Семечки и морковь можно соединить в салате. Для обычной еды не нужна точная пропорция этих веществ.';ref=['zinc','a'];}
  else return {html:'',refs:[]};
  if(id===171025)txt='Бета-каротин есть и в других овощах. Сравните их состав по обычной порции.';
- return {html:paper('Сочетание веществ',prose(txt)+foodLinks(foods)),refs:ref};
+ return {html:paper('Сочетание веществ',prose(txt)+foodLinks(foods.filter(key=>key!==v.id))),refs:ref};
 }
 function vitaminContext(id){
  const [title,text]=vitaminPlain[id];

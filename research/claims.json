@@ -71,7 +71,7 @@
       "topics": {
         "topic/lact": "Проверено упоминание яйца как пищевого источника холина. Другие утверждения требуют отдельной проверки."
       },
-      "review_hash": "da5e1d94bef04ffb895a923c6f798e4322b8dce2ae8d92a1acc19f5f8aa78ff1"
+      "review_hash": "9a432a3a01dc59312d18d7f674192f9f201a4d54d56729bae5be81a1f355de43"
     },
     {
       "claim_id": "CHL-C7",
@@ -220,7 +220,7 @@
           "unit": "мкг"
         }
       ],
-      "review_hash": "c35ac7946e7ea65a8044de69260fd8cd6c1e5514f3a2f879b835b34a101f4141"
+      "review_hash": "9fc7978c4b814674651a42977d41af5ad309abcf8192b3cee0d4c7436668bf08"
     },
     {
       "claim_id": "LZX-C6",

@@ -171,17 +171,25 @@ function sections(){return ['Для органов и систем','При за
 function diets(){return heading('Рацион и здоровье','Диеты')+sectionRows()+listrow('Как собрать разнообразный рацион','','topic','base')}
 function section(id){return heading('Диеты',id)+Object.keys(T).filter(k=>T[k].section===id).map(k=>listrow(T[k].title,'','topic',k)).join('')}
 function topic(id){return topicArticle(id)}
-function normQuery(s){const aliases={'помидор':'томат','помидоры':'томат','греча':'гречка','курага':'курага','болгарский перец':'перец сладкий','орешки':'орех'};return aliases[norm(s)]||norm(s)}
-const searchIndex=new Map(byName.map(f=>[f.id,norm(f.name+' '+f.variant_ids.map(id=>V[id].form).join(' '))]));
+const foodAliases={'помидор':'томат','помидоры':'томат','греча':'гречка','курага':'курага','болгарский перец':'перец сладкий','орешки':'орех'};
+// Все слова должны относиться к одной форме продукта.
+const searchIndex=new Map(Object.values(V).map(v=>[v.id,norm(F[v.food_id].name+' '+v.form)]));
+function matchesFood(query){
+ const q=norm(query);
+ const phrase=Object.prototype.hasOwnProperty.call(foodAliases,q)?foodAliases[q]:q;
+ const words=phrase.split(/[\s,]+/).filter(Boolean);
+ return id=>words.every(word=>searchIndex.get(id).includes(word));
+}
 function catalogResults(){
- const q=normQuery(foodQuery);
- const out=byName.filter(f=>(!foodGroup||f.group===foodGroup)&&(!q||searchIndex.get(f.id).includes(q)));
- const cards=out.map(f=>{
-   const id=(q&&f.variant_ids.find(id=>norm(V[id].form).includes(q)))||f.id;
-   const caption='<span class="gallery-copy"><strong>'+safe(f.name)+'</strong><small>'+safe(V[id].form)+'</small></span>';
-   return route(pic(f,'gallery-image')+caption,'food',id,'food-tile');
- });
- return '<p class="found">Найдено продуктов: '+out.length+'</p><div class="food-grid">'+cards.join('')+'</div>'+(out.length?'':explain('Попробуйте другую форму слова или снимите фильтр.'));
+ const matches=matchesFood(foodQuery),cards=[];
+ for(const f of byName){
+  if(foodGroup&&f.group!==foodGroup)continue;
+  const id=matches(f.id)?f.id:f.variant_ids.find(matches);
+  if(id===undefined)continue;
+  const caption='<span class="gallery-copy"><strong>'+safe(f.name)+'</strong><small>'+safe(V[id].form)+'</small></span>';
+  cards.push(route(pic(f,'gallery-image')+caption,'food',id,'food-tile'));
+ }
+ return '<p class="found">Найдено продуктов: '+cards.length+'</p><div class="food-grid">'+cards.join('')+'</div>'+(cards.length?'':explain('Попробуйте другую форму слова или снимите фильтр.'));
 }
 function catalog(){return heading('Справочник','Продукты')+'<label>Поиск<input class="input" id="search" type="search" placeholder="Морковь, курага, гречка…" value="'+safe(foodQuery)+'"></label><label>Группа<select id="group">'+options([['','Все группы']].concat(groupList),foodGroup)+'</select></label>'+'<div id="results">'+catalogResults()+'</div>'}
 function edablock(url){const a=D.eda.articles[url];if(!a)return '';const facts=a.facts||[];return more('Материал Еда+', (a.note?'<p>'+safe(a.note)+'</p>':'')+(facts.length?'<small>Справочный образец из статьи «'+safe(a.title)+'», на 100 г. В дневнике используется выбранная форма USDA.</small><p>'+facts.map(n=>safe(n[0])+' — '+safe(n[1])+' мг').join(' · ')+'</p>':'')+'<div class="stack">'+link('Читать на EdaPlus · '+a.title,url)+a.sections.map(pair=>link(pair[0],url+'#'+pair[1])).join('')+'</div>')}
@@ -292,9 +300,11 @@ function editPrice(vid){
  const v=V[vid],p=priceInfo(v),custom=state.prices[priceKey(v)],units=['кг','100 г','л','шт.','10 шт.','упаковка'];if(p&&!units.includes(p.unit))units.push(p.unit);
  sheet('Цена при покупке','<p>'+safe(F[v.food_id].name)+'</p><form id="priceform" novalidate>'+entryField('cost','Цена, ₸','text',p?p.value:'','inputmode="decimal" maxlength="12"')+'<label>За какую единицу<select id="punit">'+options(units,p?p.unit:'кг')+'</select></label>'+entryField('place','Город или магазин','text',custom?custom.place:'','placeholder="Например, Петропавловск" maxlength="80"')+entryField('pdate','Дата цены','date',custom?custom.date:localDay())+(custom?btn('Сбросить мою цену','resetprice',vid,'quiet'):'')+formEnd('Сохранить цену'),{type:'price',vid});
 }
-function eatForm(vid,entry,grams=V[vid].portion_g){
+function eatForm(vid,entry,grams){
  const v=V[vid],f=F[v.food_id],id=entry?entry.id:null;
- sheet(entry?'Изменить запись':'Приём пищи','<p><b>'+safe(f.name)+'</b></p><form id="eatform" novalidate><label>Форма<select id="mealvariant">'+options(f.variant_ids.map(n=>[n,V[n].form]),vid)+'</select></label>'+entryField('grams','Масса съедобной части, г','text',entry?entry.g:grams,'inputmode="decimal" maxlength="9"')+'<div class="split">'+entryField('edate','Дата','date',entry?entry.date:(activeTab()==='diary'?day:localDay()))+entryField('etime','Время','time',entry?entry.time:clock())+'</div><label>Заметка<textarea id="enote" maxlength="400" placeholder="Например, без заправки">'+safe(entry?entry.note:'')+'</textarea></label>'+formEnd('Сохранить запись'),{type:'eat',id,vid});
+ const autoPortion=!entry&&grams===undefined;
+ const initialGrams=entry?entry.g:autoPortion?v.portion_g:grams;
+ sheet(entry?'Изменить запись':'Приём пищи','<p><b>'+safe(f.name)+'</b></p><form id="eatform" novalidate><label>Форма<select id="mealvariant">'+options(f.variant_ids.map(n=>[n,V[n].form]),vid)+'</select></label>'+entryField('grams','Масса съедобной части, г','text',initialGrams,'inputmode="decimal" maxlength="9"')+'<div class="split">'+entryField('edate','Дата','date',entry?entry.date:(activeTab()==='diary'?day:localDay()))+entryField('etime','Время','time',entry?entry.time:clock())+'</div><label>Заметка<textarea id="enote" maxlength="400" placeholder="Например, без заправки">'+safe(entry?entry.note:'')+'</textarea></label>'+formEnd('Сохранить запись'),{type:'eat',id,vid,autoPortion});
 }
 function buyForm(vid,entry){
  let v=V[vid];
@@ -303,7 +313,11 @@ function buyForm(vid,entry){
 function picker(mode){
  sheet('Выберите продукт','<label>Поиск<input type="search" id="pickq" class="input" placeholder="Название или форма продукта"></label><div id="pickresults"></div>',{type:'picker',mode});pickResults('')
 }
-function pickResults(query){const q=normQuery(query);const found=Object.values(V).filter(v=>norm(F[v.food_id].name+' '+v.form).includes(q)).sort((a,b)=>F[a.food_id].name.localeCompare(F[b.food_id].name,'ru'));$('#pickresults').innerHTML=found.map(v=>btn(pic(F[v.food_id])+'<span class="copy"><strong>'+safe(F[v.food_id].name)+'</strong><small>'+safe(v.form)+'</small></span>','pick',v.id,'listbtn')).join('')||explain('Таких продуктов не найдено.')}
+function pickResults(query){
+ const matches=matchesFood(query);
+ const found=Object.values(V).filter(v=>matches(v.id)).sort((a,b)=>F[a.food_id].name.localeCompare(F[b.food_id].name,'ru'));
+ $('#pickresults').innerHTML=found.map(v=>btn(pic(F[v.food_id])+'<span class="copy"><strong>'+safe(F[v.food_id].name)+'</strong><small>'+safe(v.form)+'</small></span>','pick',v.id,'listbtn')).join('')||explain('Таких продуктов не найдено.');
+}
 const vitRef={A:0,D:1,E:2,K:3,C:4,B1:5,B2:6,B3:7,B6:8,B12:9,B9:10,B5:11,B7:12};
 const minRef={'1087':[0,1],'1091':[1,1],'1090':[2,1],'1089':[3,1],'1095':[4,1],'1100':[5,1],'1103':[6,1],'1098':[7,.001],'1092':[8,1],'1093':[9,1000],'1088':[10,1000]};
 function amtFor(v,k){
@@ -483,7 +497,7 @@ const doAction={
  cycleday:id=>{day=id;go('cycle')},pairbuy:()=>orderFoods([172421,170108]),
  magbuy:()=>{const ids=Array.from(document.querySelectorAll('[data-mag]:checked'),e=>Number(e.dataset.mag));if(ids.length)orderFoods(ids);else notify('Отметьте хотя бы один продукт.')},
  root:id=>go(id,'',true),back:()=>window.atlasBack(),close:closeSheet,
- form:id=>{current.id=String(id);portion='100';redraw()},
+ form:id=>{current.id=String(id);redraw()},
  portion:id=>{portion=id;current.portion=id;redraw()},
  star:id=>{if(write(s=>{if(s.stars[id])delete s.stars[id];else s.stars[id]=true}))redraw()},
  price:editPrice,eat:id=>eatForm(id),buy:id=>{const existing=state.shop.find(x=>x.vid==id&&!x.bought);buyForm(id,existing)},
@@ -501,11 +515,13 @@ const doAction={
 function confirmDelete(title,op){sheet(title,'<p>Запись будет удалена с этого устройства.</p><div class="actions">'+btn('Отмена','close')+btn('Удалить','confirmdel','','primary')+'</div>',{type:'confirm',remove:op})}
 document.addEventListener('click',ev=>{if(ev.target===$('#overlay')){closeSheet();return}const n=ev.target.closest('button');if(!n)return;if(n.dataset.route){go(n.dataset.route,n.dataset.id);return}const fn=doAction[n.dataset.do];if(fn)fn(n.dataset.id)});
 document.addEventListener('input',ev=>{
+ // Ручной ввод, правка записи и вес из сравнения не должны заменяться типовой порцией.
+ if(ev.target.id==='grams'&&modal&&modal.type==='eat')modal.autoPortion=false;
  if(ev.target.id==='portion-grams')updatePortionMass(ev.target.value);
  if(ev.target.id==='search'){foodQuery=ev.target.value;$('#results').innerHTML=catalogResults()}
  if(ev.target.id==='pickq')pickResults(ev.target.value);
 });
-document.addEventListener('change',ev=>{const el=ev.target;if(el.id==='profile'||el.id==='activity'){const key=$('#profile').value,level=Number(($('#activity')||{}).value)||0;const rows=adultRows[adultBase(key)];$('#activityFields').innerHTML=activityFields(key,rows?Math.min(level,rows.length-1):0);if(el.id==='activity'&&$('#activity'))$('#activity').focus()}if(el.id==='group'){foodGroup=el.value;$('#results').innerHTML=catalogResults()}if(el.id==='day'){if(dateOK(el.value)&&el.value<=localDay()){day=el.value;redraw()}else{el.value=day;notify('Выберите сегодняшний или прошедший день.')}}if(el.id==='observationFood'){observationFood=Number(el.value);redraw()}if(el.id==='mealvariant'&&!modal.id)$('#grams').value=V[el.value].portion_g});
+document.addEventListener('change',ev=>{const el=ev.target;if(el.id==='profile'||el.id==='activity'){const key=$('#profile').value,level=Number(($('#activity')||{}).value)||0;const rows=adultRows[adultBase(key)];$('#activityFields').innerHTML=activityFields(key,rows?Math.min(level,rows.length-1):0);if(el.id==='activity'&&$('#activity'))$('#activity').focus()}if(el.id==='group'){foodGroup=el.value;$('#results').innerHTML=catalogResults()}if(el.id==='day'){if(dateOK(el.value)&&el.value<=localDay()){day=el.value;redraw()}else{el.value=day;notify('Выберите сегодняшний или прошедший день.')}}if(el.id==='observationFood'){observationFood=Number(el.value);redraw()}if(el.id==='mealvariant'&&modal&&modal.autoPortion)$('#grams').value=V[el.value].portion_g});
 document.addEventListener('submit',ev=>{
  ev.preventDefault();if(!modal)return;
  const type=modal.type;if(type==='cycle')return cycleSave();let op=null,msg='',mealDay;

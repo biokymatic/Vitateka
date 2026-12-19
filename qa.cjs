@@ -43,7 +43,7 @@ function checkTotal(entries, nutrient, expected, known=entries.length) {
 function checkPortion(vid, g, nutrient, expected) {
  checkTotal([{vid,g}],nutrient,expected);
 }
-// SCI-07i–k. The story and pairing use the same food variant as the diary.
+// SCI-07i–l. The story and pairing use the same food variant as the diary.
 {
  const saved = store.get('list.nutrition.v1');
  const screen = () => node('#main').firstChild.innerHTML;
@@ -119,10 +119,94 @@ function checkPortion(vid, g, nutrient, expected) {
   checkTotal([{vid:id,g:100}],'D',0,0);
   assert(run('foodSynergy(V['+id+']).html').includes('data-route="food" data-id="172001"'),id);
  }
+ // SCI-07l. Доля ингредиента, масса после готовки и разные единицы витамина A.
+ checkPortion(171287,50/4,1003,1.57);
+ checkPortion(173424,25,1180,73.45);
+ checkPortion(173424,50,1123,176.5);
+ checkPortion(171496,60,1003,18.078);
+ checkPortion(171059,90,1089,8.127);
+ checkPortion(171059,90,1106,7.2);
+ checkTotal([{vid:171059,g:90}],'A',0,0);
+ checkPortion(169451,50,1105,2474);
+ checkPortion(169451,50,1106,2484);
+ checkPortion(169451,50,'A',2474+116/6+(5.5+6.5)/12);
+ checkPortion(168626,50,1105,4714);
+ checkPortion(168626,50,1106,4721);
+ checkPortion(168626,50,'A',4714+81/6+11/12);
+ checkPortion(174491,50,1089,6.44);
+ checkPortion(174491,50,1105,2146.5);
+ checkPortion(174491,50,1106,2148);
+ checkPortion(174491,50,'A',2150);
+ for(const id of [169451,168626,174491]){
+  const intro=catalog.foodGuides[id].paragraphs[0];
+  assert(intro.includes('планировании беременности') && intro.includes('исключить'),id);
+  assert(catalog.foodGuides[id].sources.some(([title,url])=>title.includes('беременности') && url.includes('nhs.uk')),id);
+ }
+ for(const v of rows){
+  assert(!run('foodSynergy(V['+v.id+']).html').includes('data-route="food" data-id="'+v.id+'"'),v.id);
+ }
  const flax='Маленьким детям сырой молотый лён давать не следует.';
  assert(catalog.food(169414).includes(flax) && run("nutrient('1404')").includes(flax));
  assert.equal(store.get('list.nutrition.v1'),saved);
  console.log('Passed '+Object.keys(catalog.foodGuides).length+' food guides, '+anchors+' authored links, references, return and mixed portions.');
+}
+// Same variant in catalog, picker, reopened composition and meal form.
+{
+ const saved=store.get('list.nutrition.v1'), query=run('foodQuery');
+ const search=q=>{
+  const html=run('foodQuery='+JSON.stringify(q)+';catalogResults()');
+  run('pickResults(foodQuery)');
+  return [
+   Array.from(html.matchAll(/class="food-tile" data-route="food" data-id="(\d+)"/g),m=>+m[1]),
+   Array.from(node('#pickresults').innerHTML.matchAll(/data-do="pick" data-id="(\d+)"/g),m=>+m[1])
+  ];
+ };
+ assert.deepEqual(search('')[0].sort(),Object.values(catalog.F).map(f=>f.id).sort());
+ for(const [text,id] of [['сырое яйцо',171287],['ЯЙЦО  вкрутую',173424],['печень говяжья сырая',169451],
+                         ['тушеная печень',168626],['печень, куриная',174491],['курага',173941]]){
+  assert.deepEqual(search(text),[[id],[id]],text);
+ }
+ for(const text of ['сырое вкрутую','тушёная сырая','constructor']){
+  assert.deepEqual(search(text),[[],[]],text);
+ }
+ assert.deepEqual(search('болгарский перец')[0].sort(),[169383,170108,170427]);
+ assert.deepEqual(search('греча')[0],[170686]);
+ run('foodGroup=F[173424].group');
+ assert.deepEqual(search('курага')[0],[]);
+ run('foodGroup="";foodQuery='+JSON.stringify(query));
+ let checks=0;
+ for(const v of rows.filter(v=>v.id!==v.food_id)){
+  for(const unit of ['100','serv']){
+   run("go('food',"+v.food_id+");doAction.portion('"+unit+"');doAction.form("+v.id+")");
+   const screen=()=>node('#main').firstChild.innerHTML, before=screen();
+   assert(run("current.id")==v.id && run('portion')===unit && before.includes(v.form),v.id);
+   run("go('nut','1003')");
+   assert(run('window.atlasBack()') && run('portion')===unit && screen()===before,v.id);
+   run("doAction.eat(current.id)");
+   assert.equal(+run('modal.vid'),v.id);
+   assert(node('#overlay').innerHTML.includes('value="'+v.id+'" selected'));
+   run('closeSheet();window.atlasBack()');
+   checks++;
+  }
+ }
+ const grams=node('#grams');
+ grams.id='grams';
+ const change=id=>handlers.change({target:{id:'mealvariant',value:String(id)}});
+ run('eatForm(172421)');
+ change(172420);assert.equal(+grams.value,50);
+ change(172421);assert.equal(+grams.value,150);
+ handlers.input({target:grams});
+ change(172420);assert.equal(+grams.value,150);
+ run('closeSheet();eatForm(173424)');
+ grams.value='12,5';handlers.input({target:grams});change(171287);
+ assert.equal(grams.value,'12,5');
+ run("closeSheet();eatForm(173424,null,'25')");
+ grams.value='25';change(171287);assert.equal(grams.value,'25');
+ run("closeSheet();eatForm(172421,{id:'edit',vid:172421,g:150,date:localDay(),time:'12:00'})");
+ grams.value='150';change(172420);assert.equal(grams.value,'150');
+ run('closeSheet()');
+ assert.equal(store.get('list.nutrition.v1'),saved);
+ console.log('Passed '+checks+' form switches with return, form-specific search and mass preservation.');
 }
 checkPortion(170162,25,1098,0.54875); // медь в мг
 checkPortion(173905,150,1101,0.87);

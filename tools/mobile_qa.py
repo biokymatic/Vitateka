@@ -315,10 +315,13 @@ def check_food_guides(browser):
     catalog.click()
     initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
     guides = p.evaluate("foodGuides")
-    assert len(guides) >= 23
+    assert len(guides) >= 30
 
     def open_food(page, key):
-        page.locator(f'main .food-tile[data-id="{key}"]').click()
+        base = page.evaluate("key => String(V[key].food_id)", key)
+        page.locator(f'main .food-tile[data-id="{base}"]').click()
+        if base != key:
+            page.locator(f'main [data-do="form"][data-id="{key}"]').click()
         assert page.evaluate('current.id') == key
 
     for key, guide in guides.items():
@@ -379,6 +382,45 @@ def check_food_guides(browser):
         assert '≥ 13 мкг' in row.inner_text()
         assert 'записей с данными — 1 из 2' in row.inner_text()
         assert p.evaluate("balance(state.journal,'B12').known===1 && balance(state.journal,1272).known===2")
+    p.close()
+    # Проверяем поиск в обоих направлениях и правку формы после ввода массы.
+    p = start(browser, width=320)
+    main = p.locator('main')
+    p.locator('#nav [data-id="catalog"]').click()
+    p.locator('#search').fill('сырое вкрутую')
+    assert main.locator('.food-tile').count() == 0
+    p.locator('#search').fill('сырое яйцо')
+    main.locator('.food-tile[data-id="171287"]').click()
+    main.locator('[data-do="portion"][data-id="serv"]').click()
+    main.locator('[data-do="form"][data-id="173424"]').click()
+    assert p.evaluate("portion==='serv'")
+    main.locator('.inline-link[data-route="nut"][data-id="1180"]').click()
+    assert p.evaluate("window.atlasBack() && current.id==='173424' && portion==='serv'")
+    main.locator('[data-do="eat"]').click()
+
+    def change_form(original, grams, new):
+        form = p.locator('#mealvariant')
+        assert form.input_value() == original
+        p.locator('#grams').fill(grams)
+        form.select_option(new)
+        assert p.locator('#grams').input_value() == grams
+        p.locator('#eatform button[type=submit]').click()
+
+    change_form('173424', '12,5', '171287')
+    p.locator('#nav [data-id="diary"]').click()
+    main.locator('[data-do="picker"][data-id="meal"]').click()
+    p.locator('#pickq').fill('говяжья печень сырая')
+    p.locator('#pickresults [data-do="pick"][data-id="169451"]').click()
+    change_form('169451', '25', '168626')
+    for reload_page in (False, True):
+        if reload_page:
+            p.reload()
+        p.locator('#nav [data-id="diary"]').click()
+        assert p.evaluate("""state.journal.length===2 &&
+            state.journal.some(e=>e.vid===171287 && e.g===12.5) &&
+            state.journal.some(e=>e.vid===168626 && e.g===25) &&
+            Math.abs(balance(state.journal,1003).sum-8.84)<1e-9""")
+        assert '8,84 г' in main.inner_text() and '12,5 г' in main.inner_text()
     p.close()
     print('Food guides, inline links, servings, mixed meal and reload passed')
 

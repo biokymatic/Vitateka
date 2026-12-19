@@ -61,7 +61,8 @@ class ClaimChecks(unittest.TestCase):
 
     def test_food_links(self):
         for key, targets in [('171284', {'169414', '171284', '170845'}), ('170845', {'170845', '171284'}),
-                             ('169246', {'171956', '173726'}), ('172001', {'172001', '173726'})]:
+                             ('169246', {'171956', '173726'}), ('172001', {'172001', '173726'}),
+                             ('173424', {'171287', '173424'}), ('168626', {'168626', '169451'})]:
             result = self.run_catalog('--impact', 'food/'+key)
             self.assertEqual(result.returncode, 0, result.stderr)
             hits = [line.split()[1] for line in result.stdout.splitlines() if line.startswith('SCI-07 ')]
@@ -82,6 +83,14 @@ class ClaimChecks(unittest.TestCase):
         self.reject('research/SCI-07j-fish.md',
                     lambda s: s.replace('324,7 |', '325 |', 1),
                     'food/175139 · поле 1087 · порция')
+
+        pkg = 'research/SCI-07l-eggs-poultry-liver.md'
+        self.reject(pkg, lambda s: s.replace('FDC 171287, сырое, без скорлупы.',
+                                             'FDC 173424, сырое, без скорлупы.', 1),
+                    'food/171287 · форма или порция')
+        self.reject(pkg, lambda s: s.replace('| 1106 | Витамин A | мкг RAE | 9442 | 4721 |',
+                                             '| 1106 | Витамин A | мкг | 9442 | 4721 |', 1),
+                    'food/168626 · поле 1106 · единица')
 
     def test_food_guides(self):
         pkg = 'research/SCI-07i-foods.md'
