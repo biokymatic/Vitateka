@@ -27,7 +27,9 @@
         "SCI-09a-vision-muscles.md": "Downloadable Data, строка SR Legacy, 04/2018, выпуск доступен в CSV и JSON. Конкретные цифры сверены по идентификаторам ранее импортированного выпуска.",
         "SCI-07m-legumes.md": "Downloadable Data, строка SR Legacy, 04/2018, выпуск доступен в CSV и JSON. Конкретные цифры сверены по идентификаторам ранее импортированного выпуска.",
         "SCI-09b-heart-ldl.md": "Download Data Sets, SR Legacy, апрель 2018. В статьях используются записи конкретных пищевых форм.",
-        "SCI-07n-leafy-greens.md": "SR Legacy, апрель 2018. Все семь записей относятся к свежей зелени или сырым листьям."
+        "SCI-07n-leafy-greens.md": "SR Legacy, апрель 2018. Все семь записей относятся к свежей зелени или сырым листьям.",
+        "SCI-09c-kidneys-ckd.md": "SR Legacy, апрель 2018. Сравнение продуктов относится только к форме, указанной в записи.",
+        "SCI-07o-vegetables.md": "USDA SR Legacy, 04/2018, строка CSV. Восемь записей, включая две для картофеля."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
@@ -37,7 +39,9 @@
         "SCI-09a-vision-muscles.md": "2026-12-20",
         "SCI-07m-legumes.md": "2026-12-20",
         "SCI-09b-heart-ldl.md": "2026-12-20",
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "SCI-09c-kidneys-ckd.md": "2026-12-20",
+        "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
     "csv": {
@@ -72,7 +76,9 @@
         "SCI-09a-vision-muscles.md": "Ранее проверенный импорт USDA SR Legacy. Повторная сверка с полями food_variants по FDC ID, форме, единице и съедобной массе. Без новой загрузки архива.",
         "SCI-07m-legumes.md": "Ранее проверенный импорт USDA SR Legacy. Повторная сверка с полями food_variants по FDC ID, форме, единице и съедобной массе. Без новой загрузки архива.",
         "SCI-09b-heart-ldl.md": "Сверка с уже проверенным импортом SR Legacy. FDC 172688, поле 1093. FDC 173430 и 171413, поля 1008, 1258 и 1292. Остальные формы как иллюстрации.",
-        "SCI-07n-leafy-greens.md": "Проверенный импорт FDC 168421, 169247, 169387, 170416, 172233, 172232, 169997. Раздельная проверка нулей и отсутствующих полей укропа 1185, 1107, 1123."
+        "SCI-07n-leafy-greens.md": "Проверенный импорт FDC 168421, 169247, 169387, 170416, 172233, 172232, 169997. Раздельная проверка нулей и отсутствующих полей укропа 1185, 1107, 1123.",
+        "SCI-09c-kidneys-ckd.md": "Проверенный импорт FDC 168409, 169975, 170440, поля 1051 и 1092. Сверка массы огурца и капусты, порции отварной мякоти, примера суммы за день и среднего за семь дней.",
+        "SCI-07o-vegetables.md": "Ранее проверенный импорт FDC 170026, 170440, 169975, 169977, 169986, 169230, 169246, 170000. Сверены порции, нули и пропуски крахмала и численные строки в таблицах."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
@@ -82,7 +88,9 @@
         "SCI-09a-vision-muscles.md": "2026-12-20",
         "SCI-07m-legumes.md": "2026-12-20",
         "SCI-09b-heart-ldl.md": "2026-12-20",
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "SCI-09c-kidneys-ckd.md": "2026-12-20",
+        "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
     "kz": {
@@ -266,11 +274,13 @@
         "SCI-07e-foods.md": "Introduction, Women capable of becoming pregnant. Фолат в еде и фолиевая кислота",
         "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Food, Health Risks, Interactions",
         "SCI-07m-legumes.md": "Introduction. Участие фолатов в синтезе ДНК. Пищевые фолаты и фолиевая кислота имеют разные формы.",
-        "SCI-07n-leafy-greens.md": "Introduction, Sources of Folate. Синтез ДНК, деление клеток и различие природных фолатов и фолиевой кислоты."
+        "SCI-07n-leafy-greens.md": "Introduction, Sources of Folate. Синтез ДНК, деление клеток и различие природных фолатов и фолиевой кислоты.",
+        "SCI-07o-vegetables.md": "Introduction. Синтез ДНК и деление клеток, природные фолаты и фолиевая кислота."
       },
       "checked_at_by_package": {
         "SCI-07m-legumes.md": "2026-12-20",
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
     "b12": {
@@ -308,11 +318,13 @@
       "checked_location": "NHS Foods to avoid in pregnancy, meat and poultry, liver and liver products. Для vit-A-3 проверено только предупреждение о печени при беременности.",
       "scope_by_package": {
         "SCI-07k-dairy.md": "NHS, Cheese, milk and other dairy, пастеризованные мягкие сыры, в том числе фета и моцарелла. Британская рекомендация для беременности.",
-        "SCI-07l-eggs-poultry-liver.md": "NHS, Meat and poultry. Высокое содержание витамина A в печени и рекомендация избегать печени и продуктов из неё при беременности. На все субпродукты этот раздел не распространяли."
+        "SCI-07l-eggs-poultry-liver.md": "NHS, Meat and poultry. Высокое содержание витамина A в печени и рекомендация избегать печени и продуктов из неё при беременности. На все субпродукты этот раздел не распространяли.",
+        "SCI-07o-vegetables.md": "Meat and poultry. Беременным рекомендуют исключить печень и продукты из неё из-за высокого содержания витамина A."
       },
       "checked_at_by_package": {
         "SCI-07k-dairy.md": "2026-12-19",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
     "milk": {
@@ -416,10 +428,14 @@
       "checked_location": "Why is nutrition important и Choose the amount and types of protein your body needs. Взрослые, диализ, риск недостаточного питания. Редакция января 2025.",
       "scope_by_package": {
         "SCI-14b-protein-fat.md": "Why is nutrition important и Choose the amount and types of protein your body needs. Взрослые, диализ, риск недостаточного питания. Редакция января 2025.",
-        "SCI-09a-vision-muscles.md": "Healthy Eating for Adults with Chronic Kidney Disease, Protein. Индивидуальный подход при ХБП, в том числе повышенная потребность на диализе."
+        "SCI-09a-vision-muscles.md": "Healthy Eating for Adults with Chronic Kidney Disease, Protein. Индивидуальный подход при ХБП, в том числе повышенная потребность на диализе.",
+        "SCI-09c-kidneys-ckd.md": "Healthy Eating for Adults with Chronic Kidney Disease, январь 2025. Индивидуальный план, жидкость, скрытый натрий, фосфатные добавки, калий и величина порции, риск недостаточного питания, изменение потребности в белке при диализе.",
+        "SCI-07o-vegetables.md": "Nutrition for adults with CKD. Для оценки калия важны конкретная порция и рекомендации по анализам, универсальной порции нет."
       },
       "checked_at_by_package": {
-        "SCI-09a-vision-muscles.md": "2026-12-20"
+        "SCI-09a-vision-muscles.md": "2026-12-20",
+        "SCI-09c-kidneys-ckd.md": "2026-12-20",
+        "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
     "bowel": {
@@ -466,10 +482,12 @@
         "SCI-02a-A-C-E-K.md": "vit-C-6–10: Introduction, Assessing vitamin C status, The common cold, 2026-12-03",
         "SCI-14a-C.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
         "SCI-14a-iron.md": "2026-12-07 · Introduction, nonheme iron",
-        "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Участие в образовании коллагена, возможные потери при хранении и приготовлении."
+        "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Участие в образовании коллагена, возможные потери при хранении и приготовлении.",
+        "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции."
       },
       "checked_at_by_package": {
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
     "eda": {
@@ -637,13 +655,15 @@
         "SCI-14a-sodium.md": "2026-12-11 · Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых.",
         "SCI-07k-dairy.md": "ВОЗ, Sodium and salt converter, эквивалент 400 мг натрия на 1 г соли. Не определяет массу добавленной соли или содержание хлорида.",
         "SCI-09b-heart-ldl.md": "Sodium reduction, Key facts и How to reduce sodium intake. Избыток натрия повышает давление, 1 г соли соответствует примерно 400 мг натрия. Травы и специи вместо части соли.",
-        "SCI-07n-leafy-greens.md": "Sodium reduction, How to reduce sodium intake. Свежие пряные травы для вкуса при уменьшении количества добавленной соли."
+        "SCI-07n-leafy-greens.md": "Sodium reduction, How to reduce sodium intake. Свежие пряные травы для вкуса при уменьшении количества добавленной соли.",
+        "SCI-09c-kidneys-ckd.md": "Sodium reduction. Скрытые источники натрия, в том числе хлеб, приправы и соусы."
       },
       "checked_location": "Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых.",
       "checked_at_by_package": {
         "SCI-07k-dairy.md": "2026-12-19",
         "SCI-09b-heart-ldl.md": "2026-12-20",
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
       }
     },
     "dadali": {
@@ -900,11 +920,13 @@
       "scope_by_package": {
         "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
         "SCI-07m-legumes.md": "Introduction, Interactions with Medications. Филлохинон и стабильное поступление витамина K при варфарине. Не распространять на все антикоагулянты.",
-        "SCI-07n-leafy-greens.md": "Vitamin K, Introduction, Food и Interactions with Medications. Филлохинон в зелени. При приёме варфарина важна стабильность количества витамина K в рационе."
+        "SCI-07n-leafy-greens.md": "Vitamin K, Introduction, Food и Interactions with Medications. Филлохинон в зелени. При приёме варфарина важна стабильность количества витамина K в рационе.",
+        "SCI-07o-vegetables.md": "Interactions with Medications. При применении варфарина поддерживают привычный уровень поступления витамина K."
       },
       "checked_at_by_package": {
         "SCI-07m-legumes.md": "2026-12-20",
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
     "odsThiamin": {
@@ -2454,9 +2476,15 @@
       "status": "verified",
       "accessed_at": "2026-12-09",
       "scope_by_package": {
-        "SCI-14a-potassium.md": "2026-12-09 · Introduction, Food, Deficiency, Potassium and Health, Interactions, Health Risks."
+        "SCI-14a-potassium.md": "2026-12-09 · Introduction, Food, Deficiency, Potassium and Health, Interactions, Health Risks.",
+        "SCI-09c-kidneys-ckd.md": "Salt substitutes и Risks of Excessive Potassium. Калий из пищевых заменителей соли требует согласования при болезни почек.",
+        "SCI-07o-vegetables.md": "Пищевой калий и границы рекомендаций. Показатель состава пищи и концентрация в крови имеют разный смысл."
       },
-      "checked_location": "Introduction, Food, Deficiency, Potassium and Health, Interactions, Health Risks."
+      "checked_location": "Introduction, Food, Deficiency, Potassium and Health, Interactions, Health Risks.",
+      "checked_at_by_package": {
+        "SCI-09c-kidneys-ckd.md": "2026-12-20",
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
     },
     "kLPI": {
       "origin": "research/SCI-14a-potassium.md",
@@ -2502,9 +2530,13 @@
       "status": "verified",
       "accessed_at": "2026-12-09",
       "scope_by_package": {
-        "SCI-14a-potassium.md": "2026-12-09 · Переход части калия в воду при обработке. Без универсального коэффициента потерь."
+        "SCI-14a-potassium.md": "2026-12-09 · Переход части калия в воду при обработке. Без универсального коэффициента потерь.",
+        "SCI-07o-vegetables.md": "Kidney Kitchen, leaching a potato. Подготовка и отваривание могут снизить содержание калия, простое вымачивание не даёт надёжной гарантии."
       },
-      "checked_location": "Переход части калия в воду при обработке. Без универсального коэффициента потерь."
+      "checked_location": "Переход части калия в воду при обработке. Без универсального коэффициента потерь.",
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
     },
     "kSSaSS": {
       "origin": "research/SCI-14a-potassium.md",
@@ -5765,10 +5797,12 @@
       "accessed_at": "2026-12-13",
       "checked_location": "Main functions, Deficiency and risk groups, Recommendations. Объём, температура, отёки и гипонатриемия.",
       "scope_by_package": {
-        "SCI-14b-water.md": "Main functions, Deficiency and risk groups, Recommendations. Объём, температура, отёки и гипонатриемия."
+        "SCI-14b-water.md": "Main functions, Deficiency and risk groups, Recommendations. Объём, температура, отёки и гипонатриемия.",
+        "SCI-09c-kidneys-ckd.md": "Fluid and water balance, Dietary intake, Deficiency and risk groups. Вода из твёрдой пищи, напитков и питьевой воды. Риск избыточного поступления в отдельных состояниях."
       },
       "checked_at_by_package": {
-        "SCI-14b-water.md": "2026-12-13"
+        "SCI-14b-water.md": "2026-12-13",
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
       }
     },
     "fluidBalance": {
@@ -5834,10 +5868,12 @@
       "accessed_at": "2026-12-13",
       "checked_location": "Ограничение жидкости при снижении диуреза, поздних стадиях ХБП и диализе. Придерживаться назначения своей команды.",
       "scope_by_package": {
-        "SCI-14b-water.md": "Ограничение жидкости при снижении диуреза, поздних стадиях ХБП и диализе. Придерживаться назначения своей команды."
+        "SCI-14b-water.md": "Ограничение жидкости при снижении диуреза, поздних стадиях ХБП и диализе. Придерживаться назначения своей команды.",
+        "SCI-09c-kidneys-ckd.md": "Healthy Hydration and Your Kidneys. Изменчивость потребности, вода из пищи, снижение диуреза, риск перегрузки жидкостью при поздней ХБП и диализе."
       },
       "checked_at_by_package": {
-        "SCI-14b-water.md": "2026-12-13"
+        "SCI-14b-water.md": "2026-12-13",
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
       }
     },
     "dehydrationNHS": {
@@ -6428,10 +6464,12 @@
       "doi": "10.2903/j.efsa.2024.8814",
       "pmid": "38846679",
       "scope_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "Scientific opinion on the tolerable upper intake level for preformed vitamin A and β-carotene. EFSA Journal 22(6), e8814. §§ 1.4, 3.8.1 и Abstract. Коэффициенты РЭ, верхний уровень для готового витамина A, совет для планирующих беременность и беременных. В § 3.8.1 названы и другие субпродукты."
+        "SCI-07l-eggs-poultry-liver.md": "Scientific opinion on the tolerable upper intake level for preformed vitamin A and β-carotene. EFSA Journal 22(6), e8814. §§ 1.4, 3.8.1 и Abstract. Коэффициенты РЭ, верхний уровень для готового витамина A, совет для планирующих беременность и беременных. В § 3.8.1 названы и другие субпродукты.",
+        "SCI-07o-vegetables.md": "Научное заключение 2024 года, Abstract. При беременности и её планировании рекомендовано исключить печень и продукты из неё."
       },
       "checked_at_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
     "liverCDC": {
@@ -6464,10 +6502,12 @@
       "checked_location": "Cooking your food, §§ 2.2, 3 и 4.2. Прогрев всей толщи печени и субпродуктов. Один из режимов в центре продукта — 75 °C в течение 30 секунд.",
       "limitations": "Пример сочетания температуры и времени из британской рекомендации. Это температура внутри продукта. Для птицы в пакете отдельно применена таблица FoodSafety.gov.",
       "scope_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "Cooking your food, §§ 2.2, 3 и 4.2. Прогрев всей толщи печени и субпродуктов. Один из режимов в центре продукта — 75 °C в течение 30 секунд."
+        "SCI-07l-eggs-poultry-liver.md": "Cooking your food, §§ 2.2, 3 и 4.2. Прогрев всей толщи печени и субпродуктов. Один из режимов в центре продукта — 75 °C в течение 30 секунд.",
+        "SCI-07o-vegetables.md": "Cooking your food, Offal. Полная термообработка печени."
       },
       "checked_at_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
     "meatYieldUSDA": {
@@ -6680,10 +6720,12 @@
       "checked_location": "Вызов скорой медицинской помощи, описание услуги. Номер приёма вызовов 103.",
       "limitations": "Только для Республики Казахстан. Не источник критериев инфаркта.",
       "scope_by_package": {
-        "SCI-09b-heart-ldl.md": "Вызов скорой медицинской помощи, описание услуги. Номер приёма вызовов 103."
+        "SCI-09b-heart-ldl.md": "Вызов скорой медицинской помощи, описание услуги. Номер приёма вызовов 103.",
+        "SCI-09c-kidneys-ckd.md": "Вызов скорой медицинской помощи в Казахстане. Номер 103. Клинические признаки для обращения проверены отдельно."
       },
       "checked_at_by_package": {
-        "SCI-09b-heart-ldl.md": "2026-12-20"
+        "SCI-09b-heart-ldl.md": "2026-12-20",
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
       }
     },
     "ldlBasics": {
@@ -6806,10 +6848,359 @@
       "checked_location": "Selecting and Serving Produce Safely, Store Properly, Prepare Safely и What About Pre-Washed Produce? Проточная вода без мыла, обсушивание, чистые поверхности, хранение в холодильнике, готовая к употреблению зелень.",
       "limitations": "Применимо к свежей зелени. Мытьё уменьшает загрязнение, но не обеспечивает стерильности. Учитывать маркировку.",
       "scope_by_package": {
-        "SCI-07n-leafy-greens.md": "Selecting and Serving Produce Safely, Store Properly, Prepare Safely и What About Pre-Washed Produce? Проточная вода без мыла, обсушивание, чистые поверхности, хранение в холодильнике, готовая к употреблению зелень."
+        "SCI-07n-leafy-greens.md": "Selecting and Serving Produce Safely, Store Properly, Prepare Safely и What About Pre-Washed Produce? Проточная вода без мыла, обсушивание, чистые поверхности, хранение в холодильнике, готовая к употреблению зелень.",
+        "SCI-07o-vegetables.md": "Prepare Safely. Проточная вода без мыла, чистая нарезка, мытьё до очистки и приготовления."
       },
       "checked_at_by_package": {
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "kn": {
+      "title": "NIDDK · как почки фильтруют кровь",
+      "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09c-kidneys-ckd.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Your Kidneys & How They Work. Why are the kidneys important? How do my kidneys work? Фильтрация и обратное всасывание, водно-солевой баланс. Пересмотр в июне 2018 года.",
+      "limitations": "Базовая физиология. По пище нельзя восстановить объём мочи или фильтрацию.",
+      "scope_by_package": {
+        "SCI-09c-kidneys-ckd.md": "Your Kidneys & How They Work. Why are the kidneys important? How do my kidneys work? Фильтрация и обратное всасывание, водно-солевой баланс. Пересмотр в июне 2018 года."
+      },
+      "checked_at_by_package": {
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
+      }
+    },
+    "diag": {
+      "title": "NIDDK · анализы крови и мочи для проверки почек",
+      "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09c-kidneys-ckd.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Chronic Kidney Disease Tests & Diagnosis. Blood test for GFR, Urine test for albumin. Ранние стадии, креатинин крови, альбумин в моче. Пересмотр в октябре 2016 года.",
+      "limitations": "Только смысл анализов. Критерий хронического процесса сверяется по KDIGO.",
+      "scope_by_package": {
+        "SCI-09c-kidneys-ckd.md": "Chronic Kidney Disease Tests & Diagnosis. Blood test for GFR, Urine test for albumin. Ранние стадии, креатинин крови, альбумин в моче. Пересмотр в октябре 2016 года."
+      },
+      "checked_at_by_package": {
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
+      }
+    },
+    "kd24short": {
+      "title": "KDIGO · обследование и питание взрослых при ХБП",
+      "organization": "Levin A. и соавт., KDIGO",
+      "url": "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf",
+      "publication_date": "2024",
+      "source_type": "clinical_guideline",
+      "status": "verified",
+      "origin": "research/SCI-09c-kidneys-ckd.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Executive summary, Kidney International 105, 684–701. Практические положения 1.1.1.1, 1.1.3.1–2, 3.3.1–2, раздел 3.3.1 о белке. Длительность, повторные измерения, индивидуализация питания.",
+      "limitations": "Международное руководство. В статьи не переносятся численные назначения на кг, ограничения для отдельных стадий или советы для детей.",
+      "scope_by_package": {
+        "SCI-09c-kidneys-ckd.md": "Executive summary, Kidney International 105, 684–701. Практические положения 1.1.1.1, 1.1.3.1–2, 3.3.1–2, раздел 3.3.1 о белке. Длительность, повторные измерения, индивидуализация питания."
+      },
+      "checked_at_by_package": {
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
+      },
+      "doi": "10.1016/j.kint.2023.10.016"
+    },
+    "hemo": {
+      "title": "NIDDK · питание и жидкость на гемодиализе",
+      "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis/eating-nutrition",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09c-kidneys-ckd.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Eating & Nutrition for Hemodialysis. Why is it important to keep track of how much liquid I eat or drink? Как учесть суп и тающие продукты. Пересмотр в сентябре 2016 года.",
+      "limitations": "Гемодиализ. План и список учитываемых продуктов зависят от назначений. Не общий питьевой режим.",
+      "scope_by_package": {
+        "SCI-09c-kidneys-ckd.md": "Eating & Nutrition for Hemodialysis. Why is it important to keep track of how much liquid I eat or drink? Как учесть суп и тающие продукты. Пересмотр в сентябре 2016 года."
+      },
+      "checked_at_by_package": {
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
+      }
+    },
+    "aki": {
+      "title": "NHS · признаки острого повреждения почек",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/conditions/acute-kidney-injury/",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09c-kidneys-ckd.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Acute kidney injury, Symptoms и Urgent advice. Значительное уменьшение количества мочи требует срочной оценки. Пересмотр 11 марта 2026 года.",
+      "limitations": "Не способ определить причину или диагностировать хроническую болезнь. Без переноса номеров служб NHS.",
+      "scope_by_package": {
+        "SCI-09c-kidneys-ckd.md": "Acute kidney injury, Symptoms и Urgent advice. Значительное уменьшение количества мочи требует срочной оценки. Пересмотр 11 марта 2026 года."
+      },
+      "checked_at_by_package": {
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
+      }
+    },
+    "breath": {
+      "title": "NHS · когда при одышке нужна скорая помощь",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09c-kidneys-ckd.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Shortness of breath, Immediate action required. Выраженное затруднение дыхания, невозможность говорить из-за одышки.",
+      "limitations": "Срочное действие независимо от причины. Телефон для Казахстана из местного источника.",
+      "scope_by_package": {
+        "SCI-09c-kidneys-ckd.md": "Shortness of breath, Immediate action required. Выраженное затруднение дыхания, невозможность говорить из-за одышки."
+      },
+      "checked_at_by_package": {
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
+      }
+    },
+    "hyper": {
+      "title": "National Kidney Foundation · калий в крови и заменители соли",
+      "organization": "National Kidney Foundation",
+      "url": "https://www.kidney.org/kidney-topics/hyperkalemia-high-potassium",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09c-kidneys-ckd.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "High Potassium (Hyperkalemia). Symptoms, Causes и рекомендации по питанию. Хлорид калия, возможное отсутствие симптомов, роль анализа крови. Обновлено 23 июля 2025 года.",
+      "limitations": "Поступление с едой не равно концентрации в крови. Не диагностировать по шкале или симптомам.",
+      "scope_by_package": {
+        "SCI-09c-kidneys-ckd.md": "High Potassium (Hyperkalemia). Symptoms, Causes и рекомендации по питанию. Хлорид калия, возможное отсутствие симптомов, роль анализа крови. Обновлено 23 июля 2025 года."
+      },
+      "checked_at_by_package": {
+        "SCI-09c-kidneys-ckd.md": "2026-12-20"
+      }
+    },
+    "potKS": {
+      "title": "Университет штата Канзас · выбор картофеля для запекания",
+      "organization": "Kansas State University",
+      "url": "https://www.k-state.edu/news/you-asked-it/articles/2025/11/which-potato-should-i-buy.html",
+      "publication_date": "2025-11",
+      "source_type": "food_preparation",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Which Potato Should I Buy? Высокое содержание крахмала и меньшая влажность характерны для рассыпчатого картофеля.",
+      "limitations": "Свойства зависят от сорта. Не определяют результат конкретного запекания.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Which Potato Should I Buy? Высокое содержание крахмала и меньшая влажность характерны для рассыпчатого картофеля."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "garlicUC": {
+      "title": "Калифорнийский университет · вкус свежего чеснока",
+      "organization": "Linda J. Harris, University of California, Davis",
+      "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/250352.pdf",
+      "publication_date": "2016-10",
+      "source_type": "food_preparation",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "ANR 8568, Garlic: Safe Methods to Store, Preserve, and Enjoy, стр. 1. Вкус при раздавливании и при приготовлении целиком.",
+      "limitations": "Только пищевой продукт. Срок для домашней смеси с маслом сверяется отдельно по CDC.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "ANR 8568, Garlic: Safe Methods to Store, Preserve, and Enjoy, стр. 1. Вкус при раздавливании и при приготовлении целиком."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "potCA": {
+      "title": "Канадская служба пищевой безопасности · зелёные клубни",
+      "organization": "Canadian Food Inspection Agency",
+      "url": "https://inspection.canada.ca/en/food-safety-consumers/fact-sheets/specific-products-and-risks/fruits-and-vegetables/natural-toxins",
+      "publication_date": null,
+      "source_type": "food_safety_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Natural toxins in fresh fruit and vegetables, Potatoes. Позеленение, повреждение, ростки, горечь, хранение в сухом прохладном тёмном месте. Дата страницы 9 декабря 2019 года.",
+      "limitations": "По оттенку нельзя измерить содержание гликоалкалоидов. Не предлагать дегустацию и не считать варку достаточной защитой.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Natural toxins in fresh fruit and vegetables, Potatoes. Позеленение, повреждение, ростки, горечь, хранение в сухом прохладном тёмном месте. Дата страницы 9 декабря 2019 года."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "potARS": {
+      "title": "USDA · как варка влияет на калий в картофеле",
+      "organization": "Bethke P. C., Jansky S. H., USDA Agricultural Research Service",
+      "url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=219406",
+      "publication_date": "2008-05-28",
+      "source_type": "food_composition_study",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "The Effects of Boiling and Leaching on the Content of Potassium and Other Minerals in Potatoes. J Food Sci 73, H80–H85. Сверены Interpretive Summary, Technical Abstract, резюме PubMed. Замачивание и кипячение, разная нарезка, шесть сортов при сопоставлении состава.",
+      "limitations": "Исследование продукта. Проценты потерь не задают универсальную поправку для дневника и не определяют необходимость ограничений для человека.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "The Effects of Boiling and Leaching on the Content of Potassium and Other Minerals in Potatoes. J Food Sci 73, H80–H85. Сверены Interpretive Summary, Technical Abstract, резюме PubMed. Замачивание и кипячение, разная нарезка, шесть сортов при сопоставлении состава."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      },
+      "doi": "10.1111/j.1750-3841.2008.00782.x",
+      "pmid": "18576999"
+    },
+    "cabbageIN": {
+      "title": "Purdue · выбор и нарезка кочанной капусты",
+      "organization": "Purdue Extension, FoodLink",
+      "url": "https://www.extension.purdue.edu/foodlink/food.php?food=cabbage",
+      "publication_date": null,
+      "source_type": "food_preparation",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Cabbage, Preparation и Storage. Внешние листья, удаление кочерыжки, нарезка, хранение в холодильнике.",
+      "limitations": "Кухонная подготовка. Состав в статье рассчитан по своей записи USDA.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Cabbage, Preparation и Storage. Внешние листья, удаление кочерыжки, нарезка, хранение в холодильнике."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "anthACS": {
+      "title": "Американское химическое общество · цвет красной капусты",
+      "organization": "American Chemical Society",
+      "url": "https://www.acs.org/education/activities/red-cabbage-indicator.html",
+      "publication_date": null,
+      "source_type": "science_education",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Red Cabbage Indicator. Антоцианы и сдвиг цвета в кислой среде.",
+      "limitations": "Пример с пищевой заправкой иллюстрирует свойство пигмента. Цвет не измеряет содержание витаминов или антиоксидантную активность.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Red Cabbage Indicator. Антоцианы и сдвиг цвета в кислой среде."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "cauliIN": {
+      "title": "Purdue · подготовка соцветий цветной капусты",
+      "organization": "Purdue Extension, FoodLink",
+      "url": "https://www.extension.purdue.edu/foodlink/food.php?food=cauliflower",
+      "publication_date": null,
+      "source_type": "food_preparation",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Cauliflower, Preparation и Raw. Мытьё, разделение на соцветия, подача сырых соцветий с соусом.",
+      "limitations": "Без переноса таблицы на запечённый продукт.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Cauliflower, Preparation и Raw. Мытьё, разделение на соцветия, подача сырых соцветий с соусом."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "garlicPMC": {
+      "title": "Lawson и Hunsaker · откуда в чесноке аллицин",
+      "organization": "Lawson L. D., Hunsaker S. M.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6073756/",
+      "publication_date": "2018-06-24",
+      "source_type": "human_bioavailability_study",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Allicin Bioavailability and Bioequivalence from Garlic Supplements and Garlic Foods. Introduction, Figure 1 и Abstract. Разрушение клеток, фермент и образование аллицина. Исследовано 13 участников, 13 добавок и 9 пищевых форм.",
+      "limitations": "Косвенный маркер в выдохе за 32 часа. Не клинический эффект и не точная доза для конкретного зубчика.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Allicin Bioavailability and Bioequivalence from Garlic Supplements and Garlic Foods. Introduction, Figure 1 и Abstract. Разрушение клеток, фермент и образование аллицина. Исследовано 13 участников, 13 добавок и 9 пищевых форм."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      },
+      "doi": "10.3390/nu10070812",
+      "pmid": "29937536"
+    },
+    "garlic": {
+      "title": "NCCIH · чеснок и безопасность добавок",
+      "organization": "National Center for Complementary and Integrative Health",
+      "url": "https://www.nccih.nih.gov/health/garlic",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Garlic, What Have We Learned? и What Do We Know About Safety? Ограниченные данные о давлении и риск кровотечения при употреблении добавок, особенно с антикоагулянтами и перед операцией.",
+      "limitations": "Предостережение о добавках не переносится на обычную приправу.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Garlic, What Have We Learned? и What Do We Know About Safety? Ограниченные данные о давлении и риск кровотечения при употреблении добавок, особенно с антикоагулянтами и перед операцией."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "oilCDC": {
+      "title": "CDC · безопасное хранение домашнего чесночного масла",
+      "organization": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/botulism/prevention/index.html",
+      "publication_date": "2024-05-15",
+      "source_type": "food_safety_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Botulism Prevention, домашние масла с чесноком и зеленью. Охлаждение и утилизация через четыре дня. Обновлено 26 февраля 2026 года.",
+      "limitations": "Относится к самодельным смесям. Промышленные продукты хранят по маркировке.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Botulism Prevention, домашние масла с чесноком и зеленью. Охлаждение и утилизация через четыре дня. Обновлено 26 февраля 2026 года."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "leekIL": {
+      "title": "Университет Иллинойса · как промыть порей",
+      "organization": "University of Illinois Extension",
+      "url": "https://extension.illinois.edu/blogs/simply-nutritious-quick-and-delicious/2017-11-02-loving-leeks",
+      "publication_date": "2017-11-02",
+      "source_type": "food_preparation",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Loving Leeks. Корни и тёмная часть, продольный разрез и удаление земли между слоями.",
+      "limitations": "Кулинарная техника. В расчёте светлая часть порея из FDC.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Loving Leeks. Корни и тёмная часть, продольный разрез и удаление земли между слоями."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "onionIL": {
+      "title": "Университет Иллинойса · как меняется вкус репчатого лука",
+      "organization": "University of Illinois Extension",
+      "url": "https://extension.illinois.edu/blogs/simply-nutritious-quick-and-delicious/2017-01-27-how-caramelize-onions",
+      "publication_date": "2017-01-27",
+      "source_type": "food_preparation",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "How to Caramelize Onions. Постепенный нагрев ломтиков, отличие вкуса и текстуры от сырых.",
+      "limitations": "Способ обращения с луком, без расчёта выхода или состава после жарки.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "How to Caramelize Onions. Постепенный нагрев ломтиков, отличие вкуса и текстуры от сырых."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-20"
       }
     }
   },
