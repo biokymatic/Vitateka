@@ -25,7 +25,9 @@
         "SCI-07k-dairy.md": "Download Datasets, SR Legacy, April 2018. Проверена запись выпуска.",
         "SCI-07l-eggs-poultry-liver.md": "Download Datasets, выпуск SR Legacy, April 2018, строка CSV.",
         "SCI-09a-vision-muscles.md": "Downloadable Data, строка SR Legacy, 04/2018, выпуск доступен в CSV и JSON. Конкретные цифры сверены по идентификаторам ранее импортированного выпуска.",
-        "SCI-07m-legumes.md": "Downloadable Data, строка SR Legacy, 04/2018, выпуск доступен в CSV и JSON. Конкретные цифры сверены по идентификаторам ранее импортированного выпуска."
+        "SCI-07m-legumes.md": "Downloadable Data, строка SR Legacy, 04/2018, выпуск доступен в CSV и JSON. Конкретные цифры сверены по идентификаторам ранее импортированного выпуска.",
+        "SCI-09b-heart-ldl.md": "Download Data Sets, SR Legacy, апрель 2018. В статьях используются записи конкретных пищевых форм.",
+        "SCI-07n-leafy-greens.md": "SR Legacy, апрель 2018. Все семь записей относятся к свежей зелени или сырым листьям."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
@@ -33,7 +35,9 @@
         "SCI-07k-dairy.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
-        "SCI-07m-legumes.md": "2026-12-20"
+        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-09b-heart-ldl.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     },
     "csv": {
@@ -66,7 +70,9 @@
         "SCI-07k-dairy.md": "Повторный расчёт из ранее сверенного импорта SR Legacy по FDC ID и полям из таблиц A. Без повторной выгрузки архива.",
         "SCI-07l-eggs-poultry-liver.md": "Ранее проверенный импорт SR Legacy, семь FDC ID из таблиц A. Повторная проверка полей по действующей базе и расчёт на порцию. Без повторной загрузки архива.",
         "SCI-09a-vision-muscles.md": "Ранее проверенный импорт USDA SR Legacy. Повторная сверка с полями food_variants по FDC ID, форме, единице и съедобной массе. Без новой загрузки архива.",
-        "SCI-07m-legumes.md": "Ранее проверенный импорт USDA SR Legacy. Повторная сверка с полями food_variants по FDC ID, форме, единице и съедобной массе. Без новой загрузки архива."
+        "SCI-07m-legumes.md": "Ранее проверенный импорт USDA SR Legacy. Повторная сверка с полями food_variants по FDC ID, форме, единице и съедобной массе. Без новой загрузки архива.",
+        "SCI-09b-heart-ldl.md": "Сверка с уже проверенным импортом SR Legacy. FDC 172688, поле 1093. FDC 173430 и 171413, поля 1008, 1258 и 1292. Остальные формы как иллюстрации.",
+        "SCI-07n-leafy-greens.md": "Проверенный импорт FDC 168421, 169247, 169387, 170416, 172233, 172232, 169997. Раздельная проверка нулей и отсутствующих полей укропа 1185, 1107, 1123."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
@@ -74,7 +80,9 @@
         "SCI-07k-dairy.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
-        "SCI-07m-legumes.md": "2026-12-20"
+        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-09b-heart-ldl.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     },
     "kz": {
@@ -106,9 +114,19 @@
     "who": {
       "title": "ВОЗ · здоровое питание",
       "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-20",
+      "organization": "Всемирная организация здравоохранения",
+      "source_type": "public_health_guidance",
+      "checked_location": "Healthy diet, Carbohydrates, Fats и Salt/sodium and potassium. Разнообразие растительной пищи, источники жиров, снижение натрия.",
+      "limitations": "Общие принципы. Лечебное питание и индивидуальные цели требуют отдельной оценки.",
+      "scope_by_package": {
+        "SCI-09b-heart-ldl.md": "Healthy diet, Carbohydrates, Fats и Salt/sodium and potassium. Разнообразие растительной пищи, источники жиров, снижение натрия."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
     },
     "vit": {
       "title": "MedlinePlus · функции витаминов",
@@ -129,13 +147,15 @@
         "SCI-14b-carotenoids.md": "NIH ODS, Introduction, Recommended Intakes, Cancer, Health Risks. Провитамин A, пищевая форма и RAE, ATBC, CARET, Physicians’ Health Study.",
         "SCI-07i-foods.md": "Introduction и Sources. Бета-каротин среди провитаминов A. Без количественного переноса на морковь или масло.",
         "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction, Recommended Intakes, Sources и Health Risks from Excessive Vitamin A. Ретинол и каротиноиды, RAE, готовый витамин A в печени и риск избытка.",
-        "SCI-09a-vision-muscles.md": "Introduction и Vitamin A Deficiency. Родопсин, превращение бета-каротина, сумеречное зрение. Функция и дефицит не определяют причину индивидуального симптома."
+        "SCI-09a-vision-muscles.md": "Introduction и Vitamin A Deficiency. Родопсин, превращение бета-каротина, сумеречное зрение. Функция и дефицит не определяют причину индивидуального симптома.",
+        "SCI-07n-leafy-greens.md": "Introduction. Бета-каротин как предшественник витамина A, различия с лютеином и зеаксантином."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
-        "SCI-09a-vision-muscles.md": "2026-12-20"
+        "SCI-09a-vision-muscles.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     },
     "fat": {
@@ -155,12 +175,14 @@
         "SCI-14b-protein-fat.md": "Аннотация, Study selection и Results. 12 РКИ по доступности каротиноидов, отдельно 27 работ in vitro.",
         "SCI-14b-carotenoids.md": "Abstract, Results и Conclusions. Жир и доступность каротиноидов. 12 РКИ и 27 исследований in vitro.",
         "SCI-07i-foods.md": "PMID 34897461. Резюме, 27 работ in vitro и 12 РКИ. Совместный приём жира и каротиноидов, биодоступность. Без оптимальной дозы заправки или клинического вывода.",
-        "SCI-09a-vision-muscles.md": "Резюме Yao и соавт., Results и Conclusions. Усвоение пищевых каротиноидов и жиры. Исход в 12 РКИ отличается от биодоступности in vitro и клинических исходов."
+        "SCI-09a-vision-muscles.md": "Резюме Yao и соавт., Results и Conclusions. Усвоение пищевых каротиноидов и жиры. Исход в 12 РКИ отличается от биодоступности in vitro и клинических исходов.",
+        "SCI-07n-leafy-greens.md": "PMID 34897461, 12 рандомизированных исследований и лабораторные работы. Совместное употребление жиров может повысить доступность каротиноидов. Без расчёта усвоенной дозы."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
         "SCI-07i-foods.md": "2026-12-19",
-        "SCI-09a-vision-muscles.md": "2026-12-20"
+        "SCI-09a-vision-muscles.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     },
     "iron": {
@@ -243,10 +265,12 @@
       "scope_by_package": {
         "SCI-07e-foods.md": "Introduction, Women capable of becoming pregnant. Фолат в еде и фолиевая кислота",
         "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Food, Health Risks, Interactions",
-        "SCI-07m-legumes.md": "Introduction. Участие фолатов в синтезе ДНК. Пищевые фолаты и фолиевая кислота имеют разные формы."
+        "SCI-07m-legumes.md": "Introduction. Участие фолатов в синтезе ДНК. Пищевые фолаты и фолиевая кислота имеют разные формы.",
+        "SCI-07n-leafy-greens.md": "Introduction, Sources of Folate. Синтез ДНК, деление клеток и различие природных фолатов и фолиевой кислоты."
       },
       "checked_at_by_package": {
-        "SCI-07m-legumes.md": "2026-12-20"
+        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     },
     "b12": {
@@ -360,9 +384,19 @@
     "dash": {
       "title": "NHLBI · рацион DASH",
       "url": "https://www.nhlbi.nih.gov/health/dash-eating-plan",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-20",
+      "organization": "National Heart, Lung, and Blood Institute",
+      "source_type": "public_health_guidance",
+      "checked_location": "DASH Eating Plan. Овощи, фрукты, цельное зерно, бобовые, рыба и растительные масла. Снижение натрия и давление.",
+      "limitations": "Примеры рациона США не задают порции, калорийность или цель натрия для конкретного читателя.",
+      "scope_by_package": {
+        "SCI-09b-heart-ldl.md": "DASH Eating Plan. Овощи, фрукты, цельное зерно, бобовые, рыба и растительные масла. Снижение натрия и давление."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
     },
     "tlc": {
       "title": "NHLBI · питание при повышенном холестерине, TLC",
@@ -431,7 +465,11 @@
         "SCI-14-completeness.md": "2026-12-03: Introduction, Assessing vitamin C status, Vitamin C and Health / The common cold, Health Risks from Excessive Vitamin C; проверка функций и ограниченного клинического контекста, не полный аудит болезней",
         "SCI-02a-A-C-E-K.md": "vit-C-6–10: Introduction, Assessing vitamin C status, The common cold, 2026-12-03",
         "SCI-14a-C.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
-        "SCI-14a-iron.md": "2026-12-07 · Introduction, nonheme iron"
+        "SCI-14a-iron.md": "2026-12-07 · Introduction, nonheme iron",
+        "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Участие в образовании коллагена, возможные потери при хранении и приготовлении."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     },
     "eda": {
@@ -597,11 +635,15 @@
       "scope_by_package": {
         "SCI-03a-major-minerals.md": "Overview / Recommendations",
         "SCI-14a-sodium.md": "2026-12-11 · Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых.",
-        "SCI-07k-dairy.md": "ВОЗ, Sodium and salt converter, эквивалент 400 мг натрия на 1 г соли. Не определяет массу добавленной соли или содержание хлорида."
+        "SCI-07k-dairy.md": "ВОЗ, Sodium and salt converter, эквивалент 400 мг натрия на 1 г соли. Не определяет массу добавленной соли или содержание хлорида.",
+        "SCI-09b-heart-ldl.md": "Sodium reduction, Key facts и How to reduce sodium intake. Избыток натрия повышает давление, 1 г соли соответствует примерно 400 мг натрия. Травы и специи вместо части соли.",
+        "SCI-07n-leafy-greens.md": "Sodium reduction, How to reduce sodium intake. Свежие пряные травы для вкуса при уменьшении количества добавленной соли."
       },
       "checked_location": "Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых.",
       "checked_at_by_package": {
-        "SCI-07k-dairy.md": "2026-12-19"
+        "SCI-07k-dairy.md": "2026-12-19",
+        "SCI-09b-heart-ldl.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     },
     "dadali": {
@@ -857,10 +899,12 @@
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
-        "SCI-07m-legumes.md": "Introduction, Interactions with Medications. Филлохинон и стабильное поступление витамина K при варфарине. Не распространять на все антикоагулянты."
+        "SCI-07m-legumes.md": "Introduction, Interactions with Medications. Филлохинон и стабильное поступление витамина K при варфарине. Не распространять на все антикоагулянты.",
+        "SCI-07n-leafy-greens.md": "Vitamin K, Introduction, Food и Interactions with Medications. Филлохинон в зелени. При приёме варфарина важна стабильность количества витамина K в рационе."
       },
       "checked_at_by_package": {
-        "SCI-07m-legumes.md": "2026-12-20"
+        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     },
     "odsThiamin": {
@@ -1133,7 +1177,11 @@
       "accessed_at": "2026-12-01",
       "scope_by_package": {
         "SCI-04b-fat-classes.md": "Recommendations on intake and preferred replacement nutrients",
-        "SCI-14b-fat-classes.md": "2026-12-12 · WHO 2023, рекомендации по насыщенным и трансжирным кислотам, вид замены, условные и сильные рекомендации."
+        "SCI-14b-fat-classes.md": "2026-12-12 · WHO 2023, рекомендации по насыщенным и трансжирным кислотам, вид замены, условные и сильные рекомендации.",
+        "SCI-09b-heart-ldl.md": "WHO 2023. Замена насыщенных жирных кислот полиненасыщенными, растительными мононенасыщенными или продуктами с естественной клетчаткой. Не индивидуальная диета."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
       }
     },
     "whoFatSummary": {
@@ -1711,13 +1759,15 @@
         "SCI-14b-carotenoids.md": "LPI, Absorption and metabolism, Biological activities. Мицеллы, липопротеины, ферменты, окисление, клеточные модели, зрение и границы выводов об иммунитете.",
         "SCI-07l-eggs-poultry-liver.md": "Linus Pauling Institute, Carotenoids, пигменты макулы. Лютеин и зеаксантин. Без заявления об улучшении зрения от блюда.",
         "SCI-09a-vision-muscles.md": "Summary, Biological Activities. Провитаминная активность и её отсутствие у лютеина и зеаксантина.",
-        "SCI-07m-legumes.md": "Summary. Лютеин и зеаксантин отличаются от каротиноидов с провитаминной активностью."
+        "SCI-07m-legumes.md": "Summary. Лютеин и зеаксантин отличаются от каротиноидов с провитаминной активностью.",
+        "SCI-07n-leafy-greens.md": "Carotenoids, Summary и Biological Activities. Лютеин и зеаксантин не служат источниками витамина A."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
-        "SCI-07m-legumes.md": "2026-12-20"
+        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     },
     "edaRaspberry": {
@@ -3394,12 +3444,16 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Abstract, Methods, Results. Первичная профилактика, составная конечная точка, длительность 5,3 года.",
       "scope_by_package": {
-        "SCI-14b-omega3-ala.md": "Abstract, Methods, Results. Первичная профилактика, составная конечная точка, длительность 5,3 года."
+        "SCI-14b-omega3-ala.md": "Abstract, Methods, Results. Первичная профилактика, составная конечная точка, длительность 5,3 года.",
+        "SCI-09b-heart-ldl.md": "VITAL, PMID 30415637, Methods и Results, первичная комбинированная сердечно-сосудистая точка и отдельный исход инфаркта. Не переносить на пищу."
       },
       "pmid": "30415637",
       "doi": "10.1056/NEJMoa1811403",
       "publication_date": "2019 01 03",
-      "authors": "JoAnn E Manson, Nancy R Cook, I-Min Lee, et al."
+      "authors": "JoAnn E Manson, Nancy R Cook, I-Min Lee, et al.",
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
     },
     "oAF26": {
       "title": "Effects of Omega-3 Fatty Acid Treatment on Risk for Atrial Fibrillation: An Updated Meta-Analysis of 35 Trials including 114 592 Individuals.",
@@ -4007,12 +4061,16 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Исправленная публикация 2018 года. Methods и Results, нарушения распределения, скорректированный анализ. Оценивался весь рацион.",
       "scope_by_package": {
-        "SCI-14b-omega6-9.md": "Исправленная публикация 2018 года. Methods и Results, нарушения распределения, скорректированный анализ. Оценивался весь рацион."
+        "SCI-14b-omega6-9.md": "Исправленная публикация 2018 года. Methods и Results, нарушения распределения, скорректированный анализ. Оценивался весь рацион.",
+        "SCI-09b-heart-ldl.md": "PREDIMED, исправленная публикация 2018 года, PMID 29897866. Составные вмешательства, нарушения назначения групп, повторный анализ и комбинированная конечная точка."
       },
       "pmid": "29897866",
       "doi": "10.1056/NEJMoa1800389",
       "publication_date": "2018 Jun 21",
-      "authors": "Ramón Estruch, Emilio Ros, Jordi Salas-Salvadó, et al."
+      "authors": "Ramón Estruch, Emilio Ros, Jordi Salas-Salvadó, et al.",
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
     },
     "o9Oils": {
       "title": "An olive oil-rich diet results in higher concentrations of LDL cholesterol and a higher number of LDL subfraction particles than rapeseed oil and sunflower oil diets.",
@@ -4098,12 +4156,16 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Data synthesis, Limitations. Различия исходных рисков и замен, абсолютная оценка на 5 лет.",
       "scope_by_package": {
-        "SCI-14b-fat-classes.md": "Data synthesis, Limitations. Различия исходных рисков и замен, абсолютная оценка на 5 лет."
+        "SCI-14b-fat-classes.md": "Data synthesis, Limitations. Различия исходных рисков и замен, абсолютная оценка на 5 лет.",
+        "SCI-09b-heart-ldl.md": "PMID 41397264. Results и Limitations. 17 испытаний, абсолютный эффект зависит от исходного риска, неопределённость оценок смертности и отдельных событий."
       },
       "pmid": "41397264",
       "doi": "10.7326/ANNALS-25-02229",
       "publication_date": "2026 02",
-      "authors": "Jeremy P Steen, Kevin C Klatt, Yaping Chang, et al."
+      "authors": "Jeremy P Steen, Kevin C Klatt, Yaping Chang, et al.",
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
     },
     "sfIndividual": {
       "title": "Impact of Replacement of Individual Dietary SFAs on Circulating Lipids and Other Biomarkers of Cardiometabolic Health: A Systematic Review and Meta-Analysis of Randomized Controlled Trials in Humans.",
@@ -4162,12 +4224,16 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Design и Results. DIVAS, первичная сосудистая точка и вторичные исходы по липидам.",
       "scope_by_package": {
-        "SCI-14b-fat-classes.md": "Design и Results. DIVAS, первичная сосудистая точка и вторичные исходы по липидам."
+        "SCI-14b-fat-classes.md": "Design и Results. DIVAS, первичная сосудистая точка и вторичные исходы по липидам.",
+        "SCI-09b-heart-ldl.md": "DIVAS, PMID 26016869. Две изоэнергетические замены. Разделить основной сосудистый показатель и вторичный показатель LDL-C."
       },
       "pmid": "26016869",
       "doi": "10.3945/ajcn.114.097089",
       "publication_date": "2015 Jul",
-      "authors": "Katerina Vafeiadou, Michelle Weech, Hana Altowaijri, et al."
+      "authors": "Katerina Vafeiadou, Michelle Weech, Hana Altowaijri, et al.",
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
     },
     "puReview": {
       "title": "Polyunsaturated fatty acids for the primary and secondary prevention of cardiovascular disease.",
@@ -5137,7 +5203,11 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Аннотация, результаты на 5 г растворимых волокон в добавках. Исход — ЛПНП, не события.",
       "scope_by_package": {
-        "SCI-14b-carbohydrate-fiber.md": "Аннотация, результаты на 5 г растворимых волокон в добавках. Исход — ЛПНП, не события."
+        "SCI-14b-carbohydrate-fiber.md": "Аннотация, результаты на 5 г растворимых волокон в добавках. Исход — ЛПНП, не события.",
+        "SCI-09b-heart-ldl.md": "PMID 36796439, результаты метаанализа добавок растворимой клетчатки, липиды крови. Не эквивалент одной порции овсянки."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
       }
     },
     "fiberMarkers26": {
@@ -6560,6 +6630,186 @@
       },
       "checked_at_by_package": {
         "SCI-07m-legumes.md": "2026-12-20"
+      }
+    },
+    "heartWorks": {
+      "title": "NHLBI · как работает сердце",
+      "organization": "National Heart, Lung, and Blood Institute",
+      "url": "https://www.nhlbi.nih.gov/health/heart",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09b-heart-ldl.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "How the Heart Works, The Heart. Сердце перекачивает кровь по сети сосудов, кровь доставляет кислород тканям.",
+      "limitations": "Упрощённое описание кровообращения.",
+      "scope_by_package": {
+        "SCI-09b-heart-ldl.md": "How the Heart Works, The Heart. Сердце перекачивает кровь по сети сосудов, кровь доставляет кислород тканям."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
+    },
+    "heartAlert": {
+      "title": "AHA · как распознать возможный инфаркт",
+      "organization": "American Heart Association",
+      "url": "https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09b-heart-ldl.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Warning Signs of a Heart Attack. Давление в груди, возвращение боли, одышка, холодный пот, дискомфорт в руке или челюсти, немедленный вызов скорой помощи.",
+      "limitations": "Симптомы возможны в разных сочетаниях. Не инструмент исключения инфаркта. Номер США не переносится на Казахстан.",
+      "scope_by_package": {
+        "SCI-09b-heart-ldl.md": "Warning Signs of a Heart Attack. Давление в груди, возвращение боли, одышка, холодный пот, дискомфорт в руке или челюсти, немедленный вызов скорой помощи."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
+    },
+    "kz103": {
+      "title": "Казахстан · вызов скорой помощи",
+      "organization": "Единая платформа интернет-ресурсов государственных органов Республики Казахстан",
+      "url": "https://www.gov.kz/services/4016?lang=ru",
+      "publication_date": null,
+      "source_type": "government_service",
+      "status": "verified",
+      "origin": "research/SCI-09b-heart-ldl.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Вызов скорой медицинской помощи, описание услуги. Номер приёма вызовов 103.",
+      "limitations": "Только для Республики Казахстан. Не источник критериев инфаркта.",
+      "scope_by_package": {
+        "SCI-09b-heart-ldl.md": "Вызов скорой медицинской помощи, описание услуги. Номер приёма вызовов 103."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
+    },
+    "ldlBasics": {
+      "title": "NHLBI · холестерин и липопротеины",
+      "organization": "National Heart, Lung, and Blood Institute",
+      "url": "https://www.nhlbi.nih.gov/health/blood-cholesterol",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09b-heart-ldl.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "What Is Blood Cholesterol? LDL, перенос холестерина в крови и связь с образованием бляшек в артериях.",
+      "limitations": "Для вводного объяснения. Не задаёт порога назначения лечения.",
+      "scope_by_package": {
+        "SCI-09b-heart-ldl.md": "What Is Blood Cholesterol? LDL, перенос холестерина в крови и связь с образованием бляшек в артериях."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
+    },
+    "ldlSigns": {
+      "title": "NHLBI · как обнаруживают высокий холестерин",
+      "organization": "National Heart, Lung, and Blood Institute",
+      "url": "https://www.nhlbi.nih.gov/health/blood-cholesterol/symptoms",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09b-heart-ldl.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Symptoms. Повышенный холестерин ЛПНП обычно протекает без симптомов, его выявляют анализом крови.",
+      "limitations": "Отсутствие жалоб не исключает риска. Симптомы осложнений рассматриваются отдельно.",
+      "scope_by_package": {
+        "SCI-09b-heart-ldl.md": "Symptoms. Повышенный холестерин ЛПНП обычно протекает без симптомов, его выявляют анализом крови."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
+    },
+    "ldlCare": {
+      "title": "NHLBI · наблюдение и приём статинов",
+      "organization": "National Heart, Lung, and Blood Institute",
+      "url": "https://www.nhlbi.nih.gov/health/blood-cholesterol/living-with",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09b-heart-ldl.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Living With High Cholesterol. Наблюдение, контроль липидов, приём статина по назначению и обсуждение нежелательных эффектов.",
+      "limitations": "Без схем терапии и универсального интервала между анализами.",
+      "scope_by_package": {
+        "SCI-09b-heart-ldl.md": "Living With High Cholesterol. Наблюдение, контроль липидов, приём статина по назначению и обсуждение нежелательных эффектов."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
+    },
+    "ldlAdv": {
+      "title": "ACC · рекомендации по липидам 2026 года",
+      "organization": "American College of Cardiology",
+      "url": "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/03/13/15/20/ACC-AHA-Release-New-Clinical-Guideline-For-Managing-Dyslipidemia",
+      "publication_date": "2026-03-13",
+      "source_type": "guideline_summary",
+      "status": "verified",
+      "origin": "research/SCI-09b-heart-ldl.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "ACC/AHA Release New Clinical Guideline For Managing Dyslipidemia. Оценка риска, семейная история ранних событий, цели LDL-C при разном риске, своевременное обсуждение медикаментов.",
+      "limitations": "Обзор рекомендаций США, не локальный протокол. Шкалы, пороги и целевые числа в приложение не переносим.",
+      "scope_by_package": {
+        "SCI-09b-heart-ldl.md": "ACC/AHA Release New Clinical Guideline For Managing Dyslipidemia. Оценка риска, семейная история ранних событий, цели LDL-C при разном риске, своевременное обсуждение медикаментов."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
+    },
+    "tlcWeb": {
+      "title": "NHLBI · питание и снижение ЛПНП",
+      "organization": "National Heart, Lung, and Blood Institute",
+      "url": "https://www.nhlbi.nih.gov/education/TLC-Therapeutic-Lifestyle-Changes-Lower-Cholesterol",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09b-heart-ldl.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "TLC, What is the TLC Diet? и TLC’s Dietary Recommendations. Уменьшение доли насыщенного жира, овёс и бобовые как источники растворимых волокон, роль пищевых привычек и лекарств.",
+      "limitations": "Общий подход к рациону. Не предсказывает результат для одной тарелки или срок отмены лекарств.",
+      "scope_by_package": {
+        "SCI-09b-heart-ldl.md": "TLC, What is the TLC Diet? и TLC’s Dietary Recommendations. Уменьшение доли насыщенного жира, овёс и бобовые как источники растворимых волокон, роль пищевых привычек и лекарств."
+      },
+      "checked_at_by_package": {
+        "SCI-09b-heart-ldl.md": "2026-12-20"
+      }
+    },
+    "cilantroUW": {
+      "title": "Университет Висконсина · зелень и плоды кориандра",
+      "organization": "University of Wisconsin–Madison, Division of Extension",
+      "url": "https://hort.extension.wisc.edu/articles/cilantro-coriander-coriandrum-sativum/",
+      "publication_date": null,
+      "source_type": "horticulture_reference",
+      "status": "verified",
+      "origin": "research/SCI-07n-leafy-greens.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Cilantro / Coriander, Coriandrum sativum. Введение и сбор урожая, пищевые листья и высушенные плоды, называемые семенами.",
+      "limitations": "Только различие пищевого сырья, без переноса исторических лечебных свойств.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Cilantro / Coriander, Coriandrum sativum. Введение и сбор урожая, пищевые листья и высушенные плоды, называемые семенами."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-20"
+      }
+    },
+    "freshFDA": {
+      "title": "FDA · как мыть и хранить зелень",
+      "organization": "U.S. Food and Drug Administration",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely",
+      "publication_date": null,
+      "source_type": "food_safety_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07n-leafy-greens.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Selecting and Serving Produce Safely, Store Properly, Prepare Safely и What About Pre-Washed Produce? Проточная вода без мыла, обсушивание, чистые поверхности, хранение в холодильнике, готовая к употреблению зелень.",
+      "limitations": "Применимо к свежей зелени. Мытьё уменьшает загрязнение, но не обеспечивает стерильности. Учитывать маркировку.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Selecting and Serving Produce Safely, Store Properly, Prepare Safely и What About Pre-Washed Produce? Проточная вода без мыла, обсушивание, чистые поверхности, хранение в холодильнике, готовая к употреблению зелень."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     }
   },
