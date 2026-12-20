@@ -315,7 +315,7 @@ def check_food_guides(browser):
     catalog.click()
     initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
     guides = p.evaluate("foodGuides")
-    assert len(guides) >= 36
+    assert len(guides) >= 43
 
     def open_food(page, key):
         base = page.evaluate("key => String(V[key].food_id)", key)
@@ -383,6 +383,22 @@ def check_food_guides(browser):
         assert 'записей с данными — 1 из 2' in row.inner_text()
         assert p.evaluate("balance(state.journal,'B12').known===1 && balance(state.journal,1272).known===2")
     p.close()
+    # Вклад укропа по K1 неизвестен. Кроме него в этот день есть 5 г петрушки.
+    p = start(browser, width=320)
+    main = p.locator('main')
+    add_meal(p, '172233', '5')
+    add_meal(p, '170416', '5')
+    for reload_page in (False, True):
+        if reload_page:
+            p.reload()
+        p.locator('#nav [data-id="diary"]').click()
+        panel = main.locator('details[data-section="Витамины"]')
+        panel.locator('summary').click()
+        row = panel.locator('.metric').filter(has=p.get_by_text('Витамин K · K1', exact=True))
+        assert '≥ 82 мкг' in row.inner_text() and '%' not in row.inner_text()
+        assert 'записей с данными — 1 из 2' in row.inner_text()
+        assert p.evaluate("balance(state.journal,'B9').known===2 && balance(state.journal,'C').known===2")
+    p.close()
     # Проверяем поиск в обоих направлениях и правку формы после ввода массы.
     p = start(browser, width=320)
     main = p.locator('main')
@@ -425,14 +441,17 @@ def check_food_guides(browser):
     print('Food guides, inline links, servings, mixed meal and reload passed')
 
 
-def check_organ_guides(browser):
+def check_topic_guides(browser):
     p = start(browser, width=320)
     main = p.locator('main')
     initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
 
     def open_topic(key):
         p.locator('#nav [data-id="diets"]').click()
-        main.locator('[data-route="section"][data-id="Для органов и систем"]').click()
+        category = p.evaluate('key=>T[key].section', key)
+        if key == 'ldl':
+            assert category == 'При заболеваниях и состояниях'
+        main.locator(f'[data-route="section"][data-id="{category}"]').click()
         main.locator(f'[data-route="topic"][data-id="{key}"]').click()
         assert p.evaluate("current.id") == key
 
@@ -487,7 +506,7 @@ def check_organ_guides(browser):
         assert '≥ 0,11 мг' in row.inner_text()
         assert 'записей с данными — 1 из 2' in row.inner_text()
     p.close()
-    print('Organ articles, food links both ways, partial data and reload passed')
+    print('Topic articles, food links both ways, partial data and reload passed')
 
 
 def check_nutrient_guides(browser):
@@ -846,7 +865,7 @@ if __name__ == '__main__':
             check_major_minerals(browser)
             check_nutrient_guides(browser)
             check_food_guides(browser)
-            check_organ_guides(browser)
+            check_topic_guides(browser)
             check_carbohydrates(browser)
             check_paired_servings(browser)
             check_diary_electrolytes(browser)

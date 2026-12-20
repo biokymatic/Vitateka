@@ -21,7 +21,7 @@ GROUPS = {
     'Яйца, птица и субпродукты': ('SCI-07l-eggs-poultry-liver.md',),
     'Бобовые': ('SCI-07m-legumes.md',),
     'Листовая зелень и пряные травы': ('SCI-07n-leafy-greens.md',),
-    'Органы и системы': ('SCI-09a-vision-muscles.md', 'SCI-09b-heart-ldl.md'),
+    'Органы, системы и состояния': ('SCI-09a-vision-muscles.md', 'SCI-09b-heart-ldl.md'),
     'Орехи, семена и масла': ('SCI-07h-foods.md',),
     'Крупы и гарниры': ('SCI-07g-foods.md',),
     'Овощи': ('SCI-07e-foods.md',),
@@ -81,7 +81,7 @@ def build():
             if batch:
                 entries.extend(batch)
                 label = ', '.join(e[1] for e in batch) if group in ('Минералы', 'Жирные кислоты') else group
-                if group == 'Органы и системы':
+                if group == 'Органы, системы и состояния':
                     label = ', '.join(e[1].split(' · ')[0] for e in batch)
                 if group == 'Витамины':
                     label = ', '.join(e[0][4:] for e in batch)

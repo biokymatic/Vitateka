@@ -832,7 +832,7 @@
       "topics": {
         "topic/heart": "Пищевые примеры отличать от результатов профилактического применения добавки."
       },
-      "review_hash": "8fdd38dee3a6295ba7112d8a3654ee94c2eb5417c1731973fd00b2e2fe985d12"
+      "review_hash": "25d0c6545c3a5dc2132ae6e51d51467713af69fb8b5d4732223b6a5b3df62a3e"
     },
     {
       "claim_id": "ALA-D1",
@@ -1102,7 +1102,7 @@
       "topics": {
         "topic/heart": "Избегать обещаний профилактики от отдельной ложки масла."
       },
-      "review_hash": "9f88adcd2391025ec4e29e57638e9b505121d934da9176b363218d015264d32c"
+      "review_hash": "ea1dbfcc12c4abd14c0b0db00a92327bc1d4d1b2fcee2c9cf78ae26d6467dcda"
     },
     {
       "claim_id": "SF-D1",
@@ -1154,7 +1154,7 @@
         "topic/desserts": "Не выводить количество трансжиров из насыщенных жиров.",
         "topic/fatliver": "Замена части жиров не определяет индивидуальную цель лечения."
       },
-      "review_hash": "d4d8ff798398692213f595f14fa9c303e017e4247670e45f1f0c639c91473ff2"
+      "review_hash": "eab4d3bf46740fd7019d0219250b1e34581dcfd26f058a561e4f3709a7d0b898"
     },
     {
       "claim_id": "MU-D1",
@@ -1214,7 +1214,7 @@
       "topics": {
         "topic/ldl": "Различать замены в рационе, липиды крови и исходы заболеваний."
       },
-      "review_hash": "0af5ce8b1ffda2ecb67df77fa0a0053403ca80b717cfb015498e523b9482d0c1"
+      "review_hash": "4f6238878d63852362c708fd2c55f9d9cc54b6251e3332a88a32c69c5068e152"
     },
     {
       "claim_id": "PU-D1",

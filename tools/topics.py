@@ -1,4 +1,4 @@
-"""Проверенные материалы о питании для органов и систем. Источник текста — слой B."""
+"""Проверенные материалы об органах, системах и состояниях. Источник текста — слой B."""
 import argparse
 import csv
 import json
@@ -7,15 +7,24 @@ import re
 from carbohydrates import LABELS, bind_links
 from reading import ROOT, cards
 
-PACKAGES = ('SCI-09a-vision-muscles.md',)
+PACKAGES = ('SCI-09a-vision-muscles.md', 'SCI-09b-heart-ldl.md')
 LINKS = {
     'vision': [('витамин A', 'vit/A'), ('бета-каротина', 'nut/1107'),
                ('Лютеин и зеаксантин', 'nut/1123'), ('ДГК', 'nut/1272'),
                ('Жир', 'nut/1004')],
     'muscles': [('белка', 'nut/1003'), ('Лейцин', 'nut/1213'), ('валин', 'nut/1219')],
+    'heart': [('натрия', 'nut/1093'), ('омега-3', 'family/omega3')],
+    'ldl': [('насыщенных жиров', 'nut/1258'), ('мононенасыщенные жиры', 'nut/1292'),
+            ('клетчатка', 'nut/1079')],
 }
 NAMES = {
     **LABELS,
+    'oVital': 'Исследование VITAL · добавки омега-3',
+    'o9Predimed18': 'Исследование PREDIMED · средиземноморский рацион',
+    'fatDivas': 'Исследование DIVAS · замена жиров и ЛПНП',
+    'sfRisk26': 'Обзор исследований · насыщенные жиры и исходный риск',
+    'fiberLipids23': 'Обзор исследований · добавки растворимой клетчатки',
+    'whoSfa': 'ВОЗ · чем заменить насыщенные жиры',
     'neiAredsFAQ': 'NEI · кому могут помочь формулы AREDS и AREDS2',
     'proTrain': 'Обзор исследований · белок, нагрузка и сила',
     'sportODS': 'NIH · спортивные добавки и выносливость',
@@ -44,7 +53,7 @@ def build():
             plan = rest.split('**C · ')[1]
             paragraphs = body.split('\n\n')
             if not rest.startswith(headline + '.** ') or len(paragraphs) != 6:
-                raise ValueError(f'{route} · проверьте заголовок и абзацы SCI-09a')
+                raise ValueError(f'{route} · проверьте заголовок и абзацы SCI-09')
             # Первый абзац открывает тему, последние два всегда видны до списка продуктов.
             copy = {'paragraphs': paragraphs}
             for _, dest in LINKS[key]:

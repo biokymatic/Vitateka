@@ -52,6 +52,8 @@ class ClaimChecks(unittest.TestCase):
         self.assertIn('все ', result.stdout)
         for route, codes in [('family/omega9', ['SF-D1', 'MU-D1', 'O9F-01']),
                              ('food/172421', ['PR-D1', 'AA-LYS', 'TFAT-D1']),
+                             ('topic/heart', ['O3F-C2', 'O9F-C3']),
+                             ('topic/ldl', ['SF-C3', 'MU-C1']),
                              ('nut/1404', ['O3F-01', 'ALA-D1'])]:
             with self.subTest(route=route):
                 result = self.run_catalog('--impact', route)
@@ -94,7 +96,7 @@ class ClaimChecks(unittest.TestCase):
 
     def test_topic_links(self):
         for key, dest in [('170420', 'vision'), ('172475', 'muscles'), ('175155', 'vision'),
-                          ('175155', 'muscles')]:
+                          ('175155', 'muscles'), ('172233', 'heart'), ('173430', 'ldl')]:
             result = self.run_catalog('--impact', 'food/'+key)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.count('SCI-09 topic/'+dest+' '), 1)
@@ -110,6 +112,25 @@ class ClaimChecks(unittest.TestCase):
         self.reject('research/SCI-09a-vision-muscles.md',
                     lambda s: s.replace('74 РКИ', '740 РКИ', 1),
                     'PR-07 nut/1003 topic/muscles')
+
+    def test_leafy_greens(self):
+        pkg = 'research/SCI-07n-leafy-greens.md'
+        self.reject(pkg, lambda s: s.replace('| 1185 | Филлохинон | мкг | пропуск | пропуск |',
+                                             '| 1185 | Филлохинон | мкг | 0 | 0 |', 1),
+                    'food/172233 · поле 1185 · на 100 г')
+        self.reject(pkg, lambda s: s.replace('| 1640 | 82 |', '| 1640 | 820 |', 1),
+                    'food/170416 · поле 1185 · порция')
+
+    def test_heart_and_ldl(self):
+        self.reject('assets/topic-text.js',
+                    lambda s: s.replace('В Казахстане звоните 103.', '', 1),
+                    'topic/heart · проверьте текст темы')
+        self.reject('research/SCI-09b-heart-ldl.md',
+                    lambda s: s.replace('продолжайте принимать его по назначению', 'сделайте перерыв', 1),
+                    'topic/ldl · проверьте текст темы')
+        self.reject('research/SCI-09b-heart-ldl.md',
+                    lambda s: s.replace('71,7 ккал и 5,0489 г', '71,7 ккал и 50,489 г', 1),
+                    'MU-C1 nut/1292 topic/ldl')
 
     def test_legumes(self):
         pkg = 'research/SCI-07m-legumes.md'

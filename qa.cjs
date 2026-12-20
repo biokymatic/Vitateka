@@ -43,7 +43,7 @@ function checkTotal(entries, nutrient, expected, known=entries.length) {
 function checkPortion(vid, g, nutrient, expected) {
  checkTotal([{vid,g}],nutrient,expected);
 }
-// SCI-07i–m. The story and pairing use the same food variant as the diary.
+// SCI-07i–n. The story and pairing use the same food variant as the diary.
 {
  const saved = store.get('list.nutrition.v1');
  const screen = () => node('#main').firstChild.innerHTML;
@@ -77,6 +77,26 @@ function checkPortion(vid, g, nutrient, expected) {
   assert(screen().includes('Порция '+v.portion_g+' г'));
   assert(run('window.atlasBack()'));
  }
+ // SCI-07n. Граммы свежих листьев, доля блюда и неполное покрытие.
+ checkPortion(168421,50,'C',46.7);
+ checkPortion(168421,50,'K',194.8);
+ checkPortion(169247,40,'B9',54.4);
+ checkPortion(169387,20,'K',21.72);
+ checkPortion(168421,20,'K',77.92);
+ checkPortion(170416,10/4,'K',41);
+ checkPortion(172232,20/4,'K',20.74);
+ checkPortion(169997,5,'K',15.5);
+ const herbs=[{vid:172233,g:5},{vid:170416,g:5}];
+ for(const k of ['K',1107,1123])checkTotal(herbs.slice(0,1),k,0,0);
+ checkTotal(herbs,'K',82,1);
+ checkTotal(herbs,1107,252.7,1);
+ checkTotal(herbs,1123,278.05,1);
+ checkTotal(herbs,'C',10.9);
+ checkTotal(herbs,'B9',15.1);
+ const vitaminK=entries=>run("metric('K','Витамин K · K1','мкг',90,"+JSON.stringify(entries)+",1)");
+ const incomplete=vitaminK(herbs);
+ assert(incomplete.includes('≥ 82 мкг') && incomplete.includes('записей с данными — 1 из 2'));
+ assert(!incomplete.includes('%') && vitaminK(herbs.slice(0,1)).includes('нет данных'));
  // SCI-07m. Форма и доля ингредиента, ноль и пропуск.
  checkPortion(172475,50,1087,341.5);
  checkPortion(172475,50,1003,8.635);
@@ -182,20 +202,38 @@ function checkPortion(vid, g, nutrient, expected) {
  assert.equal(store.get('list.nutrition.v1'),saved);
  console.log('Passed '+Object.keys(catalog.foodGuides).length+' food guides, '+anchors+' authored links, references, return and mixed portions.');
 }
-// SCI-09a. Раздел, связанные статьи и обратный путь к исходной порции.
+// SCI-09. Раздел, связанные статьи и обратный путь к исходной порции.
 {
  const saved=store.get('list.nutrition.v1');
  const screen=()=>node('#main').firstChild.innerHTML;
  const to=(page,key)=>run('go('+JSON.stringify(page)+','+JSON.stringify(key)+')');
  let count=0;
+ // SCI-09b. Одинаковая масса хлеба и почти равная энергия двух заправок.
+ checkPortion(172688,35,1093,159.25);
+ checkPortion(173430,10,1008,71.7);
+ checkPortion(173430,10,1258,5.0489);
+ checkPortion(171413,8,1008,70.72);
+ checkPortion(171413,8,1258,1.10464);
+ checkPortion(171413,100,1292,72.961);
+ assert.equal(catalog.T.heart.section,'Для органов и систем');
+ assert.equal(catalog.T.ldl.section,'При заболеваниях и состояниях');
+ const categories=run('sections()');
  for(const [id,t] of Object.entries(catalog.topicGuides)){
-  to('section','Для органов и систем');
-  assert(screen().includes('data-route="topic" data-id="'+id+'"'));
+  const section=catalog.T[id].section, anchor='data-route="topic" data-id="'+id+'"';
+  assert(categories.includes(section));
+  for(const name of categories){
+   const page=run('section('+JSON.stringify(name)+')');
+   assert.equal(page.split(anchor).length-1,Number(name===section),id+' · '+name);
+  }
+  to('section',section);
+  assert(screen().includes(anchor));
   to('topic',id);
   const html=screen(), text=html.replace(/<[^>]*>/g,'');
   const beforeFood=html.split('<h2>Продукты</h2>')[0];
   assert.equal((html.match(/<h1>/g)||[]).length,1);
   assert(!beforeFood.includes('<details'));
+  if(id==='heart')assert(beforeFood.includes('В Казахстане звоните 103.'));
+  if(id==='ldl')assert(beforeFood.includes('продолжайте принимать его по назначению'));
   for(const part of [t.headline,t.intro,t.text,t.practice,t.scope].join('\n\n').split('\n\n')){
    assert.equal(text.split(part).length,2,id+' · '+part);
   }
@@ -223,7 +261,7 @@ function checkPortion(vid, g, nutrient, expected) {
    assert(run('window.atlasBack()') && screen()===html,id+' · возврат из '+key);
    count++;
   }
-  assert(run('window.atlasBack()') && run("current.p==='section'"));
+  assert(run('window.atlasBack()') && run("current.p==='section'") && run('current.id')===section);
   assert(run('window.atlasBack()'));
  }
  assert.equal(store.get('list.nutrition.v1'),saved);
