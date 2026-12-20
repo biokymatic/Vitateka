@@ -269,7 +269,7 @@ function food(id){
   +'<div class="actions">'+btn('＋ В дневник','eat',id,'primary')+btn(state.shop.some(x=>x.vid==id&&!x.bought)?'В списке покупок ✓':'＋ В покупки','buy',id)+'</div>'
   +btn(state.stars[f.id]?'★ В избранном':'☆ Сохранить продукт','star',f.id,'quiet')
   +(f.variant_ids.length>1?'<h3>Форма продукта</h3><div class="chip">'+f.variant_ids.map(n=>btn(safe(V[n].form),'form',n,n==id?'chosen':'')).join('')+'</div>':'')
-  +detail+pair+(v.editorial_note?more('Подробнее о продукте','<p>'+safe(v.editorial_note)+'</p>'):'')
+  +detail+pair+(v.editorial_note&&!(guide&&v.id===172475)?more('Подробнее о продукте','<p>'+safe(v.editorial_note)+'</p>'):'')
   +synergy.html+'<h2>Состав</h2><div class="seg">'+btn('На 100 г','portion','100',portion==='100'?'chosen':'')+btn('Порция '+v.portion_g+' г','portion','serv',portion==='serv'?'chosen':'')+'</div><div class="card">'+[1008,1003,1004,1005,1079].map(amountRow).join('')+'</div>'
   +more('Витамины и минералы',Object.keys(vitamins).map(k=>vitamins[k].fdc_nutrient_id).concat(mineralIds).map(amountRow).join(''))
   +more('Весь доступный состав · '+nkeys.length,nkeys.map(amountRow).join('')+explain('USDA SR Legacy · FDC '+id+'. Углеводы по разности включают клетчатку. Исходные названия отдельных фракций приведены на английском.'))

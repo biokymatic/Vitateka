@@ -315,7 +315,7 @@ def check_food_guides(browser):
     catalog.click()
     initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
     guides = p.evaluate("foodGuides")
-    assert len(guides) >= 30
+    assert len(guides) >= 36
 
     def open_food(page, key):
         base = page.evaluate("key => String(V[key].food_id)", key)
@@ -423,6 +423,71 @@ def check_food_guides(browser):
         assert '8,84 г' in main.inner_text() and '12,5 г' in main.inner_text()
     p.close()
     print('Food guides, inline links, servings, mixed meal and reload passed')
+
+
+def check_organ_guides(browser):
+    p = start(browser, width=320)
+    main = p.locator('main')
+    initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
+
+    def open_topic(key):
+        p.locator('#nav [data-id="diets"]').click()
+        main.locator('[data-route="section"][data-id="Для органов и систем"]').click()
+        main.locator(f'[data-route="topic"][data-id="{key}"]').click()
+        assert p.evaluate("current.id") == key
+
+    for key, guide in p.evaluate('topicGuides').items():
+        open_topic(key)
+        before = main.inner_text()
+        for part in ('headline', 'intro', 'text', 'practice', 'scope'):
+            for paragraph in guide[part].split('\n\n'):
+                assert before.count(paragraph) == 1, (key, paragraph)
+        links = main.locator('button[data-route]')
+        assert links.count() == sum(map(len, guide['links'])) + len(guide['food_order']) + len(guide['related'])
+        for i in range(links.count()):
+            button = links.nth(i)
+            route = button.get_attribute('data-route')
+            dest = button.get_attribute('data-id')
+            button.click()
+            assert p.evaluate('current.p+"/"+current.id') == route+'/'+dest
+            if route == 'food':
+                main.locator('[data-do="portion"][data-id="serv"]').click()
+                main.locator(f'[data-route="topic"][data-id="{key}"]').click()
+                assert main.inner_text() == before
+                assert p.evaluate("window.atlasBack() && current.p==='food' && portion==='serv'")
+            assert p.evaluate('window.atlasBack()')
+            assert main.inner_text() == before
+        main.get_by_text('Материалы и источники', exact=True).click()
+        actual = main.locator('details[open] a').evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')
+        assert actual == p.evaluate("key=>T[key].source_ids.map(ref=>D.sources[ref].url)", key)
+        for size in (320, 360, 390, 430):
+            p.set_viewport_size({'width': size, 'height': 844})
+            assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert p.evaluate("localStorage.getItem('list.nutrition.v1')") == initial
+
+    for key, vid, grams in [('muscles', '172475', '50'), ('vision', '170420', '80')]:
+        open_topic(key)
+        main.locator(f'[data-route="food"][data-id="{vid}"]').click()
+        main.locator('[data-do="eat"]').click()
+        assert p.locator('#mealvariant').input_value() == vid
+        p.locator('#grams').fill(grams)
+        p.locator('#eatform button[type=submit]').click()
+    for reload_page in (False, True):
+        if reload_page:
+            p.reload()
+        p.locator('#nav [data-id="diary"]').click()
+        assert p.evaluate("""state.journal.length===2 &&
+            state.journal.some(e=>e.vid===172475 && e.g===50) &&
+            state.journal.some(e=>e.vid===170420 && e.g===80) &&
+            Math.abs(balance(state.journal,1087).sum-363.1)<1e-9""")
+        assert '12,92 г' in main.inner_text()
+        panel = main.locator('details[data-section="Витамины"]')
+        panel.locator('summary').click()
+        row = panel.locator('.metric').filter(has=p.get_by_text('Витамин E · α-токоферол', exact=True))
+        assert '≥ 0,11 мг' in row.inner_text()
+        assert 'записей с данными — 1 из 2' in row.inner_text()
+    p.close()
+    print('Organ articles, food links both ways, partial data and reload passed')
 
 
 def check_nutrient_guides(browser):
@@ -781,6 +846,7 @@ if __name__ == '__main__':
             check_major_minerals(browser)
             check_nutrient_guides(browser)
             check_food_guides(browser)
+            check_organ_guides(browser)
             check_carbohydrates(browser)
             check_paired_servings(browser)
             check_diary_electrolytes(browser)

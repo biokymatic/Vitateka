@@ -8,7 +8,7 @@ const run=s=>vm.runInContext(s,context);
 const impact=process.argv[2]==='--impact', coverageReport=process.argv[2]==='--coverage';
 if(impact && !process.argv[3])throw Error('Укажите claim_id или маршрут');
 const catalog=run(`({T,V,F,vitamins,ids:[...core,...extraNutrients,...mineralIds],omegaFamilies,
- portionExamples,portionText,nutrientGuides,foodGuides,amountUnit,balance,food,kitchen:window.foodKitchen})`);
+ portionExamples,portionText,nutrientGuides,foodGuides,topicGuides,sources:D.sources,crosslinks:D.crosslinks,amountUnit,balance,food,kitchen:window.foodKitchen})`);
 require('./tools/claims.cjs')(catalog,impact?process.argv[3]:null,coverageReport);
 if(impact || coverageReport)process.exit(0);
 const call=action=>handlers.submit({preventDefault(){}});
@@ -43,7 +43,7 @@ function checkTotal(entries, nutrient, expected, known=entries.length) {
 function checkPortion(vid, g, nutrient, expected) {
  checkTotal([{vid,g}],nutrient,expected);
 }
-// SCI-07i–l. The story and pairing use the same food variant as the diary.
+// SCI-07i–m. The story and pairing use the same food variant as the diary.
 {
  const saved = store.get('list.nutrition.v1');
  const screen = () => node('#main').firstChild.innerHTML;
@@ -76,6 +76,38 @@ function checkPortion(vid, g, nutrient, expected) {
   run("doAction.portion('100')");
   assert(screen().includes('Порция '+v.portion_g+' г'));
   assert(run('window.atlasBack()'));
+ }
+ // SCI-07m. Форма и доля ингредиента, ноль и пропуск.
+ checkPortion(172475,50,1087,341.5);
+ checkPortion(172475,50,1003,8.635);
+ checkPortion(172475,50,1213,0.696);
+ checkTotal([{vid:172475,g:50}],'E',0,0);
+ checkPortion(172429,150/2,1079,6.225);
+ checkPortion(172429,150/2,1003,6.255);
+ checkPortion(172429,75,1123,0);
+ checkPortion(170420,80,'B9',50.4);
+ checkPortion(170420,40,1123,1037.2);
+ checkPortion(175194,150,1089,4.41);
+ checkPortion(175194,100,1003,8.67);
+ checkPortion(169141,100,1003,1.89);
+ checkPortion(169141,100,'K',47.9);
+ checkPortion(173806,10,1008,58.7);
+ checkPortion(173806,25,'E',1.2325);
+ checkPortion(172421,300/3,1003,9.02);
+ const salad=[{vid:170393,g:80},{vid:170420,g:80}];
+ checkTotal(salad,1107,7004);
+ checkTotal(salad,1123,2279.2);
+ const peas=[{vid:172475,g:50},{vid:170420,g:80}];
+ checkTotal(peas,1003,12.923);
+ checkTotal(peas,1087,363.1);
+ checkTotal(peas,'E',0.112,1);
+ checkTotal(peas,1123,2074.4,1);
+ assert(run("metric('E','Витамин E','мг',15,"+JSON.stringify(peas)+",1)").includes('≥ 0,11 мг'));
+ assert(!catalog.food(172475).includes(catalog.V[172475].editorial_note));
+ for(const [id,words] of [[175194,['6–12 часов','30 минут','Медленноварка']],[169141,['варфарин','30 минут']],
+                           [172475,['аллергии на сою']],[173806,['аллергии на арахис','подавиться']]]){
+  const beforeDetails=catalog.food(id).split('<details')[0];
+  for(const word of words)assert(beforeDetails.includes(word),id+' · '+word);
  }
  const toast=[{vid:171705,g:70},{vid:172688,g:35}];
  checkTotal(toast,1079,6.79);
@@ -149,6 +181,53 @@ function checkPortion(vid, g, nutrient, expected) {
  assert(catalog.food(169414).includes(flax) && run("nutrient('1404')").includes(flax));
  assert.equal(store.get('list.nutrition.v1'),saved);
  console.log('Passed '+Object.keys(catalog.foodGuides).length+' food guides, '+anchors+' authored links, references, return and mixed portions.');
+}
+// SCI-09a. Раздел, связанные статьи и обратный путь к исходной порции.
+{
+ const saved=store.get('list.nutrition.v1');
+ const screen=()=>node('#main').firstChild.innerHTML;
+ const to=(page,key)=>run('go('+JSON.stringify(page)+','+JSON.stringify(key)+')');
+ let count=0;
+ for(const [id,t] of Object.entries(catalog.topicGuides)){
+  to('section','Для органов и систем');
+  assert(screen().includes('data-route="topic" data-id="'+id+'"'));
+  to('topic',id);
+  const html=screen(), text=html.replace(/<[^>]*>/g,'');
+  const beforeFood=html.split('<h2>Продукты</h2>')[0];
+  assert.equal((html.match(/<h1>/g)||[]).length,1);
+  assert(!beforeFood.includes('<details'));
+  for(const part of [t.headline,t.intro,t.text,t.practice,t.scope].join('\n\n').split('\n\n')){
+   assert.equal(text.split(part).length,2,id+' · '+part);
+  }
+  for(const [word,page,key] of t.links.flat()){
+   assert(beforeFood.includes('class="inline-link" data-route="'+page+'" data-id="'+key+'">'+word+'</button>'),id+' · '+word);
+  }
+  for(const ref of t.source_ids){
+   assert.equal(html.split('href="'+catalog.sources[ref].url.replaceAll('&','&amp;')+'"').length,2,ref);
+  }
+  const routes=[...html.matchAll(/data-route="(\w+)" data-id="(\w+)"/g)];
+  assert.equal(routes.length,t.links.flat().length+t.food_order.length+t.related.length,id);
+  assert.deepEqual(routes.filter(m=>m[1]==='food').map(m=>m[2]),Array.from(t.food_order));
+  for(const [,page,key] of routes){
+   to(page,key);
+   assert.equal(run('current.p+"/"+current.id'),page+'/'+key);
+   if(page==='food'){
+    run("doAction.portion('serv')");
+    const card=screen();
+    assert(card.includes(catalog.V[key].form));
+    assert.equal(card.split('data-route="topic" data-id="'+id+'"').length,2);
+    to('topic',id);
+    assert.equal(screen(),html);
+    assert(run('window.atlasBack()') && run('portion')==='serv' && screen()===card,key+' · порция');
+   }
+   assert(run('window.atlasBack()') && screen()===html,id+' · возврат из '+key);
+   count++;
+  }
+  assert(run('window.atlasBack()') && run("current.p==='section'"));
+  assert(run('window.atlasBack()'));
+ }
+ assert.equal(store.get('list.nutrition.v1'),saved);
+ console.log('Passed '+count+' topic links, uncollapsed cautions, meal form and return.');
 }
 // Same variant in catalog, picker, reopened composition and meal form.
 {

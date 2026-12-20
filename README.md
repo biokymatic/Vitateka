@@ -23,9 +23,12 @@ python tools/vitamin_pilot.py --check
 python tools/mineral_pilot.py --check
 python tools/carbohydrates.py --check
 python tools/foods.py --check
+python tools/topics.py --check
 ```
 
-После правки исследовательского текста в слое B обновите соответствующие файлы той же командой без `--check`. Для карточек с редактируемой порцией нужны `reading.py` и `carbohydrates.py`. Для продуктов из [SCI-07i](research/SCI-07i-foods.md), [SCI-07j](research/SCI-07j-fish.md), [SCI-07k](research/SCI-07k-dairy.md) и [SCI-07l](research/SCI-07l-eggs-poultry-liver.md) используйте `reading.py` и `foods.py`. При изменении примера проверьте его связи командой `node qa.cjs --impact food/171998`, указав нужный идентификатор формы. Например, `node qa.cjs --impact food/171284` найдёт йогурт, его сравнение с моцареллой и сочетание со льном. Для двух форм яйца проверьте `node qa.cjs --impact food/173424` и `node qa.cjs --impact food/171287`. В расчётах холина и суммы двух пигментов используется только яйцо вкрутую. Порядок содержательной проверки описан в [SCI-14c](research/SCI-14c-claims.md). Порции приложение пересчитывает по выбранной форме из `assets/data.js`.
+После правки исследовательского текста в слое B обновите соответствующие файлы той же командой без `--check`. Для карточек с редактируемой порцией нужны `reading.py` и `carbohydrates.py`. Для продуктов из [SCI-07i](research/SCI-07i-foods.md), [SCI-07j](research/SCI-07j-fish.md), [SCI-07k](research/SCI-07k-dairy.md), [SCI-07l](research/SCI-07l-eggs-poultry-liver.md) и [SCI-07m](research/SCI-07m-legumes.md) используйте `reading.py` и `foods.py`. При изменении примера проверьте его связи командой `node qa.cjs --impact food/171998`, указав нужный идентификатор формы. Например, `node qa.cjs --impact food/171284` найдёт йогурт, его сравнение с моцареллой и сочетание со льном. Для двух форм яйца проверьте `node qa.cjs --impact food/173424` и `node qa.cjs --impact food/171287`. В расчётах холина и суммы двух пигментов используется только яйцо вкрутую. Порядок содержательной проверки описан в [SCI-14c](research/SCI-14c-claims.md). Порции приложение пересчитывает по выбранной форме из `assets/data.js`.
+
+Для [тем об органах и системах](research/SCI-09a-vision-muscles.md) используйте `reading.py` и `topics.py`. Из слоя B берётся текст, из C — конкретные формы еды, порядок и подписи, из A — источники. Команда `node qa.cjs --impact topic/vision` показывает связи статьи о зрении с четырьмя тезисами. По `node qa.cjs --impact food/170420` можно увидеть, где в статье упомянут зелёный горошек. После изменения перепроверьте связанные утверждения, порции, оговорки и обратные переходы.
 
 ## Сборка
 

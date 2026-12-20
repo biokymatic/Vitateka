@@ -34,7 +34,7 @@ function packageLines(file) {
 }
 
 // Complete sections only. A change to a different food in the same file is unrelated.
-function foodSection(route) {
+function researchSection(route) {
   const row = coverage.get(route);
   // A verified composition can precede the editorial package for this food.
   if (row.science==='pending' && row.package==='—') return null;
@@ -171,7 +171,7 @@ function inspect(claim, app) {
       // The full food composition lists published fields only.
       if (amount!==null) assert(app.food(vid).includes('data-route="nut" data-id="'+key+'"'),route+' → '+target);
       const variant = app.V[vid];
-      linked[route] = [variant.form,variant.portion_summary,app.kitchen[variant.food_id],foodSection(route)];
+      linked[route] = [variant.form,variant.portion_summary,app.kitchen[variant.food_id],researchSection(route)];
       if (app.foodGuides[vid]) linked[route].push(app.foodGuides[vid]);
     }
   } else {
@@ -180,7 +180,7 @@ function inspect(claim, app) {
   for (const [route,note] of Object.entries(claim.topics||{})) {
     const topic = app.T[route.split('/')[1]];
     assert(route.startsWith('topic/') && coverage.has(route) && topic && note.trim(),id+' · '+route);
-    linked[route] = topic;
+    linked[route] = app.topicGuides[route.slice(6)] ? [topic,researchSection(route)] : topic;
   }
   const context = guide ? guide.sources : app.portionExamples[key];
   const hash = createHash('sha256').update(JSON.stringify(
@@ -196,7 +196,7 @@ function checkFoodGuides(app) {
     'Проверьте охват текстов продуктов');
   for (const route of expected) {
     const vid = Number(route.split('/')[1]);
-    const v = app.V[vid], guide = app.foodGuides[vid], article = foodSection(route);
+    const v = app.V[vid], guide = app.foodGuides[vid], article = researchSection(route);
     assert(article.includes('FDC '+vid+', '+v.form+'. Съедобная порция '+v.portion_g+' г.'),
       route+' · форма или порция');
     assert(article.includes('Пара food/'+app.kitchen[v.food_id].with+' '),route+' · пара продуктов');
@@ -243,8 +243,53 @@ function checkFoodGuides(app) {
   }
 }
 
+function checkTopicGuides(app) {
+  const routes = [...coverage.values()].filter(row=>row.target_id.startsWith('topic/') &&
+    row.integration==='text_integrated').map(row=>row.target_id);
+  assert.deepEqual(Object.keys(app.topicGuides).map(id=>'topic/'+id).sort(),routes.sort(),
+    'Проверьте охват текстов тем');
+  for (const route of routes) {
+    const id = route.slice(6), t = app.T[id], file = coverage.get(route).package;
+    const section = researchSection(route);
+    const [basis,copy] = section.split('**B · ');
+    const [body,plan] = copy.split('**C · ');
+    assert(section.startsWith('## '+route+' · '+t.title+' · '+t.headline+'\n'),route+' · заголовок');
+    const paragraphs = [t.intro,t.text,t.practice,t.scope].join('\n\n');
+    assert(body.trim()===t.headline+'.** '+paragraphs,route+' · проверьте текст темы');
+    const refs = [...new Set(Array.from(basis.matchAll(/\[(\w+)\]/g),m=>m[1]))];
+    assert(refs.includes('fdc') && refs.includes('csv'),route+' · таблица состава');
+    assert.deepEqual(Array.from(t.source_ids),refs.filter(ref=>ref!=='csv'),route+' · набор источников');
+    for (const ref of refs) {
+      const src = sources[ref];
+      assert(src?.status==='verified' && src.scope_by_package?.[file] &&
+        src.url.startsWith('https://') && app.sources[ref]?.url===src.url,route+' · источник '+ref);
+    }
+    for (const [,kind,key] of t.links.flat()) {
+      const dest = kind+'/'+key;
+      assert(coverage.has(dest) && plan.match(/\b(?:nut|vit|family)\/\w+/g)?.includes(dest),
+        route+' · переход '+dest);
+    }
+    const foods = [...plan.matchAll(/^- food\/(\d+) · (.+)$/gm)];
+    assert.deepEqual(foods.map(m=>m[1]),Array.from(t.food_order),route+' · порядок продуктов');
+    assert.deepEqual(Object.keys(t.food_relations).sort(),Array.from(t.food_order).sort(),route+' · список продуктов');
+    for (const [,key,label] of foods) {
+      assert(app.V[key] && t.food_relations[key]===label,route+' · подпись food/'+key);
+    }
+    for (const v of Object.values(app.V)) {
+      assert.equal(v.topic_ids.filter(key=>key===id).length,Number(!!t.food_relations[v.id]),
+        route+' · обратная ссылка food/'+v.id);
+    }
+    const related = Array.from(plan.matchAll(/\btopic\/(\w+)/g),m=>m[1]);
+    assert.deepEqual(related,Array.from(t.related),route+' · соседние темы');
+    for (const other of related) {
+      assert(other!==id && app.T[other] &&
+        app.crosslinks.filter(pair=>pair.includes(id)&&pair.includes(other)).length===1,route+' · связь '+other);
+    }
+  }
+}
+
 // Direct links in edited articles are useful for review but are not new scientific claims.
-function reportFoodLinks(app, query) {
+function reportArticleLinks(app, query) {
   let matches = 0;
   for (const [id,guide] of Object.entries(app.foodGuides)) {
     const route = 'food/'+id;
@@ -256,6 +301,18 @@ function reportFoodLinks(app, query) {
     if (query===partner) reasons.push('кулинарная пара');
     if (reasons.length) {
       console.log('SCI-07',route,coverage.get(route).package,'·',reasons.join(', '));
+      matches++;
+    }
+  }
+  for (const [id,guide] of Object.entries(app.topicGuides)) {
+    const route = 'topic/'+id;
+    const reasons = [];
+    if (query===route) reasons.push('сама тема');
+    if (guide.links.flat().some(([,kind,key])=>kind+'/'+key===query)) reasons.push('ссылка в тексте');
+    if (guide.food_order.some(key=>'food/'+key===query)) reasons.push('продукт и обратная ссылка');
+    if (guide.related.some(key=>'topic/'+key===query)) reasons.push('соседняя тема');
+    if (reasons.length) {
+      console.log('SCI-09',route,coverage.get(route).package,'·',reasons.join(', '));
       matches++;
     }
   }
@@ -305,6 +362,7 @@ function reportCoverage(app) {
 module.exports = function checkClaims(app, query, showCoverage=false) {
   checkInventory(app);
   checkFoodGuides(app);
+  checkTopicGuides(app);
   assert.equal(index.version,1);
   const seen = new Set(), targets = new Set(), compositions = new Set(), stale = [];
   let found = 0;
@@ -335,7 +393,7 @@ module.exports = function checkClaims(app, query, showCoverage=false) {
   assert.deepEqual([...compositions].sort(),expected.filter(route=>route.startsWith('nut/')),
     'Проверьте все числовые маршруты и исключите двойной учёт семейств');
   if (query) {
-    const articles = reportFoodLinks(app,query);
+    const articles = reportArticleLinks(app,query);
     assert(found || articles,'Нет связей для '+query);
   }
   if (stale.length) throw Error('Перечитайте изменившиеся тезисы и зависимости SCI-14c\n'+stale.join('\n'));

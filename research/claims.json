@@ -144,7 +144,7 @@
       "topics": {
         "topic/vision": "Карточка о зрении упоминает сумеречное зрение. Не обещать его улучшения после порции моркови."
       },
-      "review_hash": "2403f62411456b284ef978060b6e4e15cab61b3994eb8bc48db722fa8ad45a1d"
+      "review_hash": "a5b3a0e029472d9c88464b48cda5002099bdad23fd44bd1bc1ac6dd7de52316b"
     },
     {
       "claim_id": "BCR-C1",
@@ -235,7 +235,7 @@
       "topics": {
         "topic/vision": "Разграничить специальную формулу и обычное питание. Отдельная карточка ВМД не создана."
       },
-      "review_hash": "2725b0eb1163e138bd5c64b2d9c993167727b4beb80a450744056d06cb54d46e"
+      "review_hash": "6f4f44ee80d164bfa3886920dd744c57f2d2af35062d22bee51d1d475038e0d0"
     },
     {
       "claim_id": "CHO-D2",
@@ -707,7 +707,7 @@
       "topics": {
         "topic/muscles": "Проверить смысл примеров с бобовыми и рыбой и разграничение количества белка и силы мышц."
       },
-      "review_hash": "21c77ca5be2ac0cce408ed1a223160cc6f40f44003c1cd0e059f2146724ae35a"
+      "review_hash": "fe1c87cb482db1219ec3bb54fe646c74df1c8172b711a0931403afda5dbb20b4"
     },
     {
       "claim_id": "PR-C3",
@@ -791,7 +791,7 @@
       "topics": {
         "topic/vision": "Кулинарный пример с морковью не гарантирует изменения зрения."
       },
-      "review_hash": "008120ff76b704b738ab10ba7e971a0a77b75c2e536d650abd52fe3c71775dd0"
+      "review_hash": "9f9d33e99a410f138b01b3c29080690e35903ba0bfb5e0871248c56a8e750e6b"
     },
     {
       "claim_id": "TFAT-C2",
@@ -961,7 +961,7 @@
       "topics": {
         "topic/vision": "Разделить роль ДГК и роль витамина A в зрении."
       },
-      "review_hash": "108c2b1b1d07234181625d5e53897ede210d1dbe44472aef4806de6cf30c7c1d"
+      "review_hash": "2deb2319ebe3f1cc76a7f116d1897fdb459d205b809c209e06e816fdd8de4247"
     },
     {
       "claim_id": "DHA-09",
@@ -1339,7 +1339,7 @@
       "topics": {
         "topic/muscles": "Не предсказывать силу по количеству лейцина в молоке."
       },
-      "review_hash": "a4e7ef8eb6e9f6c03b9318d1352f6183f09df77d9056bcd4ee046c54afe55985"
+      "review_hash": "ba1a3ca7219337845505a960374ec4d57384ed0ad633b5d8cbc15c9bf22fbcc7"
     },
     {
       "claim_id": "AA-LYS",
@@ -1441,7 +1441,7 @@
       "topics": {
         "topic/muscles": "Белок в продуктах не приравнивать к спортивным добавкам."
       },
-      "review_hash": "90a01cd89f1ff946df93ccfe8ebe523d77d292afb4fffac69bc60d3695106b72"
+      "review_hash": "5189b5a21bf3edff1ec71be9316f9a07615f7e02ddae82c65b86a76117155941"
     },
     {
       "claim_id": "VA-C2",

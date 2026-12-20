@@ -92,6 +92,36 @@ class ClaimChecks(unittest.TestCase):
                                              '| 1106 | Витамин A | мкг | 9442 | 4721 |', 1),
                     'food/168626 · поле 1106 · единица')
 
+    def test_topic_links(self):
+        for key, dest in [('170420', 'vision'), ('172475', 'muscles'), ('175155', 'vision'),
+                          ('175155', 'muscles')]:
+            result = self.run_catalog('--impact', 'food/'+key)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.count('SCI-09 topic/'+dest+' '), 1)
+        self.reject('research/SCI-09a-vision-muscles.md',
+                    lambda s: s.replace('- food/170420 ·', '- food/172429 ·', 1),
+                    'topic/vision · порядок продуктов')
+        self.reject('assets/topic-text.js',
+                    lambda s: s.replace('age-related-eye-disease-studies-aredsareds2', 'wrong-path', 1),
+                    'topic/vision · источник neiAredsFAQ')
+        self.reject('assets/topic-text.js',
+                    lambda s: s.replace('сразу вызовите скорую помощь', 'подождите', 1),
+                    'topic/muscles · проверьте текст темы')
+        self.reject('research/SCI-09a-vision-muscles.md',
+                    lambda s: s.replace('74 РКИ', '740 РКИ', 1),
+                    'PR-07 nut/1003 topic/muscles')
+
+    def test_legumes(self):
+        pkg = 'research/SCI-07m-legumes.md'
+        self.reject(pkg, lambda s: s.replace('| 1109 | Альфа-токоферол | мг | пропуск | пропуск |',
+                                             '| 1109 | Альфа-токоферол | мг | 0 | 0 |', 1),
+                    'food/172475 · поле 1109 · на 100 г')
+        self.reject(pkg, lambda s: s.replace('| 1123 | Лютеин и зеаксантин вместе | мкг | 0 | 0 |',
+                                             '| 1123 | Лютеин и зеаксантин вместе | мкг | пропуск | пропуск |', 1),
+                    'food/172429 · поле 1123 · пропуск')
+        self.reject(pkg, lambda s: s.replace('Кипятите при 100 °C не меньше 30 минут', 'Немного прогрейте', 1),
+                    'food/175194 · проверьте текст продукта')
+
     def test_food_guides(self):
         pkg = 'research/SCI-07i-foods.md'
         self.reject(pkg, lambda s: s.replace('| 1114 | Витамин D | мкг | пропуск | пропуск |',
