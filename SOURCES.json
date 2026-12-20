@@ -23,13 +23,17 @@
         "SCI-07i-foods.md": "Download Datasets, SR Legacy, April 2018. Страница выпуска, без повторной загрузки архива.",
         "SCI-07j-fish.md": "Download Datasets, SR Legacy, April 2018. Проверена запись выпуска.",
         "SCI-07k-dairy.md": "Download Datasets, SR Legacy, April 2018. Проверена запись выпуска.",
-        "SCI-07l-eggs-poultry-liver.md": "Download Datasets, выпуск SR Legacy, April 2018, строка CSV."
+        "SCI-07l-eggs-poultry-liver.md": "Download Datasets, выпуск SR Legacy, April 2018, строка CSV.",
+        "SCI-09a-vision-muscles.md": "Downloadable Data, строка SR Legacy, 04/2018, выпуск доступен в CSV и JSON. Конкретные цифры сверены по идентификаторам ранее импортированного выпуска.",
+        "SCI-07m-legumes.md": "Downloadable Data, строка SR Legacy, 04/2018, выпуск доступен в CSV и JSON. Конкретные цифры сверены по идентификаторам ранее импортированного выпуска."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
         "SCI-07k-dairy.md": "2026-12-19",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-09a-vision-muscles.md": "2026-12-20",
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     },
     "csv": {
@@ -60,13 +64,17 @@
         "SCI-07i-foods.md": "Ранее сверенный импорт SR Legacy, 11 FDC ID в таблицах состава пакета. Повторный пересчёт из values на 100 г выбранной формы, включая отсутствие отдельных ключей.",
         "SCI-07j-fish.md": "Повторный расчёт из ранее сверенного импорта SR Legacy по FDC ID и полям из таблиц A. Без повторной выгрузки архива.",
         "SCI-07k-dairy.md": "Повторный расчёт из ранее сверенного импорта SR Legacy по FDC ID и полям из таблиц A. Без повторной выгрузки архива.",
-        "SCI-07l-eggs-poultry-liver.md": "Ранее проверенный импорт SR Legacy, семь FDC ID из таблиц A. Повторная проверка полей по действующей базе и расчёт на порцию. Без повторной загрузки архива."
+        "SCI-07l-eggs-poultry-liver.md": "Ранее проверенный импорт SR Legacy, семь FDC ID из таблиц A. Повторная проверка полей по действующей базе и расчёт на порцию. Без повторной загрузки архива.",
+        "SCI-09a-vision-muscles.md": "Ранее проверенный импорт USDA SR Legacy. Повторная сверка с полями food_variants по FDC ID, форме, единице и съедобной массе. Без новой загрузки архива.",
+        "SCI-07m-legumes.md": "Ранее проверенный импорт USDA SR Legacy. Повторная сверка с полями food_variants по FDC ID, форме, единице и съедобной массе. Без новой загрузки архива."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
         "SCI-07k-dairy.md": "2026-12-19",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-09a-vision-muscles.md": "2026-12-20",
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     },
     "kz": {
@@ -120,12 +128,14 @@
         "SCI-14a-AD.md": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/ · Introduction, Health (CARET), Risks, Interactions",
         "SCI-14b-carotenoids.md": "NIH ODS, Introduction, Recommended Intakes, Cancer, Health Risks. Провитамин A, пищевая форма и RAE, ATBC, CARET, Physicians’ Health Study.",
         "SCI-07i-foods.md": "Introduction и Sources. Бета-каротин среди провитаминов A. Без количественного переноса на морковь или масло.",
-        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction, Recommended Intakes, Sources и Health Risks from Excessive Vitamin A. Ретинол и каротиноиды, RAE, готовый витамин A в печени и риск избытка."
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction, Recommended Intakes, Sources и Health Risks from Excessive Vitamin A. Ретинол и каротиноиды, RAE, готовый витамин A в печени и риск избытка.",
+        "SCI-09a-vision-muscles.md": "Introduction и Vitamin A Deficiency. Родопсин, превращение бета-каротина, сумеречное зрение. Функция и дефицит не определяют причину индивидуального симптома."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
         "SCI-07i-foods.md": "2026-12-19",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-09a-vision-muscles.md": "2026-12-20"
       }
     },
     "fat": {
@@ -144,11 +154,13 @@
       "scope_by_package": {
         "SCI-14b-protein-fat.md": "Аннотация, Study selection и Results. 12 РКИ по доступности каротиноидов, отдельно 27 работ in vitro.",
         "SCI-14b-carotenoids.md": "Abstract, Results и Conclusions. Жир и доступность каротиноидов. 12 РКИ и 27 исследований in vitro.",
-        "SCI-07i-foods.md": "PMID 34897461. Резюме, 27 работ in vitro и 12 РКИ. Совместный приём жира и каротиноидов, биодоступность. Без оптимальной дозы заправки или клинического вывода."
+        "SCI-07i-foods.md": "PMID 34897461. Резюме, 27 работ in vitro и 12 РКИ. Совместный приём жира и каротиноидов, биодоступность. Без оптимальной дозы заправки или клинического вывода.",
+        "SCI-09a-vision-muscles.md": "Резюме Yao и соавт., Results и Conclusions. Усвоение пищевых каротиноидов и жиры. Исход в 12 РКИ отличается от биодоступности in vitro и клинических исходов."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-09a-vision-muscles.md": "2026-12-20"
       }
     },
     "iron": {
@@ -161,10 +173,12 @@
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-07a-lentils-and-pepper.md": "Food Sources; factors affecting nonheme iron absorption",
         "SCI-14a-iron.md": "2026-12-07 · Introduction, Sources, Groups at Risk, Health Risks, Interactions",
-        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Iron Deficiency. Железо в составе гемоглобина. Концентрация в продукте не определяет клинический диагноз или количество всосавшегося железа."
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Iron Deficiency. Железо в составе гемоглобина. Концентрация в продукте не определяет клинический диагноз или количество всосавшегося железа.",
+        "SCI-07m-legumes.md": "Introduction и Sources of Iron. Растительное негемовое железо, витамин C и фитаты. Из состава порции нельзя рассчитать поглощённое количество."
       },
       "checked_at_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     },
     "zinc": {
@@ -228,7 +242,11 @@
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-07e-foods.md": "Introduction, Women capable of becoming pregnant. Фолат в еде и фолиевая кислота",
-        "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Food, Health Risks, Interactions"
+        "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Food, Health Risks, Interactions",
+        "SCI-07m-legumes.md": "Introduction. Участие фолатов в синтезе ДНК. Пищевые фолаты и фолиевая кислота имеют разные формы."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     },
     "b12": {
@@ -363,7 +381,11 @@
       "source_type": "clinical_education",
       "checked_location": "Why is nutrition important и Choose the amount and types of protein your body needs. Взрослые, диализ, риск недостаточного питания. Редакция января 2025.",
       "scope_by_package": {
-        "SCI-14b-protein-fat.md": "Why is nutrition important и Choose the amount and types of protein your body needs. Взрослые, диализ, риск недостаточного питания. Редакция января 2025."
+        "SCI-14b-protein-fat.md": "Why is nutrition important и Choose the amount and types of protein your body needs. Взрослые, диализ, риск недостаточного питания. Редакция января 2025.",
+        "SCI-09a-vision-muscles.md": "Healthy Eating for Adults with Chronic Kidney Disease, Protein. Индивидуальный подход при ХБП, в том числе повышенная потребность на диализе."
+      },
+      "checked_at_by_package": {
+        "SCI-09a-vision-muscles.md": "2026-12-20"
       }
     },
     "bowel": {
@@ -834,7 +856,11 @@
       "accessed_at": "2026-12-01",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
-        "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions"
+        "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
+        "SCI-07m-legumes.md": "Introduction, Interactions with Medications. Филлохинон и стабильное поступление витамина K при варфарине. Не распространять на все антикоагулянты."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     },
     "odsThiamin": {
@@ -923,13 +949,15 @@
         "SCI-14a-calcium.md": "2026-12-08 · Introduction, Calcium Status, Food, Groups at Risk, Health Risks, Interactions.",
         "SCI-07i-foods.md": "Introduction. Минеральная основа костей и зубов, работа мышц.",
         "SCI-07j-fish.md": "NIH ODS, Calcium, Introduction и Sources of Calcium, Food, Table 2. Функции мышц, молочные продукты, сардины с костями. Прочитана страница /factsheets/calcium-HealthProfessional/. Величины для порций взяты из импорта, усвоенное количество не рассчитывалось.",
-        "SCI-07k-dairy.md": "NIH ODS, Calcium, Introduction и Sources of Calcium, Food, Table 2. Функции мышц, молочные продукты, сардины с костями. Прочитана страница /factsheets/calcium-HealthProfessional/. Величины для порций взяты из импорта, усвоенное количество не рассчитывалось."
+        "SCI-07k-dairy.md": "NIH ODS, Calcium, Introduction и Sources of Calcium, Food, Table 2. Функции мышц, молочные продукты, сардины с костями. Прочитана страница /factsheets/calcium-HealthProfessional/. Величины для порций взяты из импорта, усвоенное количество не рассчитывалось.",
+        "SCI-07m-legumes.md": "Sources of Calcium, Table 2, примечание о тофу. Важны соль кальция и конкретный продукт. Указанная там половина чашки не служит источником цифр для формы 172475."
       },
       "checked_location": "Introduction, Calcium Status, Food, Groups at Risk, Health Risks, Interactions.",
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
-        "SCI-07k-dairy.md": "2026-12-19"
+        "SCI-07k-dairy.md": "2026-12-19",
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     },
     "atlasPhosphorus": {
@@ -1060,11 +1088,13 @@
         "SCI-14b-omega3-ala.md": "2026-12-12 · Introduction, Table 1, Sources, CVD, Safety. Различия АЛК, ЭПК, ДГК, ограниченное превращение и источники.",
         "SCI-14b-epa-dha.md": "2026-12-12 · Introduction, Sources, Cardiovascular Disease, Pregnancy, Cognitive Function. Пищевые формы и ограничения переноса выводов испытаний.",
         "SCI-07i-foods.md": "Introduction, Sources, Table 2. АЛК в семенах льна, ЭПК и ДГК в рыбе, различия кормления. Мембраны, ДГК в сетчатке. Не переносить цифры таблицы в импорт.",
-        "SCI-07j-fish.md": "NIH ODS, Introduction и Sources of Omega-3s, Food. ЭПК и ДГК в составе мембран, различия между рыбами. Строка о сардинах в томатном соусе не использована для расчёта консервов в масле."
+        "SCI-07j-fish.md": "NIH ODS, Introduction и Sources of Omega-3s, Food. ЭПК и ДГК в составе мембран, различия между рыбами. Строка о сардинах в томатном соусе не использована для расчёта консервов в масле.",
+        "SCI-09a-vision-muscles.md": "Age-related macular degeneration. Структурный липид ДГК в мембранах клеток сетчатки. Сверено по доступному фрагменту NIH ODS. Не обещать улучшения зрения."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
-        "SCI-07j-fish.md": "2026-12-19"
+        "SCI-07j-fish.md": "2026-12-19",
+        "SCI-09a-vision-muscles.md": "2026-12-20"
       }
     },
     "cochraneO6": {
@@ -1164,7 +1194,8 @@
         "SCI-14b-amino-acids.md": "Essential amino acids и абзац о сочетании бобовых и зерновых в течение дня.",
         "SCI-07i-foods.md": "Functions, Essential amino acids. Аминокислоты для белков и восстановления тканей. Лейцин, триптофан и валин поступают с пищей.",
         "SCI-07j-fish.md": "MedlinePlus, Function. Аминокислоты из белков пищи и восстановление тканей.",
-        "SCI-07l-eggs-poultry-liver.md": "MedlinePlus, Function. Аминокислоты в составе белка и обновление тканей."
+        "SCI-07l-eggs-poultry-liver.md": "MedlinePlus, Function. Аминокислоты в составе белка и обновление тканей.",
+        "SCI-09a-vision-muscles.md": "Function. Аминокислоты поступают при расщеплении белка и используются для обновления тканей."
       },
       "organization": "MedlinePlus",
       "source_type": "clinical_education",
@@ -1172,7 +1203,8 @@
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-09a-vision-muscles.md": "2026-12-20"
       }
     },
     "efsaWater": {
@@ -1206,13 +1238,15 @@
         "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-14b-carbohydrate-fiber.md": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
-        "SCI-07i-foods.md": "What should I eat and drink, whole grains и liquids. Цельнозерновой хлеб, клетчатка и питьё."
+        "SCI-07i-foods.md": "What should I eat and drink, whole grains и liquids. Цельнозерновой хлеб, клетчатка и питьё.",
+        "SCI-07m-legumes.md": "What should I eat and drink if I’m constipated? Постепенное увеличение доли клетчатки по переносимости. Без лечебных доз."
       },
       "source_type": "health_education",
       "organization": "NIDDK",
       "checked_location": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     },
     "carbMed": {
@@ -1283,11 +1317,15 @@
       "accessed_at": "2026-12-12",
       "scope_by_package": {
         "SCI-05b-amino-acids.md": "Branched-chain amino acids: physiological role and limits of supplement evidence",
-        "SCI-14b-amino-acids.md": "Branched-chain amino acids, Efficacy, Safety. Энергетика мышц, синтез и оговорки об эффективности добавок."
+        "SCI-14b-amino-acids.md": "Branched-chain amino acids, Efficacy, Safety. Энергетика мышц, синтез и оговорки об эффективности добавок.",
+        "SCI-09a-vision-muscles.md": "Branched-chain amino acids, Efficacy. Лейцин, изолейцин и валин. Синтез мышечных белков и ограниченные данные об улучшении выносливости."
       },
       "organization": "NIH Office of Dietary Supplements",
       "source_type": "reference",
-      "checked_location": "Branched-chain amino acids, Efficacy, Safety. Энергетика мышц, синтез и оговорки об эффективности добавок."
+      "checked_location": "Branched-chain amino acids, Efficacy, Safety. Энергетика мышц, синтез и оговорки об эффективности добавок.",
+      "checked_at_by_package": {
+        "SCI-09a-vision-muscles.md": "2026-12-20"
+      }
     },
     "nnrCarb": {
       "title": "Carbohydrates — a scoping review for Nordic Nutrition Recommendations 2023",
@@ -1365,10 +1403,12 @@
       "limitations": "Клиническая формула при определённых стадиях AMD; не профилактическая рекомендация здоровому населению.",
       "scope_by_package": {
         "SCI-14a-zinc.md": "2026-12-11 · Who should take the supplements? AREDS and AREDS2 results, применимость комбинированной формулы при ВМД.",
-        "SCI-14b-carotenoids.md": "NEI, AREDS/AREDS2, стадии ВМД и состав. Не переносить пользу специальной формулы на первичную профилактику или продукты."
+        "SCI-14b-carotenoids.md": "NEI, AREDS/AREDS2, стадии ВМД и состав. Не переносить пользу специальной формулы на первичную профилактику или продукты.",
+        "SCI-09a-vision-muscles.md": "Показания к AREDS/AREDS2, каротиноиды сетчатки, результаты добавления омега-3, предостережение для бывших и нынешних курильщиков. Нет основания для первичной профилактики."
       },
       "checked_at_by_package": {
-        "SCI-14b-carotenoids.md": "2026-12-13"
+        "SCI-14b-carotenoids.md": "2026-12-13",
+        "SCI-09a-vision-muscles.md": "2026-12-20"
       }
     },
     "macular2021": {
@@ -1575,13 +1615,15 @@
         "SCI-07i-foods.md": "Food Allergies, Major Food Allergens. Рыба, молоко и пшеница. Без переноса правил маркировки США.",
         "SCI-07j-fish.md": "FDA, Major Food Allergens. Рыба и молоко. Только перечень, без переноса требований США к этикетке.",
         "SCI-07k-dairy.md": "FDA, Major Food Allergens. Рыба и молоко. Только перечень, без переноса требований США к этикетке.",
-        "SCI-07l-eggs-poultry-liver.md": "FDA, Major Food Allergens. Яйца входят в перечень. Правила маркировки США не переносить на местную упаковку."
+        "SCI-07l-eggs-poultry-liver.md": "FDA, Major Food Allergens. Яйца входят в перечень. Правила маркировки США не переносить на местную упаковку.",
+        "SCI-07m-legumes.md": "Food Allergies, Major Food Allergens. Соя, арахис и древесные орехи. Для уже известной аллергии исключить соответствующий продукт."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
         "SCI-07k-dairy.md": "2026-12-19",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     },
     "levoMed": {
@@ -1667,11 +1709,15 @@
         "SCI-07e-foods.md": "Absorption and metabolism, food matrix, fat, provitamin A",
         "SCI-07f-foods.md": "Absorption and metabolism, fat in a meal",
         "SCI-14b-carotenoids.md": "LPI, Absorption and metabolism, Biological activities. Мицеллы, липопротеины, ферменты, окисление, клеточные модели, зрение и границы выводов об иммунитете.",
-        "SCI-07l-eggs-poultry-liver.md": "Linus Pauling Institute, Carotenoids, пигменты макулы. Лютеин и зеаксантин. Без заявления об улучшении зрения от блюда."
+        "SCI-07l-eggs-poultry-liver.md": "Linus Pauling Institute, Carotenoids, пигменты макулы. Лютеин и зеаксантин. Без заявления об улучшении зрения от блюда.",
+        "SCI-09a-vision-muscles.md": "Summary, Biological Activities. Провитаминная активность и её отсутствие у лютеина и зеаксантина.",
+        "SCI-07m-legumes.md": "Summary. Лютеин и зеаксантин отличаются от каротиноидов с провитаминной активностью."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-09a-vision-muscles.md": "2026-12-20",
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     },
     "edaRaspberry": {
@@ -3569,9 +3615,13 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Преобразование света фоторецепторами и передача сигналов в мозг. Физиология зрения.",
       "scope_by_package": {
-        "SCI-14b-epa-dha.md": "Преобразование света фоторецепторами и передача сигналов в мозг. Физиология зрения."
+        "SCI-14b-epa-dha.md": "Преобразование света фоторецепторами и передача сигналов в мозг. Физиология зрения.",
+        "SCI-09a-vision-muscles.md": "How the Eyes Work. Светочувствительные клетки сетчатки, передача сигнала по зрительному нерву."
       },
-      "organization": "National Eye Institute"
+      "organization": "National Eye Institute",
+      "checked_at_by_package": {
+        "SCI-09a-vision-muscles.md": "2026-12-20"
+      }
     },
     "dhaAreds2": {
       "title": "Lutein + zeaxanthin and omega-3 fatty acids for age-related macular degeneration: the Age-Related Eye Disease Study 2 (AREDS2) randomized clinical trial.",
@@ -4366,7 +4416,11 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Аннотация. 74 РКИ. Использована оценка безжировой массы, исключена несогласованная с ДИ оценка силы ног.",
       "scope_by_package": {
-        "SCI-14b-protein-fat.md": "Аннотация. 74 РКИ. Использована оценка безжировой массы, исключена несогласованная с ДИ оценка силы ног."
+        "SCI-14b-protein-fat.md": "Аннотация. 74 РКИ. Использована оценка безжировой массы, исключена несогласованная с ДИ оценка силы ног.",
+        "SCI-09a-vision-muscles.md": "Abstract, 74 РКИ. У здоровых взрослых на фоне нагрузки прибавка безжировой массы в среднем небольшая, силы и функциональные результаты зависят от исхода."
+      },
+      "checked_at_by_package": {
+        "SCI-09a-vision-muscles.md": "2026-12-20"
       }
     },
     "proOlder": {
@@ -4638,7 +4692,11 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Аннотация. Methods и Results. Саркопения с 70 лет, функциональная батарея SPPB и масса мышц. Набор меньше целевого.",
       "scope_by_package": {
-        "SCI-14b-amino-acids.md": "Аннотация. Methods и Results. Саркопения с 70 лет, функциональная батарея SPPB и масса мышц. Набор меньше целевого."
+        "SCI-14b-amino-acids.md": "Аннотация. Methods и Results. Саркопения с 70 лет, функциональная батарея SPPB и масса мышц. Набор меньше целевого.",
+        "SCI-09a-vision-muscles.md": "LACE, PMID 35174663 и PMC8977979, Results и таблица 3. Исход SPPB не показал убедительного выигрыша от лейцина. Недобор участников и неопределённость эффекта."
+      },
+      "checked_at_by_package": {
+        "SCI-09a-vision-muscles.md": "2026-12-20"
       }
     },
     "leuCast26": {
@@ -4670,7 +4728,11 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Аннотация. Methods, Results и Conclusion. 15 исследований у спортсменов на выносливость, смеси BCAA или лейцин. Эффект изолированного валина отдельно не оценён.",
       "scope_by_package": {
-        "SCI-14b-amino-acids.md": "Аннотация. Methods, Results и Conclusion. 15 исследований у спортсменов на выносливость, смеси BCAA или лейцин. Эффект изолированного валина отдельно не оценён."
+        "SCI-14b-amino-acids.md": "Аннотация. Methods, Results и Conclusion. 15 исследований у спортсменов на выносливость, смеси BCAA или лейцин. Эффект изолированного валина отдельно не оценён.",
+        "SCI-09a-vision-muscles.md": "PMID 41655197, Abstract, Results. У спортсменов по 15 работам нет устойчивого улучшения показателей выносливости. Смеси и лейцин, не изолированный валин."
+      },
+      "checked_at_by_package": {
+        "SCI-09a-vision-muscles.md": "2026-12-20"
       }
     },
     "bcExercise25": {
@@ -6213,13 +6275,15 @@
         "SCI-07i-foods.md": "Clean, Separate, Cook, Chill. Последняя рецензия 18.09.2023.",
         "SCI-07j-fish.md": "Separate, Cook, Chill. Разделение сырой и готовой пищи, измерение температуры и охлаждение скоропортящихся продуктов.",
         "SCI-07k-dairy.md": "Separate, Cook, Chill. Разделение сырой и готовой пищи, измерение температуры и охлаждение скоропортящихся продуктов.",
-        "SCI-07l-eggs-poultry-liver.md": "FoodSafety.gov, Separate, Cook и Chill. Чистая доска, термометр в самой толстой части, охлаждение скоропортящихся продуктов в пределах двух часов либо одного в жару."
+        "SCI-07l-eggs-poultry-liver.md": "FoodSafety.gov, Separate, Cook и Chill. Чистая доска, термометр в самой толстой части, охлаждение скоропортящихся продуктов в пределах двух часов либо одного в жару.",
+        "SCI-07m-legumes.md": "Chill, Refrigerate perishable foods within 2 hours. Охлаждение скоропортящихся блюд и исключение для температуры выше 32 °C."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
         "SCI-07k-dairy.md": "2026-12-19",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     },
     "linseedBfr": {
@@ -6352,6 +6416,150 @@
       },
       "checked_at_by_package": {
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+      }
+    },
+    "eyeUrgent": {
+      "title": "NEI · отслойка сетчатки и срочная помощь",
+      "organization": "National Eye Institute",
+      "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/retinal-detachment",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09a-vision-muscles.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Retinal Detachment, Symptoms и Treatment, обновлено 05.11.2025. Новые вспышки, множество новых плавающих пятен, завеса или тень. Экстренный осмотр.",
+      "limitations": "Сигналы для срочной оценки, без дистанционной диагностики по симптому.",
+      "scope_by_package": {
+        "SCI-09a-vision-muscles.md": "Retinal Detachment, Symptoms и Treatment, обновлено 05.11.2025. Новые вспышки, множество новых плавающих пятен, завеса или тень. Экстренный осмотр."
+      },
+      "checked_at_by_package": {
+        "SCI-09a-vision-muscles.md": "2026-12-20"
+      }
+    },
+    "visionLoss": {
+      "title": "NHS · что делать при потере зрения",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/conditions/vision-loss/",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09a-vision-muscles.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Vision loss, Urgent advice и Immediate action, проверено NHS 28.08.2025. Внезапная потеря зрения в одном или обоих глазах требует экстренной помощи.",
+      "limitations": "Номер службы и маршрутизация относятся к Великобритании. Они не переносятся в приложение.",
+      "scope_by_package": {
+        "SCI-09a-vision-muscles.md": "Vision loss, Urgent advice и Immediate action, проверено NHS 28.08.2025. Внезапная потеря зрения в одном или обоих глазах требует экстренной помощи."
+      },
+      "checked_at_by_package": {
+        "SCI-09a-vision-muscles.md": "2026-12-20"
+      }
+    },
+    "strengthChair": {
+      "title": "NHS · как работают ноги при вставании со стула",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09a-vision-muscles.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Strength exercises, Sit-to-stand. Работа ног при подъёме со стула. Пересмотр 28.02.2024.",
+      "limitations": "Для иллюстрации привычного движения. Без самостоятельного теста или индивидуальной программы упражнений.",
+      "scope_by_package": {
+        "SCI-09a-vision-muscles.md": "Strength exercises, Sit-to-stand. Работа ног при подъёме со стула. Пересмотр 28.02.2024."
+      },
+      "checked_at_by_package": {
+        "SCI-09a-vision-muscles.md": "2026-12-20"
+      }
+    },
+    "strokeUrgent": {
+      "title": "NHS · внезапная слабость и другие признаки инсульта",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-09a-vision-muscles.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Symptoms of a stroke, FAST, другие симптомы и Immediate action. Пересмотр страницы 12.09.2024. Признаки могут быстро пройти, нужна срочная помощь.",
+      "limitations": "Общие признаки. Не переносить местный телефонный номер, не ставить диагноз по статье.",
+      "scope_by_package": {
+        "SCI-09a-vision-muscles.md": "Symptoms of a stroke, FAST, другие симптомы и Immediate action. Пересмотр страницы 12.09.2024. Признаки могут быстро пройти, нужна срочная помощь."
+      },
+      "checked_at_by_package": {
+        "SCI-09a-vision-muscles.md": "2026-12-20"
+      }
+    },
+    "beansEFSA26": {
+      "title": "EFSA · как готовить сухую фасоль",
+      "organization": "European Food Safety Authority",
+      "url": "https://www.efsa.europa.eu/en/news/lectins-food-undercooked-beans-pose-health-risk-says-efsa",
+      "publication_date": "2026-01-28",
+      "source_type": "public_health_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07m-legumes.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Lectins in food, Potential health risks и How can consumers reduce harmful effects of consuming lectins? Лектины, желудочно-кишечные симптомы. Замачивание 6–12 часов, новая вода и кипячение при 100 °C не менее получаса, до мягкости.",
+      "limitations": "Разъяснение к оценке риска. В сценарии оценена неполная инактивация фитогемагглютинина. Не распространять режим сухих зёрен на консервы, тофу и зелёный горошек.",
+      "scope_by_package": {
+        "SCI-07m-legumes.md": "Lectins in food, Potential health risks и How can consumers reduce harmful effects of consuming lectins? Лектины, желудочно-кишечные симптомы. Замачивание 6–12 часов, новая вода и кипячение при 100 °C не менее получаса, до мягкости."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-20"
+      }
+    },
+    "beansBfr": {
+      "title": "BfR · приготовление свежей стручковой фасоли",
+      "organization": "German Federal Institute for Risk Assessment",
+      "url": "https://www.bfr.bund.de/en/opinions/lectins-in-plant-based-foods-is-there-a-health-risk/",
+      "publication_date": "2025-01-23",
+      "source_type": "scientific_opinion",
+      "status": "verified",
+      "origin": "research/SCI-07m-legumes.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Lectins in plant-based foods: Is there a health risk? Opinion 3/2024, английская страница 23.01.2025. В выводах для свежей фасоли рекомендована варка в кипящей воде не менее 30 минут.",
+      "limitations": "Отдельная рекомендация BfR для свежей фасоли. Предварительная обработка замороженных продуктов может отличаться. Время варки не гарантирует состав согласно таблице.",
+      "scope_by_package": {
+        "SCI-07m-legumes.md": "Lectins in plant-based foods: Is there a health risk? Opinion 3/2024, английская страница 23.01.2025. В выводах для свежей фасоли рекомендована варка в кипящей воде не менее 30 минут."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-20"
+      }
+    },
+    "redBeansHC": {
+      "title": "Health Canada · безопасное приготовление красной фасоли",
+      "organization": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/natural-toxins/lectins-legumes.html",
+      "publication_date": null,
+      "source_type": "public_health_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07m-legumes.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Lectins in Dry Legumes, раздел о снижении риска. Для сухой красной фасоли минимум 5 часов замачивания, смена воды, активное кипение минимум 10 минут. Медленноварка не подходит. Страница изменена 21.09.2011.",
+      "limitations": "Конкретная форма kidney beans. Для пользовательского текста выбрано более продолжительное кипячение из актуального разъяснения EFSA.",
+      "scope_by_package": {
+        "SCI-07m-legumes.md": "Lectins in Dry Legumes, раздел о снижении риска. Для сухой красной фасоли минимум 5 часов замачивания, смена воды, активное кипение минимум 10 минут. Медленноварка не подходит. Страница изменена 21.09.2011."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-20"
+      }
+    },
+    "nutChoke": {
+      "title": "CDC · как снизить риск подавиться у маленьких детей",
+      "organization": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html",
+      "publication_date": "2026-03-11",
+      "source_type": "public_health_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07m-legumes.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Choking Hazards, Potential Choking Hazards for Young Children, Protein Foods. Целые или рубленые орехи и густая порция ореховой пасты.",
+      "limitations": "О форме пищи для маленьких детей. Не устанавливает возраст введения аллергенов.",
+      "scope_by_package": {
+        "SCI-07m-legumes.md": "Choking Hazards, Potential Choking Hazards for Young Children, Protein Foods. Целые или рубленые орехи и густая порция ореховой пасты."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-20"
       }
     }
   },

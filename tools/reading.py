@@ -19,6 +19,8 @@ GROUPS = {
     'Рыба': ('SCI-07j-fish.md',),
     'Йогурт и сыры': ('SCI-07k-dairy.md',),
     'Яйца, птица и субпродукты': ('SCI-07l-eggs-poultry-liver.md',),
+    'Бобовые': ('SCI-07m-legumes.md',),
+    'Органы и системы': ('SCI-09a-vision-muscles.md',),
     'Орехи, семена и масла': ('SCI-07h-foods.md',),
     'Крупы и гарниры': ('SCI-07g-foods.md',),
     'Овощи': ('SCI-07e-foods.md',),
@@ -33,7 +35,7 @@ def cards(pkg):
         yield 'vit/D', 'Витамин D', body.strip()
         return
     for section in re.split(r'^## ', source, flags=re.M):
-        if section.startswith(('food/', 'vit/', 'nut/', 'family/')):
+        if section.startswith(('food/', 'topic/', 'vit/', 'nut/', 'family/')):
             header, text = section.split('\n', 1)
             key, title = header.split(' · ', 1)
             if key.startswith(('nut/', 'family/')) and '**B · Для читателя.**' not in text:
@@ -74,7 +76,7 @@ def build():
         out.append('## '+group)
         entries, links = [], []
         for pkg in files:
-            batch = [e for e in cards(pkg) if e[0].startswith('food/') or e[0] in reviewed]
+            batch = [e for e in cards(pkg) if e[0].startswith(('food/', 'topic/')) or e[0] in reviewed]
             if batch:
                 entries.extend(batch)
                 label = ', '.join(e[1] for e in batch) if group in ('Минералы', 'Жирные кислоты') else group
@@ -95,9 +97,9 @@ def build():
             out += ['<details>\n<summary><b>'+title+'</b></summary>', body, '</details>']
     packages = {name for group in GROUPS.values() for name in group}
     with (ROOT / 'coverage.tsv').open(encoding='utf-8', newline='') as stream:
-        foods = {r['target_id'] for r in csv.DictReader(stream, delimiter='\t')
-                 if r['target_id'].startswith('food/') and r['package'] in packages}
-    if seen != reviewed | foods or len(foods) < 70:
+        articles = {r['target_id'] for r in csv.DictReader(stream, delimiter='\t')
+                    if r['target_id'].startswith(('food/', 'topic/')) and r['package'] in packages}
+    if seen != reviewed | articles or len(articles) < 78:
         raise ValueError(len(seen))
     out.append('## Материалы и источники')
     out.extend(sources)
