@@ -22,9 +22,9 @@ GROUPS = {
     'Бобовые': ('SCI-07m-legumes.md',),
     'Листовая зелень и пряные травы': ('SCI-07n-leafy-greens.md',),
     'Органы, системы и состояния': ('SCI-09a-vision-muscles.md', 'SCI-09b-heart-ldl.md',
-                                     'SCI-09c-kidneys-ckd.md'),
+                                     'SCI-09c-kidneys-ckd.md', 'SCI-10a-diabetes-insulin.md'),
     'Орехи, семена и масла': ('SCI-07h-foods.md',),
-    'Крупы и гарниры': ('SCI-07g-foods.md',),
+    'Крупы и гарниры': ('SCI-07g-foods.md', 'SCI-07p-grains-bread.md'),
     'Овощи': ('SCI-07e-foods.md', 'SCI-07o-vegetables.md'),
     'Фрукты и ягоды': ('SCI-07f-foods.md',),
 }
@@ -82,6 +82,8 @@ def build():
             if batch:
                 entries.extend(batch)
                 label = ', '.join(e[1] for e in batch) if group in ('Минералы', 'Жирные кислоты') else group
+                if group == 'Крупы и гарниры':
+                    label = 'Пшено, макароны, манка, кускус и ржаной хлеб' if pkg.startswith('SCI-07p') else 'Гречка, овсянка, рис и другие крупы'
                 if group == 'Овощи':
                     label = 'Картофель, капуста, чеснок и лук' if pkg.startswith('SCI-07o') else 'Томат, тыква, огурец и другие овощи'
                 if group == 'Органы, системы и состояния':
@@ -105,7 +107,7 @@ def build():
     with (ROOT / 'coverage.tsv').open(encoding='utf-8', newline='') as stream:
         articles = {r['target_id'] for r in csv.DictReader(stream, delimiter='\t')
                     if r['target_id'].startswith(('food/', 'topic/')) and r['package'] in packages}
-    if seen != reviewed | articles or len(articles) < 97:
+    if seen != reviewed | articles or len(articles) < 104:
         raise ValueError(len(seen))
     out.append('## Материалы и источники')
     out.extend(sources)

@@ -29,7 +29,9 @@
         "SCI-09b-heart-ldl.md": "Download Data Sets, SR Legacy, апрель 2018. В статьях используются записи конкретных пищевых форм.",
         "SCI-07n-leafy-greens.md": "SR Legacy, апрель 2018. Все семь записей относятся к свежей зелени или сырым листьям.",
         "SCI-09c-kidneys-ckd.md": "SR Legacy, апрель 2018. Сравнение продуктов относится только к форме, указанной в записи.",
-        "SCI-07o-vegetables.md": "USDA SR Legacy, 04/2018, строка CSV. Восемь записей, включая две для картофеля."
+        "SCI-07o-vegetables.md": "USDA SR Legacy, 04/2018, строка CSV. Восемь записей, включая две для картофеля.",
+        "SCI-10a-diabetes-insulin.md": "USDA SR Legacy, апрель 2018. Учитывается указанная в базе съедобная форма.",
+        "SCI-07p-grains-bread.md": "Downloadable Data. SR Legacy, апрель 2018. Для пяти форм использована версия приложения."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
@@ -41,7 +43,9 @@
         "SCI-09b-heart-ldl.md": "2026-12-20",
         "SCI-07n-leafy-greens.md": "2026-12-20",
         "SCI-09c-kidneys-ckd.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-20",
+        "SCI-10a-diabetes-insulin.md": "2026-12-20",
+        "SCI-07p-grains-bread.md": "2026-12-20"
       }
     },
     "csv": {
@@ -78,7 +82,9 @@
         "SCI-09b-heart-ldl.md": "Сверка с уже проверенным импортом SR Legacy. FDC 172688, поле 1093. FDC 173430 и 171413, поля 1008, 1258 и 1292. Остальные формы как иллюстрации.",
         "SCI-07n-leafy-greens.md": "Проверенный импорт FDC 168421, 169247, 169387, 170416, 172233, 172232, 169997. Раздельная проверка нулей и отсутствующих полей укропа 1185, 1107, 1123.",
         "SCI-09c-kidneys-ckd.md": "Проверенный импорт FDC 168409, 169975, 170440, поля 1051 и 1092. Сверка массы огурца и капусты, порции отварной мякоти, примера суммы за день и среднего за семь дней.",
-        "SCI-07o-vegetables.md": "Ранее проверенный импорт FDC 170026, 170440, 169975, 169977, 169986, 169230, 169246, 170000. Сверены порции, нули и пропуски крахмала и численные строки в таблицах."
+        "SCI-07o-vegetables.md": "Ранее проверенный импорт FDC 170026, 170440, 169975, 169977, 169986, 169230, 169246, 170000. Сверены порции, нули и пропуски крахмала и численные строки в таблицах.",
+        "SCI-10a-diabetes-insulin.md": "Сверка с проверенным импортом 168928, 168871 и 173905. Поля 1005, 1079, 1009, 2000. Дополнения к блюду учитываются отдельно.",
+        "SCI-07p-grains-bread.md": "Ранее проверенный импорт. FDC 168871, 168928, 168933, 169700 и 172684. Отдельно сверены вода, углеводы, фракции, единицы, пропуски и масса порций."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
@@ -90,7 +96,9 @@
         "SCI-09b-heart-ldl.md": "2026-12-20",
         "SCI-07n-leafy-greens.md": "2026-12-20",
         "SCI-09c-kidneys-ckd.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-20",
+        "SCI-10a-diabetes-insulin.md": "2026-12-20",
+        "SCI-07p-grains-bread.md": "2026-12-20"
       }
     },
     "kz": {
@@ -448,9 +456,13 @@
     "t2d": {
       "title": "NIDDK · питание и жизнь с диабетом",
       "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-20",
+      "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "source_type": "patient_guidance",
+      "checked_location": "Healthy Living with Diabetes. Find the best times to eat or drink, Carb counting, The plate method.",
+      "limitations": "Тот же документ, что diabetesMeals. Сохранён исходный ключ приложения. Не считать независимым источником."
     },
     "liver": {
       "title": "NIDDK · питание при жировой болезни печени",
@@ -656,14 +668,16 @@
         "SCI-07k-dairy.md": "ВОЗ, Sodium and salt converter, эквивалент 400 мг натрия на 1 г соли. Не определяет массу добавленной соли или содержание хлорида.",
         "SCI-09b-heart-ldl.md": "Sodium reduction, Key facts и How to reduce sodium intake. Избыток натрия повышает давление, 1 г соли соответствует примерно 400 мг натрия. Травы и специи вместо части соли.",
         "SCI-07n-leafy-greens.md": "Sodium reduction, How to reduce sodium intake. Свежие пряные травы для вкуса при уменьшении количества добавленной соли.",
-        "SCI-09c-kidneys-ckd.md": "Sodium reduction. Скрытые источники натрия, в том числе хлеб, приправы и соусы."
+        "SCI-09c-kidneys-ckd.md": "Sodium reduction. Скрытые источники натрия, в том числе хлеб, приправы и соусы.",
+        "SCI-07p-grains-bread.md": "Sodium reduction. Соотношение 1 г соли и примерно 400 мг натрия. Роль хлеба как пищевого источника натрия."
       },
       "checked_location": "Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых.",
       "checked_at_by_package": {
         "SCI-07k-dairy.md": "2026-12-19",
         "SCI-09b-heart-ldl.md": "2026-12-20",
         "SCI-07n-leafy-greens.md": "2026-12-20",
-        "SCI-09c-kidneys-ckd.md": "2026-12-20"
+        "SCI-09c-kidneys-ckd.md": "2026-12-20",
+        "SCI-07p-grains-bread.md": "2026-12-20"
       }
     },
     "dadali": {
@@ -685,9 +699,19 @@
     "insulin": {
       "title": "NIDDK · инсулинорезистентность и предиабет",
       "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance",
-      "status": "imported_unverified",
+      "status": "verified",
       "origin": "assets/editorial.js",
-      "accessed_at": null
+      "accessed_at": "2026-12-20",
+      "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "source_type": "patient_guidance",
+      "checked_location": "Insulin Resistance & Prediabetes. What causes insulin resistance and prediabetes? How do health care professionals diagnose insulin resistance and prediabetes?",
+      "limitations": "Объяснение для пациента. Анализы на предиабет не измеряют непосредственно чувствительность тканей к инсулину.",
+      "scope_by_package": {
+        "SCI-10a-diabetes-insulin.md": "Отличие чувствительности тканей от диагноза предиабета. Симптомы часто отсутствуют, роль глюкозы натощак и HbA1c."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+      }
     },
     "adrenal": {
       "title": "Endocrine Society · надпочечники",
@@ -797,8 +821,18 @@
       "title": "NIH ODS · магний",
       "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/",
       "origin": "assets/editorial.js",
-      "status": "imported_unverified",
-      "accessed_at": null
+      "status": "verified",
+      "accessed_at": "2026-12-20",
+      "organization": "NIH Office of Dietary Supplements",
+      "source_type": "consumer_factsheet",
+      "checked_location": "Magnesium, Fact Sheet for Consumers. What is magnesium and what does it do?",
+      "limitations": "Сведения о функции магния. Содержание конкретной крупы взято из USDA.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "What is magnesium and what does it do? Участие магния в работе мышц и нервов."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-20"
+      }
     },
     "dEndotext": {
       "title": "Vitamin D: Production, Metabolism, and Mechanism of Action",
@@ -1327,11 +1361,15 @@
       "accessed_at": "2026-12-12",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Types of carbohydrates",
-        "SCI-14b-carbohydrate-fiber.md": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024."
+        "SCI-14b-carbohydrate-fiber.md": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024.",
+        "SCI-07p-grains-bread.md": "Starches and sugars. Пищеварение и глюкоза, различия между сахарами, крахмалом и клетчаткой."
       },
       "source_type": "health_education",
       "organization": "MedlinePlus",
-      "checked_location": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024."
+      "checked_location": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024.",
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-20"
+      }
     },
     "whoCarb": {
       "title": "WHO · Carbohydrate intake for adults and children (2023)",
@@ -1654,11 +1692,15 @@
         "SCI-07a-lentils-and-pepper.md": "Healthy eating, carbohydrate counting",
         "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07g-foods.md": "Plate method, carbs including beans. Не прогноз гликемии",
-        "SCI-14b-carbohydrate-fiber.md": "Healthy eating, время еды и Carb counting. Пропуск приёма пищи на инсулине или препаратах сульфонилмочевины."
+        "SCI-14b-carbohydrate-fiber.md": "Healthy eating, время еды и Carb counting. Пропуск приёма пищи на инсулине или препаратах сульфонилмочевины.",
+        "SCI-10a-diabetes-insulin.md": "Healthy Living with Diabetes. Find the best times to eat or drink, Carb counting, The plate method. Значение режима еды при инсулине и препаратах сульфонилмочевины."
       },
       "source_type": "health_education",
       "organization": "NIDDK",
-      "checked_location": "Healthy eating, время еды и Carb counting. Пропуск приёма пищи на инсулине или препаратах сульфонилмочевины."
+      "checked_location": "Healthy eating, время еды и Carb counting. Пропуск приёма пищи на инсулине или препаратах сульфонилмочевины.",
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+      }
     },
     "eggFDA": {
       "title": "FDA · What You Need to Know About Egg Safety",
@@ -1686,14 +1728,16 @@
         "SCI-07j-fish.md": "FDA, Major Food Allergens. Рыба и молоко. Только перечень, без переноса требований США к этикетке.",
         "SCI-07k-dairy.md": "FDA, Major Food Allergens. Рыба и молоко. Только перечень, без переноса требований США к этикетке.",
         "SCI-07l-eggs-poultry-liver.md": "FDA, Major Food Allergens. Яйца входят в перечень. Правила маркировки США не переносить на местную упаковку.",
-        "SCI-07m-legumes.md": "Food Allergies, Major Food Allergens. Соя, арахис и древесные орехи. Для уже известной аллергии исключить соответствующий продукт."
+        "SCI-07m-legumes.md": "Food Allergies, Major Food Allergens. Соя, арахис и древесные орехи. Для уже известной аллергии исключить соответствующий продукт.",
+        "SCI-07p-grains-bread.md": "Major food allergens. Пшеница и молоко. Отличать пищевую аллергию от целиакии."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
         "SCI-07k-dairy.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
-        "SCI-07m-legumes.md": "2026-12-20"
+        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-07p-grains-bread.md": "2026-12-20"
       }
     },
     "levoMed": {
@@ -1866,10 +1910,12 @@
       "checked_location": "Gluten, cross-contact, oats",
       "scope_by_package": {
         "SCI-07g-foods.md": "Gluten, cross-contact, oats",
-        "SCI-07i-foods.md": "What foods and drinks contain gluten. Пшеница при целиакии, продукт с обычной пшеничной мукой."
+        "SCI-07i-foods.md": "What foods and drinks contain gluten. Пшеница при целиакии, продукт с обычной пшеничной мукой.",
+        "SCI-07p-grains-bread.md": "Foods to avoid, reading food labels и preventing cross-contact. Пшеничная семолина и рожь, риск контакта зерна с глютеном."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07p-grains-bread.md": "2026-12-20"
       }
     },
     "kiwiHayward": {
@@ -5404,7 +5450,11 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Осложнения и How do I treat low blood glucose? Отдельно лекарства, замедляющие переваривание. Пересмотр июль 2021.",
       "scope_by_package": {
-        "SCI-14b-starch-sugars.md": "Осложнения и How do I treat low blood glucose? Отдельно лекарства, замедляющие переваривание. Пересмотр июль 2021."
+        "SCI-14b-starch-sugars.md": "Осложнения и How do I treat low blood glucose? Отдельно лекарства, замедляющие переваривание. Пересмотр июль 2021.",
+        "SCI-10a-diabetes-insulin.md": "How do I treat low blood glucose? Первоначальная помощь, повторная проверка, необходимость чистой глюкозы при некоторых лекарствах, глюкагон и вызов экстренной помощи."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
       }
     },
     "lactDiet": {
@@ -5449,7 +5499,11 @@
       "accessed_at": "2026-12-12",
       "checked_location": "What to do if someone is unconscious. Ничего через рот при потере сознания. Британские номера служб не переносим. Пересмотр 03.08.2023.",
       "scope_by_package": {
-        "SCI-14b-starch-sugars.md": "What to do if someone is unconscious. Ничего через рот при потере сознания. Британские номера служб не переносим. Пересмотр 03.08.2023."
+        "SCI-14b-starch-sugars.md": "What to do if someone is unconscious. Ничего через рот при потере сознания. Британские номера служб не переносим. Пересмотр 03.08.2023.",
+        "SCI-10a-diabetes-insulin.md": "What to do if someone is unconscious. Ничего через рот при небезопасном глотании, глюкагон при наличии и навыке."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
       }
     },
     "lactNHS": {
@@ -5706,7 +5760,13 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Аннотация. Строение крахмалистых продуктов и острые ответы глюкозы и инсулина у здоровых участников.",
       "scope_by_package": {
-        "SCI-14b-starch-sugars.md": "Аннотация. Строение крахмалистых продуктов и острые ответы глюкозы и инсулина у здоровых участников."
+        "SCI-14b-starch-sugars.md": "Аннотация. Строение крахмалистых продуктов и острые ответы глюкозы и инсулина у здоровых участников.",
+        "SCI-10a-diabetes-insulin.md": "Аннотация метаанализа 25 РКИ, 369 участников. Структура влияет на ответ после еды. Нет возможности предсказать личную гликемию по массе продукта.",
+        "SCI-07p-grains-bread.md": "Систематический обзор 25 рандомизированных перекрёстных исследований. Структура крахмалистых продуктов и изменение глюкозы и инсулина после еды."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20",
+        "SCI-07p-grains-bread.md": "2026-12-20"
       }
     },
     "starchLynch22": {
@@ -6382,14 +6442,16 @@
         "SCI-07j-fish.md": "Separate, Cook, Chill. Разделение сырой и готовой пищи, измерение температуры и охлаждение скоропортящихся продуктов.",
         "SCI-07k-dairy.md": "Separate, Cook, Chill. Разделение сырой и готовой пищи, измерение температуры и охлаждение скоропортящихся продуктов.",
         "SCI-07l-eggs-poultry-liver.md": "FoodSafety.gov, Separate, Cook и Chill. Чистая доска, термометр в самой толстой части, охлаждение скоропортящихся продуктов в пределах двух часов либо одного в жару.",
-        "SCI-07m-legumes.md": "Chill, Refrigerate perishable foods within 2 hours. Охлаждение скоропортящихся блюд и исключение для температуры выше 32 °C."
+        "SCI-07m-legumes.md": "Chill, Refrigerate perishable foods within 2 hours. Охлаждение скоропортящихся блюд и исключение для температуры выше 32 °C.",
+        "SCI-07p-grains-bread.md": "Chill. Остатки приготовленной еды убрать в холодильник не позднее двух часов, в жару выше 32 °C в течение часа."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
         "SCI-07k-dairy.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
-        "SCI-07m-legumes.md": "2026-12-20"
+        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-07p-grains-bread.md": "2026-12-20"
       }
     },
     "linseedBfr": {
@@ -6721,11 +6783,13 @@
       "limitations": "Только для Республики Казахстан. Не источник критериев инфаркта.",
       "scope_by_package": {
         "SCI-09b-heart-ldl.md": "Вызов скорой медицинской помощи, описание услуги. Номер приёма вызовов 103.",
-        "SCI-09c-kidneys-ckd.md": "Вызов скорой медицинской помощи в Казахстане. Номер 103. Клинические признаки для обращения проверены отдельно."
+        "SCI-09c-kidneys-ckd.md": "Вызов скорой медицинской помощи в Казахстане. Номер 103. Клинические признаки для обращения проверены отдельно.",
+        "SCI-10a-diabetes-insulin.md": "Вызов скорой медицинской помощи. Приём вызовов по номеру 103 в Казахстане."
       },
       "checked_at_by_package": {
         "SCI-09b-heart-ldl.md": "2026-12-20",
-        "SCI-09c-kidneys-ckd.md": "2026-12-20"
+        "SCI-09c-kidneys-ckd.md": "2026-12-20",
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
       }
     },
     "ldlBasics": {
@@ -6849,11 +6913,13 @@
       "limitations": "Применимо к свежей зелени. Мытьё уменьшает загрязнение, но не обеспечивает стерильности. Учитывать маркировку.",
       "scope_by_package": {
         "SCI-07n-leafy-greens.md": "Selecting and Serving Produce Safely, Store Properly, Prepare Safely и What About Pre-Washed Produce? Проточная вода без мыла, обсушивание, чистые поверхности, хранение в холодильнике, готовая к употреблению зелень.",
-        "SCI-07o-vegetables.md": "Prepare Safely. Проточная вода без мыла, чистая нарезка, мытьё до очистки и приготовления."
+        "SCI-07o-vegetables.md": "Prepare Safely. Проточная вода без мыла, чистая нарезка, мытьё до очистки и приготовления.",
+        "SCI-07p-grains-bread.md": "Selecting and Serving Produce Safely. Промывание под проточной водой, исключение для готовой вымытой зелени."
       },
       "checked_at_by_package": {
         "SCI-07n-leafy-greens.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-20",
+        "SCI-07p-grains-bread.md": "2026-12-20"
       }
     },
     "kn": {
@@ -7201,6 +7267,268 @@
       },
       "checked_at_by_package": {
         "SCI-07o-vegetables.md": "2026-12-20"
+      }
+    },
+    "niddkT2": {
+      "title": "NIDDK · как развивается диабет 2-го типа",
+      "organization": "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-2-diabetes",
+      "publication_date": null,
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-10a-diabetes-insulin.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Type 2 Diabetes. What is type 2 diabetes? Роль инсулина поджелудочной железы, недостаточность его действия и секреции.",
+      "limitations": "Объяснение механизма, без оценки конкретного человека.",
+      "scope_by_package": {
+        "SCI-10a-diabetes-insulin.md": "Type 2 Diabetes. What is type 2 diabetes? Роль инсулина поджелудочной железы, недостаточность его действия и секреции."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+      }
+    },
+    "cdcIR": {
+      "title": "CDC · как организм отвечает на инсулин",
+      "organization": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/diabetes/about/insulin-resistance-type-2-diabetes.html",
+      "publication_date": "2024-05-15",
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-10a-diabetes-insulin.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "About Insulin Resistance and Type 2 Diabetes. Роль печени и поджелудочной железы, компенсаторное повышение секреции инсулина.",
+      "limitations": "Упрощённое описание. Изменения индивидуальны.",
+      "scope_by_package": {
+        "SCI-10a-diabetes-insulin.md": "About Insulin Resistance and Type 2 Diabetes. Роль печени и поджелудочной железы, компенсаторное повышение секреции инсулина."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+      }
+    },
+    "cdcPlate": {
+      "title": "CDC · как составить тарелку",
+      "organization": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html",
+      "publication_date": "2024-05-15",
+      "source_type": "patient_guidance",
+      "status": "verified",
+      "origin": "research/SCI-10a-diabetes-insulin.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Diabetes Meal Planning. The plate method. Доли тарелки, примеры продуктов, различие между порцией и количеством еды на этикетке.",
+      "limitations": "Способ планирования еды. Для расчёта лекарств этой схемы недостаточно.",
+      "scope_by_package": {
+        "SCI-10a-diabetes-insulin.md": "Diabetes Meal Planning. The plate method. Доли тарелки, примеры продуктов, различие между порцией и количеством еды на этикетке."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+      }
+    },
+    "adaHypo27": {
+      "title": "ADA · гипогликемия, рекомендации 2027",
+      "organization": "American Diabetes Association Professional Practice Committee for Diabetes",
+      "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S144/173032/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic",
+      "publication_date": "2027",
+      "source_type": "clinical_guideline",
+      "status": "verified",
+      "origin": "research/SCI-10a-diabetes-insulin.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Diabetes Care 50, Suppl 1, S144–S171. Рекомендации 6.16 и 6.17, Hypoglycemia Treatment. Глюкоза при сохранном сознании, повторная проверка, глюкагон при невозможности безопасного приёма внутрь. Редакция 2027 доступна онлайн в декабре 2026.",
+      "limitations": "Ориентир для медицинской команды. Индивидуальный план, обучение и доступность помощи имеют значение. Номер вызова проверен по источнику Казахстана.",
+      "doi": "10.2337/dc27-S006",
+      "scope_by_package": {
+        "SCI-10a-diabetes-insulin.md": "Diabetes Care 50, Suppl 1, S144–S171. Рекомендации 6.16 и 6.17, Hypoglycemia Treatment. Глюкоза при сохранном сознании, повторная проверка, глюкагон при невозможности безопасного приёма внутрь. Редакция 2027 доступна онлайн в декабре 2026."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+      }
+    },
+    "adaPrev27": {
+      "title": "ADA · профилактика диабета, рекомендации 2027",
+      "organization": "American Diabetes Association Professional Practice Committee for Diabetes",
+      "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S53/173022/3-Prevention-or-Delay-of-Diabetes-and-Associated",
+      "publication_date": "2027",
+      "source_type": "clinical_guideline",
+      "status": "verified",
+      "origin": "research/SCI-10a-diabetes-insulin.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Diabetes Care 50, Suppl 1, S53 и далее. Рекомендации 3.3–3.5. Программы профилактики для взрослых высокого риска и учёт предпочтений человека при выборе питания. Редакция 2027 доступна онлайн в декабре 2026.",
+      "limitations": "Показания к снижению массы тела касаются определённых групп риска. Не распространять на всех пользователей.",
+      "doi": "10.2337/dc27-S003",
+      "scope_by_package": {
+        "SCI-10a-diabetes-insulin.md": "Diabetes Care 50, Suppl 1, S53 и далее. Рекомендации 3.3–3.5. Программы профилактики для взрослых высокого риска и учёт предпочтений человека при выборе питания. Редакция 2027 доступна онлайн в декабре 2026."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+      }
+    },
+    "dpp02": {
+      "title": "Исследование DPP · профилактика диабета",
+      "organization": "Knowler W. C. и соавт., Diabetes Prevention Program Research Group",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11832527/",
+      "publication_date": "2002-02-07",
+      "source_type": "randomized_trial",
+      "status": "verified",
+      "origin": "research/SCI-10a-diabetes-insulin.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin. NEJM 346, 393–403. Abstract, Methods и Results. 3234 человека, среднее наблюдение 2,8 года, исход — новые случаи диабета.",
+      "limitations": "Сочетание изменений питания, физической активности и поддержки. Нельзя приписать результат одному блюду.",
+      "doi": "10.1056/NEJMoa012512",
+      "pmid": "11832527",
+      "scope_by_package": {
+        "SCI-10a-diabetes-insulin.md": "Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin. NEJM 346, 393–403. Abstract, Methods и Results. 3234 человека, среднее наблюдение 2,8 года, исход — новые случаи диабета."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+      }
+    },
+    "dppSr24": {
+      "title": "Обзор 44 исследований · программы при предиабете",
+      "organization": "Jayedi A. и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39222689/",
+      "publication_date": "2024-08-31",
+      "source_type": "systematic_review_meta_analysis",
+      "status": "verified",
+      "origin": "research/SCI-10a-diabetes-insulin.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Efficacy of lifestyle weight loss interventions on regression to normoglycemia and progression to type 2 diabetes in individuals with prediabetes. Am J Clin Nutr 120, 1043–1052. Abstract, Methods и Results. 37 испытаний с данными о переходе к диабету.",
+      "limitations": "Длительность вмешательства 6–72 месяца, определённость оценки умеренная. Отдельные исходы представлены разными подгруппами испытаний. Не складывать с DPP.",
+      "doi": "10.1016/j.ajcnut.2024.08.031",
+      "pmid": "39222689",
+      "scope_by_package": {
+        "SCI-10a-diabetes-insulin.md": "Efficacy of lifestyle weight loss interventions on regression to normoglycemia and progression to type 2 diabetes in individuals with prediabetes. Am J Clin Nutr 120, 1043–1052. Abstract, Methods и Results. 37 испытаний с данными о переходе к диабету."
+      },
+      "checked_at_by_package": {
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+      }
+    },
+    "fdcCHO": {
+      "title": "USDA · как учитывают углеводы и клетчатку",
+      "organization": "USDA Agricultural Research Service",
+      "url": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/",
+      "publication_date": null,
+      "source_type": "data_documentation",
+      "status": "verified",
+      "origin": "research/SCI-07p-grains-bread.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Foundation Foods Documentation, Carbohydrate. Углеводы по разности включают пищевые волокна. При раздельных анализах суммы фракций могут расходиться.",
+      "limitations": "Описывает метод и ограничения. Для чисел в приложении использован только импорт SR Legacy 04/2018.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Foundation Foods Documentation, Carbohydrate. Углеводы по разности включают пищевые волокна. При раздельных анализах суммы фракций могут расходиться.",
+        "SCI-10a-diabetes-insulin.md": "Carbohydrate. Различие углеводов по разности и отдельно измеренных фракций."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-20",
+        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+      }
+    },
+    "pastaRCT": {
+      "title": "Как структура макарон влияет на пищеварение",
+      "organization": "Vanhatalo S. и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34669959/",
+      "publication_date": "2022-04-01",
+      "source_type": "randomized_trial",
+      "status": "verified",
+      "origin": "research/SCI-07p-grains-bread.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Pasta Structure Affects Mastication, Bolus Properties, and Postprandial Glucose and Insulin Metabolism in Healthy Adults. J Nutr 152, 994–1005. Аннотация, Methods, Results и раскрытие финансирования. По 30 человек в двух испытаниях, порции по 50 г доступных углеводов.",
+      "limitations": "Финансирование Barilla. Здоровые взрослые, краткосрочный ответ. Наблюдения на модели переваривания отдельно от результатов у людей.",
+      "doi": "10.1093/jn/nxab361",
+      "pmid": "34669959",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Pasta Structure Affects Mastication, Bolus Properties, and Postprandial Glucose and Insulin Metabolism in Healthy Adults. J Nutr 152, 994–1005. Аннотация, Methods, Results и раскрытие финансирования. По 30 человек в двух испытаниях, порции по 50 г доступных углеводов."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-20"
+      }
+    },
+    "milletOSU": {
+      "title": "Университет штата Орегон · как сварить пшено",
+      "organization": "Oregon State University Extension Service",
+      "url": "https://extension.oregonstate.edu/imported-publication/stovetop-millet",
+      "publication_date": "2022-02",
+      "source_type": "food_preparation",
+      "status": "verified",
+      "origin": "research/SCI-07p-grains-bread.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Stovetop Millet. Варка в воде под крышкой, слив остатка воды, хранение остатков.",
+      "limitations": "Практический пример. Выход каши зависит от сорта и количества воды.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Stovetop Millet. Варка в воде под крышкой, слив остатка воды, хранение остатков."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-20"
+      }
+    },
+    "milletWGC": {
+      "title": "Какие крупы называют просом",
+      "organization": "Oldways Whole Grains Council",
+      "url": "https://wholegrainscouncil.org/grain/millet/",
+      "publication_date": null,
+      "source_type": "food_reference",
+      "status": "verified",
+      "origin": "research/SCI-07p-grains-bread.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Millet. Виды проса, proso millet, раздел Gluten-free?",
+      "limitations": "Отраслевой образовательный ресурс. Уточняет только вид зерна и отсутствие собственного глютена. Возможен контакт с другими злаками.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Millet. Виды проса, proso millet, раздел Gluten-free?"
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-20"
+      }
+    },
+    "ryeNDSU": {
+      "title": "Как узнать цельнозерновой хлеб по составу",
+      "organization": "Garden-Robinson J., North Dakota State University Extension",
+      "url": "https://www.ndsu.edu/agriculture/extension/publications/make-least-half-your-grains-whole-grains",
+      "publication_date": null,
+      "source_type": "food_reference",
+      "status": "verified",
+      "origin": "research/SCI-07p-grains-bread.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Make at Least Half Your Grains Whole Grains, FN726, вопросы о цвете, составе и whole rye.",
+      "limitations": "Для примеров этикеток США. Цвет не определяет долю цельнозерновой муки. Не переносить правила маркировки США в Казахстан.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Make at Least Half Your Grains Whole Grains, FN726, вопросы о цвете, составе и whole rye."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-20"
+      }
+    },
+    "couscousIL": {
+      "title": "Университет Иллинойса · виды кускуса",
+      "organization": "Smith J., University of Illinois Extension",
+      "url": "https://extension.illinois.edu/blogs/simply-nutritious-quick-and-delicious/2021-03-05-does-couscous-belong-grain-or-pasta-family",
+      "publication_date": "2021-03-05",
+      "source_type": "food_preparation",
+      "status": "verified",
+      "origin": "research/SCI-07p-grains-bread.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Does couscous belong in the grain or pasta family? Семолина и вода, мелкий и крупный кускус, предварительная обработка и приготовление.",
+      "limitations": "Способ запаривания подходит для мелкого кускуса быстрого приготовления. Уточнять по пачке.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Does couscous belong in the grain or pasta family? Семолина и вода, мелкий и крупный кускус, предварительная обработка и приготовление."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-20"
+      }
+    },
+    "gelCook": {
+      "title": "Exploratorium · почему крахмал загущает смесь",
+      "organization": "Exploratorium, The Inquisitive Cooks",
+      "url": "https://annex.exploratorium.edu/cooking/icooks/3-24-03.html",
+      "publication_date": null,
+      "source_type": "food_science",
+      "status": "verified",
+      "origin": "research/SCI-07p-grains-bread.md",
+      "accessed_at": "2026-12-20",
+      "checked_location": "Science of Cooking, Ask the Inquisitive Cooks. Поглощение жидкости крахмальными гранулами при нагреве и роль перемешивания.",
+      "limitations": "Пример с пшеничной мукой. Физический механизм загущения, без количественного вывода о манке или гликемии.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Science of Cooking, Ask the Inquisitive Cooks. Поглощение жидкости крахмальными гранулами при нагреве и роль перемешивания."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-20"
       }
     }
   },
