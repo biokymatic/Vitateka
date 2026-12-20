@@ -54,6 +54,8 @@ class ClaimChecks(unittest.TestCase):
                              ('food/172421', ['PR-D1', 'AA-LYS', 'TFAT-D1']),
                              ('topic/heart', ['O3F-C2', 'O9F-C3']),
                              ('topic/ldl', ['SF-C3', 'MU-C1']),
+                             ('topic/renal', ['WAT-C7', 'PR-C3']),
+                             ('topic/kidney', ['WAT-C7', 'PR-C3']),
                              ('nut/1404', ['O3F-01', 'ALA-D1'])]:
             with self.subTest(route=route):
                 result = self.run_catalog('--impact', route)
@@ -96,7 +98,8 @@ class ClaimChecks(unittest.TestCase):
 
     def test_topic_links(self):
         for key, dest in [('170420', 'vision'), ('172475', 'muscles'), ('175155', 'vision'),
-                          ('175155', 'muscles'), ('172233', 'heart'), ('173430', 'ldl')]:
+                          ('175155', 'muscles'), ('172233', 'heart'), ('173430', 'ldl'),
+                          ('168409', 'renal'), ('170440', 'kidney'), ('169975', 'kidney')]:
             result = self.run_catalog('--impact', 'food/'+key)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.count('SCI-09 topic/'+dest+' '), 1)
@@ -112,6 +115,25 @@ class ClaimChecks(unittest.TestCase):
         self.reject('research/SCI-09a-vision-muscles.md',
                     lambda s: s.replace('74 РКИ', '740 РКИ', 1),
                     'PR-07 nut/1003 topic/muscles')
+
+    def test_vegetables(self):
+        pkg = 'research/SCI-07o-vegetables.md'
+        empty = '| 1009 | Крахмал | г | пропуск | пропуск |'
+        zero = '| 1009 | Крахмал | г | 0 | 0 |'
+        self.reject(pkg, lambda s: s.replace(empty, zero, 1),
+                    'food/170440 · поле 1009 · на 100 г')
+        self.reject(pkg, lambda s: s.replace(zero, empty, 1),
+                    'food/170000 · поле 1009 · пропуск')
+
+    def test_kidney_topics(self):
+        pkg = 'research/SCI-09c-kidneys-ckd.md'
+        self.reject(pkg, lambda s: s.replace('В 75 г отварного картофеля', 'В 750 г отварного картофеля', 1),
+                    'topic/kidney · проверьте текст темы')
+        self.reject(pkg, lambda s: s.replace('95,23 + 92,18 × 0,5', '95,23 + 92,18 × 5', 1),
+                    'WAT-C7 nut/1051 topic/renal')
+        self.reject('assets/topic-text.js',
+                    lambda s: s.replace('По дневнику нельзя определить уровень калия в крови.', '', 1),
+                    'topic/kidney · проверьте текст темы')
 
     def test_leafy_greens(self):
         pkg = 'research/SCI-07n-leafy-greens.md'

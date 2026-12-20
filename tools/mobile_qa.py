@@ -315,7 +315,7 @@ def check_food_guides(browser):
     catalog.click()
     initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
     guides = p.evaluate("foodGuides")
-    assert len(guides) >= 43
+    assert len(guides) >= 51
 
     def open_food(page, key):
         base = page.evaluate("key => String(V[key].food_id)", key)
@@ -399,6 +399,36 @@ def check_food_guides(browser):
         assert 'записей с данными — 1 из 2' in row.inner_text()
         assert p.evaluate("balance(state.journal,'B9').known===2 && balance(state.journal,'C').known===2")
     p.close()
+    # Две порции одной формы за день. Для недели масса общая, калий усреднён.
+    p = start(browser, width=320)
+    main = p.locator('main')
+    for key, grams in [('170440', '25'), ('170440', '50'), ('169975', '150')]:
+        add_meal(p, key, grams)
+    p.reload()
+    p.locator('#nav [data-id="diary"]').click()
+    saved = p.evaluate("localStorage.getItem('list.nutrition.v1')")
+    for weekly in (False, True):
+        if weekly:
+            main.locator('[data-do="range"][data-id="week"]').click()
+            assert 'Записано дней: 1 из 7' in main.inner_text()
+        section = main.locator('details[data-section="Минералы"]')
+        section.locator(':scope > summary').click()
+        row = section.locator('.metric').filter(has=p.get_by_text('Калий', exact=True))
+        row.get_by_text('Из каких продуктов набрался калий', exact=True).click()
+        assert row.locator('.num').inner_text() == ('71,57 мг' if weekly else '501 мг')
+        buttons = row.locator('[data-route="food"]')
+        assert buttons.count() == 2
+        assert ('150 г · 36,43 мг в день' if weekly else '150 г · 255 мг') in buttons.first.inner_text()
+        assert ('75 г · 35,14 мг в день' if weekly else '75 г · 246 мг') in buttons.last.inner_text()
+        before = row.inner_text()
+        for button, route in [(buttons.last, 'food/170440'), (row.locator('[data-route="topic"]'), 'topic/kidney')]:
+            button.click()
+            assert p.evaluate("current.p+'/'+current.id") == route
+            assert p.evaluate("window.atlasBack() && current.p==='diary'")
+            assert row.inner_text() == before
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert p.evaluate("localStorage.getItem('list.nutrition.v1')") == saved
+    p.close()
     # Проверяем поиск в обоих направлениях и правку формы после ввода массы.
     p = start(browser, width=320)
     main = p.locator('main')
@@ -449,7 +479,7 @@ def check_topic_guides(browser):
     def open_topic(key):
         p.locator('#nav [data-id="diets"]').click()
         category = p.evaluate('key=>T[key].section', key)
-        if key == 'ldl':
+        if key in ('ldl', 'kidney'):
             assert category == 'При заболеваниях и состояниях'
         main.locator(f'[data-route="section"][data-id="{category}"]').click()
         main.locator(f'[data-route="topic"][data-id="{key}"]').click()

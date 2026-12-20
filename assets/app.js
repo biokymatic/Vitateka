@@ -145,8 +145,13 @@ function pic(food, cls='pic') {
 }
 const groupList=Array.from(new Set(byName.map(f=>f.group))).sort((a,b)=>['Овощи','Фрукты','Крупы','Орехи','Яйца','Рыба','Грибы'].findIndex(x=>a.startsWith(x))-['Овощи','Фрукты','Крупы','Орехи','Яйца','Рыба','Грибы'].findIndex(x=>b.startsWith(x)));
 function listrow(title,sub,p,id,thumb=''){return route(thumb+'<span class="copy"><strong>'+safe(title)+'</strong>'+(sub?'<small>'+safe(sub)+'</small>':'')+'</span><span class="arrow">›</span>',p,id,'listbtn')}
+// Старые записи могут хранить номер строкой. Массивы и объекты с ним не отождествляем.
+function storedVariant(id){
+ if(typeof id!=='number' && typeof id!=='string')return null;
+ return Object.prototype.hasOwnProperty.call(V,id)?V[id]:null;
+}
 function foodrow(id,sub){
- const v=V[id];
+ const v=storedVariant(id);
  if(!v)return '<div class="listbtn"><span class="copy"><strong>Продукт из прежнего каталога</strong><small>'+safe(sub||'Состав недоступен')+'</small></span></div>';
  const f=F[v.food_id];return listrow(f.name,sub||v.form,'food',id,pic(f));
 }
@@ -279,7 +284,7 @@ function food(id){
 }
 function shopping(){
  const items=state.shop.filter(x=>(shopFilter==='bought')===Boolean(x.bought));
- return heading('Мой список','Покупки')+'<div class="actions">'+btn('＋ Выбрать продукт','picker','shop','primary')+'</div><div class="seg">'+btn('Купить · '+state.shop.filter(x=>!x.bought).length,'shopfilter','plan',shopFilter==='plan'?'chosen':'')+btn('Куплено · '+state.shop.filter(x=>x.bought).length,'shopfilter','bought',shopFilter==='bought'?'chosen':'')+btn('Избранное','shopfilter','stars',shopFilter==='stars'?'chosen':'')+'</div>'+(shopFilter==='stars'?favoriteRows():items.length?items.map(x=>{let v=V[x.vid],p=v?priceInfo(v):null;return '<div class="card">'+foodrow(x.vid)+'<small>'+safe(x.qty||'Количество не указано')+(p?' · '+num(p.value,2)+' ₸/'+safe(p.unit):' · Цена не заполнена')+'</small><div class="actions">'+btn(x.bought?'Вернуть в список':'Отметить купленным','bought',x.id,'primary')+(v?btn('Править','buyedit',x.id,'smallbtn'):btn('Удалить покупку','delshop',x.id,'smallbtn'))+'</div></div>'}).join(''):explain(shopFilter==='plan'?'Список пока пуст. Выберите продукт и при желании укажите количество.':'Здесь появятся отмеченные покупки.'));
+ return heading('Мой список','Покупки')+'<div class="actions">'+btn('＋ Выбрать продукт','picker','shop','primary')+'</div><div class="seg">'+btn('Купить · '+state.shop.filter(x=>!x.bought).length,'shopfilter','plan',shopFilter==='plan'?'chosen':'')+btn('Куплено · '+state.shop.filter(x=>x.bought).length,'shopfilter','bought',shopFilter==='bought'?'chosen':'')+btn('Избранное','shopfilter','stars',shopFilter==='stars'?'chosen':'')+'</div>'+(shopFilter==='stars'?favoriteRows():items.length?items.map(x=>{let v=storedVariant(x.vid),p=v?priceInfo(v):null;return '<div class="card">'+foodrow(x.vid)+'<small>'+safe(x.qty||'Количество не указано')+(p?' · '+num(p.value,2)+' ₸/'+safe(p.unit):' · Цена не заполнена')+'</small><div class="actions">'+btn(x.bought?'Вернуть в список':'Отметить купленным','bought',x.id,'primary')+(v?btn('Править','buyedit',x.id,'smallbtn'):btn('Удалить покупку','delshop',x.id,'smallbtn'))+'</div></div>'}).join(''):explain(shopFilter==='plan'?'Список пока пуст. Выберите продукт и при желании укажите количество.':'Здесь появятся отмеченные покупки.'));
 }
 function favoriteRows(){
  const fav=byName.filter(f=>state.stars[f.id]);
@@ -330,8 +335,9 @@ function amtFor(v,k){
 }
 function historyPeriod(){const start=new Date(day+'T12:00:00');if(balanceRange==='week')start.setDate(start.getDate()-6);return {from:localDay(start),to:day,days:balanceRange==='week'?7:1}}
 function mealGrams(entry){
+ if(typeof entry.g!=='number' && typeof entry.g!=='string')return null;
  const g=Number(entry.g);
- return (typeof entry.g==='number'||typeof entry.g==='string') && Number.isFinite(g) && g>0?g:null;
+ return Number.isFinite(g) && g>0?g:null;
 }
 function mealCaption(entry){
  const grams=mealGrams(entry);
@@ -340,11 +346,21 @@ function mealCaption(entry){
 function mealsOn(date){
  return state.journal.filter(e=>e.date===date).sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
 }
-function balance(rows,k){
+function balance(rows,k,byFood){
  let sum=0,known=0;
  for(const entry of rows){
-  const grams=mealGrams(entry), value=amtFor(V[entry.vid],k);
-  if(grams!==null && value!==null){known++;sum+=value*grams/100}
+  const v=storedVariant(entry.vid), grams=mealGrams(entry), value=amtFor(v,k);
+  if(grams===null || value===null)continue;
+  const amount=value*grams/100;
+  known++;
+  sum+=amount;
+  // Разбивка и шкала учитывают одни и те же записи до округления.
+  if(byFood){
+   const item=byFood.get(v.id)||{id:v.id,grams:0,amount:0};
+   item.grams+=grams;
+   item.amount+=amount;
+   byFood.set(v.id,item);
+  }
  }
  return {sum,known,total:rows.length};
 }
@@ -374,8 +390,20 @@ function mineralBalanceHelp(key,profile,known,total){
  if(!adult)return '';
  return more('Как читать шкалу натрия','<p>100% — количество натрия, которое в нормах Казахстана считается достаточным для вашей группы. ВОЗ рекомендует взрослым получать меньше 2000 мг натрия в сутки. В пересчёте это меньше 5 г соли из всей еды за день, включая хлеб, сыр и соусы.</p>'+link('Нормы потребления в Казахстане',D.sources.normTables.url)+link('Рекомендация ВОЗ о соли',D.sources.salt.url));
 }
+function potassiumBreakdown(byFood,days,missing){
+ const weekly=days===7;
+ const period=weekly?'Вес продуктов указан за семь дней. Чтобы показать среднее количество калия за день, делим сумму на семь, включая дни без записей.':'Здесь собраны все порции за день. Разные способы приготовления учитываются отдельно.';
+ const items=Array.from(byFood.values()).sort((a,b)=>b.amount-a.amount||a.id-b.id);
+ const foods=items.map(({id,grams,amount})=>foodrow(id,V[id].form+' · '+balanceText(grams,2,false)+' г · '+
+  balanceText(amount/days,2,false)+' мг'+(weekly?' в день':''))).join('');
+ const gaps=missing?explain('Пропущено записей без данных о калии или массе порции — '+missing+'.'):'';
+ return more('Из каких продуктов набрался калий',(items.length?explain(period):'')+foods+gaps+
+  explain('По количеству калия в еде нельзя судить о его уровне в крови. Если врач назначил ограничение, ориентируйтесь на него, даже когда шкала заполнена не до конца.')+
+  route('Питание при болезни почек','topic','kidney','quiet'));
+}
 function metric(k,name,u,target,rows,days,profile){
- const r=balance(rows,k), partial=r.known<r.total, n=r.sum/days;
+ const byFood=+k===1092&&rows.length?new Map():null;
+ const r=balance(rows,k,byFood), partial=r.known<r.total, n=r.sum/days;
  const formOnly=k==='E'||k==='K',hasGoal=Number.isFinite(target)&&target>0;
  const pct=!formOnly&&hasGoal&&r.known?n/target*100:null;
  const cap=+k===1258&&hasGoal;
@@ -392,14 +420,16 @@ function metric(k,name,u,target,rows,days,profile){
    carbohydrateBalanceHelp(k,rows)+'</div>';
  }
  const track=pct!==null?'<div class="track"><div class="fill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div>':'<div class="track '+(r.total?'unknown':'vacant')+'"></div>';
- return '<div class="metric '+(cap?'limit':'')+'"><div class="row"><strong>'+safe(name)+'</strong><span class="num">'+safe(amount)+'</span></div>'+track+'<div class="metric-foot"><small>'+safe(note)+'</small>'+(pct!==null?'<b>'+safe(balancePercent(pct,partial))+(cap?' предела':'')+'</b>':'')+'</div>'+mineralBalanceHelp(String(k),profile,r.known,r.total)+carbohydrateBalanceHelp(k,rows)+'</div>';
+ return '<div class="metric '+(cap?'limit':'')+'"><div class="row"><strong>'+safe(name)+'</strong><span class="num">'+safe(amount)+'</span></div>'+track+'<div class="metric-foot"><small>'+safe(note)+'</small>'+(pct!==null?'<b>'+safe(balancePercent(pct,partial))+(cap?' предела':'')+'</b>':'')+'</div>'+
+  (byFood?potassiumBreakdown(byFood,days,r.total-r.known):'')+
+  mineralBalanceHelp(String(k),profile,r.known,r.total)+carbohydrateBalanceHelp(k,rows)+'</div>';
 }
 function profileForm(){standardForm()}
 function broccoliLactoseHelp(){
  return more('Почему у брокколи указана лактоза?',explain(broccoliLactoseNote)+nutrientButton(1013));
 }
 function carbohydrateBalanceHelp(key,rows){
- if(+key===1013 && rows.some(e=>+e.vid===170379 && mealGrams(e)!==null))return broccoliLactoseHelp();
+ if(+key===1013 && rows.some(e=>storedVariant(e.vid)===V[170379] && mealGrams(e)!==null))return broccoliLactoseHelp();
  if(+key===1005)return more('Как связаны углеводы и клетчатка',
   '<p>Клетчатка уже входит в общее количество углеводов. Отдельная шкала показывает, сколько волокон вы получили с едой. Складывать эти строки не нужно.</p>'+
   '<p>В нормах Казахстана отдельно говорится об усвояемых углеводах. Поскольку в справочнике учтены и волокна, процент на шкале стоит воспринимать как ориентир.</p>'+
@@ -420,7 +450,7 @@ function diary(){
   return metric(key,translations[key],unit,target,rows,period.days,prof);
  }).join('');
  return heading('Дневник','Мой рацион')+'<label>День<input type="date" id="day" class="input date" value="'+day+'"></label><div class="actions">'+btn('＋ Добавить продукт','picker','meal','primary')+'</div>'+
- (todayRows.length?todayRows.map(e=>{const v=V[e.vid];return '<div class="card"><div class="row"><b>'+safe(v?F[v.food_id].name:'Продукт из прежнего каталога')+'</b><small>'+safe(mealCaption(e))+'</small></div><small>'+safe(v?v.form:'Состав недоступен')+'</small>'+(e.note?'<p>'+safe(e.note)+'</p>':'')+'<div class="pl">'+(v?btn('Изменить','editmeal',e.id,'quiet'):'')+btn('Удалить','delmeal',e.id,'quiet')+'</div></div>'}).join(''):explain('В этот день ещё нет записей. Добавьте продукт и вес порции.'))+
+ (todayRows.length?todayRows.map(e=>{const v=storedVariant(e.vid);return '<div class="card"><div class="row"><b>'+safe(v?F[v.food_id].name:'Продукт из прежнего каталога')+'</b><small>'+safe(mealCaption(e))+'</small></div><small>'+safe(v?v.form:'Состав недоступен')+'</small>'+(e.note?'<p>'+safe(e.note)+'</p>':'')+'<div class="pl">'+(v?btn('Изменить','editmeal',e.id,'quiet'):'')+btn('Удалить','delmeal',e.id,'quiet')+'</div></div>'}).join(''):explain('В этот день ещё нет записей. Добавьте продукт и вес порции.'))+
  '<h2>Нутритивный баланс</h2>'+(standard?'<p class="profile-meta">'+safe(standard.group)+'</p>':explain(prof?'Для расчёта энергии и БЖУ уточните возраст. Нормы витаминов и минералов уже взяты из сохранённой группы.':'Выберите группу один раз. Дневник подставит суточные нормы по возрасту и полу.'))+btn(standard?safe(standard.label)+' · изменить':prof?safe(prof)+' · уточнить возраст':'Выбрать группу','profile','','listbtn')+'<div class="seg">'+btn('За день','range','day',balanceRange==='day'?'chosen':'')+btn('Среднее за 7 дней','range','week',balanceRange==='week'?'chosen':'')+'</div>'+(balanceRange==='week'?explain(period.from+' — '+period.to+'. Записано дней: '+new Set(rows.map(e=>e.date)).size+' из 7. Сумма внесённой еды делится на 7; незаполненные дни снижают среднее.'):'')+'<div class="card">'+[1008,1003,1004,1005,1079].map(k=>metric(k,translations[k],amountUnit(k),stdFor(k),rows,period.days)).join('')+'</div>'+deferredDetails('Витамины',vrows)+deferredDetails('Минералы',mineralsBody)+deferredDetails('Другие компоненты пищи',()=>otherComponents.map(k=>metric(k,translations[k],amountUnit(k),stdFor(k),rows,period.days)).join(''))+deferredDetails('Остальной состав',()=>Object.keys(D.nutrient_dictionary).filter(k=>!vitFor[k]&&!mineralIds.includes(+k)&&![1008,...core,...otherComponents].includes(+k)).map(k=>metric(k,translations[k]||D.nutrient_dictionary[k].name,amountUnit(+k),null,rows,period.days)).join(''))+more('Как читать баланс',explain('Шкала показывает долю суточной нормы, которую покрывает записанная еда. Нормы относятся к группам населения. Процент выше 100 сам по себе не означает избыток. Знак ≥ означает «не меньше». Если состав известен лишь частично, дневник округляет учтённое количество вниз. Знак > 0 означает, что известный вклад положительный, но меньше шага округления. Пропуск в составе отличается от указанного нуля.')+explain('Энергия и БЖУ — таблицы 22–25, минералы и витамины — таблицы 26–27 МЗ РК. Клетчатка — таблица 4.4.1. Насыщенные жиры показаны отдельно как предел ВОЗ в пересчёте с 10% суточной энергии группы. Для веществ без отдельной нормы показано количество.')+explain('Для витаминов E и K справочник содержит отдельные формы. РЭ витамина A и ниациновые эквиваленты пересчитываются из состава еды. Если данных для пересчёта мало, поле остаётся неполным.')+sources(['kz','normTables','fao','saturated']))+more('Как долго сохраняются витамины',Object.keys(storageNotes).map(k=>'<p>'+route('Витамин '+k,'vit',k,'quiet')+' '+safe(storageNotes[k])+'</p>').join('')+sources(['a','b12','vitc','d']))+
  '<section class="journal-health"><h2>Здоровье и заметки</h2>'+
  listrow('Ритм цикла','Женское здоровье и самочувствие по дням','cycle','','<span class="health-art" aria-hidden="true">☾</span>')+

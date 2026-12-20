@@ -7,7 +7,7 @@ import re
 from carbohydrates import LABELS, bind_links
 from reading import ROOT, cards
 
-PACKAGES = ('SCI-09a-vision-muscles.md', 'SCI-09b-heart-ldl.md')
+PACKAGES = ('SCI-09a-vision-muscles.md', 'SCI-09b-heart-ldl.md', 'SCI-09c-kidneys-ckd.md')
 LINKS = {
     'vision': [('витамин A', 'vit/A'), ('бета-каротина', 'nut/1107'),
                ('Лютеин и зеаксантин', 'nut/1123'), ('ДГК', 'nut/1272'),
@@ -16,9 +16,15 @@ LINKS = {
     'heart': [('натрия', 'nut/1093'), ('омега-3', 'family/omega3')],
     'ldl': [('насыщенных жиров', 'nut/1258'), ('мононенасыщенные жиры', 'nut/1292'),
             ('клетчатка', 'nut/1079')],
+    'renal': [('вода', 'nut/1051'), ('натрия', 'nut/1093'), ('калия', 'nut/1092'),
+              ('белка', 'nut/1003')],
+    'kidney': [('калия', 'nut/1092'), ('белка', 'nut/1003'), ('натрий', 'nut/1093'),
+               ('фосфор', 'nut/1091')],
 }
 NAMES = {
     **LABELS,
+    'waterNKF': 'Национальный почечный фонд США · вода и почки',
+    'nnrWater': 'Северные рекомендации по питанию · водный баланс',
     'oVital': 'Исследование VITAL · добавки омега-3',
     'o9Predimed18': 'Исследование PREDIMED · средиземноморский рацион',
     'fatDivas': 'Исследование DIVAS · замена жиров и ЛПНП',

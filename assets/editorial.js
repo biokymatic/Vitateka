@@ -10,10 +10,13 @@ const articleSources = {
 };
 for (const [key,[title,url]] of Object.entries(articleSources)) atlasData.sources[key]={title,url};
 const organs='Для органов и систем', conditions='При заболеваниях и состояниях', womens='Питание для женщин';
+function connectTopics(id,other){
+ if(!atlasData.crosslinks.some(pair=>pair.includes(id)&&pair.includes(other)))atlasData.crosslinks.push([id,other]);
+}
 function addArticle(id,section,title,text,practice,scope,source_ids,food_relations,edges) {
  atlasData.diet_topics[id]={section,title,text,practice,scope,source_ids,food_relations,review:'Справочный материал. Клиническая рецензия пока не проводилась.'};
  for(const f of Object.keys(food_relations))atlasData.food_variants[f].topic_ids.push(id);
- for(const e of edges)atlasData.crosslinks.push([id,e]);
+ for(const e of edges)connectTopics(id,e);
 }
 const articles=atlasData.diet_topics;
 articles.menses.title='Ритм цикла';
@@ -24,7 +27,6 @@ Object.assign(articles.stomach,{
  scope:'Если тяжесть или изжога повторяются, запишите время еды, порцию и ощущения. В разделе о рефлюксе можно отдельно прочитать о времени ужина и индивидуальной переносимости.',
  source_ids:[...articles.stomach.source_ids,'digestion','reflux']
 });
-articles.renal.text='Почки фильтруют кровь, выводят лишнюю воду и помогают сохранять баланс солей. В обычном меню основной источник натрия часто скрывается в готовой еде — хлебе, сыре, колбасе и соусах.';
 articles.hair.text='Волос растёт из фолликула в коже. Основу волоса составляет белок кератин. Регулярные источники белка в рационе дают строительный материал для растущих волос.';
 articles.reproduction.text='Работа яичников и смена фаз цикла связаны с гормональными сигналами мозга. Для этой системы важна доступность энергии. Если расход на тренировки долго превышает поступление с едой, цикл может измениться.';
 articles.endo.text='При эндометриозе ткань, похожая на слизистую матки, растёт за её пределами. Боль иногда меняется в течение цикла и может мешать сну, работе или обычным делам. В дневнике удобно отметить, когда это произошло и как долго продолжалось.';
@@ -43,9 +45,7 @@ for(const [id,guide] of Object.entries(topicGuides)){
   const targets=atlasData.food_variants[vid].topic_ids;
   if(!targets.includes(id))targets.push(id);
  }
- for(const dest of guide.related){
-  if(!atlasData.crosslinks.some(pair=>pair.includes(id)&&pair.includes(dest)))atlasData.crosslinks.push([id,dest]);
- }
+ for(const dest of guide.related)connectTopics(id,dest);
 }
 addArticle('adrenals',organs,'Надпочечники','Небольшие железы над почками вырабатывают несколько гормонов. Кортизол участвует в ответе на нагрузку и регуляции уровня глюкозы. Альдостерон помогает организму регулировать натрий, калий и объём жидкости.','В обычном меню можно опираться на регулярные приёмы пищи. Особого продукта для «подзарядки» надпочечников не существует. Если самочувствие меняется, запишите обстоятельства и время появления симптомов.','При диагностированной надпочечниковой недостаточности лечение и рекомендации по соли назначает врач. Самостоятельное изменение соли или добавок может не подходить.',['adrenal'],{},['renal']);
 addArticle('reflux',conditions,'Питание при рефлюксе','Когда содержимое желудка возвращается в пищевод, может появляться изжога или кислый привкус во рту. У разных людей дискомфорт возникает в разных обстоятельствах.','Если симптомы чаще возникают лёжа, попробуйте закончить ужин хотя бы за три часа до сна. Запишите время еды и ощущения, чтобы обсудить повторяющиеся эпизоды.','При трудностях с глотанием или регулярной изжоге стоит обратиться к врачу. Ограничения в рационе подбирают по симптомам.',['reflux'],{},['stomach']);
@@ -121,7 +121,7 @@ function topicArticle(id){
   return front(t.section,t.title,topicArt[id])+paper(t.headline,copy.slice(0,3).join(''))+
    paper(id==='muscles'?'Что известно о добавках':'На практике',copy[3])+
    paper('Что учесть',copy.slice(4).join(''))+
-   '<h2>Продукты</h2>'+t.food_order.map(vid=>foodrow(vid,t.food_relations[vid])).join('')+tail;
+   '<h2>'+(id==='kidney'?'Сравнение порций':'Продукты')+'</h2>'+t.food_order.map(vid=>foodrow(vid,t.food_relations[vid])).join('')+tail;
  }
  const intro=organIntro[id],meal=topicMeals[id],action=topicAction[id];
  const call=action?btn(action[0],'topicact',action[1],'primary'):'';

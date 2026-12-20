@@ -30,7 +30,10 @@ function cycleWeek(){
 }
 function foodObservation(records){
  const foodsByDay=new Map(records.map(([date])=>[date,new Set()]));
- for(const e of state.journal){const set=foodsByDay.get(e.date);if(set && V[e.vid])set.add(V[e.vid].food_id)}
+ for(const e of state.journal){
+  const set=foodsByDay.get(e.date),v=storedVariant(e.vid);
+  if(set && v)set.add(v.food_id);
+ }
  const counts=new Map();
  for(const set of foodsByDay.values())for(const id of set)counts.set(id,(counts.get(id)||0)+1);
  const repeated=byName.filter(f=>counts.get(f.id)>=2);

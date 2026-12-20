@@ -43,7 +43,43 @@ function checkTotal(entries, nutrient, expected, known=entries.length) {
 function checkPortion(vid, g, nutrient, expected) {
  checkTotal([{vid,g}],nutrient,expected);
 }
-// SCI-07i–n. The story and pairing use the same food variant as the diary.
+// Суммы продуктов за весь период, среднее поступление за день и старые записи.
+{
+ const saved=run('JSON.stringify(state)');
+ const potassium=(rows,days=1)=>run("metric('1092','Калий','мг',3500,"+JSON.stringify(rows)+","+days+",'f30')");
+ const rows=[{vid:170440,g:25},{vid:'170440',g:'50'},{vid:169975,g:150}];
+ checkTotal(rows,1092,501);
+ for(const days of [1,7]){
+  const html=potassium(rows,days);
+  assert(html.includes('<summary>Из каких продуктов набрался калий</summary>'));
+  assert(html.includes('data-route="topic" data-id="kidney"'));
+  assert.deepEqual([...html.matchAll(/data-route="food" data-id="(\d+)"/g)].map(m=>m[1]),['169975','170440']);
+  assert(html.includes(days===1?'>501 мг<':'>71,57 мг<'));
+  assert(html.includes(days===1?'150 г · 255 мг':'150 г · 36,43 мг в день'));
+  assert(html.includes(days===1?'75 г · 246 мг':'75 г · 35,14 мг в день'));
+  assert.equal(html.includes('включая дни без записей'),days===7);
+ }
+ const both=potassium([{vid:170026,g:150},{vid:170440,g:75}]);
+ for(const vid of [170026,170440]){
+  assert(both.includes('data-route="food" data-id="'+vid+'"'));
+  assert(both.includes(catalog.V[vid].form));
+ }
+ const gaps=[{vid:170026},{vid:170026,g:-2},{vid:999999,g:150}];
+ const partial=potassium(rows.concat(gaps));
+ assert(partial.includes('≥ 501 мг')&&partial.includes('записей с данными — 3 из 6'));
+ assert(partial.includes('массе порции — 3.')&&!partial.includes('data-id="170026"'));
+ assert(potassium(gaps).includes('нет данных')&&!potassium(gaps).includes('data-route="food"'));
+ const damaged=[{vid:[170440],g:75},{vid:{id:170440},g:75},{vid:170440,g:[75]}];
+ checkTotal(damaged,1092,0,0);
+ assert(!potassium(damaged).includes('data-route="food"'));
+ assert(run("foodrow([170440]).includes('Продукт из прежнего каталога')"));
+ assert(potassium([{vid:172336,g:5}]).includes('5 г · 0 мг'));
+ assert(potassium([{vid:170440,g:0.01}],7).includes('0,01 г · &lt;0,01 мг в день'));
+ assert(!potassium([]).includes('Из каких продуктов'));
+ assert.equal(run('JSON.stringify(state)'),saved);
+ console.log('Passed potassium by food form, daily and weekly amounts, old entries, small and zero values.');
+}
+// SCI-07i–o. The story and pairing use the same food variant as the diary.
 {
  const saved = store.get('list.nutrition.v1');
  const screen = () => node('#main').firstChild.innerHTML;
@@ -77,6 +113,21 @@ function checkPortion(vid, g, nutrient, expected) {
   assert(screen().includes('Порция '+v.portion_g+' г'));
   assert(run('window.atlasBack()'));
  }
+ // SCI-07o и SCI-09c. Сырьё и готовая порция, в том числе пропуск рядом с нулём.
+ checkPortion(170026,150,1009,22.935);
+ checkPortion(170026,150,1092,637.5);
+ checkPortion(170440,75,1092,246);
+ checkPortion(169975,150,1092,255);
+ checkTotal([{vid:170440,g:75}],1009,0,0);
+ checkTotal([{vid:170440,g:75},{vid:169975,g:150}],1009,0,1);
+ checkTotal([{vid:170026,g:150},{vid:170440,g:75}],1009,22.935,1);
+ checkTotal([{vid:168409,g:100},{vid:169975,g:50}],1051,141.32);
+ checkPortion(169977,50,'C',28.5);
+ checkPortion(169977,50,'K',19.1);
+ checkPortion(169986,100,'B9',57);
+ checkPortion(170000,50,2000,2.12);
+ checkPortion(169230,3/4,'C',0.234);
+ checkPortion(169246,25,'B9',16);
  // SCI-07n. Граммы свежих листьев, доля блюда и неполное покрытие.
  checkPortion(168421,50,'C',46.7);
  checkPortion(168421,50,'K',194.8);
@@ -215,6 +266,8 @@ function checkPortion(vid, g, nutrient, expected) {
  checkPortion(171413,8,1008,70.72);
  checkPortion(171413,8,1258,1.10464);
  checkPortion(171413,100,1292,72.961);
+ assert.equal(catalog.T.renal.section,'Для органов и систем');
+ assert.equal(catalog.T.kidney.section,'При заболеваниях и состояниях');
  assert.equal(catalog.T.heart.section,'Для органов и систем');
  assert.equal(catalog.T.ldl.section,'При заболеваниях и состояниях');
  const categories=run('sections()');
@@ -229,10 +282,13 @@ function checkPortion(vid, g, nutrient, expected) {
   assert(screen().includes(anchor));
   to('topic',id);
   const html=screen(), text=html.replace(/<[^>]*>/g,'');
-  const beforeFood=html.split('<h2>Продукты</h2>')[0];
+  const foodHeading=id==='kidney'?'<h2>Сравнение порций</h2>':'<h2>Продукты</h2>';
+  assert(html.includes(foodHeading));
+  const beforeFood=html.split(foodHeading)[0];
   assert.equal((html.match(/<h1>/g)||[]).length,1);
   assert(!beforeFood.includes('<details'));
-  if(id==='heart')assert(beforeFood.includes('В Казахстане звоните 103.'));
+  if(['heart','renal','kidney'].includes(id))assert(beforeFood.includes('В Казахстане звоните 103.'));
+  if(id==='kidney')assert(beforeFood.includes('По дневнику нельзя определить уровень калия в крови.'));
   if(id==='ldl')assert(beforeFood.includes('продолжайте принимать его по назначению'));
   for(const part of [t.headline,t.intro,t.text,t.practice,t.scope].join('\n\n').split('\n\n')){
    assert.equal(text.split(part).length,2,id+' · '+part);
