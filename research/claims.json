@@ -289,7 +289,7 @@
       "topics": {
         "topic/insulin": "Проверить роль инсулина без диагностических выводов по одной порции."
       },
-      "review_hash": "84ce5e91ed4c855c52b8d41798448ef3e86dc37877ae9c2b55034287fec10d39"
+      "review_hash": "876ff3739c5951f1afadb0aaa16f239aa3d87342010e8c480e46fda350bae07e"
     },
     {
       "claim_id": "CHO-C2",
@@ -304,7 +304,7 @@
       "topics": {
         "topic/t2": "Не предлагать человеку на сахароснижающей терапии менять режим по шкале углеводов."
       },
-      "review_hash": "0df7f1c1d0e4bea15b422405eda37a98e0741e74e8c40064f009a058e41ab4dd"
+      "review_hash": "d5f18ac623f7391555bc28a2aa971d038230f7d91fc02c76d1f5303575ae5a39"
     },
     {
       "claim_id": "FBR-D1",
@@ -508,7 +508,7 @@
       "topics": {
         "topic/t2": "Не переносить пищевую рекомендацию на неотложную помощь при гипогликемии."
       },
-      "review_hash": "a78a48db42cd4d7d691173547a679ed2af522b0a0239bb9b4b75ad9e4556da0d"
+      "review_hash": "7ba88d055301942ebfa0b94cff2e64605062c92d2c740e18eac8f6657d4fd558"
     },
     {
       "claim_id": "FR-1",

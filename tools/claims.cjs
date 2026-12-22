@@ -312,7 +312,8 @@ function reportArticleLinks(app, query) {
     if (guide.food_order.some(key=>'food/'+key===query)) reasons.push('продукт и обратная ссылка');
     if (guide.related.some(key=>'topic/'+key===query)) reasons.push('соседняя тема');
     if (reasons.length) {
-      console.log('SCI-09',route,coverage.get(route).package,'·',reasons.join(', '));
+      const file = coverage.get(route).package;
+      console.log(file.slice(0,6),route,file,'·',reasons.join(', '));
       matches++;
     }
   }

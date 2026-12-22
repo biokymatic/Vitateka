@@ -11,6 +11,8 @@ const catalog=run(`({T,V,F,vitamins,ids:[...core,...extraNutrients,...mineralIds
  portionExamples,portionText,nutrientGuides,foodGuides,topicGuides,sources:D.sources,crosslinks:D.crosslinks,amountUnit,balance,food,kitchen:window.foodKitchen})`);
 require('./tools/claims.cjs')(catalog,impact?process.argv[3]:null,coverageReport);
 if(impact || coverageReport)process.exit(0);
+checkGrains();
+if(process.argv[2]==='--grains')process.exit(0);
 const call=action=>handlers.submit({preventDefault(){}});
 const rows=run('Object.values(V)');
 for(const v of rows){const html=run('food('+v.id+')');assert(html.includes('food-'+v.food_id+'.webp'));assert(!html.includes('>undefined<'));for(const file of html.matchAll(/src="([^"]+)"/g))assert(fs.existsSync(path.join(base,file[1])));}
@@ -42,6 +44,33 @@ function checkTotal(entries, nutrient, expected, known=entries.length) {
 }
 function checkPortion(vid, g, nutrient, expected) {
  checkTotal([{vid,g}],nutrient,expected);
+}
+// SCI-07p и SCI-10a. Готовый гарнир и доля сухой крупы в каше.
+function checkGrains(){
+ const calculate=run('semolinaPortion');
+ const {g}=calculate('60','480','160');
+ assert.equal(g,20);
+ assert.equal(calculate('61,5','480','160').g,20.5);
+ assert.equal(calculate('50','300','100').g,16.67);
+ assert.equal(calculate('40','240','240').g,40);
+ for(const inputs of [['0','480','160'],['60','0','160'],['60','50','40'],['60','480','481'],
+                      ['60','480',''],['60','480','0.001'],['60','20001','160']]){
+  assert(calculate(...inputs).error,inputs.join(' / '));
+ }
+ const porridge=[{vid:168933,g},{vid:172217,g:100}];
+ checkPortion(168933,g,1005,14.566);
+ checkTotal(porridge,1005,19.346);
+ checkTotal(porridge,2000,5.05,1);
+ checkPortion(173905,150,1005,18);
+ checkPortion(173905,150,1079,2.55);
+ checkPortion(168871,150,1005,35.505);
+ checkPortion(168871,150,1079,1.95);
+ checkPortion(169700,90,1005,20.898);
+ checkPortion(172684,70,1093,422.1);
+ for(const [key,amount] of [[1005,46.29],[1009,39.015],[2000,0.84],[1079,2.7]]){
+  checkPortion(168928,150,key,amount);
+ }
+ console.log('Passed cooked grains, semolina portions and partial sugar totals.');
 }
 // Суммы продуктов за весь период, среднее поступление за день и старые записи.
 {
@@ -79,7 +108,7 @@ function checkPortion(vid, g, nutrient, expected) {
  assert.equal(run('JSON.stringify(state)'),saved);
  console.log('Passed potassium by food form, daily and weekly amounts, old entries, small and zero values.');
 }
-// SCI-07i–o. The story and pairing use the same food variant as the diary.
+// SCI-07i–p. The story and pairing use the same food variant as the diary.
 {
  const saved = store.get('list.nutrition.v1');
  const screen = () => node('#main').firstChild.innerHTML;

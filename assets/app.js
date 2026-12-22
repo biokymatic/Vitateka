@@ -305,11 +305,66 @@ function editPrice(vid){
  const v=V[vid],p=priceInfo(v),custom=state.prices[priceKey(v)],units=['кг','100 г','л','шт.','10 шт.','упаковка'];if(p&&!units.includes(p.unit))units.push(p.unit);
  sheet('Цена при покупке','<p>'+safe(F[v.food_id].name)+'</p><form id="priceform" novalidate>'+entryField('cost','Цена, ₸','text',p?p.value:'','inputmode="decimal" maxlength="12"')+'<label>За какую единицу<select id="punit">'+options(units,p?p.unit:'кг')+'</select></label>'+entryField('place','Город или магазин','text',custom?custom.place:'','placeholder="Например, Петропавловск" maxlength="80"')+entryField('pdate','Дата цены','date',custom?custom.date:localDay())+(custom?btn('Сбросить мою цену','resetprice',vid,'quiet'):'')+formEnd('Сохранить цену'),{type:'price',vid});
 }
+const mealMassLabels={
+ 168871:'Масса варёного пшена, г',
+ 168928:'Масса варёных макарон без соуса, г',
+ 168933:'Масса сухой манки, г',
+ 169700:'Масса готового кускуса, г',
+ 172684:'Масса хлеба до подсушивания, г'
+};
+function porridgeFields(){
+ const field=(key,label,example)=>entryField('porridge-'+key,label,'text','',
+  'inputmode="decimal" maxlength="9" placeholder="Например, '+example+'"');
+ return '<details id="porridge"><summary>Сколько манки в моей порции</summary>'+
+  explain('Перемешайте кашу. Взвесьте её без посуды, до добавления масла и фруктов. Молоко учтите отдельно.')+
+  field('dry','Сухая манка на всю кашу, г',60)+
+  field('cooked','Вся готовая каша, г',480)+
+  field('serving','Ваша порция каши, г',160)+
+  '<p id="porridge-result" role="status">Укажите все три массы.</p>'+
+  '<button type="button" data-do="useSemolina" disabled>Подставить массу крупы</button></details>';
+}
+function semolinaPortion(dry,cooked,serving){
+ const grams=[dry,cooked,serving].map(portionGrams);
+ if(grams.includes(null))return {error:massError};
+ const [grain,total,part]=grams;
+ if(total<=grain)return {error:'Готовая каша должна весить больше сухой крупы.'};
+ if(part>total)return {error:'Порция не может быть больше всей каши.'};
+ // Округляем только итог до сотых грамма, как в подписи записи.
+ const g=Math.round(grain*part*100/total)/100;
+ return g>0 ? {g} : {error:'Получилось меньше 0,01 г крупы. Проверьте массы.'};
+}
+function updatePorridge(){
+ const values=['dry','cooked','serving'].map(key=>$('#porridge-'+key).value);
+ const result=values.some(s=>!s.trim()) ? {error:'Укажите все три массы.'} : semolinaPortion(...values);
+ $('#porridge-result').textContent=result.error || 'В вашей порции '+num(result.g,2)+' г сухой манки.';
+ $('#porridge [data-do="useSemolina"]').disabled=!!result.error;
+ return result.g;
+}
+function useSemolina(){
+ const g=updatePorridge();
+ if(!g)return;
+ $('#grams').value=String(g).replace('.',',');
+ modal.autoPortion=false;
+ $('#porridge').open=false;
+ $('#formerror').textContent='';
+ $('#grams').focus();
+}
 function eatForm(vid,entry,grams){
  const v=V[vid],f=F[v.food_id],id=entry?entry.id:null;
  const autoPortion=!entry&&grams===undefined;
  const initialGrams=entry?entry.g:autoPortion?v.portion_g:grams;
- sheet(entry?'Изменить запись':'Приём пищи','<p><b>'+safe(f.name)+'</b></p><form id="eatform" novalidate><label>Форма<select id="mealvariant">'+options(f.variant_ids.map(n=>[n,V[n].form]),vid)+'</select></label>'+entryField('grams','Масса съедобной части, г','text',initialGrams,'inputmode="decimal" maxlength="9"')+'<div class="split">'+entryField('edate','Дата','date',entry?entry.date:(activeTab()==='diary'?day:localDay()))+entryField('etime','Время','time',entry?entry.time:clock())+'</div><label>Заметка<textarea id="enote" maxlength="400" placeholder="Например, без заправки">'+safe(entry?entry.note:'')+'</textarea></label>'+formEnd('Сохранить запись'),{type:'eat',id,vid,autoPortion});
+ // В одну строку списка на телефоне не помещается полное описание крупы.
+ const form=mealMassLabels[v.id] && f.variant_ids.length===1
+  ? '<p class="form-label">'+safe(v.form)+'</p><input type="hidden" id="mealvariant" value="'+v.id+'">'
+  : '<label>Форма<select id="mealvariant">'+options(f.variant_ids.map(n=>[n,V[n].form]),vid)+'</select></label>';
+ sheet(entry?'Изменить запись':'Приём пищи','<p><b>'+safe(f.name)+'</b></p><form id="eatform" novalidate>'+
+  form+
+  entryField('grams',mealMassLabels[v.id]||'Масса съедобной части, г','text',initialGrams,'inputmode="decimal" maxlength="9"')+
+  (v.id===168933?porridgeFields():'')+
+  '<div class="split">'+entryField('edate','Дата','date',entry?entry.date:(activeTab()==='diary'?day:localDay()))+
+  entryField('etime','Время','time',entry?entry.time:clock())+'</div>'+
+  '<label>Заметка<textarea id="enote" maxlength="400" placeholder="Например, без заправки">'+safe(entry?entry.note:'')+'</textarea></label>'+
+  formEnd('Сохранить запись'),{type:'eat',id,vid,autoPortion});
 }
 function buyForm(vid,entry){
  let v=V[vid];
@@ -512,6 +567,7 @@ function activeTab(){
 }
 function redraw(){const y=window.scrollY;render();window.scrollTo(0,y)}
 const doAction={
+ useSemolina,
  detailTab:selectDetailTab,
  chooseServing,
  switchPortionNutrient,
@@ -547,6 +603,7 @@ document.addEventListener('click',ev=>{if(ev.target===$('#overlay')){closeSheet(
 document.addEventListener('input',ev=>{
  // Ручной ввод, правка записи и вес из сравнения не должны заменяться типовой порцией.
  if(ev.target.id==='grams'&&modal&&modal.type==='eat')modal.autoPortion=false;
+ if(ev.target.id.startsWith('porridge-'))updatePorridge();
  if(ev.target.id==='portion-grams')updatePortionMass(ev.target.value);
  if(ev.target.id==='search'){foodQuery=ev.target.value;$('#results').innerHTML=catalogResults()}
  if(ev.target.id==='pickq')pickResults(ev.target.value);
@@ -555,6 +612,9 @@ document.addEventListener('change',ev=>{const el=ev.target;if(el.id==='profile'|
 document.addEventListener('submit',ev=>{
  ev.preventDefault();if(!modal)return;
  const type=modal.type;if(type==='cycle')return cycleSave();let op=null,msg='',mealDay;
+ // Enter в расчёте не должен сохранить исходные 40 г или прежнюю массу при правке.
+ if(type==='eat' && +modal.vid===168933 && $('#porridge').open)
+  return err('Подставьте массу крупы или сверните расчёт, чтобы оставить введённую массу.');
  if(type==='price'){const x=inputNum('cost'),date=$('#pdate').value;if(!Number.isFinite(x)||x<0||x>1e8)return err('Введите цену от 0 до 100 000 000 ₸.');if(!dateOK(date))return err('Укажите дату цены.');let v=V[modal.vid],price={value:x,unit:$('#punit').value,place:$('#place').value.trim()||'Моя запись',date,personal:true};op=s=>{s.prices[priceKey(v)]=price};msg='Цена сохранена'}
  if(type==='eat'){const g=portionGrams($('#grams').value),d=$('#edate').value,time=$('#etime').value;if(g===null)return err(massError);if(!dateOK(d)||d>localDay())return err('Укажите сегодняшний или прошедший день.');if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return err('Введите время.');const id=modal.id,e={id:id||stamp(),vid:Number($('#mealvariant').value),g,date:d,time,note:$('#enote').value.trim()};op=s=>{if(id)s.journal=s.journal.map(x=>x.id===id?e:x);else s.journal.push(e)};mealDay=d;msg='Запись сохранена в дневнике'}
  if(type==='buy'){const vid=Number(modal.vid),id=modal.id,qty=$('#bqty').value.trim();op=s=>{if(id)s.shop.find(e=>e.id===id).qty=qty;else if(!s.shop.some(x=>x.vid===vid&&!x.bought))s.shop.push({id:stamp(),vid,qty,bought:false})};msg='Покупка сохранена'}

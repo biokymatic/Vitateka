@@ -308,14 +308,25 @@ def check_major_minerals(browser):
     print('Calcium label, magnesium shopping, real links, four widths, profile norms and returning to each selection passed')
 
 
-def check_food_guides(browser):
+GRAIN_MASSES = {
+    '168871': ('варёного пшена', '150'),
+    '168928': ('варёных макарон без соуса', '150'),
+    '168933': ('сухой манки', '40'),
+    '169700': ('готового кускуса', '150'),
+    '172684': ('хлеба до подсушивания', '35'),
+}
+
+
+def check_food_guides(browser, only=None):
     p = start(browser, width=320)
     main = p.locator('main')
     catalog = p.locator('#nav [data-id="catalog"]')
     catalog.click()
     initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
     guides = p.evaluate("foodGuides")
-    assert len(guides) >= 51
+    assert len(guides) >= 56
+    if only:
+        guides = {key: guides[key] for key in only}
 
     def open_food(page, key):
         base = page.evaluate("key => String(V[key].food_id)", key)
@@ -326,6 +337,14 @@ def check_food_guides(browser):
 
     for key, guide in guides.items():
         open_food(p, key)
+        if key in GRAIN_MASSES:
+            main.locator('[data-do="eat"]').click()
+            label, grams = GRAIN_MASSES[key]
+            assert p.locator('#mealvariant').input_value() == key
+            assert p.evaluate('key=>V[key].form', key) in p.locator('#eatform').inner_text()
+            assert p.get_by_label(f'Масса {label}, г').input_value() == grams
+            assert p.locator('#porridge').count() == int(key == '168933')
+            p.locator('#overlay .close').click()
         main.locator('[data-do="portion"][data-id="serv"]').click()
         text = main.inner_text()
         for part in [guide['title'], *guide['paragraphs']]:
@@ -348,6 +367,10 @@ def check_food_guides(browser):
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert p.evaluate("window.atlasBack() && current.p==='catalog'")
     assert p.evaluate("localStorage.getItem('list.nutrition.v1')") == initial
+    if only:
+        p.close()
+        print('Selected food guides, weights, sources and return passed')
+        return
 
     def add_meal(page, key, grams):
         page.locator('#nav [data-id="catalog"]').click()
@@ -471,7 +494,7 @@ def check_food_guides(browser):
     print('Food guides, inline links, servings, mixed meal and reload passed')
 
 
-def check_topic_guides(browser):
+def check_topic_guides(browser, only=None):
     p = start(browser, width=320)
     main = p.locator('main')
     initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
@@ -479,15 +502,26 @@ def check_topic_guides(browser):
     def open_topic(key):
         p.locator('#nav [data-id="diets"]').click()
         category = p.evaluate('key=>T[key].section', key)
-        if key in ('ldl', 'kidney'):
+        if key in ('ldl', 'kidney', 't2', 'insulin'):
             assert category == 'При заболеваниях и состояниях'
         main.locator(f'[data-route="section"][data-id="{category}"]').click()
         main.locator(f'[data-route="topic"][data-id="{key}"]').click()
         assert p.evaluate("current.id") == key
 
-    for key, guide in p.evaluate('topicGuides').items():
+    guides = p.evaluate('topicGuides')
+    for key in only or guides:
+        guide = guides[key]
         open_topic(key)
         before = main.inner_text()
+        if key == 't2':
+            warning = before.split('Продукты')[0]
+            assert 'сульфонилмочевины' in warning and 'безопасно глотать' in warning
+            assert 'В Казахстане звоните 103. Ничего не давайте через рот.' in warning
+        if key == 'insulin':
+            assert main.locator('img[src="breakfast-bowl.webp"]').is_visible()
+            main.get_by_role('button', name='Записать завтрак').click()
+            assert p.evaluate("current.p==='diary' && !state.journal.length && window.atlasBack()")
+            assert main.inner_text() == before
         for part in ('headline', 'intro', 'text', 'practice', 'scope'):
             for paragraph in guide[part].split('\n\n'):
                 assert before.count(paragraph) == 1, (key, paragraph)
@@ -513,6 +547,10 @@ def check_topic_guides(browser):
             p.set_viewport_size({'width': size, 'height': 844})
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert p.evaluate("localStorage.getItem('list.nutrition.v1')") == initial
+    if only:
+        p.close()
+        print('Selected topic guides, cautions, breakfast and links passed')
+        return
 
     for key, vid, grams in [('muscles', '172475', '50'), ('vision', '170420', '80')]:
         open_topic(key)
@@ -537,6 +575,78 @@ def check_topic_guides(browser):
         assert 'записей с данными — 1 из 2' in row.inner_text()
     p.close()
     print('Topic articles, food links both ways, partial data and reload passed')
+
+
+def check_semolina(browser):
+    p = start(browser, width=320)
+    diary = p.locator('#nav [data-id="diary"]')
+    diary.click()
+    p.locator('#day').fill('2025-04-23')
+    save = p.locator('#eatform button[type=submit]')
+    mass = p.locator('#grams')
+    toggle = p.locator('#porridge summary')
+    apply = p.locator('[data-do="useSemolina"]')
+
+    def pick(vid):
+        p.locator('main [data-do="picker"][data-id="meal"]').click()
+        p.locator(f'#pickresults [data-id="{vid}"]').click()
+        assert p.locator('#edate').input_value() == '2025-04-23'
+
+    pick(168933)
+    assert mass.input_value() == '40'
+    p.locator('#enote').fill('Каша к завтраку')
+    p.locator('#etime').fill('08:00')
+    toggle.click()
+    dry, total, part = [p.locator('#porridge-'+key) for key in ('dry', 'cooked', 'serving')]
+    dry.fill('60')
+    part.fill('20')
+    for invalid in ('0', '55', '60', '20001'):
+        total.fill(invalid)
+        assert apply.is_disabled()
+    total.fill('480')
+    for invalid in ('', '0', '-1', '481', '10г', '0,001'):
+        part.fill(invalid)
+        assert apply.is_disabled() and mass.input_value() == '40'
+    part.fill('160')
+    part.press('Enter')
+    assert p.locator('#formerror').is_visible() and not p.evaluate('state.journal.length')
+    assert '20 г сухой манки' in p.locator('#porridge-result').inner_text()
+    assert p.locator('.sheet').evaluate('s=>s.scrollWidth <= s.clientWidth')
+    apply.click()
+    assert mass.input_value() == '20' and not p.evaluate('state.journal.length')
+    save.click()
+    entry = p.evaluate('state.journal[0]')
+    assert entry == dict(id=entry['id'], vid=168933, g=20, date='2025-04-23',
+                         time='08:00', note='Каша к завтраку')
+    p.locator('[data-do="editmeal"]').click()
+    toggle.click()
+    assert dry.input_value() == '' and mass.input_value() == '20'
+    dry.fill('61,5')
+    total.fill('480')
+    part.fill('160')
+    apply.click()
+    assert mass.input_value() == '20,5'
+    p.locator('#overlay .close').click()
+    assert p.evaluate('state.journal') == [entry]
+    pick(172217)
+    assert not p.locator('#porridge').count()
+    mass.fill('100')
+    save.click()
+    p.reload()
+    diary.click()
+    p.locator('#day').fill('2025-04-23')
+    assert p.evaluate('state.journal[0]') == entry
+    assert p.evaluate('state.journal.length===2 && Math.abs(balance(state.journal,1005).sum-19.346)<1e-9')
+    p.locator('details[data-section="Другие компоненты пищи"] > summary').click()
+    sugar = p.locator('.metric').filter(has=p.get_by_text('Сахара, всего', exact=True)).inner_text()
+    assert '≥ 5,05 г' in sugar and '1 из 2' in sugar, sugar
+    p.locator(f'[data-do="editmeal"][data-id="{entry["id"]}"]').click()
+    assert mass.input_value() == '20'
+    mass.fill('22,5')
+    save.click()
+    assert p.evaluate('state.journal[0]') == dict(entry, g=22.5)
+    p.close()
+    print('Semolina calculation, confirmation, cancellation, manual edit, milk and reload passed')
 
 
 def check_nutrient_guides(browser):
@@ -886,8 +996,14 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROME') or shutil.which('chromium'))
         baseline = '--baseline' in sys.argv
-        bench(browser, 'before' if baseline else 'after')
-        if not baseline:
+        if '--grains' in sys.argv:
+            check_food_guides(browser, GRAIN_MASSES)
+            check_topic_guides(browser, ('t2', 'insulin'))
+            check_semolina(browser)
+        elif baseline:
+            bench(browser, 'before')
+        else:
+            bench(browser, 'after')
             check(browser)
             check_home(browser)
             check_vitamins(browser)
@@ -896,6 +1012,7 @@ if __name__ == '__main__':
             check_nutrient_guides(browser)
             check_food_guides(browser)
             check_topic_guides(browser)
+            check_semolina(browser)
             check_carbohydrates(browser)
             check_paired_servings(browser)
             check_diary_electrolytes(browser)

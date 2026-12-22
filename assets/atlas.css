@@ -45,6 +45,8 @@ h2{font-size:clamp(24px,5vw,31px);margin:23px 0 12px}
 .paper ul{padding-left:20px}.paper .facts{padding-left:0}
 .paper p .substance-link,.inline-link{display:inline;padding:0;min-height:0;font:inherit;line-height:inherit;background:none;border:0;border-radius:0;color:#425e42;text-decoration:underline;text-decoration-color:#889a78;text-underline-offset:.18em}
 .dish-art{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;mix-blend-mode:multiply;border-radius:12px;margin:0 auto 12px}
+/* В верхней полосе исходника остался фрагмент заголовка «Собрать завтрак». */
+.dish-art[src="breakfast-bowl.webp"]{aspect-ratio:450/221;max-width:690px;object-fit:cover;object-position:bottom}
 .dish-art,.specimen{mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 
 .listbtn,.food-tile{min-height:61px;gap:12px}.listbtn .thumb,.food-tile .thumb{width:50px;height:45px;mix-blend-mode:multiply}

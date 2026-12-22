@@ -3,7 +3,6 @@ const atlasData = window.ATLAS;
 const articleSources = {
   dadali: ['Лекторий ГЦОЗ · В. А. Дадали о витаминах и микроэлементах','https://gcmp.ru/doc_vitamins/'],
   adhesions: ['NIDDK · спайки после воспаления или операции','https://www.niddk.nih.gov/health-information/digestive-diseases/abdominal-adhesions'],
-  insulin: ['NIDDK · инсулинорезистентность и предиабет','https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance'],
   adrenal: ['Endocrine Society · надпочечники','https://www.endocrine.org/patient-engagement/endocrine-library/adrenal-insufficiency'],
   digestion: ['NIDDK · как работает пищеварение','https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works'],
   reflux: ['NIDDK · питание при рефлюксе','https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition']
@@ -32,14 +31,13 @@ articles.reproduction.text='Работа яичников и смена фаз �
 articles.endo.text='При эндометриозе ткань, похожая на слизистую матки, растёт за её пределами. Боль иногда меняется в течение цикла и может мешать сну, работе или обычным делам. В дневнике удобно отметить, когда это произошло и как долго продолжалось.';
 articles.pcos.text='Синдром поликистозных яичников связан с изменениями гормональной регуляции. Овуляция может происходить реже, а интервалы между менструациями — меняться. У части людей со СПКЯ также снижается чувствительность тканей к инсулину.';
 addArticle('adhesions',womens,'Спайки малого таза','Спайки — это перемычки из соединительной ткани между поверхностями органов. Они могут образоваться после операции или воспаления. Иногда о них узнают случайно. По характеру боли определить наличие спаек невозможно.','Для приёма запишите, когда начались ощущения, какие операции и воспалительные заболевания были раньше. Возьмите имеющиеся выписки. В дневнике можно отметить, мешала ли боль ходить, спать или есть.','Питание подбирают по переносимости. Диета не растворяет спайки. Сильная боль в животе вместе с рвотой, вздутием и задержкой стула или газов требует срочной медицинской помощи.',['adhesions'],{},['endo']);
-addArticle('insulin',conditions,'Инсулинорезистентность','Инсулин помогает клеткам использовать глюкозу после еды. При инсулинорезистентности мышцы, печень и жировая ткань слабее отвечают на его сигнал. Некоторое время поджелудочная железа может компенсировать это, выделяя больше инсулина.','Вариант завтрака — овсянка, натуральный йогурт и горсть ягод. Размер порции и любимые добавки можно сохранить в дневнике. Так проще увидеть, какие завтраки удобно повторять.','Перепады аппетита или сонливость сами по себе не указывают на диагноз. Врач оценивает факторы риска и результаты анализов, в том числе глюкозу крови и гликированный гемоглобин.',['insulin'],{173905:'Основа каши',171284:'Несладкая добавка',171711:'Ягоды к завтраку'},['pcos','t2']);
 // Связи у ранее существовавшей темы уже частично присутствуют в базе.
 for(const [key,ref] of Object.entries(topicReferences)){
  if(!atlasData.sources[key])atlasData.sources[key]=ref;
 }
 for(const [id,guide] of Object.entries(topicGuides)){
  // У существующей темы сохраняется её раздел, в том числе для заболеваний.
- const section=articles[id] ? articles[id].section : organs;
+ const section=articles[id] ? articles[id].section : (id==='insulin' ? conditions : organs);
  articles[id]={section,...guide,review:'Справочный материал. Клиническая рецензия пока не проводилась.'};
  for(const vid of Object.keys(guide.food_relations)){
   const targets=atlasData.food_variants[vid].topic_ids;
@@ -115,20 +113,21 @@ function topicArticle(id){
  const t=T[id],related=Array.from(new Set(D.crosslinks.filter(p=>p.includes(id)).map(p=>p[0]===id?p[1]:p[0])));
  const tail=(related.length?'<h2>По теме</h2>'+related.map(k=>listrow(T[k].title,'','topic',k)).join(''):'')+
  more('Материалы и источники',explain(t.review)+sources(t.source_ids));
+ const intro=organIntro[id],meal=topicMeals[id],action=topicAction[id];
+ const call=action?btn(action[0],'topicact',action[1],'primary'):'';
+ const dish=meal?art(meal[1],'dish-art'):'';
  if(topicGuides[id]){
   const paragraphs=[t.intro,...t.text.split('\n\n'),t.practice,...t.scope.split('\n\n')];
   const copy=paragraphs.map((text,i)=>pilotParagraph(text,t.links[i]));
   return front(t.section,t.title,topicArt[id])+paper(t.headline,copy.slice(0,3).join(''))+
-   paper(id==='muscles'?'Что известно о добавках':'На практике',copy[3])+
-   paper('Что учесть',copy.slice(4).join(''))+
+   paper(meal?meal[0]:id==='muscles'?'Что известно о добавках':'На практике',dish+copy[3]+call)+
+   paper(id==='t2'?'Если сахар в крови упал':'Что учесть',copy.slice(4).join(''))+
    '<h2>'+(id==='kidney'?'Сравнение порций':'Продукты')+'</h2>'+t.food_order.map(vid=>foodrow(vid,t.food_relations[vid])).join('')+tail;
  }
- const intro=organIntro[id],meal=topicMeals[id],action=topicAction[id];
- const call=action?btn(action[0],'topicact',action[1],'primary'):'';
  return front(t.section,t.title,topicArt[id])+(intro?'<p class="lede">'+linkedText(intro)+'</p>':'')+
  paper(t.section==='Лучше реже'?'Как влияет на организм':t.section===organs?'О питании':id==='menses'?'В дни цикла':'Что важно знать',prose(t.text))+
  (id==='menses'?call:'')+
  (Object.keys(t.food_relations).length?'<h2>'+(t.section==='Лучше реже'?'Чем заменить':'Продукты')+'</h2>'+Object.entries(t.food_relations).map(([f,why])=>foodrow(f,why==='пример для обсуждения'?V[f].form:why)).join(''):'')+
- (t.practice?paper(meal?meal[0]:id==='adhesions'||id==='endo'?'К консультации':'На практике',(meal?art(meal[1],'dish-art'):'')+prose(t.practice)+(id==='menses'?'':call)):'')+
+ (t.practice?paper(meal?meal[0]:id==='adhesions'||id==='endo'?'К консультации':'На практике',dish+prose(t.practice)+(id==='menses'?'':call)):'')+
  paper('Что учесть',prose(t.scope))+tail;
 }

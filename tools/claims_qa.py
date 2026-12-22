@@ -56,6 +56,8 @@ class ClaimChecks(unittest.TestCase):
                              ('topic/ldl', ['SF-C3', 'MU-C1']),
                              ('topic/renal', ['WAT-C7', 'PR-C3']),
                              ('topic/kidney', ['WAT-C7', 'PR-C3']),
+                             ('topic/t2', ['CHO-C2', 'GLU-C1']),
+                             ('topic/insulin', ['CHO-06']),
                              ('nut/1404', ['O3F-01', 'ALA-D1'])]:
             with self.subTest(route=route):
                 result = self.run_catalog('--impact', route)
@@ -115,6 +117,29 @@ class ClaimChecks(unittest.TestCase):
         self.reject('research/SCI-09a-vision-muscles.md',
                     lambda s: s.replace('74 РКИ', '740 РКИ', 1),
                     'PR-07 nut/1003 topic/muscles')
+
+    def test_grains(self):
+        pkg = 'research/SCI-07p-grains-bread.md'
+        self.reject(pkg, lambda s: s.replace('72,83 | 29,132 |', '72,83 | 291,32 |', 1),
+                    'food/168933 · поле 1005 · порция')
+        self.reject(pkg, lambda s: s.replace('| 2000 | Сахара всего | г | пропуск | пропуск |',
+                                             '| 2000 | Сахара всего | г | 0 | 0 |', 1),
+                    'food/168933 · поле 2000 · на 100 г')
+        self.reject(pkg, lambda s: s.replace('Пара food/172217', 'Пара food/171284', 1),
+                    'food/168933 · пара продуктов')
+
+    def test_diabetes_topics(self):
+        for key, topic in [('168928', 't2'), ('168871', 'insulin')]:
+            result = self.run_catalog('--impact', 'food/'+key)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.count('SCI-10 topic/'+topic+' '), 1)
+        self.reject('assets/topic-text.js', lambda s: s.replace('Ничего не давайте через рот.', ''),
+                    'topic/t2 · проверьте текст темы')
+        pkg = 'research/SCI-10a-diabetes-insulin.md'
+        self.reject(pkg, lambda s: s.replace('39,015 г крахмала', '390,15 г крахмала', 1),
+                    'GLU-C1 nut/1011 topic/t2')
+        self.reject(pkg, lambda s: s.replace('35,505 г', '355,05 г', 1),
+                    'CHO-06 nut/1005 topic/insulin')
 
     def test_vegetables(self):
         pkg = 'research/SCI-07o-vegetables.md'
