@@ -31,7 +31,8 @@
         "SCI-09c-kidneys-ckd.md": "SR Legacy, апрель 2018. Сравнение продуктов относится только к форме, указанной в записи.",
         "SCI-07o-vegetables.md": "USDA SR Legacy, 04/2018, строка CSV. Восемь записей, включая две для картофеля.",
         "SCI-10a-diabetes-insulin.md": "USDA SR Legacy, апрель 2018. Учитывается указанная в базе съедобная форма.",
-        "SCI-07p-grains-bread.md": "Downloadable Data. SR Legacy, апрель 2018. Для пяти форм использована версия приложения."
+        "SCI-07p-grains-bread.md": "Downloadable Data. SR Legacy, апрель 2018. Для пяти форм использована версия приложения.",
+        "ED-01b-fruit.md": "Download Datasets. Финальный выпуск SR Legacy за апрель 2018, ID и формы сверены с сохранённой базой."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
@@ -45,7 +46,8 @@
         "SCI-09c-kidneys-ckd.md": "2026-12-20",
         "SCI-07o-vegetables.md": "2026-12-20",
         "SCI-10a-diabetes-insulin.md": "2026-12-20",
-        "SCI-07p-grains-bread.md": "2026-12-20"
+        "SCI-07p-grains-bread.md": "2026-12-20",
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "csv": {
@@ -85,7 +87,8 @@
         "SCI-07o-vegetables.md": "Ранее проверенный импорт FDC 170026, 170440, 169975, 169977, 169986, 169230, 169246, 170000. Сверены порции, нули и пропуски крахмала и численные строки в таблицах.",
         "SCI-10a-diabetes-insulin.md": "Сверка с проверенным импортом 168928, 168871 и 173905. Поля 1005, 1079, 1009, 2000. Дополнения к блюду учитываются отдельно.",
         "SCI-07p-grains-bread.md": "Ранее проверенный импорт. FDC 168871, 168928, 168933, 169700 и 172684. Отдельно сверены вода, углеводы, фракции, единицы, пропуски и масса порций.",
-        "ED-01a-foods.md": "2026-12-23 · Проверенный импорт 171711, 171705, 171726, 170187. Для 172231 от этого импорта взят только словарь полей, числа сверены отдельно по turFDC, turUSDA и turID."
+        "ED-01a-foods.md": "2026-12-23 · Проверенный импорт 171711, 171705, 171726, 170187. Для 172231 от этого импорта взят только словарь полей, числа сверены отдельно по turFDC, turUSDA и turID.",
+        "ED-01b-fruit.md": "Существующий импорт SR Legacy 04/2018, три формы плодов и две формы для сравнения. Новый ZIP не загружен. В таблицах только съедобная часть. Для напитков значений из целого плода не переносим."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
@@ -100,7 +103,8 @@
         "SCI-07o-vegetables.md": "2026-12-20",
         "SCI-10a-diabetes-insulin.md": "2026-12-20",
         "SCI-07p-grains-bread.md": "2026-12-20",
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-23",
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "kz": {
@@ -166,14 +170,16 @@
         "SCI-07i-foods.md": "Introduction и Sources. Бета-каротин среди провитаминов A. Без количественного переноса на морковь или масло.",
         "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction, Recommended Intakes, Sources и Health Risks from Excessive Vitamin A. Ретинол и каротиноиды, RAE, готовый витамин A в печени и риск избытка.",
         "SCI-09a-vision-muscles.md": "Introduction и Vitamin A Deficiency. Родопсин, превращение бета-каротина, сумеречное зрение. Функция и дефицит не определяют причину индивидуального симптома.",
-        "SCI-07n-leafy-greens.md": "Introduction. Бета-каротин как предшественник витамина A, различия с лютеином и зеаксантином."
+        "SCI-07n-leafy-greens.md": "Introduction. Бета-каротин как предшественник витамина A, различия с лютеином и зеаксантином.",
+        "ED-01b-fruit.md": "Introduction и Recommended Intakes. Провитамины, ретиноловые эквиваленты, родопсин. Без вывода об остроте зрения."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "fat": {
@@ -214,11 +220,13 @@
         "SCI-07a-lentils-and-pepper.md": "Food Sources; factors affecting nonheme iron absorption",
         "SCI-14a-iron.md": "2026-12-07 · Introduction, Sources, Groups at Risk, Health Risks, Interactions",
         "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Iron Deficiency. Железо в составе гемоглобина. Концентрация в продукте не определяет клинический диагноз или количество всосавшегося железа.",
-        "SCI-07m-legumes.md": "Introduction и Sources of Iron. Растительное негемовое железо, витамин C и фитаты. Из состава порции нельзя рассчитать поглощённое количество."
+        "SCI-07m-legumes.md": "Introduction и Sources of Iron. Растительное негемовое железо, витамин C и фитаты. Из состава порции нельзя рассчитать поглощённое количество.",
+        "ED-01b-fruit.md": "Food, формы железа, роль аскорбиновой кислоты. Реальная доля усвоенного зависит от всей еды и организма."
       },
       "checked_at_by_package": {
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
-        "SCI-07m-legumes.md": "2026-12-20"
+        "SCI-07m-legumes.md": "2026-12-20",
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "zinc": {
@@ -286,13 +294,15 @@
         "SCI-07m-legumes.md": "Introduction. Участие фолатов в синтезе ДНК. Пищевые фолаты и фолиевая кислота имеют разные формы.",
         "SCI-07n-leafy-greens.md": "Introduction, Sources of Folate. Синтез ДНК, деление клеток и различие природных фолатов и фолиевой кислоты.",
         "SCI-07o-vegetables.md": "Introduction. Синтез ДНК и деление клеток, природные фолаты и фолиевая кислота.",
-        "ED-01a-foods.md": "2026-12-23 · Introduction. Синтез ДНК и деление клеток, без подмены фолиевой кислоты пищевыми фолатами."
+        "ED-01a-foods.md": "2026-12-23 · Introduction. Синтез ДНК и деление клеток, без подмены фолиевой кислоты пищевыми фолатами.",
+        "ED-01b-fruit.md": "Introduction. Фолаты в синтезе нуклеиновых кислот. Без оценки обеспеченности."
       },
       "checked_at_by_package": {
         "SCI-07m-legumes.md": "2026-12-20",
         "SCI-07n-leafy-greens.md": "2026-12-20",
         "SCI-07o-vegetables.md": "2026-12-20",
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-23",
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "b12": {
@@ -500,12 +510,14 @@
         "SCI-14a-iron.md": "2026-12-07 · Introduction, nonheme iron",
         "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Участие в образовании коллагена, возможные потери при хранении и приготовлении.",
         "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции.",
-        "ED-01a-foods.md": "2026-12-23 · Introduction, синтез коллагена, заживление, антиоксидантная функция и иммунная система."
+        "ED-01a-foods.md": "2026-12-23 · Introduction, синтез коллагена, заживление, антиоксидантная функция и иммунная система.",
+        "ED-01b-fruit.md": "Введение, коллаген, антиоксидантная роль и всасывание негемового железа. Функция вещества, не действие лимона на простуду."
       },
       "checked_at_by_package": {
         "SCI-07n-leafy-greens.md": "2026-12-20",
         "SCI-07o-vegetables.md": "2026-12-20",
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-23",
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "eda": {
@@ -558,7 +570,11 @@
       "organization": "WHO",
       "checked_location": "Key facts. Свободные сахара, кариес, подслащённые напитки у детей до 2 лет.",
       "scope_by_package": {
-        "SCI-14b-starch-sugars.md": "Key facts. Свободные сахара, кариес, подслащённые напитки у детей до 2 лет."
+        "SCI-14b-starch-sugars.md": "Key facts. Свободные сахара, кариес, подслащённые напитки у детей до 2 лет.",
+        "ED-01b-fruit.md": "Как бактерии налёта используют сахара. Определение свободных сахаров, кариес и роль фтора."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "hair": {
@@ -948,10 +964,12 @@
         "SCI-06b-redox-balance.md": "Introduction (lipid-soluble antioxidant function; alpha-tocopherol)",
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
-        "ED-01a-foods.md": "2026-12-23 · Introduction. Жирорастворимый антиоксидант и окисление липидов."
+        "ED-01a-foods.md": "2026-12-23 · Introduction. Жирорастворимый антиоксидант и окисление липидов.",
+        "ED-01b-fruit.md": "Introduction. Антиоксидантная функция в защите липидов, не эффект добавок."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-23",
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "odsVitaminK": {
@@ -1167,10 +1185,12 @@
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-14a-manganese.md": "2026-12-12 · Introduction, Recommended Intakes, Food, Deficiency, Excess, Interactions. Ферменты, всасывание и выведение, AI и UL США.",
-        "ED-01a-foods.md": "2026-12-23 · Introduction. Кофактор ферментов обмена веществ и антиоксидантной защиты. Наличие марганца не доказывает эффект продукта."
+        "ED-01a-foods.md": "2026-12-23 · Introduction. Кофактор ферментов обмена веществ и антиоксидантной защиты. Наличие марганца не доказывает эффект продукта.",
+        "ED-01b-fruit.md": "Introduction. Кофактор марганцевой супероксиддисмутазы."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-23",
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "atlasMolybdenum": {
@@ -1370,7 +1390,8 @@
         "SCI-14b-carbohydrate-fiber.md": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
         "SCI-07i-foods.md": "What should I eat and drink, whole grains и liquids. Цельнозерновой хлеб, клетчатка и питьё.",
         "SCI-07m-legumes.md": "What should I eat and drink if I’m constipated? Постепенное увеличение доли клетчатки по переносимости. Без лечебных доз.",
-        "ED-01a-foods.md": "2026-12-23 · Fiber, Liquids. Пищевые волокна и жидкость для регулярного мягкого стула. Без гарантии эффекта отдельного плода."
+        "ED-01a-foods.md": "2026-12-23 · Fiber, Liquids. Пищевые волокна и жидкость для регулярного мягкого стула. Без гарантии эффекта отдельного плода.",
+        "ED-01b-fruit.md": "Eating, Diet & Nutrition for Constipation. Пищевые волокна, жидкость и регулярность стула."
       },
       "source_type": "health_education",
       "organization": "NIDDK",
@@ -1378,7 +1399,8 @@
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07m-legumes.md": "2026-12-20",
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-23",
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "carbMed": {
@@ -1490,13 +1512,17 @@
       "accessed_at": "2026-12-12",
       "scope_by_package": {
         "SCI-05c-starch-and-sugars.md": "Recommendations and remarks: free sugars, strong vs conditional targets",
-        "SCI-14b-starch-sugars.md": "Executive summary, Recommendations и Remarks. Категория свободных сахаров и две разные по силе рекомендации. Учитывается источник."
+        "SCI-14b-starch-sugars.md": "Executive summary, Recommendations и Remarks. Категория свободных сахаров и две разные по силе рекомендации. Учитывается источник.",
+        "ED-01b-fruit.md": "Рекомендации ВОЗ 2015 о свободных сахарах для взрослых и детей, сопоставлены с пояснением ВОЗ и информацией о кариесе. Без выдачи количественной нормы за персональное назначение."
       },
       "source_type": "guideline",
       "publication_date": "2015-03-04",
       "organization": "WHO",
       "checked_location": "Executive summary, Recommendations и Remarks. Категория свободных сахаров и две разные по силе рекомендации. Учитывается источник.",
-      "recommendations_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK285538/"
+      "recommendations_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK285538/",
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
     },
     "lactNiddk": {
       "title": "NIDDK · Definition & Facts for Lactose Intolerance",
@@ -5349,7 +5375,11 @@
       "accessed_at": "2026-12-12",
       "checked_location": "Прямое уточнение к руководству. Сахара свежих плодов, овощей и естественные сахара молока.",
       "scope_by_package": {
-        "SCI-14b-starch-sugars.md": "Прямое уточнение к руководству. Сахара свежих плодов, овощей и естественные сахара молока."
+        "SCI-14b-starch-sugars.md": "Прямое уточнение к руководству. Сахара свежих плодов, овощей и естественные сахара молока.",
+        "ED-01b-fruit.md": "Определение свободных сахаров и исключение цельных свежих плодов и овощей. Сок и концентраты включены."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
       }
     },
     "whoOral25": {
@@ -8223,6 +8253,578 @@
       },
       "checked_at_by_package": {
         "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "lmGenes": {
+      "title": "Лимон и его предки",
+      "organization": "Yue Wang и соавт.",
+      "url": "https://academic.oup.com/plphys/article/199/1/kiaf400/8248678",
+      "doi": "10.1093/plphys/kiaf400",
+      "pmid": "40913443",
+      "publication_date": "2025",
+      "source_type": "геномика",
+      "checked_location": "В статье Plant Physiology, введение и рис. 1, проверены происхождение, сорт Eureka и накопление лимонной кислоты. Различия между сортами.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "В статье Plant Physiology, введение и рис. 1, проверены происхождение, сорт Eureka и накопление лимонной кислоты. Различия между сортами."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "lmPump": {
+      "title": "Как лимон накапливает кислоту",
+      "organization": "Pamela Strazzer и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30808865/",
+      "doi": "10.1038/s41467-019-08516-3",
+      "pmid": "30808865",
+      "publication_date": "2019",
+      "source_type": "генетика растений",
+      "checked_location": "Резюме. Вакуоли, CitPH1 и CitPH5 в кислых и малокислых формах, родственные белки у петунии. Не измерение витамина C.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Вакуоли, CitPH1 и CitPH5 в кислых и малокислых формах, родственные белки у петунии. Не измерение витамина C."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "lmFlav": {
+      "title": "Флавоноиды сицилийских лимонов",
+      "organization": "Corrado Caristi и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12769519/",
+      "doi": "10.1021/jf0262357",
+      "pmid": "12769519",
+      "publication_date": "2003",
+      "source_type": "анализ состава",
+      "checked_location": "Резюме. Три сорта, эриоцитрин и гесперидин в соке. Без экстраполяции количества на всю мякоть.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Три сорта, эриоцитрин и гесперидин в соке. Без экстраполяции количества на всю мякоть."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "lmTrial": {
+      "title": "Лимонный сок и повторные камни в почках",
+      "organization": "Piero Ruggenenti и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34977512/",
+      "doi": "10.1016/j.eclinm.2021.101227",
+      "pmid": "34977512",
+      "publication_date": "2022",
+      "source_type": "рандомизированное исследование",
+      "checked_location": "Резюме. Первичный результат за два года, приверженность и желудочно-кишечные симптомы. Открытый дизайн с ослеплением оценки исхода.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Первичный результат за два года, приверженность и желудочно-кишечные симптомы. Открытый дизайн с ослеплением оценки исхода."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "lmBind": {
+      "title": "Как цитрат взаимодействует с кальцием",
+      "organization": "Jeffrey D Rimer и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30531474/",
+      "doi": "10.1097/MNH.0000000000000474",
+      "pmid": "30531474",
+      "publication_date": "2019",
+      "source_type": "обзор механизма",
+      "checked_location": "Резюме. Растворимые комплексы и рост кристаллов фосфата кальция в моче. Без переноса эффективности на другие камни или сок.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Растворимые комплексы и рост кристаллов фосфата кальция в моче. Без переноса эффективности на другие камни или сок."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "satPig": {
+      "title": "Как созревают цитрусовые",
+      "organization": "Masaya Kato и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14739348/",
+      "doi": "10.1104/pp.103.031104",
+      "pmid": "14739348",
+      "publication_date": "2004",
+      "source_type": "физиология растений",
+      "checked_location": "Резюме. Везикулы и кожура сатсумы, апельсина Валенсия и лимона Лисбон. Накопление ксантофиллов различается.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Везикулы и кожура сатсумы, апельсина Валенсия и лимона Лисбон. Накопление ксантофиллов различается."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "satSeason": {
+      "title": "Мандариновый сезон в анализах крови",
+      "organization": "Minoru Sugiura и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15386932/",
+      "doi": "10.3177/jnsv.50.196",
+      "pmid": "15386932",
+      "publication_date": "2004",
+      "source_type": "наблюдение",
+      "checked_location": "Резюме. Потребление сатсумы по анкетам, сывороточный бета-криптоксантин, сезон и другие факторы. Без клинических исходов.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Потребление сатсумы по анкетам, сывороточный бета-криптоксантин, сезон и другие факторы. Без клинических исходов."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "satOil": {
+      "title": "Чем пахнет мандариновая кожура",
+      "organization": "Norio Miyazawa, Akira Fujita, Kikue Kubota",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20378969/",
+      "doi": "10.1271/bbb.90937",
+      "pmid": "20378969",
+      "publication_date": "2010",
+      "source_type": "анализ аромата",
+      "checked_location": "Резюме. Кинокуни и сатсума, полярные фракции масла кожуры. Пять общих активных компонентов, без экстраполяции на все плоды.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Кинокуни и сатсума, полярные фракции масла кожуры. Пять общих активных компонентов, без экстраполяции на все плоды."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "satFlav": {
+      "title": "Мякоть и сок клементина",
+      "organization": "Begoña De Ancos и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28193404/",
+      "doi": "10.1016/j.foodchem.2016.12.098",
+      "pmid": "28193404",
+      "publication_date": "2017",
+      "source_type": "анализ состава",
+      "checked_location": "Резюме. Гесперидин и нарирутин в мякоти и соке, модель пищеварения. Без вывода о действии у человека.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Гесперидин и нарирутин в мякоти и соке, модель пищеварения. Без вывода о действии у человека."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "crAcid": {
+      "title": "Почему клюква кислая и красная",
+      "organization": "Yifei Wang и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28716425/",
+      "doi": "10.1016/j.plantsci.2017.06.004",
+      "pmid": "28716425",
+      "publication_date": "2017",
+      "source_type": "анализ плодов",
+      "checked_location": "Резюме. Восемь сортов крупноплодной клюквы. Антоцианы, проантоцианидины и органические кислоты при созревании.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Восемь сортов крупноплодной клюквы. Антоцианы, проантоцианидины и органические кислоты при созревании."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "crPac": {
+      "title": "Клюква и прикрепление бактерий",
+      "organization": "Amy B Howell и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16055161/",
+      "doi": "10.1016/j.phytochem.2005.05.022",
+      "pmid": "16055161",
+      "publication_date": "2005",
+      "source_type": "лабораторный опыт",
+      "checked_location": "Резюме. Проантоцианидины со связями типа A, опыты с изолированными веществами и мочой. Не испытание лечения инфекции.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Проантоцианидины со связями типа A, опыты с изолированными веществами и мочой. Не испытание лечения инфекции."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "juApple": {
+      "title": "Яблоко, пюре и сок на снимках МРТ",
+      "organization": "Shanthi Krishnasamy и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32805050/",
+      "doi": "10.1093/jn/nxaa191",
+      "pmid": "32805050",
+      "publication_date": "2020",
+      "source_type": "перекрёстное РКИ",
+      "checked_location": "Резюме. Три формы яблока одинаковой калорийности, время полуопорожнения желудка и сытость. Малая выборка, несколько часов.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Три формы яблока одинаковой калорийности, время полуопорожнения желудка и сытость. Малая выборка, несколько часов."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "juPig": {
+      "title": "Усвоение пигмента из апельсина и сока",
+      "organization": "Julian K Aschoff и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26114420/",
+      "doi": "10.1002/mnfr.201500327",
+      "pmid": "26114420",
+      "publication_date": "2015",
+      "source_type": "перекрёстное РКИ",
+      "checked_location": "Резюме. Одинаковая доза бета-криптоксантина. Сывороточный ответ после еды отдельно от модели пищеварения.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Одинаковая доза бета-криптоксантина. Сывороточный ответ после еды отдельно от модели пищеварения."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "juVitamin": {
+      "title": "Витамин C и флаваноны в апельсиновом соке",
+      "organization": "Francisco J Salar и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38230429/",
+      "doi": "10.1080/09637486.2024.2303034",
+      "pmid": "38230429",
+      "publication_date": "2024",
+      "source_type": "анализ напитков",
+      "checked_location": "Резюме. Свежевыжатые и покупные соки четырёх стран. Результат относится к образцам сока.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Свежевыжатые и покупные соки четырёх стран. Результат относится к образцам сока."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "juMass": {
+      "title": "100% сок и изменение массы тела",
+      "organization": "Michelle Nguyen и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38227336/",
+      "doi": "10.1001/jamapediatrics.2023.6124",
+      "pmid": "38227336",
+      "publication_date": "2024",
+      "source_type": "систематический обзор и метаанализ",
+      "checked_location": "Резюме. Детские когорты без РКИ, у взрослых широкие интервалы в РКИ, зависимость от поправок в наблюдениях.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Детские когорты без РКИ, у взрослых широкие интервалы в РКИ, зависимость от поправок в наблюдениях."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "sdBite": {
+      "title": "Почему газировка щиплет язык",
+      "organization": "Paul M Wise и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23990956/",
+      "doi": "10.1371/journal.pone.0071488",
+      "pmid": "23990956",
+      "publication_date": "2013",
+      "source_type": "сенсорный эксперимент",
+      "checked_location": "Резюме. Вода при одной и двух атмосферах, дополнительный поток воздуха. Изучали ощущения, не последствия для здоровья.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Вода при одной и двух атмосферах, дополнительный поток воздуха. Изучали ощущения, не последствия для здоровья."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "sdMass": {
+      "title": "Сладкие напитки и масса тела",
+      "organization": "Michelle Nguyen и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36789935/",
+      "doi": "10.1016/j.ajcnut.2022.11.008",
+      "pmid": "36789935",
+      "publication_date": "2023",
+      "source_type": "систематический обзор и метаанализ",
+      "checked_location": "Резюме. Когорты и РКИ, калорийные напитки и некалорийное сравнение. Нельзя выделить эффект газа.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Когорты и РКИ, калорийные напитки и некалорийное сравнение. Нельзя выделить эффект газа."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "sdStudy": {
+      "title": "Полтора года со школьными напитками",
+      "organization": "Janne C de Ruyter и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22998340/",
+      "doi": "10.1056/NEJMoa1203034",
+      "pmid": "22998340",
+      "publication_date": "2012",
+      "source_type": "рандомизированное исследование",
+      "checked_location": "Резюме. 641 ребёнок, основная оценка с восстановлением пропусков и дополнительный анализ с наблюдавшимися значениями. Не рекомендация подсластителей.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. 641 ребёнок, основная оценка с восстановлением пропусков и дополнительный анализ с наблюдавшимися значениями. Не рекомендация подсластителей."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "sdT2": {
+      "title": "Сладкие напитки и риск диабета 2-го типа",
+      "organization": "Fumiaki Imamura и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26199070/",
+      "doi": "10.1136/bmj.h3576",
+      "pmid": "26199070",
+      "publication_date": "2015",
+      "source_type": "метаанализ когорт",
+      "checked_location": "Резюме. Связь сохранялась после учёта полноты, большая неоднородность и возможность смешения. Не доказательство индивидуальной причины.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Связь сохранялась после учёта полноты, большая неоднородность и возможность смешения. Не доказательство индивидуальной причины."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "citrusJet": {
+      "title": "Как кожура выпускает душистое масло",
+      "organization": "University of Central Florida",
+      "url": "https://mae.ucf.edu/secrets-of-citrus-micro-jets/",
+      "publication_date": "2018",
+      "source_type": "описание эксперимента",
+      "checked_location": "Physics of Fruit. Масляные полости, изгиб кожуры и струйки масла. Механика кожуры, не состав сока.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Physics of Fruit. Масляные полости, изгиб кожуры и струйки масла. Механика кожуры, не состав сока."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "satName": {
+      "title": "Откуда родом название «сатсума»",
+      "organization": "UF/IFAS Extension, P. C. Andersen и соавт.",
+      "url": "https://edis.ifas.ufl.edu/publication/CH116/pdf",
+      "doi": "10.32473/edis-ch116-2023",
+      "publication_date": "2023",
+      "source_type": "ботаническая справка",
+      "checked_location": "HS195, история названия, Fruit и Fruit Quality. Внутреннее созревание при ещё зелёной кожуре, конкретная группа мандаринов.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "HS195, история названия, Fruit и Fruit Quality. Внутреннее созревание при ещё зелёной кожуре, конкретная группа мандаринов."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "lmKidney": {
+      "title": "Цитрат и типы почечных камней",
+      "organization": "National Kidney Foundation",
+      "url": "https://www.kidney.org/kidney-topics/six-easy-ways-to-prevent-kidney-stones",
+      "publication_date": "2025",
+      "source_type": "информация для пациентов",
+      "checked_location": "Раздел о лимонаде. Назначения зависят от типа камней и состава мочи. Не основание переносить действие препарата на ломтик лимона.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Раздел о лимонаде. Назначения зависят от типа камней и состава мочи. Не основание переносить действие препарата на ломтик лимона."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "crFloat": {
+      "title": "Как клюква держится на воде",
+      "organization": "Texas A&M University",
+      "url": "https://stories.tamu.edu/news/2023/11/09/cranberries-can-bounce-float-and-pollinate-themselves/",
+      "publication_date": "2023",
+      "source_type": "ботаническая справка",
+      "checked_location": "Четыре воздушные полости, затопление при сборе, перенос семян водой и традиции коренных народов Северной Америки.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Четыре воздушные полости, затопление при сборе, перенос семян водой и традиции коренных народов Северной Америки."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "crGuide": {
+      "title": "Клюква и здоровье мочевых путей",
+      "organization": "NIH NCCIH",
+      "url": "https://www.nccih.nih.gov/health/cranberry",
+      "publication_date": "2024",
+      "source_type": "справка по эффективности и безопасности",
+      "checked_location": "Виды клюквы, профилактика и отсутствие доказательств лечения. Неоднозначные данные о взаимодействии с варфарином.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Виды клюквы, профилактика и отсутствие доказательств лечения. Неоднозначные данные о взаимодействии с варфарином."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "crPrevent": {
+      "title": "Кокрейновский обзор профилактики инфекций",
+      "organization": "G. Williams и соавт., Cochrane",
+      "url": "https://www.cochrane.org/evidence/CD001321_cranberries-preventing-urinary-tract-infections",
+      "doi": "10.1002/14651858.CD001321.pub7",
+      "publication_date": "2023",
+      "source_type": "систематический обзор",
+      "checked_location": "Main results, Authors’ conclusions, ноябрь 2023. Подгруппы, формы продуктов и неопределённость дозы.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Main results, Authors’ conclusions, ноябрь 2023. Подгруппы, формы продуктов и неопределённость дозы."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "crUTI": {
+      "title": "Когда при симптомах нужна срочная помощь",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+      "publication_date": "2025",
+      "source_type": "клиническая памятка",
+      "checked_location": "Urgent advice, лечение, профилактика и прямое предостережение для принимающих варфарин. Без переноса британских номеров служб.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Urgent advice, лечение, профилактика и прямое предостережение для принимающих варфарин. Без переноса британских номеров служб."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "acidEnamel": {
+      "title": "Кислые напитки и эрозия эмали",
+      "organization": "American Dental Association",
+      "url": "https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion",
+      "publication_date": "2025",
+      "source_type": "обзор",
+      "checked_location": "Определение эрозии, факторы риска, кислые напитки и фруктовый сок. Механизм отличается от кариеса.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Определение эрозии, факторы риска, кислые напитки и фруктовый сок. Механизм отличается от кариеса."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "sdSugar": {
+      "title": "Что относят к добавленным сахарам",
+      "organization": "CDC",
+      "url": "https://www.cdc.gov/healthy-weight-growth/be-sugar-smart/index.html",
+      "publication_date": "2026",
+      "source_type": "справка",
+      "checked_location": "Определение подслащивания и раздел Consequences of too many sugary drinks. Без популяционных цифр США.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Определение подслащивания и раздел Consequences of too many sugary drinks. Без популяционных цифр США."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "sdDecay": {
+      "title": "Как слюна помогает эмали",
+      "organization": "NIH NIDCR",
+      "url": "https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process",
+      "publication_date": "2025",
+      "source_type": "справка",
+      "checked_location": "Формирование налёта, повторное действие кислот и возврат минералов из слюны. Без прогноза конкретному человеку.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Формирование налёта, повторное действие кислот и возврат минералов из слюны. Без прогноза конкретному человеку."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "juWater": {
+      "title": "Напитки и целые фрукты в детском питании",
+      "organization": "Американская академия педиатрии",
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Choose-Water-for-Healthy-Hydration.aspx",
+      "publication_date": "2024",
+      "source_type": "педиатрические рекомендации",
+      "checked_location": "Drinks to limit. Сок, волокна, вода и ограничение для детей младше года. Рекомендации США.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Drinks to limit. Сок, волокна, вода и ограничение для детей младше года. Рекомендации США."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "satK": {
+      "title": "Калий и передача нервного сигнала",
+      "organization": "NIH ODS",
+      "url": "https://ods.od.nih.gov/factsheets/Potassium-Consumer/",
+      "publication_date": "2021",
+      "source_type": "справка",
+      "checked_location": "What is potassium. Передача импульса и сокращение мышц, без прогноза эффекта конкретного плода.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "What is potassium. Передача импульса и сокращение мышц, без прогноза эффекта конкретного плода."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "lmIronC": {
+      "title": "Витамин C и растворимость железа",
+      "organization": "S. R. Lynch, J. D. Cook",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6940487/",
+      "doi": "10.1111/j.1749-6632.1980.tb21325.x",
+      "pmid": "6940487",
+      "publication_date": "1980",
+      "source_type": "обзор механизма",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "checked_location": "Резюме. Растворимый комплекс аскорбиновой кислоты с железом, влияние состава трапезы. Объяснение механизма, без расчёта процента усвоения.",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Растворимый комплекс аскорбиновой кислоты с железом, влияние состава трапезы. Объяснение механизма, без расчёта процента усвоения."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "sdTangerine": {
+      "title": "Сахароза в мандариновом соке",
+      "organization": "T. T. H. Nguyen и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25381596/",
+      "doi": "10.1007/s10529-014-1723-y",
+      "pmid": "25381596",
+      "publication_date": "2015",
+      "source_type": "анализ напитков",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "checked_location": "Резюме. Сахароза обнаружена в исходном мандариновом соке. Использованы только данные об исходном соке, не о модифицированном напитке.",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Сахароза обнаружена в исходном мандариновом соке. Использованы только данные об исходном соке, не о модифицированном напитке."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
       }
     }
   },
