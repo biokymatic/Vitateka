@@ -84,7 +84,8 @@
         "SCI-09c-kidneys-ckd.md": "Проверенный импорт FDC 168409, 169975, 170440, поля 1051 и 1092. Сверка массы огурца и капусты, порции отварной мякоти, примера суммы за день и среднего за семь дней.",
         "SCI-07o-vegetables.md": "Ранее проверенный импорт FDC 170026, 170440, 169975, 169977, 169986, 169230, 169246, 170000. Сверены порции, нули и пропуски крахмала и численные строки в таблицах.",
         "SCI-10a-diabetes-insulin.md": "Сверка с проверенным импортом 168928, 168871 и 173905. Поля 1005, 1079, 1009, 2000. Дополнения к блюду учитываются отдельно.",
-        "SCI-07p-grains-bread.md": "Ранее проверенный импорт. FDC 168871, 168928, 168933, 169700 и 172684. Отдельно сверены вода, углеводы, фракции, единицы, пропуски и масса порций."
+        "SCI-07p-grains-bread.md": "Ранее проверенный импорт. FDC 168871, 168928, 168933, 169700 и 172684. Отдельно сверены вода, углеводы, фракции, единицы, пропуски и масса порций.",
+        "ED-01a-foods.md": "2026-12-23 · Проверенный импорт 171711, 171705, 171726, 170187. Для 172231 от этого импорта взят только словарь полей, числа сверены отдельно по turFDC, turUSDA и turID."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
@@ -98,7 +99,8 @@
         "SCI-09c-kidneys-ckd.md": "2026-12-20",
         "SCI-07o-vegetables.md": "2026-12-20",
         "SCI-10a-diabetes-insulin.md": "2026-12-20",
-        "SCI-07p-grains-bread.md": "2026-12-20"
+        "SCI-07p-grains-bread.md": "2026-12-20",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "kz": {
@@ -276,19 +278,21 @@
       "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-23",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-07e-foods.md": "Introduction, Women capable of becoming pregnant. Фолат в еде и фолиевая кислота",
         "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Food, Health Risks, Interactions",
         "SCI-07m-legumes.md": "Introduction. Участие фолатов в синтезе ДНК. Пищевые фолаты и фолиевая кислота имеют разные формы.",
         "SCI-07n-leafy-greens.md": "Introduction, Sources of Folate. Синтез ДНК, деление клеток и различие природных фолатов и фолиевой кислоты.",
-        "SCI-07o-vegetables.md": "Introduction. Синтез ДНК и деление клеток, природные фолаты и фолиевая кислота."
+        "SCI-07o-vegetables.md": "Introduction. Синтез ДНК и деление клеток, природные фолаты и фолиевая кислота.",
+        "ED-01a-foods.md": "2026-12-23 · Introduction. Синтез ДНК и деление клеток, без подмены фолиевой кислоты пищевыми фолатами."
       },
       "checked_at_by_package": {
         "SCI-07m-legumes.md": "2026-12-20",
         "SCI-07n-leafy-greens.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-20",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "b12": {
@@ -483,7 +487,7 @@
       "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-23",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable; Assessing vitamin C status; Vitamin C and Health / The common cold",
       "scope_by_package": {
         "SCI-06b-redox-balance.md": "Introduction (antioxidant function; regeneration of alpha-tocopherol; food sources)",
@@ -495,11 +499,13 @@
         "SCI-14a-C.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
         "SCI-14a-iron.md": "2026-12-07 · Introduction, nonheme iron",
         "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Участие в образовании коллагена, возможные потери при хранении и приготовлении.",
-        "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции."
+        "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции.",
+        "ED-01a-foods.md": "2026-12-23 · Introduction, синтез коллагена, заживление, антиоксидантная функция и иммунная система."
       },
       "checked_at_by_package": {
         "SCI-07n-leafy-greens.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-20",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "eda": {
@@ -854,7 +860,7 @@
       "publication_date": null,
       "origin": "research/SCI-01-vitamin-d.md",
       "status": "verified",
-      "accessed_at": "2026-12-08",
+      "accessed_at": "2026-12-23",
       "checked_location": "Osteoporosis, абзац о ПТГ и активной форме D",
       "limitations": "Клинический эффект обязательной комбинации не следует из механизма.",
       "scope_by_package": {
@@ -862,10 +868,12 @@
         "SCI-07g-foods.md": "SCI-07g: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07h-foods.md": "Introduction, nerve and muscle function",
         "SCI-14a-magnesium.md": "2026-12-08 · Introduction, Food, Deficiency, Health Risks, Interactions. Верхний уровень США относится к препаратам и добавкам.",
-        "SCI-07i-foods.md": "Introduction. Магний участвует в работе мышц и нервов."
+        "SCI-07i-foods.md": "Introduction. Магний участвует в работе мышц и нервов.",
+        "ED-01a-foods.md": "2026-12-23 · Introduction. Энергетический обмен, нервные импульсы, мышцы."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "dGuideline": {
@@ -934,12 +942,16 @@
       "source_type": "Справочник для специалистов",
       "origin": "research/",
       "status": "verified",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-23",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-06b-redox-balance.md": "Introduction (lipid-soluble antioxidant function; alpha-tocopherol)",
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
-        "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions"
+        "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
+        "ED-01a-foods.md": "2026-12-23 · Introduction. Жирорастворимый антиоксидант и окисление липидов."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "odsVitaminK": {
@@ -949,18 +961,20 @@
       "source_type": "Справочник для специалистов",
       "origin": "research/",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-23",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
         "SCI-07m-legumes.md": "Introduction, Interactions with Medications. Филлохинон и стабильное поступление витамина K при варфарине. Не распространять на все антикоагулянты.",
         "SCI-07n-leafy-greens.md": "Vitamin K, Introduction, Food и Interactions with Medications. Филлохинон в зелени. При приёме варфарина важна стабильность количества витамина K в рационе.",
-        "SCI-07o-vegetables.md": "Interactions with Medications. При применении варфарина поддерживают привычный уровень поступления витамина K."
+        "SCI-07o-vegetables.md": "Interactions with Medications. При применении варфарина поддерживают привычный уровень поступления витамина K.",
+        "ED-01a-foods.md": "2026-12-23 · Introduction, Interactions with Medications. K1, факторы свёртывания, обмен костной ткани и постоянство потребления при варфарине."
       },
       "checked_at_by_package": {
         "SCI-07m-legumes.md": "2026-12-20",
         "SCI-07n-leafy-greens.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-20",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "odsThiamin": {
@@ -1133,10 +1147,14 @@
       "source_type": "институциональный справочник или руководство",
       "origin": "research/SCI-03b-trace-elements.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-23",
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
-        "SCI-14a-copper.md": "2026-12-12 · Introduction, Health Risks, Food, Copper Deficiency, группы риска и ограничения диагностики."
+        "SCI-14a-copper.md": "2026-12-12 · Introduction, Health Risks, Food, Copper Deficiency, группы риска и ограничения диагностики.",
+        "ED-01a-foods.md": "2026-12-23 · Introduction. Ферменты обмена железа и синтеза соединительной ткани."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "atlasManganese": {
@@ -1145,10 +1163,14 @@
       "source_type": "институциональный справочник или руководство",
       "origin": "research/SCI-03b-trace-elements.md",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-23",
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
-        "SCI-14a-manganese.md": "2026-12-12 · Introduction, Recommended Intakes, Food, Deficiency, Excess, Interactions. Ферменты, всасывание и выведение, AI и UL США."
+        "SCI-14a-manganese.md": "2026-12-12 · Introduction, Recommended Intakes, Food, Deficiency, Excess, Interactions. Ферменты, всасывание и выведение, AI и UL США.",
+        "ED-01a-foods.md": "2026-12-23 · Introduction. Кофактор ферментов обмена веществ и антиоксидантной защиты. Наличие марганца не доказывает эффект продукта."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "atlasMolybdenum": {
@@ -1181,7 +1203,7 @@
       "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
       "origin": "research/SCI-04a-omega.md",
       "status": "verified",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-23",
       "scope_by_package": {
         "SCI-04a-omega.md": "Introduction, Food, Table 1, Cardiovascular Disease, Cognitive Function",
         "SCI-07h-foods.md": "Introduction, Food, Table 2. АЛК в чиа, каноле и грецких орехах",
@@ -1189,12 +1211,14 @@
         "SCI-14b-epa-dha.md": "2026-12-12 · Introduction, Sources, Cardiovascular Disease, Pregnancy, Cognitive Function. Пищевые формы и ограничения переноса выводов испытаний.",
         "SCI-07i-foods.md": "Introduction, Sources, Table 2. АЛК в семенах льна, ЭПК и ДГК в рыбе, различия кормления. Мембраны, ДГК в сетчатке. Не переносить цифры таблицы в импорт.",
         "SCI-07j-fish.md": "NIH ODS, Introduction и Sources of Omega-3s, Food. ЭПК и ДГК в составе мембран, различия между рыбами. Строка о сардинах в томатном соусе не использована для расчёта консервов в масле.",
-        "SCI-09a-vision-muscles.md": "Age-related macular degeneration. Структурный липид ДГК в мембранах клеток сетчатки. Сверено по доступному фрагменту NIH ODS. Не обещать улучшения зрения."
+        "SCI-09a-vision-muscles.md": "Age-related macular degeneration. Структурный липид ДГК в мембранах клеток сетчатки. Сверено по доступному фрагменту NIH ODS. Не обещать улучшения зрения.",
+        "ED-01a-foods.md": "2026-12-23 · Introduction, Food Sources, табл. 2. Незаменимость АЛК и линолевой кислоты, ограниченное превращение, английский орех. Не переносить массу в 1404."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
-        "SCI-09a-vision-muscles.md": "2026-12-20"
+        "SCI-09a-vision-muscles.md": "2026-12-20",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "cochraneO6": {
@@ -1213,16 +1237,18 @@
       "url": "https://medlineplus.gov/ency/patientinstructions/000785.htm",
       "origin": "research/SCI-04a-omega.md",
       "status": "verified",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-23",
       "scope_by_package": {
         "SCI-04a-omega.md": "Making Healthy Food Choices",
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-14b-omega6-9.md": "2026-12-12 · Источники мононенасыщенных жиров и примеры замены при приготовлении.",
         "SCI-14b-fat-classes.md": "2026-12-12 · Источники и замена насыщенных жиров мононенасыщенными, ЛПНП.",
-        "SCI-07i-foods.md": "Источники мононенасыщенных жиров и раздел Making Healthy Food Choices. Авокадо как компонент бутерброда."
+        "SCI-07i-foods.md": "Источники мононенасыщенных жиров и раздел Making Healthy Food Choices. Авокадо как компонент бутерброда.",
+        "ED-01a-foods.md": "2026-12-23 · How monounsaturated fats affect your health. ЛПНП и замена насыщенных жиров ненасыщенными."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-19",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "whoSfa": {
@@ -1333,7 +1359,7 @@
       "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-12",
+      "accessed_at": "2026-12-23",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Fiber, water, gradual change",
         "SCI-07a-lentils-and-pepper.md": "Fiber and liquids, gradual changes",
@@ -1343,14 +1369,16 @@
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-14b-carbohydrate-fiber.md": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
         "SCI-07i-foods.md": "What should I eat and drink, whole grains и liquids. Цельнозерновой хлеб, клетчатка и питьё.",
-        "SCI-07m-legumes.md": "What should I eat and drink if I’m constipated? Постепенное увеличение доли клетчатки по переносимости. Без лечебных доз."
+        "SCI-07m-legumes.md": "What should I eat and drink if I’m constipated? Постепенное увеличение доли клетчатки по переносимости. Без лечебных доз.",
+        "ED-01a-foods.md": "2026-12-23 · Fiber, Liquids. Пищевые волокна и жидкость для регулярного мягкого стула. Без гарантии эффекта отдельного плода."
       },
       "source_type": "health_education",
       "organization": "NIDDK",
       "checked_location": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
-        "SCI-07m-legumes.md": "2026-12-20"
+        "SCI-07m-legumes.md": "2026-12-20",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "carbMed": {
@@ -1687,19 +1715,21 @@
       "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
       "origin": "research/SCI-07a-lentils-and-pepper.md",
       "status": "verified",
-      "accessed_at": "2026-12-12",
+      "accessed_at": "2026-12-23",
       "scope_by_package": {
         "SCI-07a-lentils-and-pepper.md": "Healthy eating, carbohydrate counting",
         "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-07g-foods.md": "Plate method, carbs including beans. Не прогноз гликемии",
         "SCI-14b-carbohydrate-fiber.md": "Healthy eating, время еды и Carb counting. Пропуск приёма пищи на инсулине или препаратах сульфонилмочевины.",
-        "SCI-10a-diabetes-insulin.md": "Healthy Living with Diabetes. Find the best times to eat or drink, Carb counting, The plate method. Значение режима еды при инсулине и препаратах сульфонилмочевины."
+        "SCI-10a-diabetes-insulin.md": "Healthy Living with Diabetes. Find the best times to eat or drink, Carb counting, The plate method. Значение режима еды при инсулине и препаратах сульфонилмочевины.",
+        "ED-01a-foods.md": "2026-12-23 · Carbohydrates. Влияние углеводов на глюкозу крови. Без индивидуальных указаний."
       },
       "source_type": "health_education",
       "organization": "NIDDK",
       "checked_location": "Healthy eating, время еды и Carb counting. Пропуск приёма пищи на инсулине или препаратах сульфонилмочевины.",
       "checked_at_by_package": {
-        "SCI-10a-diabetes-insulin.md": "2026-12-20"
+        "SCI-10a-diabetes-insulin.md": "2026-12-20",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "eggFDA": {
@@ -1721,7 +1751,7 @@
       "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
       "origin": "research/SCI-07b-eggs-chickpeas-soy.md",
       "status": "verified",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-23",
       "scope_by_package": {
         "SCI-07b-eggs-chickpeas-soy.md": "Major food allergens: egg and soybean",
         "SCI-07i-foods.md": "Food Allergies, Major Food Allergens. Рыба, молоко и пшеница. Без переноса правил маркировки США.",
@@ -1729,7 +1759,8 @@
         "SCI-07k-dairy.md": "FDA, Major Food Allergens. Рыба и молоко. Только перечень, без переноса требований США к этикетке.",
         "SCI-07l-eggs-poultry-liver.md": "FDA, Major Food Allergens. Яйца входят в перечень. Правила маркировки США не переносить на местную упаковку.",
         "SCI-07m-legumes.md": "Food Allergies, Major Food Allergens. Соя, арахис и древесные орехи. Для уже известной аллергии исключить соответствующий продукт.",
-        "SCI-07p-grains-bread.md": "Major food allergens. Пшеница и молоко. Отличать пищевую аллергию от целиакии."
+        "SCI-07p-grains-bread.md": "Major food allergens. Пшеница и молоко. Отличать пищевую аллергию от целиакии.",
+        "ED-01a-foods.md": "2026-12-23 · Major Food Allergens. Древесные орехи и риск реакций на них."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
@@ -1737,7 +1768,8 @@
         "SCI-07k-dairy.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-07m-legumes.md": "2026-12-20",
-        "SCI-07p-grains-bread.md": "2026-12-20"
+        "SCI-07p-grains-bread.md": "2026-12-20",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "levoMed": {
@@ -2520,16 +2552,18 @@
       "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
       "source_type": "справка для специалистов",
       "status": "verified",
-      "accessed_at": "2026-12-09",
+      "accessed_at": "2026-12-23",
       "scope_by_package": {
         "SCI-14a-potassium.md": "2026-12-09 · Introduction, Food, Deficiency, Potassium and Health, Interactions, Health Risks.",
         "SCI-09c-kidneys-ckd.md": "Salt substitutes и Risks of Excessive Potassium. Калий из пищевых заменителей соли требует согласования при болезни почек.",
-        "SCI-07o-vegetables.md": "Пищевой калий и границы рекомендаций. Показатель состава пищи и концентрация в крови имеют разный смысл."
+        "SCI-07o-vegetables.md": "Пищевой калий и границы рекомендаций. Показатель состава пищи и концентрация в крови имеют разный смысл.",
+        "ED-01a-foods.md": "2026-12-23 · Introduction. Градиент между клеткой и окружающей жидкостью, проведение импульса и сокращение мышц."
       },
       "checked_location": "Introduction, Food, Deficiency, Potassium and Health, Interactions, Health Risks.",
       "checked_at_by_package": {
         "SCI-09c-kidneys-ckd.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-20",
+        "ED-01a-foods.md": "2026-12-23"
       }
     },
     "kLPI": {
@@ -7529,6 +7563,666 @@
       },
       "checked_at_by_package": {
         "SCI-07p-grains-bread.md": "2026-12-20"
+      }
+    },
+    "berrySkin": {
+      "title": "Где в ягоде сосредоточены пигменты",
+      "organization": "C. S. Günther и соавт.",
+      "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00545/full",
+      "doi": "10.3389/fpls.2020.00545",
+      "pmid": "32477384",
+      "publication_date": "2020",
+      "source_type": "анализ плодов",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Results, рис. 2 и 3. Антоцианы кожицы и мякоти Nui и Velluto Blue, гидроксикоричные кислоты. Два сорта, без количественного переноса.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Results, рис. 2 и 3. Антоцианы кожицы и мякоти Nui и Velluto Blue, гидроксикоричные кислоты. Два сорта, без количественного переноса."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "berryWax": {
+      "title": "Бристольский университет · голубой налёт",
+      "organization": "University of Bristol",
+      "url": "https://www.bristol.ac.uk/cabot/news/2024/blueberries.html",
+      "publication_date": "2024",
+      "source_type": "сообщение университета",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Описание опыта R. Middleton и соавт. Рассеяние света, повторная кристаллизация воска на карточке. Не исследование питания.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Описание опыта R. Middleton и соавт. Рассеяние света, повторная кристаллизация воска на карточке. Не исследование питания."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "berryGarden": {
+      "title": "USDA · как голубика попала в сады",
+      "organization": "USDA ARS, National Agricultural Library",
+      "url": "https://agresearchmag.ars.usda.gov/2011/may/nal/",
+      "publication_date": "2011",
+      "source_type": "история селекции",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Заметки Ф. Ковилла, 1910, и абзац об Э. Уайт в Whitesbog. История выращивания в США, без отождествления с конкретной ягодой USDA.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Заметки Ф. Ковилла, 1910, и абзац об Э. Уайт в Whitesbog. История выращивания в США, без отождествления с конкретной ягодой USDA."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "berryMet": {
+      "title": "Что происходит с антоцианами в организме",
+      "organization": "A. Rodriguez-Mateos и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30772905/",
+      "doi": "10.1093/gerona/glz047",
+      "pmid": "30772905",
+      "publication_date": "2019",
+      "source_type": "исследования у людей и эксперимент",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, очищенные пигменты, дикие ягоды, метаболиты в плазме, FMD. Ассоциации у людей, введение метаболитов мышам рассматривается отдельно.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, очищенные пигменты, дикие ягоды, метаболиты в плазме, FMD. Ассоциации у людей, введение метаболитов мышам рассматривается отдельно."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "berryFlow": {
+      "title": "Голубика и сосуды · обзор 2026 года",
+      "organization": "Y. He и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41974068/",
+      "doi": "10.1016/j.nutres.2026.03.007",
+      "pmid": "41974068",
+      "publication_date": "2026",
+      "source_type": "метаанализ",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме и фрагменты издателя, Results, Discussion. Здоровые люди, разные формы, сроки и дозы. 14 испытаний в обзоре, не по каждому исходу.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме и фрагменты издателя, Results, Discussion. Здоровые люди, разные формы, сроки и дозы. 14 испытаний в обзоре, не по каждому исходу."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "berryPressure": {
+      "title": "Обзор 2024 года · давление и кровоток",
+      "organization": "Frontiers in Physiology",
+      "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2024.1368892/full",
+      "doi": "10.3389/fphys.2024.1368892",
+      "publication_date": "2024",
+      "source_type": "систематический обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Abstract, Results, Subgroup analysis. Разные популяции, 16 работ, 11 в метаанализе. Высокая неоднородность по FMD.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Abstract, Results, Subgroup analysis. Разные популяции, 16 работ, 11 в метаанализе. Высокая неоднородность по FMD."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "flowTest": {
+      "title": "Как измеряют расширение артерии",
+      "organization": "D. H. J. Thijssen и соавт.",
+      "url": "https://academic.oup.com/eurheartj/article/40/30/2534/5519997",
+      "doi": "10.1093/eurheartj/ehz350",
+      "publication_date": "2019",
+      "source_type": "консенсус",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Введение, Cuff placement и схема измерения FMD. УЗИ плечевой артерии, значение методики. Не оценка пищевого продукта.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Введение, Cuff placement и схема измерения FMD. УЗИ плечевой артерии, значение методики. Не оценка пищевого продукта."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "berryEyes": {
+      "title": "Антоцианы и зрение после яркого света",
+      "organization": "W. Kalt и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25335781/",
+      "doi": "10.1021/jf503689c",
+      "pmid": "25335781",
+      "publication_date": "2014",
+      "source_type": "два перекрёстных испытания",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, S2 и L1, адаптация к темноте, ночное зрение, восстановление остроты. Значимость в быту неизвестна.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, S2 и L1, адаптация к темноте, ночное зрение, восстановление остроты. Значимость в быту неизвестна."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "avoTree": {
+      "title": "Калифорнийский университет · созревание авокадо",
+      "organization": "University of California, Riverside",
+      "url": "https://avocado.ucr.edu/avocado-faqs",
+      "source_type": "справка",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Avocado FAQs, вопрос о сборе плодов. Различие зрелости на дереве и размягчения после сбора. Срок дома не гарантирован.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Avocado FAQs, вопрос о сборе плодов. Различие зрелости на дереве и размягчения после сбора. Срок дома не гарантирован."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "avoOil": {
+      "title": "Масло в мякоти авокадо",
+      "organization": "R. Pedreschi и соавт.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6606701/",
+      "doi": "10.3389/fpls.2019.00795",
+      "pmid": "31293606",
+      "publication_date": "2019",
+      "source_type": "обзор физиологии плодов",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Раздел о липидах мезокарпия. Масло накапливается во время роста, преобладает олеиновая кислота, состав зависит от места выращивания.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Раздел о липидах мезокарпия. Масло накапливается во время роста, преобладает олеиновая кислота, состав зависит от места выращивания."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "avoCarrot": {
+      "title": "Морковь с авокадо · усвоение каротинов",
+      "organization": "R. E. Kopec и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24899156/",
+      "doi": "10.3945/jn.113.187674",
+      "pmid": "24899156",
+      "publication_date": "2014",
+      "source_type": "два перекрёстных испытания",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, study 2, сырая морковь с Hass и без него, ретиниловые эфиры после еды. Краткосрочный показатель, не проверка зрения.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, study 2, сырая морковь с Hass и без него, ретиниловые эфиры после еды. Краткосрочный показатель, не проверка зрения."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "micelleCar": {
+      "title": "Как кишечник усваивает каротиноиды",
+      "organization": "J. von Lintig и соавт.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7987234/",
+      "publication_date": "2020",
+      "source_type": "обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Всасывание в кишечнике, смешанные мицеллы и перенос в энтероциты. Механизм не задаёт постоянный коэффициент.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Всасывание в кишечнике, смешанные мицеллы и перенос в энтероциты. Механизм не задаёт постоянный коэффициент."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "avoSwap": {
+      "title": "Авокадо и холестерин · сравнение трёх рационов",
+      "organization": "L. Wang и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25567051/",
+      "doi": "10.1161/JAHA.114.001355",
+      "pmid": "25567051",
+      "publication_date": "2015",
+      "source_type": "перекрёстное испытание",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, Methods and Results. 45 участников, каждый рацион пять недель, в одном плод Hass. Липиды, без оценки инфарктов.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, Methods and Results. 45 участников, каждый рацион пять недель, в одном плод Hass. Липиды, без оценки инфарктов."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "avoHAT": {
+      "title": "Исследование HAT · что изменилось за полгода",
+      "organization": "A. H. Lichtenstein и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35861827/",
+      "doi": "10.1161/JAHA.122.025657",
+      "pmid": "35861827",
+      "publication_date": "2022",
+      "source_type": "рандомизированное испытание",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, Methods and Results. 1008 человек с увеличенной окружностью талии, первичный исход по МРТ, липиды как дополнительные исходы.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, Methods and Results. 1008 человек с увеличенной окружностью талии, первичный исход по МРТ, липиды как дополнительные исходы."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "datePalm": {
+      "title": "ФАО · как созревают финики",
+      "organization": "FAO",
+      "url": "https://www.fao.org/4/t0681e/t0681e03.htm",
+      "source_type": "монография",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Date palm products, гл. 1. Стадии khalaal и rutab, влага, окраска, растворимые танины, сахароза. Ход созревания зависит от сорта.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Date palm products, гл. 1. Стадии khalaal и rutab, влага, окраска, растворимые танины, сахароза. Ход созревания зависит от сорта."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "dateHarvest": {
+      "title": "ФАО · сорта и сбор фиников",
+      "organization": "FAO",
+      "url": "https://www.fao.org/4/y4360e/y4360e0d.htm",
+      "source_type": "монография",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Date Palm Cultivation, гл. IX, Rutab и invertase. Примеры стран выращивания Деглет Нур, гидролиз сахарозы. Исторические объёмы не переносить на сегодня.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Date Palm Cultivation, гл. IX, Rutab и invertase. Примеры стран выращивания Деглет Нур, гидролиз сахарозы. Исторические объёмы не переносить на сегодня."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "dateGenes": {
+      "title": "Почему Деглет Нур сохраняет сахарозу",
+      "organization": "J. A. Malek и соавт.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7251787/",
+      "doi": "10.1002/pld3.214",
+      "pmid": "32490345",
+      "publication_date": "2020",
+      "source_type": "генетика растений",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, рис. 1c и 2. Сопоставление 120 образцов, участка с копиями гена инвертазы у Khalas и Deglet Nour. Ассоциация, не полный прогноз вкуса.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, рис. 1c и 2. Сопоставление 120 образцов, участка с копиями гена инвертазы у Khalas и Deglet Nour. Ассоциация, не полный прогноз вкуса."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "datePhenols": {
+      "title": "Фенольные соединения трёх сортов фиников",
+      "organization": "W. Kchaou и соавт.",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1155/2014/367681",
+      "doi": "10.1155/2014/367681",
+      "publication_date": "2014",
+      "source_type": "лабораторная работа",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Results, табл. 1. Суммарные фенольные соединения экстрактов, включая Deglet Nour. Не свидетельство лечебного эффекта.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Results, табл. 1. Суммарные фенольные соединения экстрактов, включая Deglet Nour. Не свидетельство лечебного эффекта."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "dateSugar": {
+      "title": "Финики и изюм · исследование при диабете",
+      "organization": "A. E. Butler и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36079749/",
+      "doi": "10.3390/nu14173491",
+      "pmid": "36079749",
+      "publication_date": "2022",
+      "source_type": "рандомизированное испытание",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, Results и рис. 2. Глюкоза натощак и HbA1c за 12 недель. Нет группы без сухофруктов и основания считать результат специфичным для Деглет Нур.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, Results и рис. 2. Глюкоза натощак и HbA1c за 12 недель. Нет группы без сухофруктов и основания считать результат специфичным для Деглет Нур."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "walOil": {
+      "title": "Жирные кислоты грецкого ореха",
+      "organization": "M. L. Martínez и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20586084/",
+      "doi": "10.1002/jsfa.4059",
+      "pmid": "20586084",
+      "publication_date": "2010",
+      "source_type": "обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, Juglans regia, состав масла и преобладание линолевой кислоты. Без расчёта для конкретного ядра.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, Juglans regia, состав масла и преобладание линолевой кислоты. Без расчёта для конкретного ядра."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "walSkin": {
+      "title": "Тонкая кожица и ядро под ней",
+      "organization": "M. Colarič и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16076123/",
+      "doi": "10.1021/jf050721n",
+      "pmid": "16076123",
+      "publication_date": "2005",
+      "source_type": "анализ плодов",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, HPLC. Эллаговая и другие фенольные кислоты в кожице и остальной части ядра сравнивали на равную массу. Не эффект у человека.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, HPLC. Эллаговая и другие фенольные кислоты в кожице и остальной части ядра сравнивали на равную массу. Не эффект у человека."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "walLipids": {
+      "title": "Грецкие орехи и липиды крови · 26 испытаний",
+      "organization": "M. Guasch-Ferré и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29931130/",
+      "doi": "10.1093/ajcn/nqy091",
+      "pmid": "29931130",
+      "publication_date": "2018",
+      "source_type": "метаанализ",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, Results. Холестерин ЛПНП и общий, триглицериды, апоB, давление и вес. Контрольные рационы различались.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, Results. Холестерин ЛПНП и общий, триглицериды, апоB, давление и вес. Контрольные рационы различались."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "walLipids22": {
+      "title": "Обзор 2022 года · липиды крови",
+      "organization": "S. M. Alshahrani и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36364723/",
+      "doi": "10.3390/nu14214460",
+      "pmid": "36364723",
+      "publication_date": "2022",
+      "source_type": "метаанализ",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, 13 РКИ за 2010–2022 годы, ЛПНП и триглицериды. Возможны смещения и общие работы с обзором 2018 года.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, 13 РКИ за 2010–2022 годы, ЛПНП и триглицериды. Возможны смещения и общие работы с обзором 2018 года."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "walBrain": {
+      "title": "WAHA · два года наблюдений за памятью и мышлением",
+      "organization": "A. Sala-Vila и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31912155/",
+      "doi": "10.1093/ajcn/nqz328",
+      "pmid": "31912155",
+      "publication_date": "2020",
+      "source_type": "рандомизированное испытание",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, Methods и Results. Общий показатель когнитивных функций. Результат одного центра в дополнительном анализе не заменяет основной.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, Methods и Results. Общий показатель когнитивных функций. Результат одного центра в дополнительном анализе не заменяет основной."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "turUSDA": {
+      "title": "USDA · молотая куркума, таблицы состава",
+      "organization": "USDA ARS",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg02.pdf#page=137",
+      "publication_date": "2015",
+      "source_type": "таблица состава",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "SR28, NDB 02043, стр. 137–139, Spices, turmeric, ground. Съедобная часть, без отходов. Проверка совпадающей формы и разрядности, отдельный выпуск от SR Legacy.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "SR28, NDB 02043, стр. 137–139, Spices, turmeric, ground. Съедобная часть, без отходов. Проверка совпадающей формы и разрядности, отдельный выпуск от SR Legacy."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "turFDC": {
+      "title": "Состав · запись USDA 172231",
+      "organization": "FoodCompositionAfrica, USDA SR Legacy",
+      "url": "https://foodcompositionafrica.com/foods/usda-172231.html",
+      "publication_date": "2018",
+      "source_type": "отображение записи USDA",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Таблица 172231, 123 поля на 100 г. В копии округлены 1005, 1051, 1062, 1258, уточнены по NDB 02043. Отсутствующий крахмал не равен нулю.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Таблица 172231, 123 поля на 100 г. В копии округлены 1005, 1051, 1062, 1258, уточнены по NDB 02043. Отсутствующий крахмал не равен нулю."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "turID": {
+      "title": "USDA · соответствие кодов FDC и NDB",
+      "organization": "Spice & Simmer, USDA SR Legacy",
+      "url": "https://spicesimmersite.com/reference/food/172231",
+      "publication_date": "2018",
+      "source_type": "индекс записи USDA",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Record identity, NDB 2043 = FDC 172231, шесть основных полей. Вторичное отображение записи, без повторной загрузки архива.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Record identity, NDB 2043 = FDC 172231, шесть основных полей. Вторичное отображение записи, без повторной загрузки архива."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "turNCCIH": {
+      "title": "NIH · куркума, куркумин и добавки",
+      "organization": "NIH NCCIH",
+      "url": "https://www.nccih.nih.gov/health/turmeric",
+      "publication_date": "2025-04",
+      "source_type": "справка",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Background, What Have We Learned, Safety. Вид, часть, история, куркуминоиды, пиперин, печень, беременность. Состав добавок разный.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Background, What Have We Learned, Safety. Вид, часть, история, куркуминоиды, пиперин, печень, беременность. Состав добавок разный."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "turScent": {
+      "title": "Что придаёт куркуме аромат",
+      "organization": "N. Laokuldilok и соавт.",
+      "url": "https://li01.tci-thaijo.org/index.php/fabjournal/article/view/78266",
+      "doi": "10.14456/fabj.2015.21",
+      "source_type": "анализ ароматических веществ",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, GC-MS, GC-O, сенсорный анализ. Конкретные экстракты свежих и сухих корневищ. В выпуске указан 2015, в цитировании сайта 2017.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, GC-MS, GC-O, сенсорный анализ. Конкретные экстракты свежих и сухих корневищ. В выпуске указан 2015, в цитировании сайта 2017."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "turTrad": {
+      "title": "Европейское агентство лекарственных средств · история применения",
+      "organization": "EMA, HMPC",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/curcumae-longae-rhizoma",
+      "publication_date": "2018",
+      "source_type": "монография и резюме",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "What are the HMPC conclusions и evidence. Традиционное применение при лёгких пищеварительных жалобах, недостаточно клинических данных.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "What are the HMPC conclusions и evidence. Традиционное применение при лёгких пищеварительных жалобах, недостаточно клинических данных."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "turKnee": {
+      "title": "Экстракт и боль в колене · испытание с плацебо",
+      "organization": "Z. Wang и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32926799/",
+      "doi": "10.7326/M20-0990",
+      "pmid": "32926799",
+      "publication_date": "2020",
+      "source_type": "рандомизированное испытание",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме, Results и Primary Funding Source. Боль, выпот и синовит по МРТ. 12 недель, 70 участников, конкретный экстракт, участие производителя в финансировании.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме, Results и Primary Funding Source. Боль, выпот и синовит по МРТ. 12 недель, 70 участников, конкретный экстракт, участие производителя в финансировании."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "turReview": {
+      "title": "Кокрейновский обзор · добавки при артрозе",
+      "organization": "I. Shirinsky и соавт.",
+      "url": "https://www.cochrane.org/evidence/CD014683_what-are-benefits-and-risks-turmeric-curcuma-longa-supplements-people-osteoarthritis",
+      "doi": "10.1002/14651858.CD014683.pub2",
+      "publication_date": "2026-11",
+      "source_type": "систематический обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме Cochrane, Main results, Limitations. Поиск до 07.11.2025, только коленный сустав, низкая уверенность в пользе и очень низкая в оценке нежелательных явлений.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме Cochrane, Main results, Limitations. Поиск до 07.11.2025, только коленный сустав, низкая уверенность в пользе и очень низкая в оценке нежелательных явлений."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "turTGA": {
+      "title": "TGA · добавки и печень",
+      "organization": "Therapeutic Goods Administration",
+      "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/medicines-containing-turmeric-or-curcumin-risk-liver-injury",
+      "publication_date": "2023-08-15",
+      "source_type": "предупреждение регулятора",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Link with liver injury, Information for consumers. Редкие случаи на фоне препаратов, признаки и срочные действия, граница обычных пищевых количеств.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Link with liver injury, Information for consumers. Редкие случаи на фоне препаратов, признаки и срочные действия, граница обычных пищевых количеств."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "turANSES": {
+      "title": "ANSES · взаимодействия с лекарствами",
+      "organization": "ANSES",
+      "url": "https://www.anses.fr/en/news/adverse-effects-associated-consumption-food-supplements-containing-turmeric",
+      "publication_date": "2022-06-27",
+      "source_type": "предупреждение регулятора",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Ограничения для добавок при заболеваниях желчевыводящих путей и взаимодействия с антикоагулянтами, противоопухолевыми средствами и иммунодепрессантами.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Ограничения для добавок при заболеваниях желчевыводящих путей и взаимодействия с антикоагулянтами, противоопухолевыми средствами и иммунодепрессантами."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "dateA1c": {
+      "title": "NIDDK · что показывает гликированный гемоглобин",
+      "organization": "NIDDK",
+      "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test",
+      "source_type": "справка",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "What is the A1C test? Средняя глюкоза крови за три месяца, не отдельный подъём после еды.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "What is the A1C test? Средняя глюкоза крови за три месяца, не отдельный подъём после еды."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "walCompare": {
+      "title": "Чем различаются масла разных орехов",
+      "organization": "Genes & Nutrition",
+      "url": "https://link.springer.com/article/10.1186/s12263-019-0628-8",
+      "source_type": "обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Nuts, fatty acids, ссылки 5 и 6. Сравнение долей АЛК у орехов, не индивидуальная концентрация для поля 1404.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Nuts, fatty acids, ссылки 5 и 6. Сравнение долей АЛК у орехов, не индивидуальная концентрация для поля 1404."
+      },
+      "doi": "10.1186/s12263-019-0628-8",
+      "publication_date": "2019",
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "avoHass": {
+      "title": "Как появился сорт Хасс",
+      "organization": "Калифорнийский университет в Риверсайде, Avocado Society Yearbook",
+      "url": "https://avocado.ucr.edu/short-history-hass-avocado",
+      "publication_date": "1973–1974",
+      "source_type": "история селекции",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "A Short History of the Hass Avocado, абзацы 1–3. Свидетельство о выборе детей и патенте. Родословная сеянца точно не известна.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "A Short History of the Hass Avocado, абзацы 1–3. Свидетельство о выборе детей и патенте. Родословная сеянца точно не известна."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "dateAncient": {
+      "title": "Семь пальм из древних семян",
+      "organization": "M. Gros-Balthazard и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33941705/",
+      "doi": "10.1073/pnas.2025337118",
+      "pmid": "33941705",
+      "publication_date": "2021",
+      "source_type": "археоботаника",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Резюме и раздел Genome Resequencing, археологические находки в Иудейской пустыне, радиоуглеродные даты и геномы семи растений. Без отождествления с Деглет Нур.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме и раздел Genome Resequencing, археологические находки в Иудейской пустыне, радиоуглеродные даты и геномы семи растений. Без отождествления с Деглет Нур."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
+      }
+    },
+    "walRoute": {
+      "title": "Грецкий орех на Шёлковом пути",
+      "organization": "P. Pollegioni и соавт.",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0135980",
+      "doi": "10.1371/journal.pone.0135980",
+      "publication_date": "2015",
+      "source_type": "генетика популяций и история",
+      "status": "verified",
+      "accessed_at": "2026-12-23",
+      "checked_location": "Рис. 1–2 и обсуждение, сравнение Shouli, Anatolia и Yakkatut. Роль древней торговли предполагается по сходству популяций, маршрут конкретного семени неизвестен.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Рис. 1–2 и обсуждение, сравнение Shouli, Anatolia и Yakkatut. Роль древней торговли предполагается по сходству популяций, маршрут конкретного семени неизвестен."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-23"
       }
     }
   },
