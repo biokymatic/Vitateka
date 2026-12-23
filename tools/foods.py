@@ -30,9 +30,16 @@ REFERENCE_NAMES = {
 }
 PACKAGES = ('SCI-07i-foods.md', 'SCI-07j-fish.md', 'SCI-07k-dairy.md',
             'SCI-07l-eggs-poultry-liver.md', 'SCI-07m-legumes.md', 'SCI-07n-leafy-greens.md',
-            'SCI-07o-vegetables.md', 'SCI-07p-grains-bread.md', 'ED-01a-foods.md')
+            'SCI-07o-vegetables.md', 'SCI-07p-grains-bread.md', 'ED-01a-foods.md',
+            'ED-01b-fruit.md')
 # Только явные слова из B. Связь с конкретной формой гарнира остаётся в kitchen.js.
 LINKS = {
+    '167746': [('витамин C', 'vit/C'), ('железо', 'nut/1089'), ('пищевые волокна', 'nut/1079'),
+               ('зубы', 'topic/teeth')],
+    '169105': [('витамин A', 'vit/A'), ('сетчатке', 'topic/vision'), ('витамина C', 'vit/C'),
+               ('клетчатка', 'nut/1079'), ('фолатов', 'vit/B9'), ('калия', 'nut/1092')],
+    '171722': [('клетчатка', 'nut/1079'), ('витамин C', 'vit/C'), ('витамин E', 'vit/E'),
+               ('марганец', 'nut/1101')],
     '171998': [('белка', 'nut/1003'), ('ЭПК', 'nut/1278'), ('ДГК', 'nut/1272'),
                ('витамина D', 'vit/D')],
     '172217': [('кальция', 'nut/1087'), ('лейцин', 'nut/1213'), ('лактозы', 'nut/1013')],
@@ -126,6 +133,9 @@ def build():
     for package in PACKAGES:
         content = (ROOT / package).read_text(encoding='utf-8')
         for route, caption, body in cards(package):
+            # В одном редакционном пакете могут быть и продукты, и тематические статьи.
+            if not route.startswith('food/'):
+                continue
             kind, key = route.split('/')
             row = routes[route]
             if (kind != 'food' or key in result or row['package'] != package or

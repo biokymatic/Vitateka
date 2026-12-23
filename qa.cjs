@@ -11,6 +11,10 @@ const catalog=run(`({T,V,F,vitamins,ids:[...core,...extraNutrients,...mineralIds
  portionExamples,portionText,nutrientGuides,foodGuides,topicGuides,sources:D.sources,crosslinks:D.crosslinks,amountUnit,balance,food,kitchen:window.foodKitchen})`);
 require('./tools/claims.cjs')(catalog,impact?process.argv[3]:null,coverageReport);
 if(impact || coverageReport)process.exit(0);
+if(process.argv[2]==='--fruit'){
+ checkFruitAndDrinks();
+ process.exit(0);
+}
 if(process.argv[2]==='--editorial'){
  checkEditorialFoods();
  process.exit(0);
@@ -18,6 +22,7 @@ if(process.argv[2]==='--editorial'){
 checkGrains();
 if(process.argv[2]==='--grains')process.exit(0);
 checkEditorialFoods();
+checkFruitAndDrinks();
 const call=action=>handlers.submit({preventDefault(){}});
 const rows=run('Object.values(V)');
 for(const v of rows){const html=run('food('+v.id+')');assert(html.includes('food-'+v.food_id+'.webp'));assert(!html.includes('>undefined<'));for(const file of html.matchAll(/src="([^"]+)"/g))assert(fs.existsSync(path.join(base,file[1])));}
@@ -93,6 +98,37 @@ function checkEditorialFoods(){
  checkTotal([{vid:172231,g:1}],1009,0,0);
  checkTotal([{vid:172231,g:1},{vid:171711,g:100}],1079,2.627);
  console.log('ED-01a · five food guides, catalog counts, queries, portions and missing fields passed.');
+}
+// ED-01b. Сахара целого плода, а не расчёт напитка по плодам.
+function checkFruitAndDrinks(){
+ const snapshot=run('JSON.stringify(state)');
+ for(const id of [167746,169105,171722]){
+  const html=catalog.food(id), guide=catalog.foodGuides[id];
+  const text=html.replace(/<[^>]*>/g,'');
+  assert(html.split('class="actions"')[0].replace(/<[^>]*>/g,'').includes(guide.paragraphs[0]));
+  assert(text.includes(guide.paragraphs.at(-1)));
+  assert(!/взвесьте|взвесить|отмерьте|посмотрите|сравните|undefined|NaN/i.test(text),id);
+ }
+ const cran=catalog.food(171722).split('<h2>Состав')[0];
+ assert(cran.includes('варфарина') && cran.includes('помощь нужна срочно'));
+ for(const id of ['juice','sweetdrinks']){
+  const t=catalog.T[id], html=run('topic('+JSON.stringify(id)+')');
+  assert.equal(t.section,'Лучше реже');
+  assert(t.related.includes('teeth') && t.related.includes(id==='juice'?'sweetdrinks':'juice'));
+  const story=html.split('<h2>Продукты</h2>')[0].replace(/<[^>]*>/g,'');
+  assert(story.includes('свободн') && story.includes(t.intro) && !/умножьте|взвесьте|подсчитайте|undefined|NaN/i.test(story));
+  assert(t.food_order.every(k=>catalog.V[k].topic_ids.includes(id)));
+ }
+ checkPortion(167746,20,1162,10.6);
+ checkTotal([{vid:167746,g:20}],1010,0,0);
+ checkPortion(169105,90,1120,366.3);
+ checkPortion(169105,90,1106,30.6);
+ checkPortion(169105,90,2000,9.522);
+ checkPortion(171722,50,1079,1.8);
+ checkTotal([{vid:171722,g:50}],1120,0,1);
+ checkTotal([{vid:167746,g:20},{vid:169105,g:90},{vid:171722,g:50}],1162,41.63);
+ assert.equal(run('JSON.stringify(state)'),snapshot);
+ console.log('ED-01b · fruit composition, missing values, warnings and drink topics passed.');
 }
 // SCI-07p и SCI-10a. Готовый гарнир и доля сухой крупы в каше.
 function checkGrains(){

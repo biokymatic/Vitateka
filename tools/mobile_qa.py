@@ -326,24 +326,48 @@ EDITORIAL_FOODS = {
 }
 
 
-def capture_food_guides(browser, output):
+FRUIT_FOODS = {
+    '167746': '06-Лимон',
+    '169105': '07-Мандарин',
+    '171722': '08-Клюква',
+}
+FRUIT_TOPICS = {'juice': '09-Фруктовый-сок', 'sweetdrinks': '10-Сладкая-газировка'}
+
+
+def open_topic(page, key):
+    page.locator('#nav [data-id="diets"]').click()
+    category = page.evaluate('key=>T[key].section', key)
+    if key in ('ldl', 'kidney', 't2', 'insulin'):
+        assert category == 'При заболеваниях и состояниях'
+    if key in FRUIT_TOPICS:
+        assert category == 'Лучше реже'
+    main = page.locator('main')
+    main.locator(f'[data-route="section"][data-id="{category}"]').click()
+    main.locator(f'[data-route="topic"][data-id="{key}"]').click()
+    assert page.evaluate("current.id") == key
+
+
+def capture_guides(browser, output, cards, *, topics=False):
     """Снимки запущенного приложения. Меняются только размер окна и раскрытие разделов."""
     output.mkdir(parents=True, exist_ok=True)
-    for key, name in EDITORIAL_FOODS.items():
+    for key, name in cards.items():
         width = 430
         p = browser.new_page(viewport={'width': width, 'height': 844}, device_scale_factor=2,
                              is_mobile=True, has_touch=True, reduced_motion='reduce')
         p.on('pageerror', lambda e: errors.append(str(e)))
         p.on('response', lambda r: errors.append(str(r.status)+' '+r.url) if r.status >= 400 else None)
         p.goto(url)
-        p.locator('#nav [data-id="catalog"]').click()
-        base = p.evaluate('id => V[id].food_id', key)
-        p.locator(f'main .food-tile[data-id="{base}"]').click()
-        if str(base) != key:
-            p.locator(f'main [data-do="form"][data-id="{key}"]').click()
+        if topics:
+            open_topic(p, key)
+        else:
+            p.locator('#nav [data-id="catalog"]').click()
+            base = p.evaluate('id => V[id].food_id', key)
+            p.locator(f'main .food-tile[data-id="{base}"]').click()
+            if str(base) != key:
+                p.locator(f'main [data-do="form"][data-id="{key}"]').click()
         assert p.evaluate('current.id') == key
         p.evaluate("Promise.all([document.fonts.ready,...Array.from(document.images,i=>i.decode())]).then(()=>true)")
-        for full in (False, True):
+        for full in ((False,) if topics else (False, True)):
             p.evaluate("""full => {
                 for(const d of document.querySelectorAll('main details')) {
                     const t=d.querySelector('summary').textContent.trim();
@@ -359,13 +383,16 @@ def capture_food_guides(browser, output):
                 document.querySelector('main > :last-child').getBoundingClientRect().bottom <=
                     document.querySelector('#nav').getBoundingClientRect().top""", timeout=4000)
             assert p.evaluate("""() => {
-                const g=foodGuides[current.id], m=document.querySelector('main');
-                const text=m.innerText;
-                return [g.title,...g.paragraphs].every(s=>text.split(s).length===2)
-                    && g.sources.every(([,u])=>[...m.querySelectorAll('a')].some(a=>
+                const m=document.querySelector('main'), text=m.innerText;
+                const t=topicGuides[current.id], g=foodGuides[current.id];
+                const parts=t ? [t.headline,t.intro,t.text,t.practice,t.scope].join('\\n\\n').split('\\n\\n')
+                              : [g.title,...g.paragraphs];
+                const urls=t ? t.source_ids.map(k=>D.sources[k].url) : g.sources.map(([,u])=>u);
+                return parts.every(s=>text.split(s).length===2)
+                    && urls.every(u=>[...m.querySelectorAll('a')].some(a=>
                         a.getAttribute('href')===u && a.getClientRects().length));
             }"""), key
-            if full:
+            if full or topics:
                 assert p.locator('main details:not([open])').count()==0
             filename = name + ('-состав' if full else '') + '.png'
             p.screenshot(path=output/filename, full_page=True, animations='disabled')
@@ -577,19 +604,10 @@ def check_topic_guides(browser, only=None):
     main = p.locator('main')
     initial = p.evaluate("localStorage.getItem('list.nutrition.v1')")
 
-    def open_topic(key):
-        p.locator('#nav [data-id="diets"]').click()
-        category = p.evaluate('key=>T[key].section', key)
-        if key in ('ldl', 'kidney', 't2', 'insulin'):
-            assert category == 'При заболеваниях и состояниях'
-        main.locator(f'[data-route="section"][data-id="{category}"]').click()
-        main.locator(f'[data-route="topic"][data-id="{key}"]').click()
-        assert p.evaluate("current.id") == key
-
     guides = p.evaluate('topicGuides')
     for key in only or guides:
         guide = guides[key]
-        open_topic(key)
+        open_topic(p, key)
         before = main.inner_text()
         if key == 't2':
             warning = before.split('Продукты')[0]
@@ -627,11 +645,11 @@ def check_topic_guides(browser, only=None):
     assert p.evaluate("localStorage.getItem('list.nutrition.v1')") == initial
     if only:
         p.close()
-        print('Selected topic guides, cautions, breakfast and links passed')
+        print('Selected topic guides and links passed:', ', '.join(only))
         return
 
     for key, vid, grams in [('muscles', '172475', '50'), ('vision', '170420', '80')]:
-        open_topic(key)
+        open_topic(p, key)
         main.locator(f'[data-route="food"][data-id="{vid}"]').click()
         main.locator('[data-do="eat"]').click()
         assert p.locator('#mealvariant').input_value() == vid
@@ -1078,7 +1096,13 @@ if __name__ == '__main__':
             check_food_guides(browser, EDITORIAL_FOODS)
             check_spice(browser)
             if '--screenshots' in sys.argv:
-                capture_food_guides(browser, snap)
+                capture_guides(browser, snap, EDITORIAL_FOODS)
+        elif '--fruit' in sys.argv:
+            check_food_guides(browser, FRUIT_FOODS)
+            check_topic_guides(browser, FRUIT_TOPICS)
+            if '--screenshots' in sys.argv:
+                capture_guides(browser, snap, FRUIT_FOODS)
+                capture_guides(browser, snap, FRUIT_TOPICS, topics=True)
         elif '--grains' in sys.argv:
             check_food_guides(browser, GRAIN_MASSES)
             check_topic_guides(browser, ('t2', 'insulin'))

@@ -6,6 +6,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1] / 'research'
 GROUPS = {
+    'От дольки до стакана': ('ED-01b-fruit.md',),
     'Первая редакционная пятёрка': ('ED-01a-foods.md',),
     'Витамины': ('SCI-02a-A-C-E-K.md', 'SCI-01-vitamin-d.md',
                  'SCI-02b-B1-B2-B3-B5.md', 'SCI-02c-B6-B7-B9-B12.md'),

@@ -8,8 +8,11 @@ from carbohydrates import LABELS, bind_links
 from reading import ROOT, cards
 
 PACKAGES = ('SCI-09a-vision-muscles.md', 'SCI-09b-heart-ldl.md',
-            'SCI-09c-kidneys-ckd.md', 'SCI-10a-diabetes-insulin.md')
+            'SCI-09c-kidneys-ckd.md', 'SCI-10a-diabetes-insulin.md',
+            'ED-01b-fruit.md')
 LINKS = {
+    'juice': [('витамин A', 'vit/A'), ('витамин C', 'vit/C'), ('клетчатки', 'nut/1079')],
+    'sweetdrinks': [('воде', 'nut/1051'), ('сахароза', 'nut/1010'), ('кальций', 'nut/1087')],
     'vision': [('витамин A', 'vit/A'), ('бета-каротина', 'nut/1107'),
                ('Лютеин и зеаксантин', 'nut/1123'), ('ДГК', 'nut/1272'),
                ('Жир', 'nut/1004')],
@@ -27,6 +30,9 @@ LINKS = {
 }
 NAMES = {
     **LABELS,
+    'whoSugars': 'ВОЗ · рекомендации по потреблению сахаров',
+    'whoIntrinsic': 'ВОЗ · сахара целого плода и сока',
+    'a': 'NIH · как каротиноиды превращаются в витамин A',
     'hypoNHS': 'NHS · как помочь при низком уровне сахара в крови',
     'waterNKF': 'Национальный почечный фонд США · вода и почки',
     'nnrWater': 'Северные рекомендации по питанию · водный баланс',
@@ -52,6 +58,9 @@ def build():
     for package in PACKAGES:
         content = (ROOT / package).read_text(encoding='utf-8')
         for route, caption, body in cards(package):
+            # В одном редакционном пакете могут быть и продукты, и тематические статьи.
+            if not route.startswith('topic/'):
+                continue
             kind, key = route.split('/')
             row = routes[route]
             if (kind != 'topic' or key in topics or row['package'] != package or
