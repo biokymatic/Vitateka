@@ -6,6 +6,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1] / 'research'
 GROUPS = {
+    'Первая редакционная пятёрка': ('ED-01a-foods.md',),
     'Витамины': ('SCI-02a-A-C-E-K.md', 'SCI-01-vitamin-d.md',
                  'SCI-02b-B1-B2-B3-B5.md', 'SCI-02c-B6-B7-B9-B12.md'),
     'Минералы': ('SCI-03b-trace-elements.md', 'SCI-03a-major-minerals.md'),
@@ -31,6 +32,9 @@ GROUPS = {
 
 
 def cards(pkg):
+    # Прежние A/B/C храним в исходных пакетах. В выдаче у формы одна редакция.
+    with (ROOT / 'coverage.tsv').open(encoding='utf-8', newline='') as stream:
+        active = {r['target_id']: r['package'] for r in csv.DictReader(stream, delimiter='\t')}
     source = (ROOT / pkg).read_text(encoding='utf-8')
     if pkg.startswith('SCI-01-'):
         body = source.split('## B. Текст для экрана · vit/D\n')[1].split('## C.')[0]
@@ -40,6 +44,8 @@ def cards(pkg):
         if section.startswith(('food/', 'topic/', 'vit/', 'nut/', 'family/')):
             header, text = section.split('\n', 1)
             key, title = header.split(' · ', 1)
+            if key.startswith('food/') and active[key] != pkg:
+                continue
             if key.startswith(('nut/', 'family/')) and '**B · Для читателя.**' not in text:
                 continue
             body = text.split('**B · ')[1].split('**C · ')[0].split('** ', 1)[1].strip()

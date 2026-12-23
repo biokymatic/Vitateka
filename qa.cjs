@@ -11,18 +11,23 @@ const catalog=run(`({T,V,F,vitamins,ids:[...core,...extraNutrients,...mineralIds
  portionExamples,portionText,nutrientGuides,foodGuides,topicGuides,sources:D.sources,crosslinks:D.crosslinks,amountUnit,balance,food,kitchen:window.foodKitchen})`);
 require('./tools/claims.cjs')(catalog,impact?process.argv[3]:null,coverageReport);
 if(impact || coverageReport)process.exit(0);
+if(process.argv[2]==='--editorial'){
+ checkEditorialFoods();
+ process.exit(0);
+}
 checkGrains();
 if(process.argv[2]==='--grains')process.exit(0);
+checkEditorialFoods();
 const call=action=>handlers.submit({preventDefault(){}});
 const rows=run('Object.values(V)');
 for(const v of rows){const html=run('food('+v.id+')');assert(html.includes('food-'+v.food_id+'.webp'));assert(!html.includes('>undefined<'));for(const file of html.matchAll(/src="([^"]+)"/g))assert(fs.existsSync(path.join(base,file[1])));}
-assert.equal(rows.length,133);
+assert.equal(rows.length,134);
 const topics=run('Object.entries(T)');
 for(const [k,t] of topics){run('topic('+JSON.stringify(k)+')');assert(t.source_ids.every(i=>run('D.sources['+JSON.stringify(i)+']')));}
 for(const k of run('Object.keys(vitamins)'))run('vitamin('+JSON.stringify(k)+')');
 for(const k of run('[...core,...mineralIds,...extraNutrients]'))run('nutrient('+k+')');
 assert(run('D.crosslinks.every(([a,b])=>T[a]&&T[b])'));
-assert.equal((run('catalogResults()').match(/class="food-tile"/g)||[]).length,120);
+assert.equal((run('catalogResults()').match(/class="food-tile"/g)||[]).length,121);
 run("go('catalog');foodQuery='чечевица'");assert.equal((run('catalogResults()').match(/class="food-tile"/g)||[]).length,1);
 run("go('food',172421);go('food',170108);window.atlasBack()");assert.equal(run('current.id'),'172421');
 run('eatForm(172421)');node('#grams').value='150';node('#edate').value=run('localDay()');node('#etime').value='11:10';node('#enote').value='';node('#mealvariant').value='172421';call();
@@ -44,6 +49,50 @@ function checkTotal(entries, nutrient, expected, known=entries.length) {
 }
 function checkPortion(vid, g, nutrient, expected) {
  checkTotal([{vid,g}],nutrient,expected);
+}
+// ED-01a. Проверка выбранных форм проходит отдельно от полного прогона.
+function checkEditorialFoods(){
+ const forms=[171711,171705,171726,170187,172231];
+ const meta=run('D.metadata.coverage'), variants=Object.values(catalog.V);
+ assert.equal(meta.foods,Object.keys(catalog.F).length);
+ assert.equal(meta.variants,variants.length);
+ const fields=variants.flatMap(v=>Object.keys(v.values));
+ assert.equal(meta.nutrient_values,fields.length);
+ assert.equal(meta.nutrients_with_data,new Set(fields).size);
+ for(const id of forms){
+  const guide=catalog.foodGuides[id], html=catalog.food(id), v=catalog.V[id];
+  const text=html.replace(/<[^>]*>/g,'');
+  assert(guide && fs.existsSync(path.join(base,'food-'+id+'.webp')),id);
+  assert(html.includes('food-'+id+'.webp') && !/undefined|NaN|claim_id/.test(text),id);
+  const before=html.split('class="actions"')[0].replace(/<[^>]*>/g,'');
+  assert(before.includes(guide.paragraphs[0]),id);
+  for(const paragraph of guide.paragraphs){
+   assert.equal(text.split(paragraph).length,2,id);
+   assert(!/взвесьте|отмерьте|дневник|промойте|на весы|стоит добавить/i.test(paragraph),id);
+  }
+  const pair=html.split('class="kitchen paper"')[1].split('</section>')[0];
+  assert(pair.replace(/<[^>]*>/g,'').includes(guide.paragraphs.at(-1)),id);
+  assert(v.topic_ids.every(key=>catalog.T[key].food_relations[id]),id);
+ }
+ for(const term of ['куркума','молотая куркума','Curcuma longa','финики','финики Деглет Нур']){
+  const matches=run('matchesFood('+JSON.stringify(term)+')');
+  assert.deepEqual(variants.filter(v=>matches(v.id)).map(v=>v.id).join(','),term.startsWith('финики')?'171726':'172231');
+ }
+ const spice=catalog.V[172231];
+ assert.equal(Object.keys(spice.values).length,123);
+ assert.equal(catalog.F[172231].group,'Пряности');
+ assert.equal(spice.portion_g,1);
+ checkPortion(171711,100,1185,19.3);
+ checkPortion(171705,70,1292,6.8593);
+ checkPortion(171705,70,1079,4.69);
+ checkPortion(171726,30,2000,19.005);
+ checkPortion(170187,25,1293,11.7935);
+ checkTotal([{vid:170187,g:25}],1404,0,0);
+ checkPortion(172231,1,1101,0.198);
+ checkPortion(172231,1,1089,0.55);
+ checkTotal([{vid:172231,g:1}],1009,0,0);
+ checkTotal([{vid:172231,g:1},{vid:171711,g:100}],1079,2.627);
+ console.log('ED-01a · five food guides, catalog counts, queries, portions and missing fields passed.');
 }
 // SCI-07p и SCI-10a. Готовый гарнир и доля сухой крупы в каше.
 function checkGrains(){
@@ -818,7 +867,7 @@ assert(run("mineralBalanceHelp('1088',null,1,2)").includes('В сумму вош
 assert(!run("mineralBalanceHelp('1088',null,2,2)"));
 run("state.standard="+JSON.stringify(savedStandard)+";state.profile="+JSON.stringify(savedProfile));
 const p=JSON.parse(store.get('list.nutrition.v1'));assert(p.journal.length===1&&p.shop.length===1&&p.profile);
-console.log('Passed',rows.length,'food variants,',topics.length,'topics, 120 images, all nutrients, search, back stack, meal entry, purchases, saved state and daily/weekly/partial/missing calculations. Fe',iron,'mg for 150g,',fraction.toFixed(2),'percent.');
+console.log('Passed',rows.length,'food variants,',topics.length,'topics, 121 images, all nutrients, search, back stack, meal entry, purchases, saved state and daily/weekly/partial/missing calculations. Fe',iron,'mg for 150g,',fraction.toFixed(2),'percent.');
 assert(run('!T.bleeding && T.menses.title==="Ритм цикла"'));
 assert(run('Object.values(V).every(v=>v.topic_ids.every(id=>!!T[id]))'));
 assert(run("food(169097).includes('data-route=\"vit\" data-id=\"C\"') && food(169097).includes('data-route=\"food\" data-id=\"172421\"')"));

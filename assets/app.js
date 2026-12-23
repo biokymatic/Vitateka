@@ -143,7 +143,7 @@ function pic(food, cls='pic') {
   if(cls==='pic'||cls==='gallery-image')return '<span aria-hidden="true" class="thumb '+(cls==='gallery-image'?'mini':cls)+' f'+food.id+'"></span>';
   return '<img class="'+cls+' food-art" alt="" decoding="async" src="food-'+food.id+'.webp">';
 }
-const groupList=Array.from(new Set(byName.map(f=>f.group))).sort((a,b)=>['Овощи','Фрукты','Крупы','Орехи','Яйца','Рыба','Грибы'].findIndex(x=>a.startsWith(x))-['Овощи','Фрукты','Крупы','Орехи','Яйца','Рыба','Грибы'].findIndex(x=>b.startsWith(x)));
+const groupList=Array.from(new Set(byName.map(f=>f.group))).sort((a,b)=>['Овощи','Фрукты','Крупы','Орехи','Яйца','Рыба','Грибы','Пряности'].findIndex(x=>a.startsWith(x))-['Овощи','Фрукты','Крупы','Орехи','Яйца','Рыба','Грибы','Пряности'].findIndex(x=>b.startsWith(x)));
 function listrow(title,sub,p,id,thumb=''){return route(thumb+'<span class="copy"><strong>'+safe(title)+'</strong>'+(sub?'<small>'+safe(sub)+'</small>':'')+'</span><span class="arrow">›</span>',p,id,'listbtn')}
 // Старые записи могут хранить номер строкой. Массивы и объекты с ним не отождествляем.
 function storedVariant(id){
@@ -176,7 +176,7 @@ function sections(){return ['Для органов и систем','При за
 function diets(){return heading('Рацион и здоровье','Диеты')+sectionRows()+listrow('Как собрать разнообразный рацион','','topic','base')}
 function section(id){return heading('Диеты',id)+Object.keys(T).filter(k=>T[k].section===id).map(k=>listrow(T[k].title,'','topic',k)).join('')}
 function topic(id){return topicArticle(id)}
-const foodAliases={'помидор':'томат','помидоры':'томат','греча':'гречка','курага':'курага','болгарский перец':'перец сладкий','орешки':'орех'};
+const foodAliases={'помидор':'томат','помидоры':'томат','греча':'гречка','курага':'курага','болгарский перец':'перец сладкий','орешки':'орех','финики':'финик','финики деглет нур':'финик деглет нур','curcuma longa':'куркума'};
 // Все слова должны относиться к одной форме продукта.
 const searchIndex=new Map(Object.values(V).map(v=>[v.id,norm(F[v.food_id].name+' '+v.form)]));
 function matchesFood(query){

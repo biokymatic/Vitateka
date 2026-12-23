@@ -317,6 +317,84 @@ GRAIN_MASSES = {
 }
 
 
+EDITORIAL_FOODS = {
+    '171711': '01-Голубика',
+    '171705': '02-Авокадо',
+    '171726': '03-Финик-Деглет-Нур',
+    '170187': '04-Грецкий-орех',
+    '172231': '05-Куркума',
+}
+
+
+def capture_food_guides(browser, output):
+    """Снимки запущенного приложения. Меняются только размер окна и раскрытие разделов."""
+    output.mkdir(parents=True, exist_ok=True)
+    for key, name in EDITORIAL_FOODS.items():
+        width = 430
+        p = browser.new_page(viewport={'width': width, 'height': 844}, device_scale_factor=2,
+                             is_mobile=True, has_touch=True, reduced_motion='reduce')
+        p.on('pageerror', lambda e: errors.append(str(e)))
+        p.on('response', lambda r: errors.append(str(r.status)+' '+r.url) if r.status >= 400 else None)
+        p.goto(url)
+        p.locator('#nav [data-id="catalog"]').click()
+        base = p.evaluate('id => V[id].food_id', key)
+        p.locator(f'main .food-tile[data-id="{base}"]').click()
+        if str(base) != key:
+            p.locator(f'main [data-do="form"][data-id="{key}"]').click()
+        assert p.evaluate('current.id') == key
+        p.evaluate("Promise.all([document.fonts.ready,...Array.from(document.images,i=>i.decode())]).then(()=>true)")
+        for full in (False, True):
+            p.evaluate("""full => {
+                for(const d of document.querySelectorAll('main details')) {
+                    const t=d.querySelector('summary').textContent.trim();
+                    if(full || !/^(Витамины и минералы|Весь доступный состав)/.test(t)) d.open=true;
+                }
+                window.scrollTo(0, 0);
+            }""", full)
+            p.evaluate("document.fonts.ready.then(()=>true)")
+            height = p.evaluate("document.documentElement.scrollHeight")
+            p.set_viewport_size({'width': width, 'height': height})
+            p.wait_for_function("""() => scrollY===0 && document.documentElement.scrollHeight<=innerHeight &&
+                document.documentElement.scrollWidth<=innerWidth &&
+                document.querySelector('main > :last-child').getBoundingClientRect().bottom <=
+                    document.querySelector('#nav').getBoundingClientRect().top""", timeout=4000)
+            assert p.evaluate("""() => {
+                const g=foodGuides[current.id], m=document.querySelector('main');
+                const text=m.innerText;
+                return [g.title,...g.paragraphs].every(s=>text.split(s).length===2)
+                    && g.sources.every(([,u])=>[...m.querySelectorAll('a')].some(a=>
+                        a.getAttribute('href')===u && a.getClientRects().length));
+            }"""), key
+            if full:
+                assert p.locator('main details:not([open])').count()==0
+            filename = name + ('-состав' if full else '') + '.png'
+            p.screenshot(path=output/filename, full_page=True, animations='disabled')
+            print(filename, width*2, height*2)
+        p.close()
+
+
+
+def check_spice(browser):
+    p = start(browser, width=390)
+    p.locator('#nav [data-id="catalog"]').click()
+    p.locator('#group').select_option(label='Пряности')
+    p.locator('#search').fill('куркума')
+    assert p.locator('.food-tile').count() == 1
+    tile = p.locator('.food-tile[data-id="172231"]')
+    assert 'food-172231.webp' in tile.locator('.thumb').evaluate('e => getComputedStyle(e).backgroundImage')
+    tile.click()
+    p.locator('main [data-do="eat"]').click()
+    assert p.locator('#mealvariant').input_value() == '172231'
+    assert p.locator('#grams').input_value() == '1'
+    p.locator('#eatform button[type=submit]').click()
+    p.reload()
+    assert p.evaluate("""state.journal.length===1 && state.journal[0].vid==172231 &&
+        state.journal[0].g===1 && balance(state.journal,1101).sum===0.198 &&
+        balance(state.journal,1009).known===0""")
+    p.close()
+    print('Turmeric search, image, diary and reload passed')
+
+
 def check_food_guides(browser, only=None):
     p = start(browser, width=320)
     main = p.locator('main')
@@ -996,7 +1074,12 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROME') or shutil.which('chromium'))
         baseline = '--baseline' in sys.argv
-        if '--grains' in sys.argv:
+        if '--editorial' in sys.argv:
+            check_food_guides(browser, EDITORIAL_FOODS)
+            check_spice(browser)
+            if '--screenshots' in sys.argv:
+                capture_food_guides(browser, snap)
+        elif '--grains' in sys.argv:
             check_food_guides(browser, GRAIN_MASSES)
             check_topic_guides(browser, ('t2', 'insulin'))
             check_semolina(browser)
