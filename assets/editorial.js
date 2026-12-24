@@ -119,9 +119,10 @@ function topicArticle(id){
  if(topicGuides[id]){
   const paragraphs=[t.intro,...t.text.split('\n\n'),t.practice,...t.scope.split('\n\n')];
   const copy=paragraphs.map((text,i)=>pilotParagraph(text,t.links[i]));
+  const subheads=t.subheads||{};
   return front(t.section,t.title,topicArt[id])+paper(t.headline,copy.slice(0,3).join(''))+
-   paper(meal?meal[0]:id==='muscles'?'Что известно о добавках':'На практике',dish+copy[3]+call)+
-   paper(id==='t2'?'Если сахар в крови упал':'Что учесть',copy.slice(4).join(''))+
+   paper(subheads[4]||(meal?meal[0]:id==='muscles'?'Что известно о добавках':'На практике'),dish+copy[3]+call)+
+   paper(subheads[5]||(id==='t2'?'Если сахар в крови упал':'Что учесть'),copy.slice(4).join(''))+
    '<h2>'+(id==='kidney'?'Сравнение порций':'Продукты')+'</h2>'+t.food_order.map(vid=>foodrow(vid,t.food_relations[vid])).join('')+tail;
  }
  return front(t.section,t.title,topicArt[id])+(intro?'<p class="lede">'+linkedText(intro)+'</p>':'')+

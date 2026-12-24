@@ -248,8 +248,16 @@ function food(id){
  if(guide){
   // Читательский текст привязан к съедобной форме. Последний абзац относится к паре.
   const paragraphs=guide.paragraphs.map((text,i)=>pilotParagraph(text,guide.links[i]));
-  lead=paper('Чем полезен',paragraphs[0]);
-  detail=paper(guide.title,paragraphs.slice(1,-1).join(''));
+  const subheads=guide.subheads||{};
+  lead=paper(subheads[1]||'Чем полезен',paragraphs[0]);
+  let start=1, title=guide.title;
+  for(let i=2; i<paragraphs.length-1; i++){
+   if(!subheads[i+1])continue;
+   detail+=paper(title,paragraphs.slice(start,i).join(''));
+   title=subheads[i+1];
+   start=i;
+  }
+  detail+=paper(title,paragraphs.slice(start,-1).join(''));
   pairing=paragraphs[paragraphs.length-1];
  }else{
   const sentences=kitchen.text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[kitchen.text];

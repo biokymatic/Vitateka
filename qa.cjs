@@ -102,17 +102,38 @@ function checkEditorialFoods(){
 // ED-01b. Сахара целого плода, а не расчёт напитка по плодам.
 function checkFruitAndDrinks(){
  const snapshot=run('JSON.stringify(state)');
+ const checks={
+  167746:['эриоцитрин','лимонный экстракт','lmEri'],
+  169105:['бета-криптоксантин','ретиналь','mtRod'],
+  171722:['проантоцианидины','посевом мочи','crStructure'],
+  juice:['гесперидин','группах сравнения','juBP'],
+  sweetdrinks:['сахароза','глюканы','sdPlaque']
+ };
+ function checkArticle(id,html,guide,paragraphs,urls){
+  const [word,context,ref]=checks[id];
+  const blocks=Array.from(html.matchAll(/<section class="paper [^"]*"><h3>(.*?)<\/h3>(.*?)<\/section>/gs));
+  const plain=paragraphs.join(' ').toLowerCase();
+  assert(plain.includes(word) && plain.includes(context) && urls.includes(require('./SOURCES.json').sources[ref].url),id);
+  for(const [i,label] of Object.entries(guide.subheads)){
+   const matching=blocks.filter(([,heading])=>heading===label);
+   assert.equal(matching.length,1,id+' · '+label);
+   assert(matching[0][2].replace(/<[^>]*>/g,'').startsWith(paragraphs[i-1]),id+' · '+label);
+  }
+ }
  for(const id of [167746,169105,171722]){
   const html=catalog.food(id), guide=catalog.foodGuides[id];
   const text=html.replace(/<[^>]*>/g,'');
+  checkArticle(id,html,guide,guide.paragraphs,guide.sources.map(s=>s[1]));
   assert(html.split('class="actions"')[0].replace(/<[^>]*>/g,'').includes(guide.paragraphs[0]));
   assert(text.includes(guide.paragraphs.at(-1)));
   assert(!/взвесьте|взвесить|отмерьте|посмотрите|сравните|undefined|NaN/i.test(text),id);
  }
  const cran=catalog.food(171722).split('<h2>Состав')[0];
+ assert(cran.includes('Чем полезна') && cran.includes('24 из 100') && cran.includes('18 из 100'));
  assert(cran.includes('варфарина') && cran.includes('помощь нужна срочно'));
  for(const id of ['juice','sweetdrinks']){
   const t=catalog.T[id], html=run('topic('+JSON.stringify(id)+')');
+  checkArticle(id,html,t,[t.intro,t.text,t.practice,t.scope].join('\n\n').split('\n\n'),t.source_ids.map(k=>catalog.sources[k].url));
   assert.equal(t.section,'Лучше реже');
   assert(t.related.includes('teeth') && t.related.includes(id==='juice'?'sweetdrinks':'juice'));
   const story=html.split('<h2>Продукты</h2>')[0].replace(/<[^>]*>/g,'');
@@ -203,7 +224,7 @@ function checkGrains(){
   run("go('food',"+id+");doAction.portion('serv')");
   const html = screen(), text = html.replace(/<[^>]*>/g,'');
   assert.equal((html.match(/<h1>/g)||[]).length,1,id);
-  assert(html.includes('Чем полезен') && html.includes('С чем сочетать'));
+  assert(html.includes(guide.subheads?.[1]||'Чем полезен') && html.includes('С чем сочетать'));
   assert(!text.includes(v.portion_summary) && !/undefined|NaN|claim_id|\*\*/.test(text),id);
   for(const part of [guide.title,...guide.paragraphs]){
    assert.equal(text.split(part).length,2,id+' · '+part);
@@ -922,7 +943,7 @@ assert(!run('diary()').includes('data-do="target"'));
 const partial=run("(()=>{let measured=Object.values(V).find(v=>v.values[1010]>0),unknown=Object.values(V).find(v=>v.values[1010]==null);return metric('1010','Сахароза','г',10,[{vid:measured.id,g:100},{vid:unknown.id,g:100}],1)})()");assert(partial.includes('≥')&&partial.includes('1 из 2'));
 console.log('Passed illustrated mineral and vitamin navigation, cycle merge, crosslinks, isolated targets, four persistent tab surfaces, touch gestures and diary health placement.');
 
-for(const v of rows)assert(run('food('+v.id+')').includes('Чем полезен'));
+for(const v of rows)assert(run('food('+v.id+')').includes(catalog.foodGuides[v.id]?.subheads?.[1]||'Чем полезен'));
 for(const k of run('Object.keys(vitamins)'))assert(run('vitamin('+JSON.stringify(k)+')').includes('Чем полезен'));
 assert(!run('catalogResults()').includes('<img'));
 for(const [key,p] of Object.entries(run('standardProfiles'))){

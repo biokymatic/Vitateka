@@ -32,6 +32,19 @@ GROUPS = {
 }
 
 
+def subheadings(plan, allowed):
+    """Необязательные заголовки C. Номера абзацев B начинаются с единицы."""
+    result = {}
+    for line in plan.splitlines():
+        if not line.startswith('Заголовок '):
+            continue
+        match = re.fullmatch(r'Заголовок ([1-9][0-9]*) · (.+)', line)
+        if not match or int(match[1]) not in allowed or match[1] in result or not match[2].strip():
+            raise ValueError(f'Проверьте заголовок и номер абзаца в C: {line}')
+        result[match[1]] = match[2].strip()
+    return {'subheads': result} if result else {}
+
+
 def cards(pkg):
     # Прежние A/B/C храним в исходных пакетах. В выдаче у формы одна редакция.
     with (ROOT / 'coverage.tsv').open(encoding='utf-8', newline='') as stream:

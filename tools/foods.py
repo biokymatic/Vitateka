@@ -4,7 +4,7 @@ import csv
 import json
 import re
 from carbohydrates import LABELS, bind_links
-from reading import ROOT, cards
+from reading import ROOT, cards, subheadings
 
 REFERENCE_NAMES = {
     **LABELS,
@@ -34,11 +34,11 @@ PACKAGES = ('SCI-07i-foods.md', 'SCI-07j-fish.md', 'SCI-07k-dairy.md',
             'ED-01b-fruit.md')
 # Только явные слова из B. Связь с конкретной формой гарнира остаётся в kitchen.js.
 LINKS = {
-    '167746': [('витамин C', 'vit/C'), ('железо', 'nut/1089'), ('пищевые волокна', 'nut/1079'),
+    '167746': [('Витамин C', 'vit/C'), ('железо', 'nut/1089'), ('клетчатка', 'nut/1079'),
                ('зубы', 'topic/teeth')],
-    '169105': [('витамин A', 'vit/A'), ('сетчатке', 'topic/vision'), ('витамина C', 'vit/C'),
-               ('клетчатка', 'nut/1079'), ('фолатов', 'vit/B9'), ('калия', 'nut/1092')],
-    '171722': [('клетчатка', 'nut/1079'), ('витамин C', 'vit/C'), ('витамин E', 'vit/E'),
+    '169105': [('витамин A', 'vit/A'), ('сетчатке', 'topic/vision'), ('витамин C', 'vit/C'),
+               ('пищевые волокна', 'nut/1079'), ('фолатов', 'vit/B9'), ('калия', 'nut/1092')],
+    '171722': [('клетчатку', 'nut/1079'), ('витамин C', 'vit/C'), ('Витамин E', 'vit/E'),
                ('марганец', 'nut/1101')],
     '171998': [('белка', 'nut/1003'), ('ЭПК', 'nut/1278'), ('ДГК', 'nut/1272'),
                ('витамина D', 'vit/D')],
@@ -152,7 +152,8 @@ def build():
             for _, destination in LINKS[key]:
                 if destination not in re.findall(r'\b(?:food|nut|vit|family|topic)/\w+', plan):
                     raise ValueError(f'{route} · переход {destination} отсутствует в плане')
-            guide = dict(title=heading, paragraphs=paragraphs)
+            guide = dict(title=heading, paragraphs=paragraphs,
+                         **subheadings(plan, {1, *range(3, len(paragraphs))}))
             bind_links(route, [guide], routes, LINKS[key])
             # Источники только из A этой формы. Ссылка на USDA уже есть в карточке.
             refs = []
