@@ -8689,11 +8689,13 @@
       "status": "verified",
       "accessed_at": "2026-12-24",
       "scope_by_package": {
-        "ED-01b-fruit.md": "Main results, Authors’ conclusions, ноябрь 2023. Подгруппы, формы продуктов и неопределённость дозы."
+        "ED-01b-fruit.md": "Main results, Authors’ conclusions, ноябрь 2023. Подгруппы, формы продуктов и неопределённость дозы. Полный текст PMC10636779, Summary of findings 1, Women with recurrent UTI, оценка абсолютного риска 243 и 180 на 1000."
       },
       "checked_at_by_package": {
         "ED-01b-fruit.md": "2026-12-24"
-      }
+      },
+      "pmid": "37947276",
+      "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10636779/"
     },
     "crUTI": {
       "title": "Когда при симптомах нужна срочная помощь",
@@ -8826,6 +8828,130 @@
       "checked_at_by_package": {
         "ED-01b-fruit.md": "2026-12-24"
       }
+    },
+    "lmEri": {
+      "title": "Эриоцитрин в организме человека",
+      "organization": "M. Á. Ávila-Gálvez и соавт.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8000041/",
+      "publication_date": "2021-03-11",
+      "source_type": "рандомизированное перекрёстное исследование",
+      "checked_location": "Методы, рис. 3, раздел 3.5, ограничения, финансирование. Метаболиты после двух экстрактов. Участие микробных ферментов в отдельном этапе обсуждается как механизм.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Методы, рис. 3, раздел 3.5, ограничения, финансирование. Метаболиты после двух экстрактов. Участие микробных ферментов в отдельном этапе обсуждается как механизм."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      },
+      "pmid": "33799874",
+      "doi": "10.3390/antiox10030435"
+    },
+    "mtRod": {
+      "title": "Как сетчатка улавливает свет",
+      "organization": "R. Nelson и H. E. Kolb, Webvision",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK11522/?report=printable",
+      "publication_date": "2026-04-22",
+      "source_type": "глава по физиологии, дата обновления",
+      "checked_location": "Photoreceptors, Introduction и описание рис. 9–12. Палочки, опсин, 11-цис-ретиналь, поглощение фотона и запуск фототрансдукции.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Photoreceptors, Introduction и описание рис. 9–12. Палочки, опсин, 11-цис-ретиналь, поглощение фотона и запуск фототрансдукции."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      }
+    },
+    "juCitrus": {
+      "title": "Апельсиновый сок и давление · Citrus",
+      "organization": "R. M. Valls и соавт.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7987641/",
+      "publication_date": "2021-04",
+      "source_type": "рандомизированное исследование",
+      "checked_location": "Methods, Intervention beverages, Discussion, Funding. Давление у людей с исходным повышением. Обогащённый сок, обычный сок и контроль, 12 недель.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Methods, Intervention beverages, Discussion, Funding. Давление у людей с исходным повышением. Обогащённый сок, обычный сок и контроль, 12 недель."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      },
+      "pmid": "32661681",
+      "doi": "10.1007/s00394-020-02279-0"
+    },
+    "juBP": {
+      "title": "Давление и апельсиновый сок · обзор",
+      "organization": "L. Li и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36383179/",
+      "publication_date": "2022-11-28",
+      "source_type": "систематический обзор и метаанализ",
+      "checked_location": "Резюме. Взрослые с избыточной массой тела или ожирением. Данные по май 2022. Малое различие по систолическому давлению.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Взрослые с избыточной массой тела или ожирением. Данные по май 2022. Малое различие по систолическому давлению."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      },
+      "pmid": "36383179",
+      "doi": "10.1039/d2fo02195a"
+    },
+    "juHesp": {
+      "title": "Гесперидин и реакция сосудов",
+      "organization": "C. Gilcher и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42605853/",
+      "publication_date": "2026-09-01",
+      "source_type": "рандомизированное перекрёстное исследование",
+      "checked_location": "Резюме. Плазменные метаболиты и реакция артерии на усиление кровотока после шести недель. Влияние на клинические исходы не изучали.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Резюме. Плазменные метаболиты и реакция артерии на усиление кровотока после шести недель. Влияние на клинические исходы не изучали."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      },
+      "pmid": "42605853",
+      "doi": "10.1039/d6fo02778d"
+    },
+    "sdPlaque": {
+      "title": "Сахароза и строение зубного налёта",
+      "organization": "N. S. Jakubovics и соавт.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/33690911/",
+      "publication_date": "2021-03-10",
+      "source_type": "обзор механизмов",
+      "checked_location": "The dental plaque biofilm matrix, раздел 2.1 Carbohydrates. Синтез глюканов из сахарозы, роль нерастворимых полисахаридов в прикреплении бактерий.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "The dental plaque biofilm matrix, раздел 2.1 Carbohydrates. Синтез глюканов из сахарозы, роль нерастворимых полисахаридов в прикреплении бактерий."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      },
+      "pmid": "33690911",
+      "doi": "10.1111/prd.12361"
+    },
+    "crStructure": {
+      "title": "Как устроены проантоцианидины клюквы",
+      "organization": "A. Taibi и соавт.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10242055/",
+      "publication_date": "2023-05-23",
+      "source_type": "обзор",
+      "checked_location": "Раздел 2.1 Chemical structure и рис. 1. Только химическое строение связей типа А, без клинических выводов.",
+      "status": "verified",
+      "accessed_at": "2026-12-24",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Раздел 2.1 Chemical structure и рис. 1. Только химическое строение связей типа А, без клинических выводов."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-24"
+      },
+      "pmid": "37287997",
+      "doi": "10.3389/fnut.2023.1092342"
     }
   },
   "pending": [
