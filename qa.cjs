@@ -103,17 +103,26 @@ function checkEditorialFoods(){
 function checkFruitAndDrinks(){
  const snapshot=run('JSON.stringify(state)');
  const checks={
-  167746:['эриоцитрин','лимонный экстракт','lmEri'],
-  169105:['бета-криптоксантин','ретиналь','mtRod'],
-  171722:['проантоцианидины','посевом мочи','crStructure'],
-  juice:['гесперидин','группах сравнения','juBP'],
-  sweetdrinks:['сахароза','глюканы','sdPlaque']
+  167746:[['эриоцитрин','лимонный экстракт','амилаза','цитрат'],['lmEri','lmBread','lmTrial','lmIronAll']],
+  169105:[['бета-криптоксантин','ретиналь','зеаксантин','пектин','бутират'],['mtRod','mtWall','mtBone','citrusTime']],
+  171722:[['проантоцианидины','посевом мочи','урсоловая кислота','пеонидин','супероксид','плацебо'],
+          ['crStructure','crPrevent','crWax','crMet','crFlow','crBP','crMemory','crGut']],
+  juice:[['гесперидин','группах сравнения','фолаты'],['juBP','juEx','juPig']],
+  sweetdrinks:[['сахароза','глюканы','фруктозу','печень'],['sdPlaque','sdLiver']]
  };
  function checkArticle(id,html,guide,paragraphs,urls){
-  const [word,context,ref]=checks[id];
+  const [terms,refs]=checks[id];
   const blocks=Array.from(html.matchAll(/<section class="paper [^"]*"><h3>(.*?)<\/h3>(.*?)<\/section>/gs));
   const plain=paragraphs.join(' ').toLowerCase();
-  assert(plain.includes(word) && plain.includes(context) && urls.includes(require('./SOURCES.json').sources[ref].url),id);
+  for(const term of terms)assert(plain.includes(term),id+' · '+term);
+  for(const ref of refs)assert(urls.includes(require('./SOURCES.json').sources[ref].url),id+' · '+ref);
+  const article=html.replace(/<[^>]*>/g,'');
+  let offset=0;
+  for(const paragraph of paragraphs){
+   const start=article.indexOf(paragraph);
+   assert(start>=offset && start===article.lastIndexOf(paragraph),id+' · порядок и полнота абзацев');
+   offset=start+paragraph.length;
+  }
   for(const [i,label] of Object.entries(guide.subheads)){
    const matching=blocks.filter(([,heading])=>heading===label);
    assert.equal(matching.length,1,id+' · '+label);
@@ -131,6 +140,11 @@ function checkFruitAndDrinks(){
  const cran=catalog.food(171722).split('<h2>Состав')[0];
  assert(cran.includes('Чем полезна') && cran.includes('24 из 100') && cran.includes('18 из 100'));
  assert(cran.includes('варфарина') && cran.includes('помощь нужна срочно'));
+ assert(cran.includes('инфекцию клюква не лечит'));
+ assert(!catalog.food(171722).includes(require('./SOURCES.json').sources.crFloat.url));
+ assert.equal(catalog.V[171722].values[1079],2*catalog.V[169105].values[1079]);
+ const ratio=key=>catalog.V[169105].values[key]/catalog.V[169097].values[key];
+ assert(ratio(1120)>3 && ratio(1120)<4 && Math.abs(ratio(1162)-0.5)<0.01);
  for(const id of ['juice','sweetdrinks']){
   const t=catalog.T[id], html=run('topic('+JSON.stringify(id)+')');
   checkArticle(id,html,t,[t.intro,t.text,t.practice,t.scope].join('\n\n').split('\n\n'),t.source_ids.map(k=>catalog.sources[k].url));

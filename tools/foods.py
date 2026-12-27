@@ -4,7 +4,7 @@ import csv
 import json
 import re
 from carbohydrates import LABELS, bind_links
-from reading import ROOT, cards, subheadings
+from reading import ROOT, archive_refs, cards, subheadings
 
 REFERENCE_NAMES = {
     **LABELS,
@@ -35,10 +35,11 @@ PACKAGES = ('SCI-07i-foods.md', 'SCI-07j-fish.md', 'SCI-07k-dairy.md',
 # Только явные слова из B. Связь с конкретной формой гарнира остаётся в kitchen.js.
 LINKS = {
     '167746': [('Витамин C', 'vit/C'), ('железо', 'nut/1089'), ('клетчатка', 'nut/1079'),
-               ('зубы', 'topic/teeth')],
+               ('зубы', 'topic/teeth'), ('крахмал', 'nut/1009'), ('глюкозы', 'nut/1011')],
     '169105': [('витамин A', 'vit/A'), ('сетчатке', 'topic/vision'), ('витамин C', 'vit/C'),
-               ('пищевые волокна', 'nut/1079'), ('фолатов', 'vit/B9'), ('калия', 'nut/1092')],
-    '171722': [('клетчатку', 'nut/1079'), ('витамин C', 'vit/C'), ('Витамин E', 'vit/E'),
+               ('пищевые волокна', 'nut/1079'), ('фолатов', 'vit/B9'), ('калия', 'nut/1092'), ('апельсина', 'food/169097'),
+               ('зеаксантин', 'nut/1123')],
+    '171722': [('клетчатки', 'nut/1079'), ('витамин C', 'vit/C'), ('Витамин E', 'vit/E'),
                ('марганец', 'nut/1101')],
     '171998': [('белка', 'nut/1003'), ('ЭПК', 'nut/1278'), ('ДГК', 'nut/1272'),
                ('витамина D', 'vit/D')],
@@ -157,12 +158,13 @@ def build():
             bind_links(route, [guide], routes, LINKS[key])
             # Источники только из A этой формы. Ссылка на USDA уже есть в карточке.
             refs = []
+            archive = archive_refs(plan, basis)
             for ref in dict.fromkeys(re.findall(r'\[(\w+)\]', basis)):
                 source = sources[ref]
                 if (source['status'] != 'verified' or not source['url'].startswith('https://')
                         or not source.get('scope_by_package', {}).get(package)):
                     raise ValueError(f'{route} · проверьте источник {ref}')
-                if ref != 'csv':
+                if ref != 'csv' and ref not in archive:
                     refs.append([REFERENCE_NAMES.get(ref, source['title']), source['url']])
             if not refs or '[csv]' not in basis:
                 raise ValueError(f'{route} · проверьте основания текста')

@@ -32,6 +32,19 @@ GROUPS = {
 }
 
 
+def archive_refs(plan, basis):
+    """У ссылки может остаться только историческая роль в A."""
+    rows = [s for s in plan.splitlines() if s.startswith('Только в A')]
+    if not rows:
+        return set()
+    if len(rows) != 1 or not rows[0].startswith('Только в A · '):
+        raise ValueError('Проверьте пометку «Только в A»')
+    skip = set(rows[0].split(' · ', 1)[1].split())
+    if not skip or skip & {'csv', 'fdc'} or not skip <= set(re.findall(r'\[(\w+)\]', basis)):
+        raise ValueError('Сверьте архивные ссылки с A')
+    return skip
+
+
 def subheadings(plan, allowed):
     """Необязательные заголовки C. Номера абзацев B начинаются с единицы."""
     result = {}

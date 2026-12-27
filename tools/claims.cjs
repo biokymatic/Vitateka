@@ -189,6 +189,30 @@ function inspect(claim, app) {
 }
 
 // Compare the published form and every row of its research table with the offline copy and diary.
+// План C указывает основания каждого абзаца B и ссылки, оставленные только в A.
+function editorialPlan(route, section) {
+  const [basis,rest]=section.split('**B · ');
+  const [body,plan]=rest.split('**C · ');
+  const archive=new Set((plan.match(/^Только в A · (.+)$/m)?.[1]||'').split(' ').filter(Boolean));
+  const rows=plan.match(/^Основания · (.+)$/gm)||[];
+  if(!rows.length && coverage.get(route).package!=='ED-01b-fruit.md')return archive;
+  assert.equal(rows.length,1,route+' · проверьте строку оснований');
+  const entries=rows[0].slice('Основания · '.length).split(' | ');
+  assert.equal(entries.length,body.trim().split('\n\n').length,route+' · проверьте основания абзацев');
+  const ids=new Map();
+  for(const [,id,line] of basis.matchAll(/^\*\*(?:A · )?([A-Z]+-(?:D|\d+)) · (.+)$/gm)){
+    assert(!ids.has(id),route+' · повтор тезиса '+id);
+    ids.set(id,Array.from(line.matchAll(/\[(\w+)\]/g),m=>m[1]).filter(k=>!archive.has(k)));
+  }
+  for(const [i,entry] of entries.entries()){
+    if(entry==='вкус' && i===entries.length-1 && route.startsWith('food/'))continue;
+    for(const id of entry.split(' ')){
+      assert(ids.get(id)?.length,route+' · абзац '+(i+1)+' · проверьте тезис и источник '+id);
+    }
+  }
+  return archive;
+}
+
 function checkFoodGuides(app) {
   const expected = [...coverage.values()].filter(r=>r.target_id.startsWith('food/') &&
     r.integration==='text_integrated').map(r=>r.target_id);
@@ -200,6 +224,7 @@ function checkFoodGuides(app) {
     assert(article.includes('FDC '+vid+', '+v.form+'. Съедобная порция '+v.portion_g+' г.'),
       route+' · форма или порция');
     assert(article.includes('Пара food/'+app.kitchen[v.food_id].with+' '),route+' · пара продуктов');
+    const archive = editorialPlan(route,article);
     const basis = article.split('**B · ')[0];
     const refs = new Set(Array.from(basis.matchAll(/\[(\w+)\]/g),m=>m[1]));
     const urls = [];
@@ -207,7 +232,7 @@ function checkFoodGuides(app) {
       const source = sources[key], file = coverage.get(route).package;
       assert(source?.status==='verified' && source.url.startsWith('https://') &&
         source.scope_by_package?.[file],route+' · источник '+key);
-      if (key!=='csv') urls.push(source.url);
+      if (key!=='csv' && !archive.has(key)) urls.push(source.url);
     }
     assert(refs.has('csv') && urls.length,route+' · основания текста');
     assert.deepEqual(Array.from(guide.sources,([,url])=>url),urls,route+' · адреса источников');
@@ -258,11 +283,12 @@ function checkTopicGuides(app) {
     assert(body.trim()===t.headline+'.** '+paragraphs,route+' · проверьте текст темы');
     const refs = [...new Set(Array.from(basis.matchAll(/\[(\w+)\]/g),m=>m[1]))];
     assert(refs.includes('fdc') && refs.includes('csv'),route+' · таблица состава');
-    assert.deepEqual(Array.from(t.source_ids),refs.filter(ref=>ref!=='csv'),route+' · набор источников');
+    const archive = editorialPlan(route,section);
+    assert.deepEqual(Array.from(t.source_ids),refs.filter(ref=>ref!=='csv' && !archive.has(ref)),route+' · набор источников');
     for (const ref of refs) {
       const src = sources[ref];
       assert(src?.status==='verified' && src.scope_by_package?.[file] &&
-        src.url.startsWith('https://') && app.sources[ref]?.url===src.url,route+' · источник '+ref);
+        src.url.startsWith('https://') && (archive.has(ref) || app.sources[ref]?.url===src.url),route+' · источник '+ref);
     }
     for (const [,kind,key] of t.links.flat()) {
       const dest = kind+'/'+key;
