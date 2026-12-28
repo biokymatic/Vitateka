@@ -171,8 +171,10 @@ def bind_links(key, sections, routes, anchors):
                 target = pending.pop(word)
                 if start < end or target == key or target not in routes:
                     raise ValueError(f'{key}: проверьте переход {word} → {target}')
-                anchors.append([word, *target.split('/')])
                 end = start + len(word)
+                if (start and paragraph[start-1].isalpha()) or paragraph[end:end+1].isalpha():
+                    raise ValueError(f'{key} · ссылка «{word}» обрывает слово. Укажите целое слово в форме из текста')
+                anchors.append([word, *target.split('/')])
             section['links'].append(anchors)
     if pending:
         raise ValueError(f'{key}: не найдены слова {list(pending)}')

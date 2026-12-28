@@ -73,8 +73,9 @@ def section(route, row):
     return match[0].strip()
 
 
-def signature(route, row):
-    text = section(route, row)
+def signature(route, row, text=None):
+    if text is None:
+        text = section(route, row)
     kind, key = route.split('/')
     links = (foods if kind == 'food' else topics).LINKS[key]
     content = json.dumps([row['package'], text, links], ensure_ascii=False)
@@ -108,6 +109,31 @@ def brief(route, row):
         print('Версия для записи', signature(route, row))
 
 
+def label_positions(food, size):
+    return {1, *range(3, size)} if food else range(4, size+1)
+
+
+def draft_for(route, row):
+    """Снимок текущей редакции для write. Не назначаем тезисы по сходству слов."""
+    if stage(row) != 'редактура':
+        raise ValueError(f'{route} · сначала проверить A и подключить текст')
+    current = section(route, row)
+    copy, plan = current.split('**B · ')[1].split('**C · ')
+    title, body = copy.strip().split('.** ', 1)
+    paragraphs = body.split('\n\n')
+    lines = [line.removeprefix('Основания · ') for line in plan.splitlines()
+             if line.startswith('Основания · ')]
+    claims = [part.strip() for part in lines[0].split('|')] if lines else [''] * len(paragraphs)
+    if len(lines) > 1 or len(claims) != len(paragraphs):
+        raise ValueError(f'{route} · проверьте привязки абзацев в C')
+    layout = reading.subheadings(plan, label_positions(route.startswith('food/'), len(paragraphs)))
+    labels = layout.get('subheads', {})
+    return dict(id=route, version=signature(route, row, current), title=title,
+                list='–'.join(map(str, layout.get('listRange', []))),
+                paragraphs=[[claim, labels.get(str(i), ''), text]
+                            for i, (claim, text) in enumerate(zip(claims, paragraphs), 1)])
+
+
 def compose(current, draft):
     """Разворачивает короткую запись редактора в B и C. Исходные A и связи сохраняются."""
     header, rest = current.split('\n', 1)
@@ -115,7 +141,7 @@ def compose(current, draft):
     _, old_plan = old_copy.split('**C · ')
     paragraphs, claims, labels = [], [], []
     for number, (ids, label, text) in enumerate(draft['paragraphs'], 1):
-        if not ids or not text.strip() or any('\n' in value or '**' in value or '|' in value
+        if not ids.strip() or not text.strip() or any('\n' in value or '**' in value or '|' in value
                                              for value in (ids, label, text)):
             raise ValueError(f'Проверьте абзац {number}')
         claims.append(ids)
@@ -129,17 +155,19 @@ def compose(current, draft):
     if not title or '\n' in title or '**' in title or ' · ' in title:
         raise ValueError('Проверьте заголовок')
     body = '\n\n'.join(paragraphs)
-    plan = [line for line in old_plan.splitlines()
-            if not line.startswith(('Основания · ', 'Список · ', 'Заголовок '))]
-    # Не менять переходы, подписи иллюстраций, архивные ссылки и список продуктов.
-    pos = next((n for n, line in enumerate(plan) if line.startswith('- food/')), len(plan))
     notes = ['Основания · ' + ' | '.join(claims)]
     if draft.get('list'):
         notes.append('Список · ' + draft['list'])
     notes.extend(labels)
-    allowed = {1, *range(3, len(paragraphs))} if food else range(4, len(paragraphs)+1)
-    reading.subheadings('\n'.join(notes), allowed)
-    plan = '\n'.join(plan[:pos]).strip() + '\n\n' + '\n'.join(notes) + '\n\n' + '\n'.join(plan[pos:])
+    reading.subheadings('\n'.join(notes), label_positions(food, len(paragraphs)))
+    # При неизменной разметке сохраняем и исходный порядок архивных ссылок.
+    tags = ('Основания · ', 'Список · ', 'Заголовок ')
+    lines = old_plan.splitlines()
+    plan = old_plan
+    if notes != [line for line in lines if line.startswith(tags)]:
+        keep = [line for line in lines if not line.startswith(tags)]
+        pos = next((n for n, line in enumerate(keep) if line.startswith('- food/')), len(keep))
+        plan = '\n'.join(keep[:pos]).strip() + '\n\n' + '\n'.join(notes) + '\n\n' + '\n'.join(keep[pos:])
     return (header.rsplit(' · ', 1)[0] + ' · ' + title + '\n' + basis +
             f'**B · {title}.** {body}\n\n**C · ' + plan.strip())
 
@@ -149,11 +177,13 @@ def write(drafts, rows):
     for draft in drafts:
         route = draft['id']
         row = rows[route]
-        if route in seen or stage(row) != 'редактура' or draft['version'] != signature(route, row):
+        if route in seen or stage(row) != 'редактура':
             raise ValueError(f'{route} · повтор, устаревший черновик или нет интеграции')
         seen.add(route)
         path = reading.ROOT / row['package']
         original = section(route, row)
+        if draft['version'] != signature(route, row, original):
+            raise ValueError(f'{route} · устаревший черновик')
         revised = compose(original, draft)
         text = files.get(path, path.read_text(encoding='utf-8'))
         if text.count(original) != 1:
@@ -220,6 +250,10 @@ def main():
     commands = cli.add_subparsers(dest='command', required=True)
     commands.add_parser('status')
     commands.add_parser('next').add_argument('--limit', type=int, default=1)
+    export = commands.add_parser('draft', help='подготовить JSON для вычитки и write')
+    select = export.add_mutually_exclusive_group()
+    select.add_argument('--limit', type=int)
+    select.add_argument('--ids', nargs='+')
     writer = commands.add_parser('write', help='черновики JSON через stdin')
     writer.add_argument('--finish', action='store_true')
     writer.add_argument('--screenshots', type=Path)
@@ -230,7 +264,7 @@ def main():
         parser.add_argument('--screenshots', type=Path)
         parser.add_argument('--apk', action='store_true')
     args = cli.parse_args()
-    if args.command in ('status', 'next'):
+    if args.command in ('status', 'next', 'draft'):
         return run(args, cli)
     with workspace_lock():
         return run(args, cli)
@@ -240,6 +274,16 @@ def run(args, cli):
     rows = catalog()
     done = json.loads(LEDGER.read_text(encoding='utf-8')) if LEDGER.exists() else {}
     todo = queue(rows, done)
+    if args.command == 'draft':
+        if args.limit is not None and args.limit < 1:
+            cli.error('--limit должен быть положительным')
+        ids = args.ids or [k for k in todo if stage(rows[k]) == 'редактура'][:args.limit or 1]
+        if not ids:
+            cli.error('Нет готовых к редактуре материалов. Проверьте next')
+        if len(ids) != len(set(ids)) or any(k not in rows for k in ids):
+            cli.error('Проверьте маршруты и повторы в --ids')
+        print(json.dumps([draft_for(k, rows[k]) for k in ids], ensure_ascii=False, indent=2))
+        return
     if args.command == 'write':
         drafts = json.load(sys.stdin)
         if not isinstance(drafts, list) or not drafts:

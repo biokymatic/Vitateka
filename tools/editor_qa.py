@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import editor
 import reading
+from carbohydrates import bind_links
 
 
 class EditorTest(unittest.TestCase):
@@ -33,6 +34,54 @@ class EditorTest(unittest.TestCase):
         self.draft = dict(id=self.key, version=self.version, title='Каталог', list='2–3',
                           paragraphs=[['CR-3', '', 'Вступление.'], ['CR-5', '', 'Первое.'],
                                       ['CR-4', '', 'Второе.'], ['вкус', '', 'Сочетание.']])
+
+    def test_export_preserves_text_layout_and_sources(self):
+        for args in (['--ids', self.key], ['--limit', '3']):
+            with patch('sys.argv', ['editor.py', 'draft', *args]), patch('sys.stdout', io.StringIO()) as out:
+                editor.main()
+            drafts = json.loads(out.getvalue())
+            self.assertEqual([d['id'] for d in drafts], [self.key])
+            self.assertEqual(drafts[0]['version'], self.version)
+            editor.write(drafts, editor.catalog())
+            self.assertEqual(self.file.read_bytes(), self.before)
+            self.assertFalse(editor.LEDGER.exists())
+
+    def test_export_does_not_invent_claims(self):
+        text = self.before.decode()
+        self.file.write_text('\n'.join(line for line in text.split('\n') if not line.startswith('Основания · ')))
+        original = self.file.read_bytes()
+        export = editor.draft_for(self.key, self.row)
+        self.assertTrue(all(ids == '' for ids, _, _ in export['paragraphs']))
+        for ids in ('', '   '):
+            export['paragraphs'][0][0] = ids
+            with self.assertRaises(ValueError):
+                editor.write([export], editor.catalog())
+        self.assertEqual(self.file.read_bytes(), original)
+
+    def test_export_rejects_mismatched_paragraphs(self):
+        block = editor.section(self.key, self.row)
+        broken = block.replace('Основания · ', 'Основания · CR-3 | ', 1)
+        self.file.write_text(self.before.decode().replace(block, broken, 1))
+        with self.assertRaisesRegex(ValueError, 'привязки абзацев'):
+            editor.draft_for(self.key, self.row)
+
+    def test_export_checks_stage_and_version(self):
+        with self.assertRaises(ValueError):
+            editor.draft_for(self.key, dict(self.row, integration='baseline_only'))
+        exported = editor.draft_for(self.key, self.row)
+        editor.write([self.draft], editor.catalog())
+        revised = self.file.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'устаревший'):
+            editor.write([exported], editor.catalog())
+        self.assertEqual(self.file.read_bytes(), revised)
+
+    def test_links_include_word_endings(self):
+        guide = {'paragraphs': ['Каша густеет благодаря крахмалу.']}
+        for word in ('крахмал', 'хмалу'):
+            with self.assertRaisesRegex(ValueError, 'обрывает слово'):
+                bind_links(self.key, [guide], {'nut/1009'}, [(word, 'nut/1009')])
+        bind_links(self.key, [guide], {'nut/1009'}, [('крахмалу', 'nut/1009')])
+        self.assertEqual(guide['links'], [[['крахмалу', 'nut', '1009']]])
 
     def test_changed_section_reopens_only_this_route(self):
         done = {self.key: self.version}

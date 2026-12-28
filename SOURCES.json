@@ -168,7 +168,7 @@
         "SCI-14a-AD.md": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/ · Introduction, Health (CARET), Risks, Interactions",
         "SCI-14b-carotenoids.md": "NIH ODS, Introduction, Recommended Intakes, Cancer, Health Risks. Провитамин A, пищевая форма и RAE, ATBC, CARET, Physicians’ Health Study.",
         "SCI-07i-foods.md": "Introduction и Sources. Бета-каротин среди провитаминов A. Без количественного переноса на морковь или масло.",
-        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction, Recommended Intakes, Sources и Health Risks from Excessive Vitamin A. Ретинол и каротиноиды, RAE, готовый витамин A в печени и риск избытка.",
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction, Recommended Intakes, Sources и Health Risks from Excessive Vitamin A. Ретинол и каротиноиды, RAE, готовый витамин A в печени и риск избытка. Введение также описывает участие ретинола в сумеречном зрении.",
         "SCI-09a-vision-muscles.md": "Introduction и Vitamin A Deficiency. Родопсин, превращение бета-каротина, сумеречное зрение. Функция и дефицит не определяют причину индивидуального симптома.",
         "SCI-07n-leafy-greens.md": "Introduction. Бета-каротин как предшественник витамина A, различия с лютеином и зеаксантином.",
         "ED-01b-fruit.md": "Introduction и Recommended Intakes. Провитамины, ретиноловые эквиваленты, родопсин. Без вывода об остроте зрения."
@@ -176,7 +176,7 @@
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
         "SCI-07i-foods.md": "2026-12-19",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
         "SCI-09a-vision-muscles.md": "2026-12-20",
         "SCI-07n-leafy-greens.md": "2026-12-20",
         "ED-01b-fruit.md": "2026-12-24"
@@ -219,12 +219,12 @@
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-07a-lentils-and-pepper.md": "Food Sources; factors affecting nonheme iron absorption",
         "SCI-14a-iron.md": "2026-12-07 · Introduction, Sources, Groups at Risk, Health Risks, Interactions",
-        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Iron Deficiency. Железо в составе гемоглобина. Концентрация в продукте не определяет клинический диагноз или количество всосавшегося железа.",
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Iron Deficiency. Железо в составе гемоглобина. Концентрация в продукте не определяет клинический диагноз или количество всосавшегося железа. Sources of Iron. Доставка кислорода к тканям и проверка состава конкретной формы пищи по USDA.",
         "SCI-07m-legumes.md": "Introduction и Sources of Iron. Растительное негемовое железо, витамин C и фитаты. Из состава порции нельзя рассчитать поглощённое количество.",
         "ED-01b-fruit.md": "Food, формы железа, роль аскорбиновой кислоты. Реальная доля усвоенного зависит от всей еды и организма."
       },
       "checked_at_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
         "SCI-07m-legumes.md": "2026-12-20",
         "ED-01b-fruit.md": "2026-12-24"
       }
@@ -291,14 +291,14 @@
       "scope_by_package": {
         "SCI-07e-foods.md": "Introduction, Women capable of becoming pregnant. Фолат в еде и фолиевая кислота",
         "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Food, Health Risks, Interactions",
-        "SCI-07m-legumes.md": "Introduction. Участие фолатов в синтезе ДНК. Пищевые фолаты и фолиевая кислота имеют разные формы.",
+        "SCI-07m-legumes.md": "Introduction. Участие фолатов в синтезе ДНК. Пищевые фолаты и фолиевая кислота имеют разные формы. Перед делением клетки синтезируют ДНК.",
         "SCI-07n-leafy-greens.md": "Introduction, Sources of Folate. Синтез ДНК, деление клеток и различие природных фолатов и фолиевой кислоты.",
         "SCI-07o-vegetables.md": "Introduction. Синтез ДНК и деление клеток, природные фолаты и фолиевая кислота.",
         "ED-01a-foods.md": "2026-12-23 · Introduction. Синтез ДНК и деление клеток, без подмены фолиевой кислоты пищевыми фолатами.",
         "ED-01b-fruit.md": "Introduction. Фолаты в синтезе нуклеиновых кислот. Без оценки обеспеченности. Таблица пищевых источников. Апельсиновый сок."
       },
       "checked_at_by_package": {
-        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-07m-legumes.md": "2026-12-29",
         "SCI-07n-leafy-greens.md": "2026-12-20",
         "SCI-07o-vegetables.md": "2026-12-20",
         "ED-01a-foods.md": "2026-12-23",
@@ -316,12 +316,12 @@
         "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Groups at Risk, Health, Interactions",
         "SCI-07i-foods.md": "Introduction. Формирование эритроцитов и функции нервной системы.",
         "SCI-07j-fish.md": "NIH ODS, Introduction. Нервная система и формирование эритроцитов, без расчёта усвоенного количества.",
-        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction. Образование эритроцитов и работа нервной системы. Масса в порции не определяет статус человека."
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction. Образование эритроцитов и работа нервной системы. Масса в порции не определяет статус человека. В том числе участие в образовании миелина."
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-29"
       }
     },
     "plan": {
@@ -345,7 +345,7 @@
       },
       "checked_at_by_package": {
         "SCI-07k-dairy.md": "2026-12-19",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
         "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
@@ -511,13 +511,15 @@
         "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Участие в образовании коллагена, возможные потери при хранении и приготовлении.",
         "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции.",
         "ED-01a-foods.md": "2026-12-23 · Introduction, синтез коллагена, заживление, антиоксидантная функция и иммунная система.",
-        "ED-01b-fruit.md": "Введение, коллаген, антиоксидантная роль и всасывание негемового железа. Функция вещества, не действие лимона на простуду. Introduction. Восстановление альфа-токоферола, коллаген при заживлении ран."
+        "ED-01b-fruit.md": "Введение, коллаген, антиоксидантная роль и всасывание негемового железа. Функция вещества, не действие лимона на простуду. Introduction. Восстановление альфа-токоферола, коллаген при заживлении ран.",
+        "SCI-07m-legumes.md": "NIH ODS, Introduction. Коллаген соединительной ткани и заживление."
       },
       "checked_at_by_package": {
         "SCI-07n-leafy-greens.md": "2026-12-20",
         "SCI-07o-vegetables.md": "2026-12-20",
         "ED-01a-foods.md": "2026-12-23",
-        "ED-01b-fruit.md": "2026-12-28"
+        "ED-01b-fruit.md": "2026-12-28",
+        "SCI-07m-legumes.md": "2026-12-29"
       }
     },
     "eda": {
@@ -691,7 +693,7 @@
         "SCI-09b-heart-ldl.md": "Sodium reduction, Key facts и How to reduce sodium intake. Избыток натрия повышает давление, 1 г соли соответствует примерно 400 мг натрия. Травы и специи вместо части соли.",
         "SCI-07n-leafy-greens.md": "Sodium reduction, How to reduce sodium intake. Свежие пряные травы для вкуса при уменьшении количества добавленной соли.",
         "SCI-09c-kidneys-ckd.md": "Sodium reduction. Скрытые источники натрия, в том числе хлеб, приправы и соусы.",
-        "SCI-07p-grains-bread.md": "Sodium reduction. Соотношение 1 г соли и примерно 400 мг натрия. Роль хлеба как пищевого источника натрия."
+        "SCI-07p-grains-bread.md": "Sodium reduction. Соотношение 1 г соли и примерно 400 мг натрия. Роль хлеба как пищевого источника натрия. WHO, Key facts. Избыток натрия и риск повышения артериального давления."
       },
       "checked_location": "Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых.",
       "checked_at_by_package": {
@@ -699,7 +701,7 @@
         "SCI-09b-heart-ldl.md": "2026-12-20",
         "SCI-07n-leafy-greens.md": "2026-12-20",
         "SCI-09c-kidneys-ckd.md": "2026-12-20",
-        "SCI-07p-grains-bread.md": "2026-12-20"
+        "SCI-07p-grains-bread.md": "2026-12-29"
       }
     },
     "dadali": {
@@ -853,7 +855,7 @@
         "SCI-07p-grains-bread.md": "What is magnesium and what does it do? Участие магния в работе мышц и нервов."
       },
       "checked_at_by_package": {
-        "SCI-07p-grains-bread.md": "2026-12-20"
+        "SCI-07p-grains-bread.md": "2026-12-29"
       }
     },
     "dEndotext": {
@@ -989,7 +991,7 @@
         "ED-01a-foods.md": "2026-12-23 · Introduction, Interactions with Medications. K1, факторы свёртывания, обмен костной ткани и постоянство потребления при варфарине."
       },
       "checked_at_by_package": {
-        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-07m-legumes.md": "2026-12-29",
         "SCI-07n-leafy-greens.md": "2026-12-20",
         "SCI-07o-vegetables.md": "2026-12-20",
         "ED-01a-foods.md": "2026-12-23"
@@ -1169,10 +1171,12 @@
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-14a-copper.md": "2026-12-12 · Introduction, Health Risks, Food, Copper Deficiency, группы риска и ограничения диагностики.",
-        "ED-01a-foods.md": "2026-12-23 · Introduction. Ферменты обмена железа и синтеза соединительной ткани."
+        "ED-01a-foods.md": "2026-12-23 · Introduction. Ферменты обмена железа и синтеза соединительной ткани.",
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction. Медь как кофактор ферментов обмена железа, без обещания устранить дефицит."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-23",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-29"
       }
     },
     "atlasManganese": {
@@ -1345,7 +1349,8 @@
         "SCI-07i-foods.md": "Functions, Essential amino acids. Аминокислоты для белков и восстановления тканей. Лейцин, триптофан и валин поступают с пищей.",
         "SCI-07j-fish.md": "MedlinePlus, Function. Аминокислоты из белков пищи и восстановление тканей.",
         "SCI-07l-eggs-poultry-liver.md": "MedlinePlus, Function. Аминокислоты в составе белка и обновление тканей.",
-        "SCI-09a-vision-muscles.md": "Function. Аминокислоты поступают при расщеплении белка и используются для обновления тканей."
+        "SCI-09a-vision-muscles.md": "Function. Аминокислоты поступают при расщеплении белка и используются для обновления тканей.",
+        "SCI-07p-grains-bread.md": "MedlinePlus, Function. Белки пищи служат источником аминокислот для восстановления тканей."
       },
       "organization": "MedlinePlus",
       "source_type": "clinical_education",
@@ -1354,7 +1359,8 @@
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07j-fish.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
-        "SCI-09a-vision-muscles.md": "2026-12-20"
+        "SCI-09a-vision-muscles.md": "2026-12-20",
+        "SCI-07p-grains-bread.md": "2026-12-29"
       }
     },
     "efsaWater": {
@@ -1391,7 +1397,8 @@
         "SCI-07i-foods.md": "What should I eat and drink, whole grains и liquids. Цельнозерновой хлеб, клетчатка и питьё.",
         "SCI-07m-legumes.md": "What should I eat and drink if I’m constipated? Постепенное увеличение доли клетчатки по переносимости. Без лечебных доз.",
         "ED-01a-foods.md": "2026-12-23 · Fiber, Liquids. Пищевые волокна и жидкость для регулярного мягкого стула. Без гарантии эффекта отдельного плода.",
-        "ED-01b-fruit.md": "Eating, Diet & Nutrition for Constipation. Пищевые волокна, жидкость и регулярность стула."
+        "ED-01b-fruit.md": "Eating, Diet & Nutrition for Constipation. Пищевые волокна, жидкость и регулярность стула.",
+        "SCI-07p-grains-bread.md": "NIDDK, Fiber. Пищевые волокна и регулярность стула, роль жидкости."
       },
       "source_type": "health_education",
       "organization": "NIDDK",
@@ -1400,7 +1407,8 @@
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07m-legumes.md": "2026-12-20",
         "ED-01a-foods.md": "2026-12-23",
-        "ED-01b-fruit.md": "2026-12-24"
+        "ED-01b-fruit.md": "2026-12-24",
+        "SCI-07p-grains-bread.md": "2026-12-29"
       }
     },
     "carbMed": {
@@ -1412,13 +1420,13 @@
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Types of carbohydrates",
         "SCI-14b-carbohydrate-fiber.md": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024.",
-        "SCI-07p-grains-bread.md": "Starches and sugars. Пищеварение и глюкоза, различия между сахарами, крахмалом и клетчаткой."
+        "SCI-07p-grains-bread.md": "Starches and sugars. Пищеварение и глюкоза, различия между сахарами, крахмалом и клетчаткой. При расщеплении крахмала образуется глюкоза, которую клетки используют для получения энергии."
       },
       "source_type": "health_education",
       "organization": "MedlinePlus",
       "checked_location": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024.",
       "checked_at_by_package": {
-        "SCI-07p-grains-bread.md": "2026-12-20"
+        "SCI-07p-grains-bread.md": "2026-12-29"
       }
     },
     "whoCarb": {
@@ -1975,7 +1983,7 @@
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
-        "SCI-07p-grains-bread.md": "2026-12-20"
+        "SCI-07p-grains-bread.md": "2026-12-29"
       }
     },
     "kiwiHayward": {
@@ -6602,7 +6610,7 @@
         "SCI-07o-vegetables.md": "Научное заключение 2024 года, Abstract. При беременности и её планировании рекомендовано исключить печень и продукты из неё."
       },
       "checked_at_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
         "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
@@ -6621,7 +6629,7 @@
         "SCI-07l-eggs-poultry-liver.md": "Cooking Chicken Liver. Cook the inside of the liver to 165°F и Bacteria inside + partial cooking. На странице указано 19.08.2026. Важна температура внутри и проверка термометром."
       },
       "checked_at_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-29"
       }
     },
     "offalFSA": {
@@ -6640,7 +6648,7 @@
         "SCI-07o-vegetables.md": "Cooking your food, Offal. Полная термообработка печени."
       },
       "checked_at_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
         "SCI-07o-vegetables.md": "2026-12-20"
       }
     },
@@ -6767,7 +6775,7 @@
         "SCI-07m-legumes.md": "Lectins in plant-based foods: Is there a health risk? Opinion 3/2024, английская страница 23.01.2025. В выводах для свежей фасоли рекомендована варка в кипящей воде не менее 30 минут."
       },
       "checked_at_by_package": {
-        "SCI-07m-legumes.md": "2026-12-20"
+        "SCI-07m-legumes.md": "2026-12-29"
       }
     },
     "redBeansHC": {
@@ -7510,7 +7518,7 @@
         "SCI-07p-grains-bread.md": "Pasta Structure Affects Mastication, Bolus Properties, and Postprandial Glucose and Insulin Metabolism in Healthy Adults. J Nutr 152, 994–1005. Аннотация, Methods, Results и раскрытие финансирования. По 30 человек в двух испытаниях, порции по 50 г доступных углеводов."
       },
       "checked_at_by_package": {
-        "SCI-07p-grains-bread.md": "2026-12-20"
+        "SCI-07p-grains-bread.md": "2026-12-29"
       }
     },
     "milletOSU": {
@@ -9311,6 +9319,102 @@
       },
       "checked_at_by_package": {
         "ED-01b-fruit.md": "2026-12-28"
+      }
+    },
+    "ryeBDA": {
+      "title": "Ржаной хлеб и хронический запор у взрослых",
+      "organization": "British Dietetic Association",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jhn.70133",
+      "publication_date": "2025",
+      "source_type": "руководство на основе систематического обзора",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Раздел 5.2 Rye Bread, таблица рекомендаций. Два испытания, 48 участников. Отдельно учтены частота стула и общая выраженность симптомов. Низкая уверенность.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Раздел 5.2 Rye Bread, таблица рекомендаций. Два испытания, 48 участников. Отдельно учтены частота стула и общая выраженность симптомов. Низкая уверенность."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-29"
+      }
+    },
+    "ryeFibres": {
+      "title": "Какие пищевые волокна есть в цельной ржи и хлебе",
+      "organization": "Journal of Agricultural and Food Chemistry",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19219994/",
+      "publication_date": "2009",
+      "source_type": "анализ состава",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Резюме. Анализ 18 образцов ржи и хлеба. Арабиноксиланы, фруктаны, зависимость от выпечки. Не использовать количественные данные для записи USDA.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Резюме. Анализ 18 образцов ржи и хлеба. Арабиноксиланы, фруктаны, зависимость от выпечки. Не использовать количественные данные для записи USDA."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-29"
+      }
+    },
+    "ryeTrial": {
+      "title": "Цельнозерновой ржаной хлеб и работа кишечника",
+      "organization": "The Journal of Nutrition",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20089780/",
+      "publication_date": "2010",
+      "source_type": "рандомизированное исследование",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Аннотация. 51 взрослый во всех пяти группах, 3 недели. Время кишечного транзита и симптомы. Первичное исследование входит в обзор, не добавляем его участников к числу в синтезе.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Аннотация. 51 взрослый во всех пяти группах, 3 недели. Время кишечного транзита и симптомы. Первичное исследование входит в обзор, не добавляем его участников к числу в синтезе."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-29"
+      }
+    },
+    "anemiaNhlbiCare": {
+      "title": "От чего зависит лечение анемии",
+      "organization": "NHLBI, NIH",
+      "url": "https://www.nhlbi.nih.gov/health/anemia/treatment",
+      "publication_date": "2022-03-24",
+      "source_type": "материал для пациентов",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Введение и раздел Supplements. Причина и тяжесть анемии определяют лечение. Не экстраполировать на эффективность печени.",
+      "scope_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "Введение и раздел Supplements. Причина и тяжесть анемии определяют лечение. Не экстраполировать на эффективность печени."
+      },
+      "checked_at_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-29"
+      }
+    },
+    "anemiaNhlbiCauses": {
+      "title": "Почему возникает анемия",
+      "organization": "NHLBI, NIH",
+      "url": "https://www.nhlbi.nih.gov/health/anemia/causes",
+      "publication_date": "2025-12-18",
+      "source_type": "материал для пациентов",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "What causes anemia? Кровопотеря и другие причины анемии помимо нехватки веществ.",
+      "scope_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "What causes anemia? Кровопотеря и другие причины анемии помимо нехватки веществ."
+      },
+      "checked_at_by_package": {
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-29"
+      }
+    },
+    "ryeWalls": {
+      "title": "Арабиноксиланы в клеточных стенках злаков",
+      "organization": "PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33472016/",
+      "publication_date": "2021",
+      "source_type": "обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Резюме. Стенки клеток отрубей и эндосперма злаков. Данные о составе хлеба отдельно в ryeFibres.",
+      "scope_by_package": {
+        "SCI-07p-grains-bread.md": "Резюме. Стенки клеток отрубей и эндосперма злаков. Данные о составе хлеба отдельно в ryeFibres."
+      },
+      "checked_at_by_package": {
+        "SCI-07p-grains-bread.md": "2026-12-29"
       }
     }
   },
