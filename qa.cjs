@@ -58,6 +58,13 @@ function checkPortion(vid, g, nutrient, expected) {
 // ED-01a. Проверка выбранных форм проходит отдельно от полного прогона.
 function checkEditorialFoods(){
  const forms=[171711,171705,171726,170187,172231];
+ const openings={
+  171711:/артерии.*давления/,
+  171705:/мононенасыщенные жиры.*холестерина ЛПНП/,
+  171726:/сахаров.*клетчатку/,
+  170187:/омега-3.*холестерина ЛПНП/,
+  172231:/марганца.*куркумин/
+ };
  const meta=run('D.metadata.coverage'), variants=Object.values(catalog.V);
  assert.equal(meta.foods,Object.keys(catalog.F).length);
  assert.equal(meta.variants,variants.length);
@@ -71,6 +78,9 @@ function checkEditorialFoods(){
   assert(html.includes('food-'+id+'.webp') && !/undefined|NaN|claim_id/.test(text),id);
   const before=html.split('class="actions"')[0].replace(/<[^>]*>/g,'');
   assert(before.includes(guide.paragraphs[0]),id);
+  assert.match(guide.paragraphs[0],openings[id],id+' · главное до кнопок');
+  const [first,last]=guide.listRange;
+  assert.equal((html.match(/<li>/g)||[]).length,last-first+1,id+' · число пунктов');
   for(const paragraph of guide.paragraphs){
    assert.equal(text.split(paragraph).length,2,id);
    assert(!/взвесьте|отмерьте|дневник|промойте|на весы|стоит добавить/i.test(paragraph),id);
@@ -83,6 +93,11 @@ function checkEditorialFoods(){
   const matches=run('matchesFood('+JSON.stringify(term)+')');
   assert.deepEqual(variants.filter(v=>matches(v.id)).map(v=>v.id).join(','),term.startsWith('финики')?'171726':'172231');
  }
+ const story=id=>catalog.foodGuides[id].paragraphs.join(' ');
+ for(const id of [171711,171705,168421])assert.match(story(id),/варфарин/i);
+ assert.match(story(171726),/после еды.*другой сорт фиников — Халас/);
+ assert.match(story(170187),/аллергии на грецкий орех/);
+ assert.match(story(172231),/повреждения печени.*срочно обратиться/);
  const spice=catalog.V[172231];
  assert.equal(Object.keys(spice.values).length,123);
  assert.equal(catalog.F[172231].group,'Пряности');

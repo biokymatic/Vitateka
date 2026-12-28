@@ -1,6 +1,7 @@
 """Негативные проверки очереди. Исходники и ведомость проекта не меняются."""
 import io
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -14,6 +15,7 @@ class EditorTest(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
         root = Path(tmp.name)
         rows = editor.catalog()
         self.key = 'food/171722'
@@ -21,6 +23,7 @@ class EditorTest(unittest.TestCase):
         self.file = root / self.row['package']
         self.file.write_bytes((reading.ROOT / self.file.name).read_bytes())
         for obj, name, value in [(reading, 'ROOT', root), (editor, 'LEDGER', root / 'ledger.json'),
+                                 (editor, 'ROOT', root),
                                  (editor, 'catalog', lambda: {self.key: self.row})]:
             swap = patch.object(obj, name, value)
             swap.start()
@@ -49,6 +52,15 @@ class EditorTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             editor.write([self.draft, self.draft], editor.catalog())
         self.assertEqual(self.file.read_bytes(), self.before)
+
+    def test_busy_writer_does_not_change_files(self):
+        with editor.workspace_lock(), patch('sys.argv', ['editor.py', 'write']), \
+             patch('sys.stdin', io.StringIO(json.dumps([self.draft]))):
+            with self.assertRaisesRegex(SystemExit, 'Очередь уже занята'):
+                editor.main()
+        self.assertEqual(self.file.read_bytes(), self.before)
+        with editor.workspace_lock():
+            self.assertFalse(editor.LEDGER.exists())
 
     def test_pending_science_is_not_eligible(self):
         self.row = dict(self.row, science='pending')

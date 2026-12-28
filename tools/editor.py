@@ -1,6 +1,8 @@
 """Очередь редактора. См. research/EDITORIAL.md. Работает из любого каталога."""
 import argparse
+from contextlib import contextmanager
 import csv
+import errno
 import hashlib
 import json
 import os
@@ -20,6 +22,28 @@ ROOT = reading.ROOT.parent
 LEDGER = reading.ROOT / 'editorial-review.json'
 PRIORITY = ('food/171722', 'food/167746', 'topic/juice', 'food/169105', 'topic/sweetdrinks',
             'food/172231', 'food/171711', 'food/171705', 'food/171726', 'food/170187')
+
+
+@contextmanager
+def workspace_lock():
+    """Блокировка живёт до закрытия дескриптора, в том числе при аварийном выходе."""
+    directory = ROOT / 'tmp'
+    directory.mkdir(exist_ok=True)
+    # Не удалять файл при выходе. Все запуски должны открывать один и тот же файл.
+    with (directory / 'editor.lock').open('a+b') as handle:
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            if error.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                raise
+            raise SystemExit('Очередь уже занята. После завершения другого запуска обновите next.') from error
+        yield
 
 
 def catalog():
@@ -206,6 +230,13 @@ def main():
         parser.add_argument('--screenshots', type=Path)
         parser.add_argument('--apk', action='store_true')
     args = cli.parse_args()
+    if args.command in ('status', 'next'):
+        return run(args, cli)
+    with workspace_lock():
+        return run(args, cli)
+
+
+def run(args, cli):
     rows = catalog()
     done = json.loads(LEDGER.read_text(encoding='utf-8')) if LEDGER.exists() else {}
     todo = queue(rows, done)
