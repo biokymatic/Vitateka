@@ -38,6 +38,8 @@ main{padding-bottom:calc(94px + var(--inset))}
  background:var(--white);border-color:var(--line);
 }
 .paper,.card,details,.specimen-card{border-radius:var(--edge)}
+.paper .guide-list{padding-inline-start:1.15em;margin:0}
+.paper .guide-list li+li{margin-top:.65em}
 .paper.benefit{background:linear-gradient(130deg,var(--positive),var(--white))}
 .paper.important{background:linear-gradient(130deg,var(--warning),var(--white))}
 .paper h3,.kitchen h2,.specimen-card strong{color:var(--ink)}

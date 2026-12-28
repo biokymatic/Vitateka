@@ -103,15 +103,20 @@ function checkEditorialFoods(){
 function checkFruitAndDrinks(){
  const snapshot=run('JSON.stringify(state)');
  const checks={
-  167746:[['эриоцитрин','лимонный экстракт','амилаза','цитрат'],['lmEri','lmBread','lmTrial','lmIronAll']],
-  169105:[['бета-криптоксантин','ретиналь','зеаксантин','пектин','бутират'],['mtRod','mtWall','mtBone','citrusTime']],
-  171722:[['проантоцианидины','посевом мочи','урсоловая кислота','пеонидин','супероксид','плацебо'],
-          ['crStructure','crPrevent','crWax','crMet','crFlow','crBP','crMemory','crGut']],
-  juice:[['гесперидин','группах сравнения','фолаты'],['juBP','juEx','juPig']],
-  sweetdrinks:[['сахароза','глюканы','фруктозу','печень'],['sdPlaque','sdLiver']]
+  167746:[['иммунитета','железо','коллаген','цитрат'],['immuneAC','lmIronC','lmTrial','acidEnamel'],/иммун/],
+  169105:[['бета-криптоксантин','ретиналь','зеаксантин','пектин','бутират'],['mtRod','mtWall','mtPect','satPig'],/сумерках/],
+  171722:[['проантоцианидины','посевом мочи','урсоловая кислота','пеонидина','пока неизвестно'],
+          ['crPrevent','crPac','crWax','crGuide','crUTI','crKidney'],/цистит.*риск.*инфекцию клюква не лечит.*пиелонефрита/],
+  juice:[['отжима','клетчатки','фолаты','свободным сахарам'],['juForm','juApple','juPig','whoSugars'],/фруктовый сок.*концентрат/],
+  sweetdrinks:[['сахароза','кариеса','фруктозу','печень'],['sdDecay','sdLiver','sdT2'],/добавленный сахар/]
  };
  function checkArticle(id,html,guide,paragraphs,urls){
-  const [terms,refs]=checks[id];
+  const [terms,refs,opening]=checks[id];
+  assert.match(paragraphs[0],opening,id+' · главное в начале');
+  const [first,last]=guide.listRange;
+  const list=html.match(/<ul class="guide-list">(.+?)<\/ul>/s)[1];
+  assert.deepEqual(Array.from(list.matchAll(/<li>(.+?)<\/li>/gs),m=>m[1].replace(/<[^>]*>/g,'')),
+                   Array.from(paragraphs.slice(first-1,last)),id+' · пункты и ссылки');
   const blocks=Array.from(html.matchAll(/<section class="paper [^"]*"><h3>(.*?)<\/h3>(.*?)<\/section>/gs));
   const plain=paragraphs.join(' ').toLowerCase();
   for(const term of terms)assert(plain.includes(term),id+' · '+term);

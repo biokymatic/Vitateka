@@ -9281,6 +9281,36 @@
       "publication_date": "2003-02",
       "pmid": "12571654",
       "doi": "10.1038/sj.ejcn.1601547"
+    },
+    "crKidney": {
+      "title": "Пиелонефрит и признаки, при которых нужна срочная помощь",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/conditions/kidney-infection/",
+      "source_type": "клиническая памятка",
+      "checked_location": "Symptoms, Urgent advice, Treatment. Лихорадка, озноб и боль в боку при симптомах инфекции, риск осложнений и необходимость лечения.",
+      "status": "verified",
+      "accessed_at": "2026-12-28",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Symptoms, Urgent advice, Treatment. Лихорадка, озноб и боль в боку при симптомах инфекции, риск осложнений и необходимость лечения."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-28"
+      }
+    },
+    "juForm": {
+      "title": "Сок прямого отжима и восстановленный сок",
+      "organization": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=consolidation%3A2001L0112%2F20260614_0070010#page=8",
+      "source_type": "определение пищевого продукта",
+      "checked_location": "Директива 2001/112/EC, приложение I, часть I, пункты 1 и 2. Получение сока и восстановление водой. Без юридических выводов о маркировке в Казахстане.",
+      "status": "verified",
+      "accessed_at": "2026-12-28",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Директива 2001/112/EC, приложение I, часть I, пункты 1 и 2. Получение сока и восстановление водой. Без юридических выводов о маркировке в Казахстане."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-28"
+      }
     }
   },
   "pending": [

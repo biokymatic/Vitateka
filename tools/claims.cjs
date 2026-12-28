@@ -200,7 +200,7 @@ function editorialPlan(route, section) {
   const entries=rows[0].slice('Основания · '.length).split(' | ');
   assert.equal(entries.length,body.trim().split('\n\n').length,route+' · проверьте основания абзацев');
   const ids=new Map();
-  for(const [,id,line] of basis.matchAll(/^\*\*(?:A · )?([A-Z]+-(?:D|\d+)) · (.+)$/gm)){
+  for(const [,id,line] of basis.matchAll(/^\*\*(?:A · )?([A-Z][A-Z0-9]*-(?:D|P|\d+))(?: · |\.\*\* )(.+)$/gm)){
     assert(!ids.has(id),route+' · повтор тезиса '+id);
     ids.set(id,Array.from(line.matchAll(/\[(\w+)\]/g),m=>m[1]).filter(k=>!archive.has(k)));
   }

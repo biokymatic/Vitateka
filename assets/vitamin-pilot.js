@@ -21,6 +21,16 @@ function pilotParagraph(text,links){
  return '<p>'+parts.join('')+safe(text.slice(pos))+'</p>';
 }
 
+// Индексы абзацев из C сохраняются для ссылок и проверки источников.
+function guideCopy(paragraphs,guide){
+ const range=guide.listRange;
+ return paragraphs.map((text,i)=>{
+  const p=pilotParagraph(text,guide.links[i]), n=i+1;
+  if(!range || n<range[0] || n>range[1])return p;
+  return (n===range[0]?'<ul class="guide-list">':'')+'<li>'+p+'</li>'+(n===range[1]?'</ul>':'');
+ });
+}
+
 function portionResult(vit,id){
  const v=V[id], unit=vit==='D'?'мкг':'мг';
  const n=val(v,vitamins[vit].fdc_nutrient_id);

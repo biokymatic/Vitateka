@@ -118,7 +118,7 @@ function topicArticle(id){
  const dish=meal?art(meal[1],'dish-art'):'';
  if(topicGuides[id]){
   const paragraphs=[t.intro,...t.text.split('\n\n'),t.practice,...t.scope.split('\n\n')];
-  const copy=paragraphs.map((text,i)=>pilotParagraph(text,t.links[i]));
+  const copy=guideCopy(paragraphs,t);
   const subheads=t.subheads||{};
   let scope='', start=4;
   let heading=subheads[5]||(id==='t2'?'Если сахар в крови упал':'Что учесть');

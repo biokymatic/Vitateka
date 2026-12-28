@@ -247,7 +247,7 @@ function food(id){
  let lead,detail='',pairing;
  if(guide){
   // Читательский текст привязан к съедобной форме. Последний абзац относится к паре.
-  const paragraphs=guide.paragraphs.map((text,i)=>pilotParagraph(text,guide.links[i]));
+  const paragraphs=guideCopy(guide.paragraphs,guide);
   const subheads=guide.subheads||{};
   lead=paper(subheads[1]||'Чем полезен',paragraphs[0]);
   let start=1, title=guide.title;

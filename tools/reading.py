@@ -55,7 +55,21 @@ def subheadings(plan, allowed):
         if not match or int(match[1]) not in allowed or match[1] in result or not match[2].strip():
             raise ValueError(f'Проверьте заголовок и номер абзаца в C: {line}')
         result[match[1]] = match[2].strip()
-    return {'subheads': result} if result else {}
+    layout = {'subheads': result} if result else {}
+    rows = [line for line in plan.splitlines() if line.startswith('Список')]
+    if rows:
+        match = re.fullmatch(r'Список · ([1-9][0-9]*)–([1-9][0-9]*)', rows[0])
+        if not match or len(rows) != 1:
+            raise ValueError('Проверьте границы списка в C')
+        first, last = map(int, match.groups())
+        # Единственный список находится внутри одной секции, вне лида и пары.
+        food = 1 in allowed
+        valid = (2 <= first < last <= max(allowed) and
+                 not any(first < int(n) <= last for n in result)) if food else (first, last) == (2, 3)
+        if not valid:
+            raise ValueError('Список выходит за границы раздела')
+        layout['listRange'] = [first, last]
+    return layout
 
 
 def cards(pkg):
