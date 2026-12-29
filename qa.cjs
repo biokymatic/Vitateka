@@ -205,20 +205,18 @@ function checkEditorialFoods(){
 function checkFruitAndDrinks(){
  const snapshot=run('JSON.stringify(state)');
  const checks={
-  167746:[['иммунитета','железо','коллаген','цитрат'],['immuneAC','lmIronC','lmTrial','acidEnamel'],/иммун/],
-  169105:[['бета-криптоксантин','ретиналь','зеаксантин','пектин','бутират'],['mtRod','mtWall','mtPect','satPig'],/сумерках/],
+  167746:[['иммунитета','железо','коллаген','цитрат','эриоцитрин'],['epLemonFruit','immuneAC','lmIronC','lmTrial','acidEnamel'],/иммун/],
+  169105:[['бета-криптоксантин','ретиналь','зеаксантин','пектин','бутират'],['epMandarinFruit','mtRod','mtWall','mtPect','satPig','cholineODS','mtBone'],/сумерках/],
   171722:[['проантоцианидины','посевом мочи','урсоловая кислота','пеонидина','пока неизвестно'],
-          ['crPrevent','crPac','crWax','crGuide','crUTI','crKidney'],/цистит.*риск.*инфекцию клюква не лечит.*пиелонефрита/],
-  juice:[['отжима','клетчатки','фолаты','свободным сахарам'],['juForm','juApple','juPig','whoSugars'],/фруктовый сок.*концентрат/],
-  sweetdrinks:[['сахароза','кариеса','фруктозу','печень'],['sdDecay','sdLiver','sdT2'],/добавленный сахар/]
+          ['epCranberryJuice','crPrevent','crPac','crWax','crGuide','crUTI','crKidney','crMemory','crFlow'],/клетчатки.*кишечнику.*витамины C и E/],
+  juice:[['отжима','клетчатки','фолаты','свободным сахарам'],['epOrangeJuice','juForm','juApple','juPig','juMedNHS','juMedFDA','whoSugars'],/фруктовый сок.*клетчатки/],
+  sweetdrinks:[['сахароза','кариеса','фруктозу','печень'],['epDashDrinks','sdBite','sdDecay','sdLiver','sdT2'],/добавленный сахар/]
  };
  function checkArticle(id,html,guide,paragraphs,urls){
   const [terms,refs,opening]=checks[id];
   assert.match(paragraphs[0],opening,id+' · главное в начале');
-  const [first,last]=guide.listRange;
-  const list=html.match(/<ul class="guide-list">(.+?)<\/ul>/s)[1];
-  assert.deepEqual(Array.from(list.matchAll(/<li>(.+?)<\/li>/gs),m=>m[1].replace(/<[^>]*>/g,'')),
-                   Array.from(paragraphs.slice(first-1,last)),id+' · пункты и ссылки');
+  assert(!guide.listRange && !html.includes('class="guide-list"'),id+' · связный текст');
+  if(guide.plain)assert(!html.includes('class="kitchen '),id+' · без кулинарной пары');
   const blocks=Array.from(html.matchAll(/<section class="paper [^"]*"><h3>(.*?)<\/h3>(.*?)<\/section>/gs));
   const plain=paragraphs.join(' ').toLowerCase();
   for(const term of terms)assert(plain.includes(term),id+' · '+term);
@@ -230,23 +228,36 @@ function checkFruitAndDrinks(){
    assert(start>=offset && start===article.lastIndexOf(paragraph),id+' · порядок и полнота абзацев');
    offset=start+paragraph.length;
   }
-  for(const [i,label] of Object.entries(guide.subheads)){
+  const sections=Object.entries(guide.subheads);
+  assert(sections.length>0,id+' · нужны тематические статьи');
+  for(const [n,[i,label]] of sections.entries()){
    const matching=blocks.filter(([,heading])=>heading===label);
    assert.equal(matching.length,1,id+' · '+label);
-   assert(matching[0][2].replace(/<[^>]*>/g,'').startsWith(paragraphs[i-1]),id+' · '+label);
+   const end=n+1<sections.length?sections[n+1][0]-1:paragraphs.length;
+   assert.equal(matching[0][2].replace(/<[^>]*>/g,''),
+                paragraphs.slice(i-1,end).join(''),id+' · '+label);
   }
  }
  for(const id of [167746,169105,171722]){
   const html=catalog.food(id), guide=catalog.foodGuides[id];
   const text=html.replace(/<[^>]*>/g,'');
+  assert(guide.plain && guide.title===(id===171722?'Чем полезна':'Чем полезен'));
   checkArticle(id,html,guide,guide.paragraphs,guide.sources.map(s=>s[1]));
   assert(html.split('class="actions"')[0].replace(/<[^>]*>/g,'').includes(guide.paragraphs[0]));
   assert(text.includes(guide.paragraphs.at(-1)));
   assert(!/взвесьте|взвесить|отмерьте|посмотрите|сравните|undefined|NaN/i.test(text),id);
  }
+ for(const field of run('Object.keys(D.nutrient_dictionary)')){
+  assert(catalog.amountUnit(Number(field)), 'В составе нет единицы для '+field);
+ }
+ assert.equal(catalog.amountUnit(1062),'кДж');
+ assert.equal(catalog.amountUnit(1008),'ккал');
+ assert.match(catalog.food(171722).replace(/<[^>]*>/g,''),/Энергия в килоджоулях\s*191 кДж/);
  const cran=catalog.food(171722).split('<h2>Состав')[0];
  assert(cran.includes('Чем полезна') && cran.includes('24 из 100') && cran.includes('18 из 100'));
  assert(cran.includes('варфарина') && cran.includes('помощь нужна срочно'));
+ assert.match(catalog.foodGuides[171722].paragraphs[1],/цистит.*риск.*инфекцию клюква не лечит.*пиелонефрита/);
+ assert(cran.indexOf('варфарина')<cran.indexOf('18 из 100'));
  assert(cran.includes('инфекцию клюква не лечит'));
  assert(!catalog.food(171722).includes(require('./SOURCES.json').sources.crFloat.url));
  assert.equal(catalog.V[171722].values[1079],2*catalog.V[169105].values[1079]);
@@ -259,10 +270,16 @@ function checkFruitAndDrinks(){
   assert(t.related.includes('teeth') && t.related.includes(id==='juice'?'sweetdrinks':'juice'));
   const story=html.split('<h2>Продукты</h2>')[0].replace(/<[^>]*>/g,'');
   assert(story.includes('свободн') && story.includes(t.intro) && !/умножьте|взвесьте|подсчитайте|undefined|NaN/i.test(story));
+  if(id==='juice'){
+   assert.match(story,/прямого отжима.*концентрат/);
+   assert.match(story,/Яблочный, апельсиновый и грейпфрутовый.*фексофенадина/);
+  }else assert.match(story,/целой дольке.*свободным сахарам.*добавленные/);
   assert(t.food_order.every(k=>catalog.V[k].topic_ids.includes(id)));
  }
  checkPortion(167746,20,1162,10.6);
  checkTotal([{vid:167746,g:20}],1010,0,0);
+ assert(Math.abs(catalog.V[167746].values[1162]-catalog.V[169097].values[1162])<0.3);
+ checkPortion(169105,90,1180,9.18);
  checkPortion(169105,90,1120,366.3);
  checkPortion(169105,90,1106,30.6);
  checkPortion(169105,90,2000,9.522);

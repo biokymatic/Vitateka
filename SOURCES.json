@@ -1734,11 +1734,13 @@
       "scope_by_package": {
         "SCI-06d-choline.md": "Introduction, Tables 1–3, Deficiency, Nonalcoholic Fatty Liver Disease, Health Risks",
         "SCI-14b-choline.md": "Introduction, Tables 1 и 3, Choline Deficiency, Health, Health Risks, Medications. Формы, перенос, AI и UL США, группы риска и ограничения.",
-        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Table 2, Egg, hard boiled. Фосфолипиды мембран, пример 147 мг холина в целом крупном яйце."
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Table 2, Egg, hard boiled. Фосфолипиды мембран, пример 147 мг холина в целом крупном яйце.",
+        "ED-01b-fruit.md": "NIH ODS, Introduction. Синтез ацетилхолина и управление движением мышц. Для MT-10, см. также CHL-05."
       },
       "checked_at_by_package": {
         "SCI-14b-choline.md": "2026-12-13",
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "ED-01b-fruit.md": "2026-12-30"
       }
     },
     "lentilKitchen": {
@@ -10033,6 +10035,126 @@
       },
       "checked_at_by_package": {
         "ED-01a-foods.md": "2026-12-30"
+      }
+    },
+    "epCranberryJuice": {
+      "title": "Еда Плюс · клюквенный сок",
+      "organization": "Еда Плюс · Н. Ткачёва и Т. Елисеева",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/249/718",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Состав и девять направлений, с. 1–4. Сок и препараты, отличия от свежих ягод. Для вопросов о мочевых путях, сосудах, памяти и ограничениях.",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Состав и девять направлений, с. 1–4. Сок и препараты, отличия от свежих ягод. Для вопросов о мочевых путях, сосудах, памяти и ограничениях."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-30"
+      }
+    },
+    "epLemonFruit": {
+      "title": "Еда Плюс · лимон",
+      "organization": "Еда Плюс · Т. Елисеева и Н. Ткачёва",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/34/104",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Разделы о составе, медицине, исследованиях и противопоказаниях. Сопоставлены витамин C, кислоты и флавоноиды. Мякоть, сок, кожура и отдельные вещества различаются.",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Разделы о составе, медицине, исследованиях и противопоказаниях. Сопоставлены витамин C, кислоты и флавоноиды. Мякоть, сок, кожура и отдельные вещества различаются."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-30"
+      }
+    },
+    "epOrangeJuice": {
+      "title": "Еда Плюс · апельсиновый сок",
+      "organization": "Еда Плюс · Н. Ткачёва и Т. Елисеева",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/208/602/605",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Состав, польза и ограничения, с. 22–25. Из обзора взяты вопросы о сытости, давлении, витаминах, эмали и лекарствах. Выводы проверены отдельно.",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Состав, польза и ограничения, с. 22–25. Из обзора взяты вопросы о сытости, давлении, витаминах, эмали и лекарствах. Выводы проверены отдельно."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-30"
+      }
+    },
+    "juMedNHS": {
+      "title": "NHS · с какими соками не сочетается фексофенадин",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/medicines/fexofenadine/",
+      "source_type": "рекомендация для пациентов",
+      "status": "verified",
+      "accessed_at": "2026-12-30",
+      "checked_location": "How to take fexofenadine и Taking fexofenadine with other medicines, food and drink. Вода для таблеток, предупреждение о грейпфрутовом, апельсиновом и яблочном соках.",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "How to take fexofenadine и Taking fexofenadine with other medicines, food and drink. Вода для таблеток, предупреждение о грейпфрутовом, апельсиновом и яблочном соках."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-30"
+      }
+    },
+    "juMedFDA": {
+      "title": "FDA · как сок влияет на всасывание лекарств",
+      "organization": "FDA",
+      "url": "https://www.fda.gov/consumers/consumer-updates/grapefruit-juice-and-some-drugs-dont-mix",
+      "source_type": "рекомендация для пациентов",
+      "status": "verified",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Раздел о фексофенадине. Перенос через стенку кишечника, уменьшение доступности препарата. Подтверждены все три вида сока.",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Раздел о фексофенадине. Перенос через стенку кишечника, уменьшение доступности препарата. Подтверждены все три вида сока."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-30"
+      }
+    },
+    "epMandarinFruit": {
+      "title": "Еда Плюс · мандарин",
+      "organization": "Еда Плюс · Т. Елисеева и А. Ямпольский",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/59/180",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Состав и лечебные свойства, использование в медицине, эксперименты, ограничения. Лютеин, другие пигменты, холин и пищевые волокна. Мякоть отделена от лекарственного сырья.",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Состав и лечебные свойства, использование в медицине, эксперименты, ограничения. Лютеин, другие пигменты, холин и пищевые волокна. Мякоть отделена от лекарственного сырья."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-30"
+      }
+    },
+    "epDashDrinks": {
+      "title": "Еда Плюс · напитки в рационе DASH",
+      "organization": "Еда Плюс · Т. Елисеева и Н. Ткачёва",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/69/207/207",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Раздел о замене сладких напитков водой, с. 9 PDF. Источник вопроса о напитках в рационе, не отдельный обзор сахаросодержащей газировки.",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Раздел о замене сладких напитков водой, с. 9 PDF. Источник вопроса о напитках в рационе, не отдельный обзор сахаросодержащей газировки."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-30"
+      }
+    },
+    "epLemonWater": {
+      "title": "Еда Плюс · лимонная вода и зубная эмаль",
+      "organization": "Еда Плюс · Т. Елисеева",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/145/434/434",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Раздел об ограничениях, с. 55. Кислота и эмаль. Отдельно проверено по ADA. Вода с лимоном отличается по составу от сладкого лимонада.",
+      "scope_by_package": {
+        "ED-01b-fruit.md": "Раздел об ограничениях, с. 55. Кислота и эмаль. Отдельно проверено по ADA. Вода с лимоном отличается по составу от сладкого лимонада."
+      },
+      "checked_at_by_package": {
+        "ED-01b-fruit.md": "2026-12-30"
       }
     }
   },

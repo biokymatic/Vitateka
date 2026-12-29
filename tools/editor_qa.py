@@ -83,7 +83,17 @@ class EditorTest(unittest.TestCase):
         bind_links(self.key, [guide], {'nut/1009'}, [('крахмалу', 'nut/1009')])
         self.assertEqual(guide['links'], [[['крахмалу', 'nut', '1009']]])
 
+    def make_legacy(self):
+        # Тестируем прежнюю подачу независимо от текущей редакции клюквы.
+        editor.write([self.draft], editor.catalog())
+        section = editor.section(self.key, self.row)
+        old = section.rstrip() + '\nПара food/171688 (яблоко).'
+        self.file.write_text(self.file.read_text().replace(section, old, 1))
+        self.version = self.draft['version'] = editor.signature(self.key, self.row)
+
     def test_changed_section_reopens_only_this_route(self):
+        self.make_legacy()
+        self.draft['title'] = 'Новая версия'
         done = {self.key: self.version}
         self.assertFalse(editor.queue(editor.catalog(), done))
         editor.write([self.draft], editor.catalog())
@@ -153,6 +163,7 @@ class EditorTest(unittest.TestCase):
                 reading.subheadings(reading.PLAIN_FOOD+'\n'+conflict, {1, 3})
 
     def test_legacy_cannot_finish_new_pass(self):
+        self.make_legacy()
         with patch('sys.argv', ['editor.py', 'finish', self.key]), self.assertRaisesRegex(
                 ValueError, 'составе и пользе'):
             editor.main()
@@ -173,6 +184,7 @@ class EditorTest(unittest.TestCase):
                 reading.food_layout(reading.PLAIN_FOOD+'\n'+label, 3)
 
     def test_plain_round_trip(self):
+        self.make_legacy()
         draft = dict(self.draft, plain=True, list='', paragraphs=self.draft['paragraphs'][:2])
         editor.write([draft], editor.catalog())
         exported = editor.draft_for(self.key, self.row)

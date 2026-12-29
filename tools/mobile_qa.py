@@ -383,10 +383,13 @@ def capture_guides(browser, output, cards, *, topics=False):
                 document.querySelector('main > :last-child').getBoundingClientRect().bottom <=
                     document.querySelector('#nav').getBoundingClientRect().top""", timeout=4000)
             assert p.evaluate("""() => {
-                const m=document.querySelector('main'), text=m.innerText;
+                const m=document.querySelector('main');
+                // Название публикации в источниках может совпасть с заголовком статьи.
+                const text=[...m.querySelectorAll('section.paper')].map(el=>el.innerText).join('\\n');
                 const t=topicGuides[current.id], g=foodGuides[current.id];
                 const parts=t ? [t.headline,t.intro,t.text,t.practice,t.scope].join('\\n\\n').split('\\n\\n')
                               : [g.title,...g.paragraphs,...(g.plain?Object.values(g.subheads||{}):[])];
+                if(t)parts.push(...Object.values(t.subheads||{}));
                 const urls=t ? t.source_ids.map(k=>D.sources[k].url) : g.sources.map(([,u])=>u);
                 return parts.every(s=>text.split(s).length===2)
                     && urls.every(u=>[...m.querySelectorAll('a')].some(a=>
@@ -496,9 +499,20 @@ def check_food_guides(browser, only=None):
         section.click()
         urls = main.locator('details[open] a').evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')
         assert all(urls.count(url) == 1 for _, url in guide['sources'])
+        main.locator('details > summary').filter(has_text='Весь доступный состав').click()
+        if key in FRUIT_FOODS:
+            energy = main.locator('.line').filter(has_text='Энергия в килоджоулях')
+            expected = {'171722': '95,5', '167746': '24,2', '169105': '200,7'}
+            assert energy.locator('.num').inner_text() == expected[key] + ' кДж', key
         for size in (320, 360, 390, 430):
             p.set_viewport_size({'width': size, 'height': 844})
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            # В раскрытом составе число и единица занимают одну строку.
+            assert main.evaluate('''m => [...m.querySelectorAll('details[open] .line .num')].every(n=>{
+              const r=new Range();
+              r.selectNodeContents(n);
+              return r.getClientRects().length===1 && n.scrollWidth<=n.clientWidth+1;
+            })'''), (key, size)
             if plain:
                 # Точка после кнопки-ссылки не должна оказаться в начале новой строки.
                 assert main.evaluate('''m => [...m.querySelectorAll('.paper .inline-link')].every(a=>{
@@ -661,6 +675,11 @@ def check_topic_guides(browser, only=None):
             main.get_by_role('button', name='Записать завтрак').click()
             assert p.evaluate("current.p==='diary' && !state.journal.length && window.atlasBack()")
             assert main.inner_text() == before
+        if guide.get('subheads'):
+            headings = main.locator('section.paper > h3:visible').all_inner_texts()
+            assert headings[0] == guide['headline'], key
+            assert [h for h in headings if h in guide['subheads'].values()] == list(
+                guide['subheads'].values()), (key, headings)
         for part in ('headline', 'intro', 'text', 'practice', 'scope'):
             for paragraph in guide[part].split('\n\n'):
                 assert before.count(paragraph) == 1, (key, paragraph)
