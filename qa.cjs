@@ -19,10 +19,15 @@ if(process.argv[2]==='--editorial'){
  checkEditorialFoods();
  process.exit(0);
 }
+if(process.argv[2]==='--garden'){
+ checkGarden();
+ process.exit(0);
+}
 checkGrains();
 if(process.argv[2]==='--grains')process.exit(0);
 checkEditorialFoods();
 checkFruitAndDrinks();
+checkGarden();
 const call=action=>handlers.submit({preventDefault(){}});
 const rows=run('Object.values(V)');
 for(const v of rows){const html=run('food('+v.id+')');assert(html.includes('food-'+v.food_id+'.webp'));assert(!html.includes('>undefined<'));for(const file of html.matchAll(/src="([^"]+)"/g))assert(fs.existsSync(path.join(base,file[1])));}
@@ -55,6 +60,42 @@ function checkTotal(entries, nutrient, expected, known=entries.length) {
 function checkPortion(vid, g, nutrient, expected) {
  checkTotal([{vid,g}],nutrient,expected);
 }
+// ED-01. Зелень сравниваем на равную массу, сырую и готовую формы картофеля разделяем.
+function checkGarden(){
+ const saved=run('JSON.stringify(state)');
+ const copy=id=>catalog.foodGuides[id].paragraphs;
+ const anchor=(id,dest)=>assert(catalog.foodGuides[id].links.flat()
+  .some(([,kind,key])=>kind+'/'+key===dest),id+' → '+dest);
+ for(const id of [169997,170000,170026,170416,170420]){
+  const html=catalog.food(id), body=copy(id);
+  assert(html.split('class="actions"')[0].replace(/<[^>]*>/g,'').includes(body[0]),id);
+  assert(!/взвесьте|запишите|в дневнике|обнулите|отмерьте/i.test(body.join(' ')),id);
+ }
+ checkPortion(169997,5,'K',15.5);
+ checkPortion(170416,5,'K',82);
+ checkTotal([{vid:169997,g:5},{vid:170416,g:5}],'K',97.5);
+ checkPortion(169997,5,1093,2.3);
+ checkPortion(170416,5,'C',6.65);
+ anchor(170416,'food/169997');
+ for(const id of [169997,170416])assert.match(copy(id).join(' '),/варфарин/i);
+ checkPortion(170000,50,2000,2.12);
+ checkTotal([{vid:170000,g:50}],1009,0,1);
+ assert.match(copy(170000).at(-1),/печен.*планировании беременности.*витамина A/i);
+ checkPortion(170026,150,1009,22.935);
+ checkPortion(170026,150,1092,637.5);
+ checkTotal([{vid:170440,g:150}],1009,0,0);
+ assert.match(copy(170026)[0],/позеленевш.*проросш/i);
+ anchor(170026,'food/170440');
+ checkPortion(170420,80,1123,2074.4);
+ checkPortion(170420,80,'B9',50.4);
+ checkPortion(170420,80,1079,4.4);
+ checkPortion(170420,80,1003,4.288);
+ anchor(170420,'topic/vision');
+ anchor(170420,'food/172429');
+ assert.equal(run('JSON.stringify(state)'),saved);
+ console.log('ED-01 · пять карточек, связи, предупреждения, порции, нули и пропуски проверены.');
+}
+
 // ED-01a. Проверка выбранных форм проходит отдельно от полного прогона.
 function checkEditorialFoods(){
  const forms=[171711,171705,171726,170187,172231];

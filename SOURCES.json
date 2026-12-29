@@ -336,7 +336,7 @@
       "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-04",
+      "accessed_at": "2026-12-29",
       "checked_location": "NHS Foods to avoid in pregnancy, meat and poultry, liver and liver products. Для vit-A-3 проверено только предупреждение о печени при беременности.",
       "scope_by_package": {
         "SCI-07k-dairy.md": "NHS, Cheese, milk and other dairy, пастеризованные мягкие сыры, в том числе фета и моцарелла. Британская рекомендация для беременности.",
@@ -346,7 +346,7 @@
       "checked_at_by_package": {
         "SCI-07k-dairy.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "milk": {
@@ -508,14 +508,14 @@
         "SCI-02a-A-C-E-K.md": "vit-C-6–10: Introduction, Assessing vitamin C status, The common cold, 2026-12-03",
         "SCI-14a-C.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
         "SCI-14a-iron.md": "2026-12-07 · Introduction, nonheme iron",
-        "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Участие в образовании коллагена, возможные потери при хранении и приготовлении.",
+        "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Участие в образовании коллагена, возможные потери при хранении и приготовлении. В разделе Introduction также уточнено влияние на усвоение негемового железа.",
         "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции. Иммунная функция, заживление ран и усвоение негемового железа.",
         "ED-01a-foods.md": "2026-12-23 · Introduction, синтез коллагена, заживление, антиоксидантная функция и иммунная система.",
         "ED-01b-fruit.md": "Введение, коллаген, антиоксидантная роль и всасывание негемового железа. Функция вещества, не действие лимона на простуду. Introduction. Восстановление альфа-токоферола, коллаген при заживлении ран.",
         "SCI-07m-legumes.md": "NIH ODS, Introduction. Коллаген соединительной ткани и заживление."
       },
       "checked_at_by_package": {
-        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-29",
         "SCI-07o-vegetables.md": "2026-12-29",
         "ED-01a-foods.md": "2026-12-23",
         "ED-01b-fruit.md": "2026-12-28",
@@ -685,13 +685,13 @@
       "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
       "status": "verified",
       "origin": "assets/reading.js",
-      "accessed_at": "2026-12-11",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-03a-major-minerals.md": "Overview / Recommendations",
         "SCI-14a-sodium.md": "2026-12-11 · Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых.",
         "SCI-07k-dairy.md": "ВОЗ, Sodium and salt converter, эквивалент 400 мг натрия на 1 г соли. Не определяет массу добавленной соли или содержание хлорида.",
         "SCI-09b-heart-ldl.md": "Sodium reduction, Key facts и How to reduce sodium intake. Избыток натрия повышает давление, 1 г соли соответствует примерно 400 мг натрия. Травы и специи вместо части соли.",
-        "SCI-07n-leafy-greens.md": "Sodium reduction, How to reduce sodium intake. Свежие пряные травы для вкуса при уменьшении количества добавленной соли.",
+        "SCI-07n-leafy-greens.md": "Sodium reduction, How to reduce sodium intake. Свежие пряные травы для вкуса при уменьшении количества добавленной соли. Раздел о снижении потребления натрия, использование пряных трав вместо части соли.",
         "SCI-09c-kidneys-ckd.md": "Sodium reduction. Скрытые источники натрия, в том числе хлеб, приправы и соусы.",
         "SCI-07p-grains-bread.md": "Sodium reduction. Соотношение 1 г соли и примерно 400 мг натрия. Роль хлеба как пищевого источника натрия. WHO, Key facts. Избыток натрия и риск повышения артериального давления."
       },
@@ -699,7 +699,7 @@
       "checked_at_by_package": {
         "SCI-07k-dairy.md": "2026-12-19",
         "SCI-09b-heart-ldl.md": "2026-12-20",
-        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-29",
         "SCI-09c-kidneys-ckd.md": "2026-12-20",
         "SCI-07p-grains-bread.md": "2026-12-29"
       }
@@ -1395,7 +1395,7 @@
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-14b-carbohydrate-fiber.md": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
         "SCI-07i-foods.md": "What should I eat and drink, whole grains и liquids. Цельнозерновой хлеб, клетчатка и питьё.",
-        "SCI-07m-legumes.md": "What should I eat and drink if I’m constipated? Постепенное увеличение доли клетчатки по переносимости. Без лечебных доз.",
+        "SCI-07m-legumes.md": "What should I eat and drink if I’m constipated? Постепенное увеличение доли клетчатки по переносимости. Без лечебных доз. Жидкость и пищевые волокна для смягчения стула.",
         "ED-01a-foods.md": "2026-12-23 · Fiber, Liquids. Пищевые волокна и жидкость для регулярного мягкого стула. Без гарантии эффекта отдельного плода.",
         "ED-01b-fruit.md": "Eating, Diet & Nutrition for Constipation. Пищевые волокна, жидкость и регулярность стула.",
         "SCI-07p-grains-bread.md": "NIDDK, Fiber. Пищевые волокна и регулярность стула, роль жидкости.",
@@ -1406,7 +1406,7 @@
       "checked_location": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-29",
-        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-07m-legumes.md": "2026-12-29",
         "ED-01a-foods.md": "2026-12-23",
         "ED-01b-fruit.md": "2026-12-24",
         "SCI-07p-grains-bread.md": "2026-12-29",
@@ -1418,17 +1418,19 @@
       "url": "https://medlineplus.gov/carbohydrates.html",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-12",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Types of carbohydrates",
         "SCI-14b-carbohydrate-fiber.md": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024.",
-        "SCI-07p-grains-bread.md": "Starches and sugars. Пищеварение и глюкоза, различия между сахарами, крахмалом и клетчаткой. При расщеплении крахмала образуется глюкоза, которую клетки используют для получения энергии."
+        "SCI-07p-grains-bread.md": "Starches and sugars. Пищеварение и глюкоза, различия между сахарами, крахмалом и клетчаткой. При расщеплении крахмала образуется глюкоза, которую клетки используют для получения энергии.",
+        "SCI-07o-vegetables.md": "What are carbohydrates? Крахмал картофеля, расщепление усвояемых углеводов до глюкозы и обеспечение клеток энергией."
       },
       "source_type": "health_education",
       "organization": "MedlinePlus",
       "checked_location": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024.",
       "checked_at_by_package": {
-        "SCI-07p-grains-bread.md": "2026-12-29"
+        "SCI-07p-grains-bread.md": "2026-12-29",
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "whoCarb": {
@@ -1887,7 +1889,7 @@
       "url": "https://lpi.oregonstate.edu/mic/dietary-factors/phytochemicals/carotenoids",
       "origin": "research/SCI-07d-spinach-and-carrots.md",
       "status": "verified",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-07d-spinach-and-carrots.md": "Bioavailability, Biological activities",
         "SCI-07e-foods.md": "Absorption and metabolism, food matrix, fat, provitamin A",
@@ -1895,14 +1897,14 @@
         "SCI-14b-carotenoids.md": "LPI, Absorption and metabolism, Biological activities. Мицеллы, липопротеины, ферменты, окисление, клеточные модели, зрение и границы выводов об иммунитете.",
         "SCI-07l-eggs-poultry-liver.md": "Linus Pauling Institute, Carotenoids, пигменты макулы. Лютеин и зеаксантин. Без заявления об улучшении зрения от блюда.",
         "SCI-09a-vision-muscles.md": "Summary, Biological Activities. Провитаминная активность и её отсутствие у лютеина и зеаксантина.",
-        "SCI-07m-legumes.md": "Summary. Лютеин и зеаксантин отличаются от каротиноидов с провитаминной активностью.",
+        "SCI-07m-legumes.md": "Summary. Лютеин и зеаксантин отличаются от каротиноидов с провитаминной активностью. Biological Activities, поглощение части синего света лютеином и зеаксантином в центральной области сетчатки.",
         "SCI-07n-leafy-greens.md": "Carotenoids, Summary и Biological Activities. Лютеин и зеаксантин не служат источниками витамина A."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
-        "SCI-07m-legumes.md": "2026-12-20",
+        "SCI-07m-legumes.md": "2026-12-29",
         "SCI-07n-leafy-greens.md": "2026-12-20"
       }
     },
@@ -2590,18 +2592,18 @@
       "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
       "source_type": "справка для специалистов",
       "status": "verified",
-      "accessed_at": "2026-12-28",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-14a-potassium.md": "2026-12-09 · Introduction, Food, Deficiency, Potassium and Health, Interactions, Health Risks.",
         "SCI-09c-kidneys-ckd.md": "Salt substitutes и Risks of Excessive Potassium. Калий из пищевых заменителей соли требует согласования при болезни почек.",
-        "SCI-07o-vegetables.md": "Пищевой калий и границы рекомендаций. Показатель состава пищи и концентрация в крови имеют разный смысл.",
+        "SCI-07o-vegetables.md": "Пищевой калий и границы рекомендаций. Показатель состава пищи и концентрация в крови имеют разный смысл. Introduction. Калий, проведение нервных импульсов и сокращение мышц.",
         "ED-01a-foods.md": "2026-12-23 · Introduction. Градиент между клеткой и окружающей жидкостью, проведение импульса и сокращение мышц.",
         "ED-01b-fruit.md": "Таблица 2, апельсиновый сок. Калий, мышечные сокращения и работа нервов."
       },
       "checked_location": "Introduction, Food, Deficiency, Potassium and Health, Interactions, Health Risks.",
       "checked_at_by_package": {
         "SCI-09c-kidneys-ckd.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20",
+        "SCI-07o-vegetables.md": "2026-12-29",
         "ED-01a-foods.md": "2026-12-23",
         "ED-01b-fruit.md": "2026-12-28"
       }
@@ -4558,10 +4560,14 @@
       "origin": "research/SCI-14b-protein-fat.md",
       "organization": "MedlinePlus Genetics",
       "status": "verified",
-      "accessed_at": "2026-12-12",
+      "accessed_at": "2026-12-29",
       "checked_location": "Examples of protein functions. Антитела, ферменты, гормоны, актин и ферритин. Редакция 26.03.2021.",
       "scope_by_package": {
-        "SCI-14b-protein-fat.md": "Examples of protein functions. Антитела, ферменты, гормоны, актин и ферритин. Редакция 26.03.2021."
+        "SCI-14b-protein-fat.md": "Examples of protein functions. Антитела, ферменты, гормоны, актин и ферритин. Редакция 26.03.2021.",
+        "SCI-07m-legumes.md": "What are proteins and what do they do? Аминокислоты в структуре белков, участие белков в работе клеток и строении тканей."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-29"
       }
     },
     "proImmune": {
@@ -6602,7 +6608,7 @@
       "source_type": "scientific_opinion",
       "status": "verified",
       "origin": "research/SCI-07l-eggs-poultry-liver.md",
-      "accessed_at": "2026-12-19",
+      "accessed_at": "2026-12-29",
       "checked_location": "Scientific opinion on the tolerable upper intake level for preformed vitamin A and β-carotene. EFSA Journal 22(6), e8814. §§ 1.4, 3.8.1 и Abstract. Коэффициенты РЭ, верхний уровень для готового витамина A, совет для планирующих беременность и беременных. В § 3.8.1 названы и другие субпродукты.",
       "limitations": "Европейская оценка риска. Общая предосторожность для категории субпродуктов не означает одинаковое содержание ретинола в печени и сердце. Верхний уровень не предназначен для диагноза по одной порции.",
       "doi": "10.2903/j.efsa.2024.8814",
@@ -6613,7 +6619,7 @@
       },
       "checked_at_by_package": {
         "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "liverCDC": {
@@ -6642,7 +6648,7 @@
       "source_type": "safety_guidance",
       "status": "verified",
       "origin": "research/SCI-07l-eggs-poultry-liver.md",
-      "accessed_at": "2026-12-19",
+      "accessed_at": "2026-12-29",
       "checked_location": "Cooking your food, §§ 2.2, 3 и 4.2. Прогрев всей толщи печени и субпродуктов. Один из режимов в центре продукта — 75 °C в течение 30 секунд.",
       "limitations": "Пример сочетания температуры и времени из британской рекомендации. Это температура внутри продукта. Для птицы в пакете отдельно применена таблица FoodSafety.gov.",
       "scope_by_package": {
@@ -6651,7 +6657,7 @@
       },
       "checked_at_by_package": {
         "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "meatYieldUSDA": {
@@ -6972,14 +6978,14 @@
       "source_type": "horticulture_reference",
       "status": "verified",
       "origin": "research/SCI-07n-leafy-greens.md",
-      "accessed_at": "2026-12-20",
+      "accessed_at": "2026-12-29",
       "checked_location": "Cilantro / Coriander, Coriandrum sativum. Введение и сбор урожая, пищевые листья и высушенные плоды, называемые семенами.",
       "limitations": "Только различие пищевого сырья, без переноса исторических лечебных свойств.",
       "scope_by_package": {
-        "SCI-07n-leafy-greens.md": "Cilantro / Coriander, Coriandrum sativum. Введение и сбор урожая, пищевые листья и высушенные плоды, называемые семенами."
+        "SCI-07n-leafy-greens.md": "Cilantro / Coriander, Coriandrum sativum. Введение и сбор урожая, пищевые листья и высушенные плоды, называемые семенами. Также описаны цитрусовые и мыльные оттенки запаха листьев."
       },
       "checked_at_by_package": {
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-29"
       }
     },
     "freshFDA": {
@@ -7139,14 +7145,14 @@
       "source_type": "food_preparation",
       "status": "verified",
       "origin": "research/SCI-07o-vegetables.md",
-      "accessed_at": "2026-12-20",
+      "accessed_at": "2026-12-29",
       "checked_location": "Which Potato Should I Buy? Высокое содержание крахмала и меньшая влажность характерны для рассыпчатого картофеля.",
       "limitations": "Свойства зависят от сорта. Не определяют результат конкретного запекания.",
       "scope_by_package": {
         "SCI-07o-vegetables.md": "Which Potato Should I Buy? Высокое содержание крахмала и меньшая влажность характерны для рассыпчатого картофеля."
       },
       "checked_at_by_package": {
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "garlicUC": {
@@ -7175,14 +7181,14 @@
       "source_type": "food_safety_guidance",
       "status": "verified",
       "origin": "research/SCI-07o-vegetables.md",
-      "accessed_at": "2026-12-20",
+      "accessed_at": "2026-12-29",
       "checked_location": "Natural toxins in fresh fruit and vegetables, Potatoes. Позеленение, повреждение, ростки, горечь, хранение в сухом прохладном тёмном месте. Дата страницы 9 декабря 2019 года.",
       "limitations": "По оттенку нельзя измерить содержание гликоалкалоидов. Не предлагать дегустацию и не считать варку достаточной защитой.",
       "scope_by_package": {
-        "SCI-07o-vegetables.md": "Natural toxins in fresh fruit and vegetables, Potatoes. Позеленение, повреждение, ростки, горечь, хранение в сухом прохладном тёмном месте. Дата страницы 9 декабря 2019 года."
+        "SCI-07o-vegetables.md": "Natural toxins in fresh fruit and vegetables, Potatoes. Позеленение, повреждение, ростки, горечь, хранение в сухом прохладном тёмном месте. Дата страницы 9 декабря 2019 года. Основные гликоалкалоиды — соланин и чаконин, распределение около кожуры, жжение и ненадёжность обезвреживания при кулинарной обработке."
       },
       "checked_at_by_package": {
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "potARS": {
@@ -7341,14 +7347,14 @@
       "source_type": "food_preparation",
       "status": "verified",
       "origin": "research/SCI-07o-vegetables.md",
-      "accessed_at": "2026-12-20",
+      "accessed_at": "2026-12-29",
       "checked_location": "How to Caramelize Onions. Постепенный нагрев ломтиков, отличие вкуса и текстуры от сырых.",
       "limitations": "Способ обращения с луком, без расчёта выхода или состава после жарки.",
       "scope_by_package": {
         "SCI-07o-vegetables.md": "How to Caramelize Onions. Постепенный нагрев ломтиков, отличие вкуса и текстуры от сырых."
       },
       "checked_at_by_package": {
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "niddkT2": {
@@ -9417,6 +9423,153 @@
       },
       "checked_at_by_package": {
         "SCI-07p-grains-bread.md": "2026-12-29"
+      }
+    },
+    "cilantroSmell": {
+      "title": "Eriksson и соавт. · откуда у кинзы запах мыла",
+      "organization": "Flavour, 1, 22",
+      "url": "https://ai.stanford.edu/~chuongdo/papers/cilantro.pdf",
+      "publication_date": "2012-11-29",
+      "source_type": "genetic_association",
+      "status": "verified",
+      "origin": "research/SCI-07n-leafy-greens.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Полный текст, с. 1–2 и 4–6. Альдегиды, ответы 14 604 участников о мыльном привкусе и отдельной группы из 11 851 о предпочтении. Вариант rs72921001 близ генов обонятельных рецепторов.",
+      "limitations": "Самоотчёты. Ассоциация объясняет около 0,5% вариации признака. OR6A2 — кандидат. Авторы работали в 23andMe и имели опционы.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Полный текст, с. 1–2 и 4–6. Альдегиды, ответы 14 604 участников о мыльном привкусе и отдельной группы из 11 851 о предпочтении. Вариант rs72921001 близ генов обонятельных рецепторов."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-29"
+      },
+      "doi": "10.1186/2044-7248-1-22"
+    },
+    "parsleyUW": {
+      "title": "Университет Висконсина · листовая и корневая петрушка",
+      "organization": "University of Wisconsin–Madison Extension",
+      "url": "https://hort.extension.wisc.edu/articles/parsley-petroselinum-crispum/",
+      "publication_date": null,
+      "source_type": "botanical_reference",
+      "status": "verified",
+      "origin": "research/SCI-07n-leafy-greens.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Parsley, Petroselinum crispum, вводный раздел о плосколистных, кудрявых и корневых разновидностях.",
+      "limitations": "Ботаническая идентификация, без оценки содержания витаминов в отдельных сортах.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Parsley, Petroselinum crispum, вводный раздел о плосколистных, кудрявых и корневых разновидностях."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-29"
+      }
+    },
+    "onionMonash": {
+      "title": "Университет Монаша · как фруктаны лука попадают в бульон",
+      "organization": "Monash FODMAP Team",
+      "url": "https://www.monashfodmap.com/blog/cooking-with-onion-and-garlic-myths-and/",
+      "publication_date": "2015-06-01",
+      "source_type": "university_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Cooking with onion and garlic. Фруктаны лука растворяются в воде. При варке часть остаётся в бульоне после удаления луковицы.",
+      "limitations": "Без расчёта концентрации и индивидуального порога. Исключение лука на первом этапе лечебной диеты не обобщается.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Cooking with onion and garlic. Фруктаны лука растворяются в воде. При варке часть остаётся в бульоне после удаления луковицы."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29"
+      }
+    },
+    "onionIBS": {
+      "title": "Университет Монаша · брожение и чувствительность кишечника",
+      "organization": "Monash University",
+      "url": "https://monashfodmap.com/about-fodmap-and-ibs/",
+      "publication_date": null,
+      "source_type": "university_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "About FODMAPs and IBS. Fructans & GOS, пищевые источники, брожение в толстой кишке, растяжение стенки и чувствительность при СРК.",
+      "limitations": "Описывает группу углеводов. Одинаковая реакция на все продукты не предполагается.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "About FODMAPs and IBS. Fructans & GOS, пищевые источники, брожение в толстой кишке, растяжение стенки и чувствительность при СРК."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29"
+      }
+    },
+    "fructanTrial24": {
+      "title": "Van den Houte и соавт. · индивидуальная реакция на фруктаны",
+      "organization": "Gastroenterology, 167(2), 333–342",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38401741/",
+      "publication_date": "2024-02-23",
+      "source_type": "randomized_trial",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "PMID 38401741. Прочитана аннотация PubMed, Methods, Results и Conclusion. Слепое повторное введение порошков FODMAP и глюкозы после диетического этапа у ответивших на него пациентов с СРК.",
+      "limitations": "Не исследование лука. Не выводить порог порции или распространённость симптомов в общей популяции. Дозы и конфликт интересов по аннотации не установлены.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "PMID 38401741. Прочитана аннотация PubMed, Methods, Results и Conclusion. Слепое повторное введение порошков FODMAP и глюкозы после диетического этапа у ответивших на него пациентов с СРК."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29"
+      },
+      "doi": "10.1053/j.gastro.2024.02.008",
+      "pmid": "38401741"
+    },
+    "potatoLight": {
+      "title": "Университет штата Айова · почему клубень зеленеет",
+      "organization": "Iowa State University Extension and Outreach",
+      "url": "https://yardandgarden.extension.iastate.edu/faq/why-are-some-my-potato-tubers-green",
+      "publication_date": null,
+      "source_type": "university_guidance",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Why are some of my potato tubers green? Ответ обновлён 30 июля 2024. Свет, образование хлорофилла и возможное повышение уровня гликоалкалоидов.",
+      "limitations": "Окраска не даёт количественной оценки токсинов. Для признаков непригодности использованы также указания CFIA.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Why are some of my potato tubers green? Ответ обновлён 30 июля 2024. Свет, образование хлорофилла и возможное повышение уровня гликоалкалоидов."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29"
+      }
+    },
+    "peasMN": {
+      "title": "Университет Миннесоты · как меняется вкус горошка при созревании",
+      "organization": "University of Minnesota Extension",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-peas",
+      "publication_date": null,
+      "source_type": "botanical_reference",
+      "status": "verified",
+      "origin": "research/SCI-07m-legumes.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Growing peas in home gardens. Shelling, snow and sugar snap peas и Harvesting. Pisum sativum, размер горошины, зрелость, плотность оболочки, сладость и мучнистость. Пересмотрено в 2024 году.",
+      "limitations": "Свойства урожая. Цифры состава относятся к отдельной записи USDA после варки.",
+      "scope_by_package": {
+        "SCI-07m-legumes.md": "Growing peas in home gardens. Shelling, snow and sugar snap peas и Harvesting. Pisum sativum, размер горошины, зрелость, плотность оболочки, сладость и мучнистость. Пересмотрено в 2024 году."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-29"
+      }
+    },
+    "peaNEI": {
+      "title": "NEI · цвет лютеина и зеаксантина",
+      "organization": "National Eye Institute",
+      "url": "https://www.nei.nih.gov/research-and-training/research-news/signs-glaucoma-may-be-detectable-years-advance-disease-onset",
+      "publication_date": "2023-11-28",
+      "source_type": "institutional_summary",
+      "status": "verified",
+      "origin": "research/SCI-07m-legumes.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Абзацы о жёлтых каротиноидах лютеине и зеаксантине и зелёной окраске растений. Использовано только описание пигментов.",
+      "limitations": "Клинические предположения о глаукоме не используются, исследование не проверяло горошек.",
+      "scope_by_package": {
+        "SCI-07m-legumes.md": "Абзацы о жёлтых каротиноидах лютеине и зеаксантине и зелёной окраске растений. Использовано только описание пигментов."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-29"
       }
     }
   },

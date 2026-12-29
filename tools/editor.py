@@ -203,7 +203,7 @@ def generate(check):
                 raise ValueError(f'{target} · устаревший файл')
             path.write_text(content, encoding='utf-8')
     subprocess.run(['node', 'qa.cjs', '--coverage'], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
-    for mode in ('--editorial', '--fruit'):
+    for mode in ('--editorial', '--fruit', '--garden'):
         subprocess.run(['node', 'qa.cjs', mode], check=True, cwd=ROOT)
 
 

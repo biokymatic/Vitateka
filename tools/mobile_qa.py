@@ -431,6 +431,8 @@ def check_food_guides(browser, only=None):
     guides = p.evaluate("foodGuides")
     assert len(guides) >= 56
     if only:
+        missing = set(only) - guides.keys()
+        assert not missing, ('Нет карточек в приложении', sorted(missing))
         guides = {key: guides[key] for key in only}
 
     def open_food(page, key):
@@ -451,9 +453,22 @@ def check_food_guides(browser, only=None):
             assert p.locator('#porridge').count() == int(key == '168933')
             p.locator('#overlay .close').click()
         main.locator('[data-do="portion"][data-id="serv"]').click()
+        # Проверяем, где виден текст и куда ведут ссылки, до перехода к другой статье.
         text = main.inner_text()
+        lead = main.locator('.form-label + section.paper:visible')
+        assert lead.locator('h3').inner_text() == guide.get('subheads', {}).get('1', 'Чем полезен'), key
+        assert lead.locator('p').inner_text() == guide['paragraphs'][0], key
+        assert lead.evaluate('el => el.nextElementSibling.matches(".actions")'), key
+        pair = main.locator('section.kitchen:visible')
+        assert pair.locator('p').first.inner_text() == guide['paragraphs'][-1], key
         for part in [guide['title'], *guide['paragraphs']]:
-            assert main.text_content().count(part) == 1, (key, part)
+            assert text.count(part) == 1, (key, part)
+        expected = [link for paragraph in guide['links'] for link in paragraph]
+        # После «С чем сочетать» может идти самостоятельная статья о сочетании веществ.
+        article = main.locator('section.paper:is(:has(~ .kitchen), .kitchen)')
+        actual = article.locator('button.inline-link:visible').evaluate_all(
+            'buttons => buttons.map(b => [b.textContent, b.dataset.route, b.dataset.id])')
+        assert actual == expected, (key, actual, expected)
         links = main.locator('button.inline-link, .kitchen [data-route="food"], .paper .chip [data-route="food"]')
         assert links.count() >= sum(map(len, guide['links'])) + 1
         for i in range(links.count()):
