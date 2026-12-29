@@ -104,6 +104,11 @@ h3{line-height:1.3;letter-spacing:-.012em}
 .metric .row{font-size:15px}
 .article-front{min-width:0}
 .article-front h1{hyphens:auto}
+/* В названии продукта оставляем место длинному слову за счёт ширины рисунка. */
+.article-front:has(+ .form-label)>div{min-width:min-content;max-width:calc(100% - 66px)}
+.article-front:has(+ .form-label) .article-art{min-width:0}
+.article-front:has(+ .form-label) h1{overflow-wrap:break-word}
+@media(max-width:387px){.article-front:has(+ .form-label) h1{font-size:max(25px,8vw)}}
 .backlink,.quiet{font-weight:600}
 #nav{padding:3px 4px max(4px,env(safe-area-inset-bottom));border-top-color:#adb5939c;background:#fcfaed}
 #head{min-height:65px}

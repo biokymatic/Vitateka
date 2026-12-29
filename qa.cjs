@@ -291,6 +291,15 @@ function checkGrains(){
  checkTotal([{vid:170440,g:75},{vid:169975,g:150}],1009,0,1);
  checkTotal([{vid:170026,g:150},{vid:170440,g:75}],1009,22.935,1);
  checkTotal([{vid:168409,g:100},{vid:169975,g:50}],1051,141.32);
+ checkPortion(169975,100,'C',36.6);
+ checkPortion(169975,100,1079,2.5);
+ checkPortion(169975,100,1051,92.18);
+ checkPortion(169975,100,1093,18);
+ checkPortion(169975,100,'K',76);
+ checkPortion(169977,100,'C',57);
+ checkPortion(169977,100,'K',38.2);
+ checkPortion(169986,100,'C',48.2);
+ checkPortion(169986,100,1079,2);
  checkPortion(169977,50,'C',28.5);
  checkPortion(169977,50,'K',19.1);
  checkPortion(169986,100,'B9',57);
@@ -424,8 +433,10 @@ function checkGrains(){
  for(const v of rows){
   assert(!run('foodSynergy(V['+v.id+']).html').includes('data-route="food" data-id="'+v.id+'"'),v.id);
  }
+ checkPortion(169414,10,1079,2.73);
+ checkPortion(169414,10,1090,39.2);
  const flax='Маленьким детям сырой молотый лён давать не следует.';
- assert(catalog.food(169414).includes(flax) && run("nutrient('1404')").includes(flax));
+ assert(catalog.foodGuides[169414].paragraphs[0].includes(flax) && catalog.food(169414).includes(flax) && run("nutrient('1404')").includes(flax));
  assert.equal(store.get('list.nutrition.v1'),saved);
  console.log('Passed '+Object.keys(catalog.foodGuides).length+' food guides, '+anchors+' authored links, references, return and mixed portions.');
 }

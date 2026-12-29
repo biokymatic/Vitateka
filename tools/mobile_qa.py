@@ -470,6 +470,11 @@ def check_food_guides(browser, only=None):
         for size in (320, 360, 390, 430):
             p.set_viewport_size({'width': size, 'height': 844})
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            if key == '169977':
+                # «Краснокочанная» помещается целиком на второй строке.
+                assert main.locator('h1').evaluate("""h =>
+                    h.offsetHeight <= 2 * parseFloat(getComputedStyle(h).lineHeight) + 1
+                """), (key, size)
         assert p.evaluate("window.atlasBack() && current.p==='catalog'")
     assert p.evaluate("localStorage.getItem('list.nutrition.v1')") == initial
     if only:

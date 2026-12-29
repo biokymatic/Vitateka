@@ -509,7 +509,7 @@
         "SCI-14a-C.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
         "SCI-14a-iron.md": "2026-12-07 · Introduction, nonheme iron",
         "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Участие в образовании коллагена, возможные потери при хранении и приготовлении.",
-        "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции.",
+        "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции. Иммунная функция, заживление ран и усвоение негемового железа.",
         "ED-01a-foods.md": "2026-12-23 · Introduction, синтез коллагена, заживление, антиоксидантная функция и иммунная система.",
         "ED-01b-fruit.md": "Введение, коллаген, антиоксидантная роль и всасывание негемового железа. Функция вещества, не действие лимона на простуду. Introduction. Восстановление альфа-токоферола, коллаген при заживлении ран.",
         "SCI-07m-legumes.md": "NIH ODS, Introduction. Коллаген соединительной ткани и заживление."
@@ -878,7 +878,7 @@
       "publication_date": null,
       "origin": "research/SCI-01-vitamin-d.md",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Osteoporosis, абзац о ПТГ и активной форме D",
       "limitations": "Клинический эффект обязательной комбинации не следует из механизма.",
       "scope_by_package": {
@@ -890,7 +890,7 @@
         "ED-01a-foods.md": "2026-12-23 · Introduction. Энергетический обмен, нервные импульсы, мышцы."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07i-foods.md": "2026-12-29",
         "ED-01a-foods.md": "2026-12-23"
       }
     },
@@ -1227,19 +1227,19 @@
       "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
       "origin": "research/SCI-04a-omega.md",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-04a-omega.md": "Introduction, Food, Table 1, Cardiovascular Disease, Cognitive Function",
         "SCI-07h-foods.md": "Introduction, Food, Table 2. АЛК в чиа, каноле и грецких орехах",
         "SCI-14b-omega3-ala.md": "2026-12-12 · Introduction, Table 1, Sources, CVD, Safety. Различия АЛК, ЭПК, ДГК, ограниченное превращение и источники.",
         "SCI-14b-epa-dha.md": "2026-12-12 · Introduction, Sources, Cardiovascular Disease, Pregnancy, Cognitive Function. Пищевые формы и ограничения переноса выводов испытаний.",
-        "SCI-07i-foods.md": "Introduction, Sources, Table 2. АЛК в семенах льна, ЭПК и ДГК в рыбе, различия кормления. Мембраны, ДГК в сетчатке. Не переносить цифры таблицы в импорт.",
+        "SCI-07i-foods.md": "Introduction, Sources, Table 2. АЛК в семенах льна, ЭПК и ДГК в рыбе, различия кормления. Мембраны, ДГК в сетчатке. Не переносить цифры таблицы в импорт. АЛК как незаменимая жирная кислота.",
         "SCI-07j-fish.md": "NIH ODS, Introduction и Sources of Omega-3s, Food. ЭПК и ДГК в составе мембран, различия между рыбами. Строка о сардинах в томатном соусе не использована для расчёта консервов в масле.",
         "SCI-09a-vision-muscles.md": "Age-related macular degeneration. Структурный липид ДГК в мембранах клеток сетчатки. Сверено по доступному фрагменту NIH ODS. Не обещать улучшения зрения.",
         "ED-01a-foods.md": "2026-12-23 · Introduction, Food Sources, табл. 2. Незаменимость АЛК и линолевой кислоты, ограниченное превращение, английский орех. Не переносить массу в 1404."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07i-foods.md": "2026-12-29",
         "SCI-07j-fish.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
         "ED-01a-foods.md": "2026-12-23"
@@ -1385,7 +1385,7 @@
       "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Fiber, water, gradual change",
         "SCI-07a-lentils-and-pepper.md": "Fiber and liquids, gradual changes",
@@ -1398,17 +1398,19 @@
         "SCI-07m-legumes.md": "What should I eat and drink if I’m constipated? Постепенное увеличение доли клетчатки по переносимости. Без лечебных доз.",
         "ED-01a-foods.md": "2026-12-23 · Fiber, Liquids. Пищевые волокна и жидкость для регулярного мягкого стула. Без гарантии эффекта отдельного плода.",
         "ED-01b-fruit.md": "Eating, Diet & Nutrition for Constipation. Пищевые волокна, жидкость и регулярность стула.",
-        "SCI-07p-grains-bread.md": "NIDDK, Fiber. Пищевые волокна и регулярность стула, роль жидкости."
+        "SCI-07p-grains-bread.md": "NIDDK, Fiber. Пищевые волокна и регулярность стула, роль жидкости.",
+        "SCI-07o-vegetables.md": "What should I eat and drink if I’m constipated? Клетчатка и достаточное питьё помогают смягчить стул. Общая роль волокон, без обещания лечебного эффекта капусты."
       },
       "source_type": "health_education",
       "organization": "NIDDK",
       "checked_location": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07i-foods.md": "2026-12-29",
         "SCI-07m-legumes.md": "2026-12-20",
         "ED-01a-foods.md": "2026-12-23",
         "ED-01b-fruit.md": "2026-12-24",
-        "SCI-07p-grains-bread.md": "2026-12-29"
+        "SCI-07p-grains-bread.md": "2026-12-29",
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "carbMed": {
@@ -3538,7 +3540,7 @@
       "source_type": "human_intervention",
       "origin": "research/SCI-14b-omega3-ala.md",
       "status": "verified",
-      "accessed_at": "2026-12-12",
+      "accessed_at": "2026-12-29",
       "checked_location": "Abstract, Design, Results. Выпечка с льном, изменение АЛК плазмы в течение месяца. Маркер доступности.",
       "scope_by_package": {
         "SCI-14b-omega3-ala.md": "Abstract, Design, Results. Выпечка с льном, изменение АЛК плазмы в течение месяца. Маркер доступности.",
@@ -3549,7 +3551,7 @@
       "publication_date": "2008 Apr",
       "authors": "J Alejandro Austria, Melanie N Richard, Mirna N Chahine, et al.",
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19"
+        "SCI-07i-foods.md": "2026-12-29"
       }
     },
     "alaPostMI": {
@@ -6542,15 +6544,15 @@
       "source_type": "risk_assessment",
       "status": "verified",
       "origin": "research/SCI-07i-foods.md",
-      "accessed_at": "2026-12-19",
+      "accessed_at": "2026-12-29",
       "checked_location": "Communication No. 034/2026, разделы о сыром молотом льне, детях и нагревании.",
       "limitations": "Вывод о сыром помоле для маленьких детей. Оценки количества для взрослых не переносить на детей. Нагревание не устраняет кадмий.",
       "scope_by_package": {
-        "SCI-07i-foods.md": "Communication No. 034/2026, разделы о сыром молотом льне, детях и нагревании.",
+        "SCI-07i-foods.md": "Communication No. 034/2026, разделы о сыром молотом льне, детях и нагревании. В том числе указание о маркировке для варки и выпечки.",
         "SCI-14b-omega3-ala.md": "Communication No. 034/2026, разделы о сыром молотом льне, детях и нагревании."
       },
       "checked_at_by_package": {
-        "SCI-07i-foods.md": "2026-12-19",
+        "SCI-07i-foods.md": "2026-12-29",
         "SCI-14b-omega3-ala.md": "2026-12-19"
       }
     },
@@ -7229,14 +7231,14 @@
       "source_type": "science_education",
       "status": "verified",
       "origin": "research/SCI-07o-vegetables.md",
-      "accessed_at": "2026-12-20",
+      "accessed_at": "2026-12-29",
       "checked_location": "Red Cabbage Indicator. Антоцианы и сдвиг цвета в кислой среде.",
       "limitations": "Пример с пищевой заправкой иллюстрирует свойство пигмента. Цвет не измеряет содержание витаминов или антиоксидантную активность.",
       "scope_by_package": {
         "SCI-07o-vegetables.md": "Red Cabbage Indicator. Антоцианы и сдвиг цвета в кислой среде."
       },
       "checked_at_by_package": {
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "cauliIN": {
