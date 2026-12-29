@@ -297,10 +297,17 @@ function checkGrains(){
  checkPortion(170000,50,2000,2.12);
  checkPortion(169230,3/4,'C',0.234);
  checkPortion(169246,25,'B9',16);
+ checkPortion(169230,3,'C',0.936);
+ checkPortion(169246,50,'C',6);
+ checkPortion(169246,50,'B9',32);
+ checkPortion(169246,50,'K',23.5);
  // SCI-07n. Граммы свежих листьев, доля блюда и неполное покрытие.
  checkPortion(168421,50,'C',46.7);
  checkPortion(168421,50,'K',194.8);
  checkPortion(169247,40,'B9',54.4);
+ checkPortion(169247,40,'K',41);
+ checkPortion(169247,40,1107,2090.4);
+ checkPortion(169387,20,'B9',19.4);
  checkPortion(169387,20,'K',21.72);
  checkPortion(168421,20,'K',77.92);
  checkPortion(170416,10/4,'K',41);

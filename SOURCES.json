@@ -162,7 +162,7 @@
       "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-29",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-14a-AD.md": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/ · Introduction, Health (CARET), Risks, Interactions",
@@ -170,7 +170,7 @@
         "SCI-07i-foods.md": "Introduction и Sources. Бета-каротин среди провитаминов A. Без количественного переноса на морковь или масло.",
         "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction, Recommended Intakes, Sources и Health Risks from Excessive Vitamin A. Ретинол и каротиноиды, RAE, готовый витамин A в печени и риск избытка. Введение также описывает участие ретинола в сумеречном зрении.",
         "SCI-09a-vision-muscles.md": "Introduction и Vitamin A Deficiency. Родопсин, превращение бета-каротина, сумеречное зрение. Функция и дефицит не определяют причину индивидуального симптома.",
-        "SCI-07n-leafy-greens.md": "Introduction. Бета-каротин как предшественник витамина A, различия с лютеином и зеаксантином.",
+        "SCI-07n-leafy-greens.md": "Introduction. Бета-каротин как предшественник витамина A, различия с лютеином и зеаксантином. Роль витамина A в составе родопсина сетчатки.",
         "ED-01b-fruit.md": "Introduction и Recommended Intakes. Провитамины, ретиноловые эквиваленты, родопсин. Без вывода об остроте зрения."
       },
       "checked_at_by_package": {
@@ -178,7 +178,7 @@
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
         "SCI-09a-vision-muscles.md": "2026-12-20",
-        "SCI-07n-leafy-greens.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-29",
         "ED-01b-fruit.md": "2026-12-24"
       }
     },
@@ -286,7 +286,7 @@
       "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-28",
+      "accessed_at": "2026-12-29",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-07e-foods.md": "Introduction, Women capable of becoming pregnant. Фолат в еде и фолиевая кислота",
@@ -299,8 +299,8 @@
       },
       "checked_at_by_package": {
         "SCI-07m-legumes.md": "2026-12-29",
-        "SCI-07n-leafy-greens.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-29",
+        "SCI-07o-vegetables.md": "2026-12-29",
         "ED-01a-foods.md": "2026-12-23",
         "ED-01b-fruit.md": "2026-12-28"
       }
@@ -497,7 +497,7 @@
       "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-28",
+      "accessed_at": "2026-12-29",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable; Assessing vitamin C status; Vitamin C and Health / The common cold",
       "scope_by_package": {
         "SCI-06b-redox-balance.md": "Introduction (antioxidant function; regeneration of alpha-tocopherol; food sources)",
@@ -516,7 +516,7 @@
       },
       "checked_at_by_package": {
         "SCI-07n-leafy-greens.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20",
+        "SCI-07o-vegetables.md": "2026-12-29",
         "ED-01a-foods.md": "2026-12-23",
         "ED-01b-fruit.md": "2026-12-28",
         "SCI-07m-legumes.md": "2026-12-29"
@@ -981,19 +981,19 @@
       "source_type": "Справочник для специалистов",
       "origin": "research/",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
         "SCI-07m-legumes.md": "Introduction, Interactions with Medications. Филлохинон и стабильное поступление витамина K при варфарине. Не распространять на все антикоагулянты.",
-        "SCI-07n-leafy-greens.md": "Vitamin K, Introduction, Food и Interactions with Medications. Филлохинон в зелени. При приёме варфарина важна стабильность количества витамина K в рационе.",
-        "SCI-07o-vegetables.md": "Interactions with Medications. При применении варфарина поддерживают привычный уровень поступления витамина K.",
+        "SCI-07n-leafy-greens.md": "Introduction и Interactions with Medications. Синтез белков свёртывания крови, филлохинон в зелени и стабильное поступление витамина K при приёме варфарина.",
+        "SCI-07o-vegetables.md": "Introduction и Interactions with Medications. Синтез белков свёртывания крови, филлохинон в зелени и стабильное поступление витамина K при приёме варфарина.",
         "ED-01a-foods.md": "2026-12-23 · Introduction, Interactions with Medications. K1, факторы свёртывания, обмен костной ткани и постоянство потребления при варфарине."
       },
       "checked_at_by_package": {
         "SCI-07m-legumes.md": "2026-12-29",
-        "SCI-07n-leafy-greens.md": "2026-12-20",
-        "SCI-07o-vegetables.md": "2026-12-20",
+        "SCI-07n-leafy-greens.md": "2026-12-29",
+        "SCI-07o-vegetables.md": "2026-12-29",
         "ED-01a-foods.md": "2026-12-23"
       }
     },
@@ -7285,14 +7285,14 @@
       "source_type": "patient_guidance",
       "status": "verified",
       "origin": "research/SCI-07o-vegetables.md",
-      "accessed_at": "2026-12-20",
+      "accessed_at": "2026-12-29",
       "checked_location": "Garlic, What Have We Learned? и What Do We Know About Safety? Ограниченные данные о давлении и риск кровотечения при употреблении добавок, особенно с антикоагулянтами и перед операцией.",
       "limitations": "Предостережение о добавках не переносится на обычную приправу.",
       "scope_by_package": {
         "SCI-07o-vegetables.md": "Garlic, What Have We Learned? и What Do We Know About Safety? Ограниченные данные о давлении и риск кровотечения при употреблении добавок, особенно с антикоагулянтами и перед операцией."
       },
       "checked_at_by_package": {
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "oilCDC": {
@@ -7303,14 +7303,14 @@
       "source_type": "food_safety_guidance",
       "status": "verified",
       "origin": "research/SCI-07o-vegetables.md",
-      "accessed_at": "2026-12-20",
+      "accessed_at": "2026-12-29",
       "checked_location": "Botulism Prevention, домашние масла с чесноком и зеленью. Охлаждение и утилизация через четыре дня. Обновлено 26 февраля 2026 года.",
       "limitations": "Относится к самодельным смесям. Промышленные продукты хранят по маркировке.",
       "scope_by_package": {
         "SCI-07o-vegetables.md": "Botulism Prevention, домашние масла с чесноком и зеленью. Охлаждение и утилизация через четыре дня. Обновлено 26 февраля 2026 года."
       },
       "checked_at_by_package": {
-        "SCI-07o-vegetables.md": "2026-12-20"
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "leekIL": {
