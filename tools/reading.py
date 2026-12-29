@@ -56,6 +56,18 @@ def subheadings(plan, allowed):
             raise ValueError(f'Проверьте заголовок и номер абзаца в C: {line}')
         result[match[1]] = match[2].strip()
     layout = {'subheads': result} if result else {}
+    food = 1 in allowed
+    lead = 1
+    intro = [line for line in plan.splitlines() if line.startswith('До кнопок')]
+    if intro:
+        match = re.fullmatch(r'До кнопок · ([1-9][0-9]*)', intro[0])
+        if not food or len(intro) != 1 or not match:
+            raise ValueError('Проверьте число абзацев до кнопок в C')
+        lead = int(match[1])
+        # Первый абзац после кнопок идёт под заголовком B. Последний оставляем для пары.
+        if lead < 2 or lead >= max(allowed) or any(1 < int(n) <= lead + 1 for n in result):
+            raise ValueError('До кнопок нужен цельный текст, после них — раздел B и сочетание')
+        layout['leadCount'] = lead
     rows = [line for line in plan.splitlines() if line.startswith('Список')]
     if rows:
         match = re.fullmatch(r'Список · ([1-9][0-9]*)–([1-9][0-9]*)', rows[0])
@@ -63,8 +75,7 @@ def subheadings(plan, allowed):
             raise ValueError('Проверьте границы списка в C')
         first, last = map(int, match.groups())
         # Единственный список находится внутри одной секции, вне лида и пары.
-        food = 1 in allowed
-        valid = (2 <= first < last <= max(allowed) and
+        valid = (lead < first < last <= max(allowed) and
                  not any(first < int(n) <= last for n in result)) if food else (first, last) == (2, 3)
         if not valid:
             raise ValueError('Список выходит за границы раздела')

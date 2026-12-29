@@ -457,7 +457,8 @@ def check_food_guides(browser, only=None):
         text = main.inner_text()
         lead = main.locator('.form-label + section.paper:visible')
         assert lead.locator('h3').inner_text() == guide.get('subheads', {}).get('1', 'Чем полезен'), key
-        assert lead.locator('p').inner_text() == guide['paragraphs'][0], key
+        count = guide.get('leadCount', 1)
+        assert lead.locator('p:visible').all_inner_texts() == guide['paragraphs'][:count], key
         assert lead.evaluate('el => el.nextElementSibling.matches(".actions")'), key
         pair = main.locator('section.kitchen:visible')
         assert pair.locator('p').first.inner_text() == guide['paragraphs'][-1], key

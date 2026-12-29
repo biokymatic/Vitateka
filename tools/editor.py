@@ -129,6 +129,7 @@ def draft_for(route, row):
     layout = reading.subheadings(plan, label_positions(route.startswith('food/'), len(paragraphs)))
     labels = layout.get('subheads', {})
     return dict(id=route, version=signature(route, row, current), title=title,
+                **({'leadCount': layout['leadCount']} if 'leadCount' in layout else {}),
                 list='–'.join(map(str, layout.get('listRange', []))),
                 paragraphs=[[claim, labels.get(str(i), ''), text]
                             for i, (claim, text) in enumerate(zip(claims, paragraphs), 1)])
@@ -156,12 +157,17 @@ def compose(current, draft):
         raise ValueError('Проверьте заголовок')
     body = '\n\n'.join(paragraphs)
     notes = ['Основания · ' + ' | '.join(claims)]
+    if 'leadCount' in draft:
+        if type(draft['leadCount']) is not int or not food or draft['leadCount'] < 1:
+            raise ValueError('Нужно целое число абзацев до кнопок в карточке продукта')
+        if draft['leadCount'] > 1:
+            notes.append(f"До кнопок · {draft['leadCount']}")
     if draft.get('list'):
         notes.append('Список · ' + draft['list'])
     notes.extend(labels)
     reading.subheadings('\n'.join(notes), label_positions(food, len(paragraphs)))
     # При неизменной разметке сохраняем и исходный порядок архивных ссылок.
-    tags = ('Основания · ', 'Список · ', 'Заголовок ')
+    tags = ('Основания · ', 'До кнопок · ', 'Список · ', 'Заголовок ')
     lines = old_plan.splitlines()
     plan = old_plan
     if notes != [line for line in lines if line.startswith(tags)]:

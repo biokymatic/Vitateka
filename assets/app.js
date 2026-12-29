@@ -249,9 +249,10 @@ function food(id){
   // Читательский текст привязан к съедобной форме. Последний абзац относится к паре.
   const paragraphs=guideCopy(guide.paragraphs,guide);
   const subheads=guide.subheads||{};
-  lead=paper(subheads[1]||'Чем полезен',paragraphs[0]);
-  let start=1, title=guide.title;
-  for(let i=2; i<paragraphs.length-1; i++){
+  const leadCount=guide.leadCount||1;
+  lead=paper(subheads[1]||'Чем полезен',paragraphs.slice(0,leadCount).join(''));
+  let start=leadCount, title=guide.title;
+  for(let i=leadCount+1; i<paragraphs.length-1; i++){
    if(!subheads[i+1])continue;
    detail+=paper(title,paragraphs.slice(start,i).join(''));
    title=subheads[i+1];

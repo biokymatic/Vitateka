@@ -67,29 +67,58 @@ function checkGarden(){
  const anchor=(id,dest)=>assert(catalog.foodGuides[id].links.flat()
   .some(([,kind,key])=>kind+'/'+key===dest),id+' → '+dest);
  for(const id of [169997,170000,170026,170416,170420]){
-  const html=catalog.food(id), body=copy(id);
-  assert(html.split('class="actions"')[0].replace(/<[^>]*>/g,'').includes(body[0]),id);
+  const html=catalog.food(id), body=copy(id), guide=catalog.foodGuides[id];
+  const opening=html.split('class="actions"')[0].replace(/<[^>]*>/g,'');
+  assert(guide.leadCount>=2 && guide.leadCount<body.length-1,id);
+  assert(opening.includes(body.slice(0,guide.leadCount).join('')),id);
+  assert(!opening.includes(body[guide.leadCount]),id);
+  assert(guide.links.flat().some(([,kind,key])=>kind==='topic' &&
+   catalog.T[key]?.section==='Для органов и систем'),id+' · связь с органами');
   assert(!/взвесьте|запишите|в дневнике|обнулите|отмерьте/i.test(body.join(' ')),id);
  }
+ anchor(169997,'food/171705');
+ anchor(169997,'topic/heart');
  checkPortion(169997,5,'K',15.5);
  checkPortion(170416,5,'K',82);
  checkTotal([{vid:169997,g:5},{vid:170416,g:5}],'K',97.5);
  checkPortion(169997,5,1093,2.3);
  checkPortion(170416,5,'C',6.65);
+ checkPortion(167746,5,'C',2.65);
+ checkPortion(170416,5,1089,.31);
+ anchor(170416,'food/167746');
+ anchor(170416,'food/172421');
  anchor(170416,'food/169997');
  for(const id of [169997,170416])assert.match(copy(id).join(' '),/варфарин/i);
  checkPortion(170000,50,2000,2.12);
+ anchor(170000,'topic/gut');
  checkTotal([{vid:170000,g:50}],1009,0,1);
  assert.match(copy(170000).at(-1),/печен.*планировании беременности.*витамина A/i);
  checkPortion(170026,150,1009,22.935);
  checkPortion(170026,150,1092,637.5);
+ checkPortion(170026,150,1175,.447);
  checkTotal([{vid:170440,g:150}],1009,0,0);
- assert.match(copy(170026)[0],/позеленевш.*проросш/i);
+ const potato=catalog.food(170026);
+ const warning=potato.split('<section class="paper ').find(s=>/позеленевш.*проросш/i.test(s));
+ assert(warning && /горчит.*жжение/.test(warning.split('</section>')[0]));
+ assert(potato.indexOf(warning)<potato.indexOf('class="kitchen paper"'));
  anchor(170026,'food/170440');
+ anchor(170026,'food/171688');
+ checkPortion(170440,100,'C',7.4);
+ checkPortion(171688,100,'C',4.6);
+ anchor(170026,'topic/muscles');
  checkPortion(170420,80,1123,2074.4);
  checkPortion(170420,80,'B9',50.4);
  checkPortion(170420,80,1079,4.4);
  checkPortion(170420,80,1003,4.288);
+ // Сравнение долей в белке. На одинаковую массу еды порядок для метионина иной.
+ const pea=catalog.V[170420].values, rice=catalog.V[169757].values;
+ checkPortion(170420,80,1214,.2512);
+ checkPortion(170420,80,1215,.0648);
+ checkPortion(169757,100,1214,.097);
+ checkPortion(169757,100,1215,.063);
+ assert(pea[1214]/pea[1003]>rice[1214]/rice[1003]);
+ assert(pea[1215]/pea[1003]<rice[1215]/rice[1003] && pea[1215]>rice[1215]);
+ anchor(170420,'nut/1214');
  anchor(170420,'topic/vision');
  anchor(170420,'food/172429');
  assert.equal(run('JSON.stringify(state)'),saved);

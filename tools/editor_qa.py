@@ -117,6 +117,29 @@ class EditorTest(unittest.TestCase):
             editor.write([self.draft], editor.catalog())
         self.assertEqual(self.file.read_bytes(), self.before)
 
+    def test_extended_intro_round_trip(self):
+        draft = dict(self.draft, leadCount=2, list='')
+        editor.write([draft], editor.catalog())
+        exported = editor.draft_for(self.key, self.row)
+        self.assertEqual(exported['leadCount'], 2)
+        self.assertEqual(exported['paragraphs'], draft['paragraphs'])
+        saved = self.file.read_bytes()
+        editor.write([exported], editor.catalog())
+        self.assertEqual(saved, self.file.read_bytes())
+        editor.write([dict(exported, leadCount=1)], editor.catalog())
+        self.assertNotIn('До кнопок · ', editor.section(self.key, self.row))
+
+    def test_extended_intro_boundaries(self):
+        for count in (0, -1, 3, 4, True, 2.5, '2'):
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                editor.write([dict(self.draft, leadCount=count, list='')], editor.catalog())
+        for note in ['Список · 2–3', 'Заголовок 3 · Повтор', 'До кнопок · 2']:
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                reading.subheadings('До кнопок · 2\n' + note, {1, 3, 4})
+        with self.assertRaises(ValueError):
+            reading.subheadings('До кнопок · 2', range(4, 7))
+        self.assertEqual(self.file.read_bytes(), self.before)
+
     def test_list_cannot_split_section(self):
         with self.assertRaises(ValueError):
             reading.subheadings('Список · 2–4\nЗаголовок 3 · Блок', {1, 3, 4})

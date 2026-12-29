@@ -170,7 +170,7 @@
         "SCI-07i-foods.md": "Introduction и Sources. Бета-каротин среди провитаминов A. Без количественного переноса на морковь или масло.",
         "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction, Recommended Intakes, Sources и Health Risks from Excessive Vitamin A. Ретинол и каротиноиды, RAE, готовый витамин A в печени и риск избытка. Введение также описывает участие ретинола в сумеречном зрении.",
         "SCI-09a-vision-muscles.md": "Introduction и Vitamin A Deficiency. Родопсин, превращение бета-каротина, сумеречное зрение. Функция и дефицит не определяют причину индивидуального симптома.",
-        "SCI-07n-leafy-greens.md": "Introduction. Бета-каротин как предшественник витамина A, различия с лютеином и зеаксантином. Роль витамина A в составе родопсина сетчатки.",
+        "SCI-07n-leafy-greens.md": "Introduction. Бета-каротин как предшественник витамина A, различия с лютеином и зеаксантином. Роль витамина A в составе родопсина сетчатки. Введение и раздел о дефиците. Родопсин сетчатки при слабом освещении, иммунная функция.",
         "ED-01b-fruit.md": "Introduction и Recommended Intakes. Провитамины, ретиноловые эквиваленты, родопсин. Без вывода об остроте зрения."
       },
       "checked_at_by_package": {
@@ -214,19 +214,21 @@
       "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
       "status": "verified",
       "origin": "assets/data.js",
-      "accessed_at": "2026-12-03",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-07a-lentils-and-pepper.md": "Food Sources; factors affecting nonheme iron absorption",
         "SCI-14a-iron.md": "2026-12-07 · Introduction, Sources, Groups at Risk, Health Risks, Interactions",
         "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Iron Deficiency. Железо в составе гемоглобина. Концентрация в продукте не определяет клинический диагноз или количество всосавшегося железа. Sources of Iron. Доставка кислорода к тканям и проверка состава конкретной формы пищи по USDA.",
         "SCI-07m-legumes.md": "Introduction и Sources of Iron. Растительное негемовое железо, витамин C и фитаты. Из состава порции нельзя рассчитать поглощённое количество.",
-        "ED-01b-fruit.md": "Food, формы железа, роль аскорбиновой кислоты. Реальная доля усвоенного зависит от всей еды и организма."
+        "ED-01b-fruit.md": "Food, формы железа, роль аскорбиновой кислоты. Реальная доля усвоенного зависит от всей еды и организма.",
+        "SCI-07n-leafy-greens.md": "Введение. Железо в составе гемоглобина и перенос кислорода."
       },
       "checked_at_by_package": {
         "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
         "SCI-07m-legumes.md": "2026-12-20",
-        "ED-01b-fruit.md": "2026-12-24"
+        "ED-01b-fruit.md": "2026-12-24",
+        "SCI-07n-leafy-greens.md": "2026-12-29"
       }
     },
     "zinc": {
@@ -508,8 +510,8 @@
         "SCI-02a-A-C-E-K.md": "vit-C-6–10: Introduction, Assessing vitamin C status, The common cold, 2026-12-03",
         "SCI-14a-C.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
         "SCI-14a-iron.md": "2026-12-07 · Introduction, nonheme iron",
-        "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Участие в образовании коллагена, возможные потери при хранении и приготовлении. В разделе Introduction также уточнено влияние на усвоение негемового железа.",
-        "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции. Иммунная функция, заживление ран и усвоение негемового железа.",
+        "SCI-07n-leafy-greens.md": "Introduction и Sources of Vitamin C. Вклад в синтез коллагена при заживлении ран, иммунная функция и усвоение негемового железа. Возможные потери при хранении и приготовлении.",
+        "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции. Иммунная функция, заживление ран и усвоение негемового железа. Введение. Иммунная функция и образование коллагена, потери при приготовлении.",
         "ED-01a-foods.md": "2026-12-23 · Introduction, синтез коллагена, заживление, антиоксидантная функция и иммунная система.",
         "ED-01b-fruit.md": "Введение, коллаген, антиоксидантная роль и всасывание негемового железа. Функция вещества, не действие лимона на простуду. Introduction. Восстановление альфа-токоферола, коллаген при заживлении ран.",
         "SCI-07m-legumes.md": "NIH ODS, Introduction. Коллаген соединительной ткани и заживление."
@@ -691,7 +693,7 @@
         "SCI-14a-sodium.md": "2026-12-11 · Обновление 11 мая 2026, Overview и Recommendations. Пищевые источники, 1 г соли приблизительно соответствует 400 мг натрия, цель ВОЗ для взрослых.",
         "SCI-07k-dairy.md": "ВОЗ, Sodium and salt converter, эквивалент 400 мг натрия на 1 г соли. Не определяет массу добавленной соли или содержание хлорида.",
         "SCI-09b-heart-ldl.md": "Sodium reduction, Key facts и How to reduce sodium intake. Избыток натрия повышает давление, 1 г соли соответствует примерно 400 мг натрия. Травы и специи вместо части соли.",
-        "SCI-07n-leafy-greens.md": "Sodium reduction, How to reduce sodium intake. Свежие пряные травы для вкуса при уменьшении количества добавленной соли. Раздел о снижении потребления натрия, использование пряных трав вместо части соли.",
+        "SCI-07n-leafy-greens.md": "Sodium reduction, How to reduce sodium intake. Свежие пряные травы для вкуса при уменьшении количества добавленной соли. Раздел о снижении потребления натрия, использование пряных трав вместо части соли. Связь избытка натрия с артериальным давлением.",
         "SCI-09c-kidneys-ckd.md": "Sodium reduction. Скрытые источники натрия, в том числе хлеб, приправы и соусы.",
         "SCI-07p-grains-bread.md": "Sodium reduction. Соотношение 1 г соли и примерно 400 мг натрия. Роль хлеба как пищевого источника натрия. WHO, Key facts. Избыток натрия и риск повышения артериального давления."
       },
@@ -986,7 +988,7 @@
       "scope_by_package": {
         "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
         "SCI-07m-legumes.md": "Introduction, Interactions with Medications. Филлохинон и стабильное поступление витамина K при варфарине. Не распространять на все антикоагулянты.",
-        "SCI-07n-leafy-greens.md": "Introduction и Interactions with Medications. Синтез белков свёртывания крови, филлохинон в зелени и стабильное поступление витамина K при приёме варфарина.",
+        "SCI-07n-leafy-greens.md": "Introduction, Sources of Vitamin K и Interactions with Medications. Белки свёртывания и костного обмена, жир в блюде и усвоение филлохинона из листьев, постоянство питания при варфарине.",
         "SCI-07o-vegetables.md": "Introduction и Interactions with Medications. Синтез белков свёртывания крови, филлохинон в зелени и стабильное поступление витамина K при приёме варфарина.",
         "ED-01a-foods.md": "2026-12-23 · Introduction, Interactions with Medications. K1, факторы свёртывания, обмен костной ткани и постоянство потребления при варфарине."
       },
@@ -1341,7 +1343,7 @@
       "url": "https://medlineplus.gov/ency/article/002222.htm",
       "origin": "research/SCI-05a-plate-and-water.md",
       "status": "verified",
-      "accessed_at": "2026-12-12",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-05a-plate-and-water.md": "Functions, essential amino acids and everyday diet",
         "SCI-14b-protein-fat.md": "Function и Essential amino acids. Пищеварение, девять незаменимых аминокислот, восстановление тканей.",
@@ -1350,7 +1352,8 @@
         "SCI-07j-fish.md": "MedlinePlus, Function. Аминокислоты из белков пищи и восстановление тканей.",
         "SCI-07l-eggs-poultry-liver.md": "MedlinePlus, Function. Аминокислоты в составе белка и обновление тканей.",
         "SCI-09a-vision-muscles.md": "Function. Аминокислоты поступают при расщеплении белка и используются для обновления тканей.",
-        "SCI-07p-grains-bread.md": "MedlinePlus, Function. Белки пищи служат источником аминокислот для восстановления тканей."
+        "SCI-07p-grains-bread.md": "MedlinePlus, Function. Белки пищи служат источником аминокислот для восстановления тканей.",
+        "SCI-07m-legumes.md": "Amino acids. Лизин и метионин относятся к незаменимым аминокислотам."
       },
       "organization": "MedlinePlus",
       "source_type": "clinical_education",
@@ -1360,7 +1363,8 @@
         "SCI-07j-fish.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
-        "SCI-07p-grains-bread.md": "2026-12-29"
+        "SCI-07p-grains-bread.md": "2026-12-29",
+        "SCI-07m-legumes.md": "2026-12-29"
       }
     },
     "efsaWater": {
@@ -1423,14 +1427,16 @@
         "SCI-05a-plate-and-water.md": "Types of carbohydrates",
         "SCI-14b-carbohydrate-fiber.md": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024.",
         "SCI-07p-grains-bread.md": "Starches and sugars. Пищеварение и глюкоза, различия между сахарами, крахмалом и клетчаткой. При расщеплении крахмала образуется глюкоза, которую клетки используют для получения энергии.",
-        "SCI-07o-vegetables.md": "What are carbohydrates? Крахмал картофеля, расщепление усвояемых углеводов до глюкозы и обеспечение клеток энергией."
+        "SCI-07o-vegetables.md": "What are carbohydrates? Крахмал картофеля, расщепление усвояемых углеводов до глюкозы и обеспечение клеток энергией. Глюкоза, запас энергии в мышцах и печени.",
+        "SCI-07m-legumes.md": "What are carbohydrates? Горох как источник крахмала, роль глюкозы в снабжении клеток энергией."
       },
       "source_type": "health_education",
       "organization": "MedlinePlus",
       "checked_location": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024.",
       "checked_at_by_package": {
         "SCI-07p-grains-bread.md": "2026-12-29",
-        "SCI-07o-vegetables.md": "2026-12-29"
+        "SCI-07o-vegetables.md": "2026-12-29",
+        "SCI-07m-legumes.md": "2026-12-29"
       }
     },
     "whoCarb": {
@@ -1898,14 +1904,14 @@
         "SCI-07l-eggs-poultry-liver.md": "Linus Pauling Institute, Carotenoids, пигменты макулы. Лютеин и зеаксантин. Без заявления об улучшении зрения от блюда.",
         "SCI-09a-vision-muscles.md": "Summary, Biological Activities. Провитаминная активность и её отсутствие у лютеина и зеаксантина.",
         "SCI-07m-legumes.md": "Summary. Лютеин и зеаксантин отличаются от каротиноидов с провитаминной активностью. Biological Activities, поглощение части синего света лютеином и зеаксантином в центральной области сетчатки.",
-        "SCI-07n-leafy-greens.md": "Carotenoids, Summary и Biological Activities. Лютеин и зеаксантин не служат источниками витамина A."
+        "SCI-07n-leafy-greens.md": "Carotenoids, Summary и Biological Activities. Лютеин и зеаксантин не служат источниками витамина A. Функции лютеина и зеаксантина в центре сетчатки, роль жира в усвоении каротиноидов."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
         "SCI-07m-legumes.md": "2026-12-29",
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-29"
       }
     },
     "edaRaspberry": {
@@ -2116,10 +2122,14 @@
       "url": "https://lpi.oregonstate.edu/mic/vitamins/thiamin",
       "status": "verified",
       "origin": "research/SCI-14a-B1-B2.md",
-      "accessed_at": "2026-12-06",
+      "accessed_at": "2026-12-29",
       "checked_location": "Function, Deficiency",
       "scope_by_package": {
-        "SCI-14a-B1-B2.md": "2026-12-06 · Function, Deficiency"
+        "SCI-14a-B1-B2.md": "2026-12-06 · Function, Deficiency",
+        "SCI-07m-legumes.md": "Function. Участие тиамина в ферментных реакциях, связанных с получением энергии из углеводов."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-29"
       }
     },
     "lpiB2": {
@@ -2220,10 +2230,14 @@
       "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B6",
       "status": "verified",
       "origin": "research/SCI-14a-B6-B7.md",
-      "accessed_at": "2026-12-06",
+      "accessed_at": "2026-12-29",
       "checked_location": "Function, Homocysteine, Deficiency",
       "scope_by_package": {
-        "SCI-14a-B6-B7.md": "2026-12-06 · Function, Homocysteine, Deficiency"
+        "SCI-14a-B6-B7.md": "2026-12-06 · Function, Homocysteine, Deficiency",
+        "SCI-07o-vegetables.md": "Function. Пиридоксальфосфат и гликогенфосфорилаза мышц, мобилизация запасов гликогена."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     },
     "lpiB7": {
@@ -9570,6 +9584,208 @@
       },
       "checked_at_by_package": {
         "SCI-07m-legumes.md": "2026-12-29"
+      }
+    },
+    "tabboulehEP": {
+      "title": "Еда Плюс · петрушка в кухнях мира",
+      "organization": "Еда Плюс",
+      "url": "https://edaplus.info/produce/pdf/parsley.pdf",
+      "publication_date": null,
+      "source_type": "editorial_reference",
+      "status": "verified",
+      "origin": "research/SCI-07n-leafy-greens.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Т. Елисеева. Петрушка. Практическая диетология, 2020, 33 (1), с. 90–104. Кулинария, с. 100. Петрушка, лимон и оливковое масло в табуле.",
+      "limitations": "Использована кулинарная традиция. Числа проверены по USDA, клинические выводы из обзора не переносились.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Т. Елисеева. Петрушка. Практическая диетология, 2020, 33 (1), с. 90–104. Кулинария, с. 100. Петрушка, лимон и оливковое масло в табуле."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-29"
+      }
+    },
+    "guacamoleOSU": {
+      "title": "Университет штата Орегон · гуакамоле с кинзой",
+      "organization": "Oregon State University Extension Service",
+      "url": "https://extension.oregonstate.edu/imported-publication/guacamole",
+      "publication_date": null,
+      "source_type": "culinary_reference",
+      "status": "verified",
+      "origin": "research/SCI-07n-leafy-greens.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Guacamole, 2025-02, Ingredients. Вариант с мякотью авокадо, соком лайма и кинзой.",
+      "limitations": "Пример сочетания. Доступность каротиноидов в этом рецепте не измерялась.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Guacamole, 2025-02, Ingredients. Вариант с мякотью авокадо, соком лайма и кинзой."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-29"
+      }
+    },
+    "leafColour": {
+      "title": "Британская академия · почему каротиноиды в зелени незаметны",
+      "organization": "British Academy",
+      "url": "https://www.thebritishacademy.ac.uk/documents/668/BAR21-02-Perrett.pdf",
+      "publication_date": null,
+      "source_type": "educational_reference",
+      "status": "verified",
+      "origin": "research/SCI-07n-leafy-greens.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Perrett, Whitehead, Ozakinci. British Academy Review 21, PDF с. 2, подпись к рисунку о пигментах. Хлорофилл маскирует окраску каротиноидов.",
+      "limitations": "Только объяснение цвета зелени. Не доказывает изменения цвета кожи или здоровья.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Perrett, Whitehead, Ozakinci. British Academy Review 21, PDF с. 2, подпись к рисунку о пигментах. Хлорофилл маскирует окраску каротиноидов."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-29"
+      }
+    },
+    "folateBlood": {
+      "title": "MedlinePlus · фолаты и образование эритроцитов",
+      "organization": "National Library of Medicine",
+      "url": "https://medlineplus.gov/ency/article/002408.htm",
+      "publication_date": null,
+      "source_type": "medical_reference",
+      "status": "verified",
+      "origin": "research/SCI-07n-leafy-greens.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Folic acid in diet, Function. Фолаты участвуют в образовании эритроцитов.",
+      "limitations": "Функция витамина. Нет оценки профилактики или лечения анемии зеленью.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Folic acid in diet, Function. Фолаты участвуют в образовании эритроцитов."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-29"
+      }
+    },
+    "ascorbateMed": {
+      "title": "MedlinePlus · витамин C, кожа и сосуды",
+      "organization": "National Library of Medicine",
+      "url": "https://medlineplus.gov/ency/article/002404.htm",
+      "publication_date": null,
+      "source_type": "medical_reference",
+      "status": "verified",
+      "origin": "research/SCI-07n-leafy-greens.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Vitamin C, Function. Образование коллагена, который входит в состав кожи и сосудов.",
+      "limitations": "Без вывода о влиянии порции петрушки на состояние кожи или сосудов.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Vitamin C, Function. Образование коллагена, который входит в состав кожи и сосудов."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-29"
+      }
+    },
+    "bulbEMA": {
+      "title": "EMA · состав луковицы и традиционное применение лука",
+      "organization": "European Medicines Agency, HMPC",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-allium-cepa-l-bulbus_en.pdf",
+      "publication_date": "2012-03-27",
+      "source_type": "monograph",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Assessment report on Allium cepa L., bulbus, EMA/HMPC/347195/2011. С. 4–5, состав луковицы, вариабельность сахаров, фруктанов, производные кверцетина и антоцианы красных сортов.",
+      "limitations": "Ботаника и состав. История применения и данные об экстрактах не служат доказательством лечения луком.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Assessment report on Allium cepa L., bulbus, EMA/HMPC/347195/2011. С. 4–5, состав луковицы, вариабельность сахаров, фруктанов, производные кверцетина и антоцианы красных сортов."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29"
+      }
+    },
+    "onionUW": {
+      "title": "Висконсинский университет · почему лук щиплет глаза",
+      "organization": "University of Wisconsin–Madison",
+      "url": "https://news.wisc.edu/curiosities-why-do-onions-make-us-cry-when-we-cut-them/",
+      "publication_date": "2009-07-27",
+      "source_type": "educational_reference",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Комментарий Irwin Goldman о разделении фермента и серосодержащих предшественников внутри клетки, выделении летучих соединений после разрезания.",
+      "limitations": "Вкусовые и слезоточивые вещества различны. Не используется упрощённая аналогия с кислотой.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Комментарий Irwin Goldman о разделении фермента и серосодержащих предшественников внутри клетки, выделении летучих соединений после разрезания."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29"
+      }
+    },
+    "prebioticsMonash": {
+      "title": "Университет Монаша · чем питаются кишечные бактерии",
+      "organization": "Monash University, Department of Gastroenterology",
+      "url": "https://www.monash.edu/medicine/translational/gastroenterology/prebiotic/faq",
+      "publication_date": null,
+      "source_type": "educational_reference",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Prebiotic diet, FAQs, раздел о типах волокон и таблица 1. Лук как источник фруктанов. Бактериальная ферментация волокон и устойчивого крахмала.",
+      "limitations": "Состав микробиоты и переносимость индивидуальны. Без лечебных рекомендаций.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Prebiotic diet, FAQs, раздел о типах волокон и таблица 1. Лук как источник фруктанов. Бактериальная ферментация волокон и устойчивого крахмала.",
+        "SCI-07m-legumes.md": "Table 1, зелёный горошек и ферментация пищевых волокон."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29",
+        "SCI-07m-legumes.md": "2026-12-29"
+      }
+    },
+    "fermentationOSU": {
+      "title": "Институт Лайнуса Полинга · пищевые волокна и бутират",
+      "organization": "Linus Pauling Institute, Oregon State University",
+      "url": "https://lpi.oregonstate.edu/mic/other-nutrients/fiber",
+      "publication_date": null,
+      "source_type": "nutrition_reference",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Fiber, Resistant starch и Fermentable fibers. Образование устойчивого крахмала при охлаждении, ферментация волокон, бутират как источник энергии для эпителия толстой кишки.",
+      "limitations": "Отдельно взятая порция не позволяет предсказать количество бутирата.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Fiber, Resistant starch и Fermentable fibers. Образование устойчивого крахмала при охлаждении, ферментация волокон, бутират как источник энергии для эпителия толстой кишки."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29"
+      }
+    },
+    "cooledPotato": {
+      "title": "Raatz и соавт. · крахмал в горячем и охлаждённом картофеле",
+      "organization": "Food Chemistry",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27132853/",
+      "publication_date": "2016-10-01",
+      "source_type": "composition_study",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "S. K. Raatz и соавт., 2016. Аннотация. Три сорта картофеля, запекание или варка. Сравнение горячего, охлаждённого и повторно разогретого образцов. В охлаждённом больше резистентного крахмала.",
+      "limitations": "Анализ продукта. Не испытание на людях. Не выводить гликемический индекс, необходимое время хранения или эффект при диабете.",
+      "doi": "10.1016/j.foodchem.2016.03.120",
+      "pmid": "27132853",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "S. K. Raatz и соавт., 2016. Аннотация. Три сорта картофеля, запекание или варка. Сравнение горячего, охлаждённого и повторно разогретого образцов. В охлаждённом больше резистентного крахмала."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29"
+      }
+    },
+    "potassiumMed": {
+      "title": "MedlinePlus · калий и ритм сердца",
+      "organization": "National Library of Medicine",
+      "url": "https://medlineplus.gov/potassium.html",
+      "publication_date": null,
+      "source_type": "medical_reference",
+      "status": "verified",
+      "origin": "research/SCI-07o-vegetables.md",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Potassium, Summary. Нервная проводимость, сокращение мышц и нормальный сердечный ритм.",
+      "limitations": "Нет рекомендации повышать поступление калия при болезни почек или лечить аритмию едой.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Potassium, Summary. Нервная проводимость, сокращение мышц и нормальный сердечный ритм."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-29"
       }
     }
   },
