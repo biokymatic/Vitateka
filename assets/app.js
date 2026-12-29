@@ -245,23 +245,20 @@ function food(id){
  const synergy=plain?{refs:[],html:''}:foodSynergy(v);
  const relevantSources=synergy.refs.concat(...v.interaction_ids.map(k=>k==='fat-a'?['fat','a']:k==='c-fe'?['iron','vitc']:[]));
  let lead,detail='',pairing;
- if(plain){
-  lead=paper(guide.title,guideCopy(guide.paragraphs,guide).join(''));
- }else if(guide){
-  // Читательский текст привязан к съедобной форме. Последний абзац относится к паре.
+ if(guide){
   const paragraphs=guideCopy(guide.paragraphs,guide);
   const subheads=guide.subheads||{};
-  const leadCount=guide.leadCount||1;
-  lead=paper(subheads[1]||'Чем полезен',paragraphs.slice(0,leadCount).join(''));
-  let start=leadCount, title=guide.title;
-  for(let i=leadCount+1; i<paragraphs.length-1; i++){
-   if(!subheads[i+1])continue;
-   detail+=paper(title,paragraphs.slice(start,i).join(''));
-   title=subheads[i+1];
-   start=i;
+  // В новой подаче первый подзаголовок отделяет вступление от мини-статей.
+  // Только в старой подаче последний абзац зарезервирован для пары.
+  if(!plain)pairing=paragraphs.pop();
+  const leadCount=plain?Math.min(paragraphs.length,...Object.keys(subheads).map(n=>n-1)):guide.leadCount||1;
+  lead=paper(plain?guide.title:subheads[1]||'Чем полезен',paragraphs.slice(0,leadCount).join(''));
+  for(let start=leadCount; start<paragraphs.length;){
+   let end=start+1;
+   while(end<paragraphs.length&&!subheads[end+1])end++;
+   detail+=paper(subheads[start+1]||guide.title,paragraphs.slice(start,end).join(''));
+   start=end;
   }
-  detail+=paper(title,paragraphs.slice(start,-1).join(''));
-  pairing=paragraphs[paragraphs.length-1];
  }else{
   const sentences=kitchen.text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[kitchen.text];
   const introduction=sentences.length>1?sentences.shift().trim():'';

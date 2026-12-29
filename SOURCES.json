@@ -964,7 +964,7 @@
       "source_type": "Справочник для специалистов",
       "origin": "research/",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-06b-redox-balance.md": "Introduction (lipid-soluble antioxidant function; alpha-tocopherol)",
@@ -974,7 +974,7 @@
         "ED-01b-fruit.md": "Introduction. Антиоксидантная функция в защите липидов, не эффект добавок."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23",
+        "ED-01a-foods.md": "2026-12-29",
         "ED-01b-fruit.md": "2026-12-24"
       }
     },
@@ -1065,14 +1065,16 @@
       "source_type": "Справочник для специалистов",
       "origin": "research/",
       "status": "verified",
-      "accessed_at": "2026-12-01",
+      "accessed_at": "2026-12-29",
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-14a-B6-B7.md": "2026-12-06 · Introduction, PMS, Nausea, Safety",
-        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction. Участие ферментов с витамином B6 в обмене белков."
+        "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction. Участие ферментов с витамином B6 в обмене белков.",
+        "ED-01a-foods.md": "Introduction. Превращения аминокислот и образование веществ, участвующих в передаче сигналов нервных клеток. Количество B6 зависит от порции."
       },
       "checked_at_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-19"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "atlasCalcium": {
@@ -1908,14 +1910,16 @@
         "SCI-07l-eggs-poultry-liver.md": "Linus Pauling Institute, Carotenoids, пигменты макулы. Лютеин и зеаксантин. Без заявления об улучшении зрения от блюда.",
         "SCI-09a-vision-muscles.md": "Summary, Biological Activities. Провитаминная активность и её отсутствие у лютеина и зеаксантина.",
         "SCI-07m-legumes.md": "Summary. Лютеин и зеаксантин отличаются от каротиноидов с провитаминной активностью. Biological Activities, поглощение части синего света лютеином и зеаксантином в центральной области сетчатки.",
-        "SCI-07n-leafy-greens.md": "Carotenoids, Summary и Biological Activities. Лютеин и зеаксантин не служат источниками витамина A. Функции лютеина и зеаксантина в центре сетчатки, роль жира в усвоении каротиноидов."
+        "SCI-07n-leafy-greens.md": "Carotenoids, Summary и Biological Activities. Лютеин и зеаксантин не служат источниками витамина A. Функции лютеина и зеаксантина в центре сетчатки, роль жира в усвоении каротиноидов.",
+        "ED-01a-foods.md": "Summary, Biological Activities, Blue light filtering. Бета-каротин и образование витамина A. Лютеин и зеаксантин в центральной части сетчатки."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
         "SCI-07m-legumes.md": "2026-12-29",
-        "SCI-07n-leafy-greens.md": "2026-12-29"
+        "SCI-07n-leafy-greens.md": "2026-12-29",
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "edaRaspberry": {
@@ -7646,13 +7650,13 @@
       "publication_date": "2020",
       "source_type": "анализ плодов",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Results, рис. 2 и 3. Антоцианы кожицы и мякоти Nui и Velluto Blue, гидроксикоричные кислоты. Два сорта, без количественного переноса.",
       "scope_by_package": {
         "ED-01a-foods.md": "Results, рис. 2 и 3. Антоцианы кожицы и мякоти Nui и Velluto Blue, гидроксикоричные кислоты. Два сорта, без количественного переноса."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "berryWax": {
@@ -7662,13 +7666,13 @@
       "publication_date": "2024",
       "source_type": "сообщение университета",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Описание опыта R. Middleton и соавт. Рассеяние света, повторная кристаллизация воска на карточке. Не исследование питания.",
       "scope_by_package": {
         "ED-01a-foods.md": "Описание опыта R. Middleton и соавт. Рассеяние света, повторная кристаллизация воска на карточке. Не исследование питания."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "berryGarden": {
@@ -7766,13 +7770,13 @@
       "publication_date": "2014",
       "source_type": "два перекрёстных испытания",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Резюме, S2 и L1, адаптация к темноте, ночное зрение, восстановление остроты. Значимость в быту неизвестна.",
       "scope_by_package": {
         "ED-01a-foods.md": "Резюме, S2 и L1, адаптация к темноте, ночное зрение, восстановление остроты. Значимость в быту неизвестна."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "avoTree": {
@@ -7817,13 +7821,13 @@
       "publication_date": "2014",
       "source_type": "два перекрёстных испытания",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Резюме, study 2, сырая морковь с Hass и без него, ретиниловые эфиры после еды. Краткосрочный показатель, не проверка зрения.",
       "scope_by_package": {
         "ED-01a-foods.md": "Резюме, study 2, сырая морковь с Hass и без него, ретиниловые эфиры после еды. Краткосрочный показатель, не проверка зрения."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "micelleCar": {
@@ -7869,13 +7873,13 @@
       "publication_date": "2022",
       "source_type": "рандомизированное испытание",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Резюме, Methods and Results. 1008 человек с увеличенной окружностью талии, первичный исход по МРТ, липиды как дополнительные исходы.",
       "scope_by_package": {
         "ED-01a-foods.md": "Резюме, Methods and Results. 1008 человек с увеличенной окружностью талии, первичный исход по МРТ, липиды как дополнительные исходы."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "datePalm": {
@@ -7899,13 +7903,13 @@
       "url": "https://www.fao.org/4/y4360e/y4360e0d.htm",
       "source_type": "монография",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Date Palm Cultivation, гл. IX, Rutab и invertase. Примеры стран выращивания Деглет Нур, гидролиз сахарозы. Исторические объёмы не переносить на сегодня.",
       "scope_by_package": {
         "ED-01a-foods.md": "Date Palm Cultivation, гл. IX, Rutab и invertase. Примеры стран выращивания Деглет Нур, гидролиз сахарозы. Исторические объёмы не переносить на сегодня."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "dateGenes": {
@@ -7917,13 +7921,13 @@
       "publication_date": "2020",
       "source_type": "генетика растений",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Резюме, рис. 1c и 2. Сопоставление 120 образцов, участка с копиями гена инвертазы у Khalas и Deglet Nour. Ассоциация, не полный прогноз вкуса.",
       "scope_by_package": {
         "ED-01a-foods.md": "Резюме, рис. 1c и 2. Сопоставление 120 образцов, участка с копиями гена инвертазы у Khalas и Deglet Nour. Ассоциация, не полный прогноз вкуса."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "datePhenols": {
@@ -7971,13 +7975,13 @@
       "publication_date": "2010",
       "source_type": "обзор",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Резюме, Juglans regia, состав масла и преобладание линолевой кислоты. Без расчёта для конкретного ядра.",
       "scope_by_package": {
         "ED-01a-foods.md": "Резюме, Juglans regia, состав масла и преобладание линолевой кислоты. Без расчёта для конкретного ядра."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "walSkin": {
@@ -8043,13 +8047,13 @@
       "publication_date": "2020",
       "source_type": "рандомизированное испытание",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Резюме, Methods и Results. Общий показатель когнитивных функций. Результат одного центра в дополнительном анализе не заменяет основной.",
       "scope_by_package": {
         "ED-01a-foods.md": "Резюме, Methods и Results. Общий показатель когнитивных функций. Результат одного центра в дополнительном анализе не заменяет основной."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "turUSDA": {
@@ -8139,13 +8143,13 @@
       "publication_date": "2018",
       "source_type": "монография и резюме",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "What are the HMPC conclusions и evidence. Традиционное применение при лёгких пищеварительных жалобах, недостаточно клинических данных.",
       "scope_by_package": {
         "ED-01a-foods.md": "What are the HMPC conclusions и evidence. Традиционное применение при лёгких пищеварительных жалобах, недостаточно клинических данных."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "turKnee": {
@@ -8174,13 +8178,13 @@
       "publication_date": "2026-11",
       "source_type": "систематический обзор",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Резюме Cochrane, Main results, Limitations. Поиск до 07.11.2025, только коленный сустав, низкая уверенность в пользе и очень низкая в оценке нежелательных явлений.",
       "scope_by_package": {
         "ED-01a-foods.md": "Резюме Cochrane, Main results, Limitations. Поиск до 07.11.2025, только коленный сустав, низкая уверенность в пользе и очень низкая в оценке нежелательных явлений."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "turTGA": {
@@ -8206,13 +8210,13 @@
       "publication_date": "2022-06-27",
       "source_type": "предупреждение регулятора",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Ограничения для добавок при заболеваниях желчевыводящих путей и взаимодействия с антикоагулянтами, противоопухолевыми средствами и иммунодепрессантами.",
       "scope_by_package": {
         "ED-01a-foods.md": "Ограничения для добавок при заболеваниях желчевыводящих путей и взаимодействия с антикоагулянтами, противоопухолевыми средствами и иммунодепрессантами."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "dateA1c": {
@@ -8236,7 +8240,7 @@
       "url": "https://link.springer.com/article/10.1186/s12263-019-0628-8",
       "source_type": "обзор",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Nuts, fatty acids, ссылки 5 и 6. Сравнение долей АЛК у орехов, не индивидуальная концентрация для поля 1404.",
       "scope_by_package": {
         "ED-01a-foods.md": "Nuts, fatty acids, ссылки 5 и 6. Сравнение долей АЛК у орехов, не индивидуальная концентрация для поля 1404."
@@ -8244,7 +8248,7 @@
       "doi": "10.1186/s12263-019-0628-8",
       "publication_date": "2019",
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "avoHass": {
@@ -9750,10 +9754,12 @@
       "checked_location": "Fiber, Resistant starch и Fermentable fibers. Образование устойчивого крахмала при охлаждении, ферментация волокон, бутират как источник энергии для эпителия толстой кишки.",
       "limitations": "Отдельно взятая порция не позволяет предсказать количество бутирата.",
       "scope_by_package": {
-        "SCI-07o-vegetables.md": "Fiber, Resistant starch и Fermentable fibers. Образование устойчивого крахмала при охлаждении, ферментация волокон, бутират как источник энергии для эпителия толстой кишки."
+        "SCI-07o-vegetables.md": "Fiber, Resistant starch и Fermentable fibers. Образование устойчивого крахмала при охлаждении, ферментация волокон, бутират как источник энергии для эпителия толстой кишки.",
+        "ED-01a-foods.md": "Раздел о ферментации пищевых волокон и короткоцепочечных жирных кислотах. Бутират как источник энергии для клеток толстой кишки. Без вывода о клиническом действии орехов."
       },
       "checked_at_by_package": {
-        "SCI-07o-vegetables.md": "2026-12-29"
+        "SCI-07o-vegetables.md": "2026-12-29",
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "cooledPotato": {
@@ -9792,6 +9798,241 @@
       },
       "checked_at_by_package": {
         "SCI-07o-vegetables.md": "2026-12-29"
+      }
+    },
+    "epBerryGuide": {
+      "title": "Еда Плюс · голубика",
+      "organization": "Еда Плюс",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/80/242",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Раздел «Лікувальні властивості» украинской версии. Сосуды, зрение, обмен глюкозы, лабораторные данные. В статье V. uliginosum. Вид и сорт импортированной записи не детализированы. Редакционный обзор для отбора вопросов, без переноса медицинских обещаний.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Раздел «Лікувальні властивості» украинской версии. Сосуды, зрение, обмен глюкозы, лабораторные данные. В статье V. uliginosum. Вид и сорт импортированной записи не детализированы. Редакционный обзор для отбора вопросов, без переноса медицинских обещаний."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "epAvoGuide": {
+      "title": "Еда Плюс · авокадо",
+      "organization": "Еда Плюс",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/58/177/177",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Разделы о составе, обмене веществ и медицине. Отдельно от мякоти рассматриваются препараты из фракций масел. Редакционный обзор для отбора вопросов, без переноса медицинских обещаний.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Разделы о составе, обмене веществ и медицине. Отдельно от мякоти рассматриваются препараты из фракций масел. Редакционный обзор для отбора вопросов, без переноса медицинских обещаний."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "epDateGuide": {
+      "title": "Еда Плюс · финики",
+      "organization": "Еда Плюс",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/89/267/267",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Раздел о лечебных свойствах, пищеварении, сердце и сосудах. Отделены плоды от экстрактов, сорт от вида. Редакционный обзор для отбора вопросов, без переноса медицинских обещаний.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Раздел о лечебных свойствах, пищеварении, сердце и сосудах. Отделены плоды от экстрактов, сорт от вида. Редакционный обзор для отбора вопросов, без переноса медицинских обещаний."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "epWalGuide": {
+      "title": "Еда Плюс · грецкий орех",
+      "organization": "Еда Плюс",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/53/162/162",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Состав и лечебные свойства. Нервная система, липиды и другие направления. Отличать незрелый плод и иные части растения от зрелого ядра. Редакционный обзор для отбора вопросов, без переноса медицинских обещаний.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Состав и лечебные свойства. Нервная система, липиды и другие направления. Отличать незрелый плод и иные части растения от зрелого ядра. Редакционный обзор для отбора вопросов, без переноса медицинских обещаний."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "epTurGuide": {
+      "title": "Еда Плюс · куркума",
+      "organization": "Еда Плюс",
+      "url": "https://edaplus.info/produce/turmeric.html",
+      "source_type": "редакционный обзор",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Лечебные свойства, традиционное применение, научные исследования, противопоказания. Отделять лабораторные результаты от приёма внутрь. Редакционный обзор для отбора вопросов, без переноса медицинских обещаний.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Лечебные свойства, традиционное применение, научные исследования, противопоказания. Отделять лабораторные результаты от приёма внутрь. Редакционный обзор для отбора вопросов, без переноса медицинских обещаний."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "turCRP": {
+      "title": "MedlinePlus · С-реактивный белок",
+      "organization": "MedlinePlus",
+      "url": "https://www.medlineplus.gov/ency/article/003356.htm",
+      "source_type": "справка",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "C-reactive protein. При воспалении показатель растёт. По нему нельзя установить конкретную причину.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "C-reactive protein. При воспалении показатель растёт. По нему нельзя установить конкретную причину."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "blueSR27": {
+      "title": "USDA · витамины свежей голубики",
+      "organization": "USDA",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/reports/sr27fg09.pdf#page=173",
+      "source_type": "таблица состава",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "NDB 09050 Blueberries, raw. Сверка полей 1165, 1166, 1175. Расчёт в приложении остаётся на SR Legacy.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "NDB 09050 Blueberries, raw. Сверка полей 1165, 1166, 1175. Расчёт в приложении остаётся на SR Legacy."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "blueB1": {
+      "title": "NIH · витамин B1 и энергия",
+      "organization": "NIH ODS",
+      "url": "https://ods.od.nih.gov/pdf/factsheets/Thiamin-Consumer.pdf",
+      "source_type": "справка",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "What is thiamin and what does it do? Превращение пищи в энергию.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "What is thiamin and what does it do? Превращение пищи в энергию."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "blueB2": {
+      "title": "NIH · витамин B2 и энергия",
+      "organization": "NIH ODS",
+      "url": "https://ods.od.nih.gov/factsheets/riboflavin-Consumer/",
+      "source_type": "справка",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "What is riboflavin and what does it do? Роль в энергетическом обмене.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "What is riboflavin and what does it do? Роль в энергетическом обмене."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "walCu": {
+      "title": "NIH · медь и нервная система",
+      "organization": "NIH ODS",
+      "url": "https://ods.od.nih.gov/factsheets/Copper-Consumer/",
+      "source_type": "справка",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "What is copper and what does it do? Нервная система и образование соединительной ткани и сосудов.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "What is copper and what does it do? Нервная система и образование соединительной ткани и сосудов."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "avoGutPath": {
+      "title": "Авокадо и кишечные бактерии",
+      "organization": "S. V. Thompson и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32805028/",
+      "source_type": "рандомизированное исследование",
+      "pmid": "32805028",
+      "doi": "10.1093/jn/nxaa219",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "PATH, Abstract, Methods и Results. Группы бактерий и метаболиты кала, не клинические исходы.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "PATH, Abstract, Methods и Results. Группы бактерий и метаболиты кала, не клинические исходы."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "avoLipids25": {
+      "title": "Авокадо и показатели здоровья сосудов",
+      "organization": "Food Science & Nutrition",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40612140/",
+      "source_type": "систематический обзор с метаанализом",
+      "pmid": "40612140",
+      "doi": "10.1002/fsn3.70547",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Abstract. Разные продукты из авокадо. Сравнение ЛПНП и давления, не оценка инфарктов или дозы свежего плода.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Abstract. Разные продукты из авокадо. Сравнение ЛПНП и давления, не оценка инфарктов или дозы свежего плода."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "dateAjwaBowel": {
+      "title": "Финики Аджва и работа кишечника",
+      "organization": "N. Eid и соавт.",
+      "url": "https://doi.org/10.1017/S0007114515002780",
+      "source_type": "рандомизированное перекрёстное исследование",
+      "doi": "10.1017/S0007114515002780",
+      "pmid": "26428278",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "British Journal of Nutrition. Methods, Date fruit intervention, Results, Discussion. Целые плоды Аджва стадии тамр. Проверена частота стула, не лечение запора и не защита от рака.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "British Journal of Nutrition. Methods, Date fruit intervention, Results, Discussion. Целые плоды Аджва стадии тамр. Проверена частота стула, не лечение запора и не защита от рака."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "walGut18": {
+      "title": "Грецкие орехи и микрофлора кишечника",
+      "organization": "H. D. Holscher и соавт.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29726951/",
+      "source_type": "рандомизированное исследование",
+      "pmid": "29726951",
+      "doi": "10.1093/jn/nxy004",
+      "status": "verified",
+      "accessed_at": "2026-12-29",
+      "checked_location": "Abstract, Methods, Results и Conclusions. Изменились относительные доли бактерий. Количество выработанного бутирата по этим результатам неизвестно.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Abstract, Methods, Results и Conclusions. Изменились относительные доли бактерий. Количество выработанного бутирата по этим результатам неизвестно."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-29"
+      }
+    },
+    "turInflamm24": {
+      "title": "Куркумин и признаки воспаления в крови",
+      "organization": "Prostaglandins & Other Lipid Mediators",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38945354/",
+      "source_type": "обзор метаанализов",
+      "pmid": "38945354",
+      "doi": "10.1016/j.prostaglandins.2024.106867",
+      "status": "verified",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Резюме. Воспалительные маркеры, реакция артерий на усиление кровотока и показатели антиоксидантной защиты. Разные дозы и формы добавок, возможное пересечение испытаний. Клинические исходы и пищевая пряность по этим результатам не оценены.",
+      "scope_by_package": {
+        "ED-01a-foods.md": "Резюме. Воспалительные маркеры, реакция артерий на усиление кровотока и показатели антиоксидантной защиты. Разные дозы и формы добавок, возможное пересечение испытаний. Клинические исходы и пищевая пряность по этим результатам не оценены."
+      },
+      "checked_at_by_package": {
+        "ED-01a-foods.md": "2026-12-30"
       }
     }
   },

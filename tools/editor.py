@@ -109,8 +109,8 @@ def brief(route, row):
         print('Версия для записи', signature(route, row))
 
 
-def label_positions(food, size):
-    return {1, *range(3, size)} if food else range(4, size+1)
+def layout_for(plan, food, size):
+    return reading.food_layout(plan, size) if food else reading.subheadings(plan, range(4, size+1))
 
 
 def draft_for(route, row):
@@ -126,7 +126,7 @@ def draft_for(route, row):
     claims = [part.strip() for part in lines[0].split('|')] if lines else [''] * len(paragraphs)
     if len(lines) > 1 or len(claims) != len(paragraphs):
         raise ValueError(f'{route} · проверьте привязки абзацев в C')
-    layout = reading.subheadings(plan, label_positions(route.startswith('food/'), len(paragraphs)))
+    layout = layout_for(plan, route.startswith('food/'), len(paragraphs))
     labels = layout.get('subheads', {})
     return dict(id=route, version=signature(route, row, current), title=title,
                 **({'plain': True} if layout.get('plain') else {}),
@@ -154,7 +154,7 @@ def compose(current, draft):
     food = header.startswith('## food/')
     plain = draft.get('plain', False)
     if type(plain) is not bool or (plain and (not food or 'leadCount' in draft or
-            draft.get('list') or labels or 'вкус' in claims)):
+            draft.get('list') or 'вкус' in claims)):
         raise ValueError('Для простой карточки нужны только абзацы о составе и пользе')
     if len(paragraphs) < (1 if plain else 3 if food else 6):
         raise ValueError('Не хватает абзацев для разделов карточки')
@@ -172,7 +172,7 @@ def compose(current, draft):
     if draft.get('list'):
         notes.append('Список · ' + draft['list'])
     notes.extend(labels)
-    reading.subheadings('\n'.join(notes), label_positions(food, len(paragraphs)))
+    layout_for('\n'.join(notes), food, len(paragraphs))
     # При неизменной разметке сохраняем и исходный порядок архивных ссылок.
     tags = ('Подача · ', 'Основания · ', 'До кнопок · ', 'Список · ', 'Заголовок ')
     lines = old_plan.splitlines()
@@ -184,7 +184,7 @@ def compose(current, draft):
     if plain:
         # Удаляем только стандартную отметку. Свободный текст плана сверяет редактор.
         plan = re.sub(r'Пара food/\d+ \([^()\n]+\)\. *', '', plan)
-        reading.subheadings(plan, label_positions(food, len(paragraphs)))
+        reading.food_layout(plan, len(paragraphs))
     return (header.rsplit(' · ', 1)[0] + ' · ' + title + '\n' + basis +
             f'**B · {title}.** {body}\n\n**C · ' + plan.strip())
 

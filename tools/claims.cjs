@@ -225,6 +225,8 @@ function checkFoodGuides(app) {
       route+' · форма или порция');
     if (guide.plain) {
       assert(article.includes('\nПодача · состав и польза') && !article.includes('Пара food/'),route);
+      const headings=Array.from(article.matchAll(/^Заголовок (\d+) · (.+)$/gm),m=>[m[1],m[2]]);
+      assert.deepEqual(Object.entries(guide.subheads||{}),headings,route+' · заголовки мини-статей');
     } else assert(article.includes('Пара food/'+app.kitchen[v.food_id].with+' '),route+' · пара продуктов');
     const archive = editorialPlan(route,article);
     const basis = article.split('**B · ')[0];

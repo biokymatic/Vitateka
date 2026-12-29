@@ -135,9 +135,9 @@ function checkEditorialFoods(){
  const openings={
   171711:/Витамин C.*иммунитет.*коллаген/,
   171705:/ненасыщенных жиров.*холестерина/,
-  171726:/сахароза.*энергии/,
+  171726:/сахароза.*энерги/,
   170187:/омега-3.*холестерина/,
-  172231:/марганца.*железа/
+  172231:/куркумин.*марганец/
  };
  const meta=run('D.metadata.coverage'), variants=Object.values(catalog.V);
  assert.equal(meta.foods,Object.keys(catalog.F).length);
@@ -153,7 +153,14 @@ function checkEditorialFoods(){
   const before=html.split('class="actions"')[0].replace(/<[^>]*>/g,'');
   assert(before.includes(guide.paragraphs[0]),id);
   assert.match(guide.paragraphs[0],openings[id],id+' · главное до кнопок');
-  assert(guide.plain && before.includes(guide.title+guide.paragraphs.join('')),id);
+  const starts=Object.keys(guide.subheads||{}).map(k=>Number(k)-1);
+  assert(guide.plain && starts.length && starts[0]>0,id);
+  assert(before.includes(guide.title+guide.paragraphs.slice(0,starts[0]).join('')),id);
+  const after=html.split('class="actions"').slice(1).join('').replace(/<[^>]*>/g,'');
+  const articles=starts.map((start,i)=>guide.subheads[start+1]+
+    guide.paragraphs.slice(start,starts[i+1]).join('')).join('');
+  assert(after.includes(articles) && !before.includes(guide.paragraphs[starts[0]]),id);
+  assert(guide.sources.some(([,url])=>/^https:\/\/(journal\.)?edaplus\.info\//.test(url)),id);
   assert(!html.includes('class="kitchen paper"') && !html.includes('С чем сочетать'),id);
   for(const paragraph of guide.paragraphs){
    assert.equal(text.split(paragraph).length,2,id);
@@ -169,7 +176,15 @@ function checkEditorialFoods(){
  for(const id of [171711,171705,168421])assert.match(story(id),/варфарин/i);
  assert.match(story(171726),/сахара в крови.*диабете/);
  assert.match(story(170187),/аллергии на грецкий орех/);
- assert.match(story(172231),/Добавки с куркумином.*печень.*в пище/);
+ assert.match(story(172231),/добавки с куркумином.*печень.*в пище.*срочно/i);
+ assert.match(story(172231),/традиционно.*пока неясно.*анализу крови.*артроза колена/i);
+ assert.match(story(171711),/антоцианы.*яркого света.*в темноте/i);
+ assert.match(story(171705),/моркови.*бета-каротина.*витамина A/);
+ assert.match(story(171726),/Аджва.*Деглет Нур/);
+ assert.match(story(170187),/ДГК.*память.*разницы/);
+ for(const key of ['C','K','E','B1','B2','B6']){
+  assert(catalog.foodGuides[171711].links.flat().some(([,p,k])=>p==='vit' && k===key),key);
+ }
  const spice=catalog.V[172231];
  assert.equal(Object.keys(spice.values).length,123);
  assert.equal(catalog.F[172231].group,'Пряности');

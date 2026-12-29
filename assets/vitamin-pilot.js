@@ -15,8 +15,15 @@ function pilotParagraph(text,links){
  for(const [word,page,id] of links){
   const n=text.indexOf(word,pos);
   if(n<0)continue;
-  parts.push(safe(text.slice(pos,n)),route(safe(word),page,id,'inline-link'));
+  parts.push(safe(text.slice(pos,n)));
+  const button=route(safe(word),page,id,'inline-link');
   pos=n+word.length;
+  // У кнопки собственная граница переноса. Знак остаётся рядом, вне текста ссылки.
+  const mark=/^[.,!?…]+/.exec(text.slice(pos));
+  if(mark){
+   parts.push('<span class="inline-term">'+button+mark[0]+'</span>');
+   pos+=mark[0].length;
+  }else parts.push(button);
  }
  return '<p>'+parts.join('')+safe(text.slice(pos))+'</p>';
 }

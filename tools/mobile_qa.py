@@ -386,7 +386,7 @@ def capture_guides(browser, output, cards, *, topics=False):
                 const m=document.querySelector('main'), text=m.innerText;
                 const t=topicGuides[current.id], g=foodGuides[current.id];
                 const parts=t ? [t.headline,t.intro,t.text,t.practice,t.scope].join('\\n\\n').split('\\n\\n')
-                              : [g.title,...g.paragraphs];
+                              : [g.title,...g.paragraphs,...(g.plain?Object.values(g.subheads||{}):[])];
                 const urls=t ? t.source_ids.map(k=>D.sources[k].url) : g.sources.map(([,u])=>u);
                 return parts.every(s=>text.split(s).length===2)
                     && urls.every(u=>[...m.querySelectorAll('a')].some(a=>
@@ -459,19 +459,27 @@ def check_food_guides(browser, only=None):
         plain = guide.get('plain', False)
         title = guide['title'] if plain else guide.get('subheads', {}).get('1', 'Чем полезен')
         assert lead.locator('h3').inner_text() == title, key
-        count = len(guide['paragraphs']) if plain else guide.get('leadCount', 1)
+        starts = sorted(int(i)-1 for i in guide.get('subheads', {}))
+        size = len(guide['paragraphs'])
+        count = min(starts, default=size) if plain else guide.get('leadCount', 1)
         assert lead.locator('p:visible').all_inner_texts() == guide['paragraphs'][:count], key
         assert lead.evaluate('el => el.nextElementSibling.matches(".actions")'), key
         pair = main.locator('section.kitchen:visible')
         if plain:
             assert main.locator('section.kitchen').count() == 0, key
+            blocks = main.locator('div.actions ~ section.paper:visible')
+            assert blocks.count() == len(starts), key
+            for i, (first, end) in enumerate(zip(starts, starts[1:]+[size])):
+                block = blocks.nth(i)
+                assert block.locator('h3').inner_text() == guide['subheads'][str(first+1)], key
+                assert block.locator('p:visible').all_inner_texts() == guide['paragraphs'][first:end], key
         else:
             assert pair.locator('p').first.inner_text() == guide['paragraphs'][-1], key
         for part in [guide['title'], *guide['paragraphs']]:
             assert text.count(part) == 1, (key, part)
         expected = [link for paragraph in guide['links'] for link in paragraph]
         # После «С чем сочетать» может идти самостоятельная статья о сочетании веществ.
-        article = lead if plain else main.locator('section.paper:is(:has(~ .kitchen), .kitchen)')
+        article = main.locator('section.paper' if plain else 'section.paper:is(:has(~ .kitchen), .kitchen)')
         actual = article.locator('button.inline-link:visible').evaluate_all(
             'buttons => buttons.map(b => [b.textContent, b.dataset.route, b.dataset.id])')
         assert actual == expected, (key, actual, expected)
@@ -491,6 +499,15 @@ def check_food_guides(browser, only=None):
         for size in (320, 360, 390, 430):
             p.set_viewport_size({'width': size, 'height': 844})
             assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            if plain:
+                # Точка после кнопки-ссылки не должна оказаться в начале новой строки.
+                assert main.evaluate('''m => [...m.querySelectorAll('.paper .inline-link')].every(a=>{
+                  const t=a.nextSibling;
+                  if(!t || t.nodeType!==3 || !/^[.,!?…]/.test(t.textContent))return true;
+                  const r=new Range();
+                  r.setStart(t,0);r.setEnd(t,1);
+                  return r.getBoundingClientRect().top<a.getBoundingClientRect().bottom;
+                })'''), (key, size)
             if key == '169977':
                 # «Краснокочанная» помещается целиком на второй строке.
                 assert main.locator('h1').evaluate("""h =>

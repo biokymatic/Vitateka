@@ -48,15 +48,21 @@ def archive_refs(plan, basis):
 PLAIN_FOOD = 'Подача · состав и польза'
 
 
+def food_layout(plan, size):
+    # В новом формате подзаголовок может начинать даже последний абзац.
+    allowed = range(1, size+1) if PLAIN_FOOD in plan.splitlines() else {1, *range(3, size)}
+    return subheadings(plan, allowed)
+
+
 def subheadings(plan, allowed):
     """Необязательные заголовки C. Номера абзацев B начинаются с единицы."""
     lines = plan.splitlines()
     formats = [line for line in lines if line.startswith('Подача')]
     if formats:
         if (formats != [PLAIN_FOOD] or 1 not in allowed or 'Пара food/' in plan or
-                any(s.startswith(('Заголовок ', 'Список', 'До кнопок')) for s in lines)):
-            raise ValueError('Проверьте подачу продукта без отдельных разделов и пары')
-        return {'plain': True}
+                any(s.startswith(('Список', 'До кнопок')) for s in lines)):
+            raise ValueError('Проверьте подачу продукта без списка и кулинарной пары')
+        allowed = set(allowed) - {1}  # Заголовок вступления берётся из B.
     result = {}
     for line in lines:
         if not line.startswith('Заголовок '):
@@ -66,6 +72,9 @@ def subheadings(plan, allowed):
             raise ValueError(f'Проверьте заголовок и номер абзаца в C: {line}')
         result[match[1]] = match[2].strip()
     layout = {'subheads': result} if result else {}
+    if formats:
+        layout['plain'] = True
+        return layout
     food = 1 in allowed
     lead = 1
     intro = [line for line in plan.splitlines() if line.startswith('До кнопок')]
@@ -93,7 +102,7 @@ def subheadings(plan, allowed):
     return layout
 
 
-def cards(pkg):
+def cards(pkg, *, headings=False):
     # Прежние A/B/C храним в исходных пакетах. В выдаче у формы одна редакция.
     with (ROOT / 'coverage.tsv').open(encoding='utf-8', newline='') as stream:
         active = {r['target_id']: r['package'] for r in csv.DictReader(stream, delimiter='\t')}
@@ -111,6 +120,14 @@ def cards(pkg):
             if key.startswith(('nut/', 'family/')) and '**B · Для читателя.**' not in text:
                 continue
             body = text.split('**B · ')[1].split('**C · ')[0].split('** ', 1)[1].strip()
+            if headings and key.startswith('food/'):
+                paragraphs = body.split('\n\n')
+                plan = text.split('**C · ')[1]
+                if PLAIN_FOOD in plan.splitlines():
+                    labels = food_layout(plan, len(paragraphs)).get('subheads', {})
+                    for num, label in labels.items():
+                        paragraphs[int(num)-1] = '**'+label+'**\n\n'+paragraphs[int(num)-1]
+                    body = '\n\n'.join(paragraphs)
             if key.startswith('vit/'):
                 title = 'Витамин ' + key[4:]
             yield key, title, body
@@ -146,7 +163,7 @@ def build():
         out.append('## '+group)
         entries, links = [], []
         for pkg in files:
-            batch = [e for e in cards(pkg) if e[0].startswith(('food/', 'topic/')) or e[0] in reviewed]
+            batch = [e for e in cards(pkg, headings=True) if e[0].startswith(('food/', 'topic/')) or e[0] in reviewed]
             if batch:
                 entries.extend(batch)
                 label = ', '.join(e[1] for e in batch) if group in ('Минералы', 'Жирные кислоты') else group

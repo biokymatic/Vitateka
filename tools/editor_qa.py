@@ -158,6 +158,20 @@ class EditorTest(unittest.TestCase):
             editor.main()
         self.assertFalse(editor.LEDGER.exists())
 
+    def test_article_headings_round_trip(self):
+        paragraphs = [['CR-3', '', 'Вступление.'], ['CR-5', 'Свежие ягоды', 'Первое.'],
+                      ['CR-4', 'Состав', 'Второе.']]
+        editor.write([dict(self.draft, plain=True, list='', paragraphs=paragraphs)], editor.catalog())
+        exported = editor.draft_for(self.key, self.row)
+        self.assertEqual(exported['paragraphs'], paragraphs)
+        before = self.file.read_bytes()
+        editor.write([exported], editor.catalog())
+        self.assertEqual(before, self.file.read_bytes())
+        for label in ('Заголовок 1 · Первый', 'Заголовок 4 · За пределами',
+                      'Заголовок 2 · Первый\nЗаголовок 2 · Повтор'):
+            with self.assertRaises(ValueError):
+                reading.food_layout(reading.PLAIN_FOOD+'\n'+label, 3)
+
     def test_plain_round_trip(self):
         draft = dict(self.draft, plain=True, list='', paragraphs=self.draft['paragraphs'][:2])
         editor.write([draft], editor.catalog())

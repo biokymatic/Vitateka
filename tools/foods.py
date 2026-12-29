@@ -4,7 +4,7 @@ import csv
 import json
 import re
 from carbohydrates import LABELS, bind_links
-from reading import ROOT, archive_refs, cards, subheadings
+from reading import ROOT, archive_refs, cards, food_layout
 
 REFERENCE_NAMES = {
     **LABELS,
@@ -56,19 +56,33 @@ LINKS = {
     '171025': [('бета-каротин', 'nut/1107'), ('витамин E', 'vit/E'),
                ('полиненасыщенных жирных кислот', 'nut/1293'), ('линолевой кислоты', 'nut/1316')],
     '171711': [('Витамин C', 'vit/C'), ('сосудов', 'topic/heart'),
-               ('клетчатка', 'nut/1079'), ('Витамин K', 'vit/K')],
-    '171705': [('ненасыщенных жиров', 'nut/1004'), ('холестерина', 'topic/ldl'),
-               ('Клетчатка', 'nut/1079'), ('Калий', 'nut/1092'),
-               ('мышц', 'topic/muscles'), ('витамин B9', 'vit/B9'),
+               ('Витамин K', 'vit/K'), ('витамин E', 'vit/E'),
+               ('давления', 'topic/bp'), ('в темноте', 'topic/vision'),
+               ('B1', 'vit/B1'), ('B2', 'vit/B2'),
+               ('B6', 'vit/B6'), ('Марганец', 'nut/1101'),
+               ('костной ткани', 'topic/bones'), ('клетчатка', 'nut/1079')],
+    '171705': [('клетчатки', 'nut/1079'), ('ненасыщенных жиров', 'nut/1004'),
+               ('холестерина', 'topic/ldl'), ('Калий', 'nut/1092'),
+               ('мышцам', 'topic/muscles'), ('сердцу', 'topic/heart'),
+               ('Витамин B9', 'vit/B9'), ('витамин E', 'vit/E'),
+               ('Морковь', 'food/170393'), ('бета-каротином', 'nut/1107'),
+               ('витамина A', 'vit/A'), ('зрения', 'topic/vision'),
+               ('Лютеин и зеаксантин', 'nut/1123'), ('кишечным бактериям', 'topic/gut'),
                ('витамин K', 'vit/K')],
-    '171726': [('сахароза', 'nut/1010'), ('клетчатка', 'nut/1079'),
-               ('Калий', 'nut/1092'), ('мышцам', 'topic/muscles'),
-               ('диабете', 'topic/t2')],
+    '171726': [('глюкоза', 'nut/1011'), ('фруктоза', 'nut/1012'),
+               ('сахароза', 'nut/1010'), ('клетчатка', 'nut/1079'),
+               ('калия', 'nut/1092'), ('магнием', 'nut/1090'),
+               ('мышц', 'topic/muscles'), ('витамина B6', 'vit/B6'),
+               ('кишечных бактерий', 'topic/gut'), ('диабете', 'topic/t2'),
+               ('углеводов', 'nut/1005')],
     '170187': [('омега-3', 'family/omega3'), ('холестерина', 'topic/ldl'),
                ('магний', 'nut/1090'), ('медь', 'nut/1098'),
-               ('мышц', 'topic/muscles')],
-    '172231': [('марганца', 'nut/1101'), ('железа', 'nut/1089'),
-               ('костей', 'topic/bones')],
+               ('витамин B6', 'vit/B6'), ('мышцам', 'topic/muscles'),
+               ('альфа-линоленовая кислота', 'nut/1404'), ('мозга', 'topic/nerves'),
+               ('ДГК', 'nut/1272'), ('толстую кишку', 'topic/gut')],
+    '172231': [('сосудов', 'topic/heart'), ('марганец', 'nut/1101'), ('костной ткани', 'topic/bones'),
+               ('углеводы', 'nut/1005'), ('железо', 'nut/1089'),
+               ('печень', 'topic/hepatic')],
     '172688': [('клетчатки', 'nut/1079'), ('валина', 'nut/1219')],
     '171956': [('белка', 'nut/1003'), ('витамин B12', 'vit/B12')],
     '172001': [('белка', 'nut/1003'), ('витамина D', 'vit/D'),
@@ -181,7 +195,7 @@ def build():
             heading, rest = rest.split('.** ', 1)
             plan = rest.split('**C · ')[1]
             paragraphs = body.split('\n\n')
-            layout = subheadings(plan, {1, *range(3, len(paragraphs))})
+            layout = food_layout(plan, len(paragraphs))
             if (not caption.endswith(' · ' + heading) or not body.strip() or
                     (not layout.get('plain') and len(paragraphs) < 3)):
                 raise ValueError(f'{route} · проверьте заголовок и абзацы')
