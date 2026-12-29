@@ -20,8 +20,8 @@ import topics
 
 ROOT = reading.ROOT.parent
 LEDGER = reading.ROOT / 'editorial-review.json'
-PRIORITY = ('food/171722', 'food/167746', 'topic/juice', 'food/169105', 'topic/sweetdrinks',
-            'food/172231', 'food/171711', 'food/171705', 'food/171726', 'food/170187')
+PRIORITY = ('food/171711', 'food/171705', 'food/171726', 'food/170187', 'food/172231',
+            'food/171722', 'food/167746', 'topic/juice', 'food/169105', 'topic/sweetdrinks')
 
 
 @contextmanager
@@ -129,6 +129,7 @@ def draft_for(route, row):
     layout = reading.subheadings(plan, label_positions(route.startswith('food/'), len(paragraphs)))
     labels = layout.get('subheads', {})
     return dict(id=route, version=signature(route, row, current), title=title,
+                **({'plain': True} if layout.get('plain') else {}),
                 **({'leadCount': layout['leadCount']} if 'leadCount' in layout else {}),
                 list='–'.join(map(str, layout.get('listRange', []))),
                 paragraphs=[[claim, labels.get(str(i), ''), text]
@@ -151,12 +152,18 @@ def compose(current, draft):
             labels.append(f'Заголовок {number} · {label}')
     title = draft['title'].strip()
     food = header.startswith('## food/')
-    if len(paragraphs) < (3 if food else 6):
+    plain = draft.get('plain', False)
+    if type(plain) is not bool or (plain and (not food or 'leadCount' in draft or
+            draft.get('list') or labels or 'вкус' in claims)):
+        raise ValueError('Для простой карточки нужны только абзацы о составе и пользе')
+    if len(paragraphs) < (1 if plain else 3 if food else 6):
         raise ValueError('Не хватает абзацев для разделов карточки')
     if not title or '\n' in title or '**' in title or ' · ' in title:
         raise ValueError('Проверьте заголовок')
     body = '\n\n'.join(paragraphs)
     notes = ['Основания · ' + ' | '.join(claims)]
+    if plain:
+        notes.append(reading.PLAIN_FOOD)
     if 'leadCount' in draft:
         if type(draft['leadCount']) is not int or not food or draft['leadCount'] < 1:
             raise ValueError('Нужно целое число абзацев до кнопок в карточке продукта')
@@ -167,13 +174,17 @@ def compose(current, draft):
     notes.extend(labels)
     reading.subheadings('\n'.join(notes), label_positions(food, len(paragraphs)))
     # При неизменной разметке сохраняем и исходный порядок архивных ссылок.
-    tags = ('Основания · ', 'До кнопок · ', 'Список · ', 'Заголовок ')
+    tags = ('Подача · ', 'Основания · ', 'До кнопок · ', 'Список · ', 'Заголовок ')
     lines = old_plan.splitlines()
     plan = old_plan
     if notes != [line for line in lines if line.startswith(tags)]:
         keep = [line for line in lines if not line.startswith(tags)]
         pos = next((n for n, line in enumerate(keep) if line.startswith('- food/')), len(keep))
         plan = '\n'.join(keep[:pos]).strip() + '\n\n' + '\n'.join(notes) + '\n\n' + '\n'.join(keep[pos:])
+    if plain:
+        # Удаляем только стандартную отметку. Свободный текст плана сверяет редактор.
+        plan = re.sub(r'Пара food/\d+ \([^()\n]+\)\. *', '', plan)
+        reading.subheadings(plan, label_positions(food, len(paragraphs)))
     return (header.rsplit(' · ', 1)[0] + ' · ' + title + '\n' + basis +
             f'**B · {title}.** {body}\n\n**C · ' + plan.strip())
 
@@ -319,6 +330,9 @@ def run(args, cli):
         text = section(key, rows[key])
         if '\nОснования · ' not in text:
             raise ValueError(f'{key} · нет привязки абзацев')
+        if (args.command == 'finish' and key.startswith('food/') and
+                reading.PLAIN_FOOD not in text.split('**C · ')[1].splitlines()):
+            raise ValueError(f'{key} · сначала подготовьте карточку о составе и пользе')
     if args.command == 'check' and set(ids).intersection(done, todo):
         raise ValueError('Изменённые карточки требуют перечитывания и finish')
     if args.screenshots:

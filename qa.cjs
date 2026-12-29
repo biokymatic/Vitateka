@@ -69,6 +69,10 @@ function checkGarden(){
  for(const id of [169997,170000,170026,170416,170420]){
   const html=catalog.food(id), body=copy(id), guide=catalog.foodGuides[id];
   const opening=html.split('class="actions"')[0].replace(/<[^>]*>/g,'');
+  if([169997,170416].includes(id)){
+   assert(guide.plain && opening.includes(body.join('')) && !/гуакамоле|табуле|С чем сочетать/i.test(html),id);
+   continue;
+  }
   assert(guide.leadCount>=2 && guide.leadCount<body.length-1,id);
   assert(opening.includes(body.slice(0,guide.leadCount).join('')),id);
   assert(!opening.includes(body[guide.leadCount]),id);
@@ -76,8 +80,8 @@ function checkGarden(){
    catalog.T[key]?.section==='Для органов и систем'),id+' · связь с органами');
   assert(!/взвесьте|запишите|в дневнике|обнулите|отмерьте/i.test(body.join(' ')),id);
  }
- anchor(169997,'food/171705');
- anchor(169997,'topic/heart');
+ anchor(169997,'topic/vision');
+ anchor(169997,'topic/bones');
  checkPortion(169997,5,'K',15.5);
  checkPortion(170416,5,'K',82);
  checkTotal([{vid:169997,g:5},{vid:170416,g:5}],'K',97.5);
@@ -85,9 +89,9 @@ function checkGarden(){
  checkPortion(170416,5,'C',6.65);
  checkPortion(167746,5,'C',2.65);
  checkPortion(170416,5,1089,.31);
- anchor(170416,'food/167746');
- anchor(170416,'food/172421');
- anchor(170416,'food/169997');
+ anchor(170416,'nut/1089');
+ anchor(170416,'vit/C');
+ anchor(170416,'vit/B9');
  for(const id of [169997,170416])assert.match(copy(id).join(' '),/варфарин/i);
  checkPortion(170000,50,2000,2.12);
  anchor(170000,'topic/gut');
@@ -129,11 +133,11 @@ function checkGarden(){
 function checkEditorialFoods(){
  const forms=[171711,171705,171726,170187,172231];
  const openings={
-  171711:/артерии.*давления/,
-  171705:/мононенасыщенные жиры.*холестерина ЛПНП/,
-  171726:/сахаров.*клетчатку/,
-  170187:/омега-3.*холестерина ЛПНП/,
-  172231:/марганца.*куркумин/
+  171711:/Витамин C.*иммунитет.*коллаген/,
+  171705:/ненасыщенных жиров.*холестерина/,
+  171726:/сахароза.*энергии/,
+  170187:/омега-3.*холестерина/,
+  172231:/марганца.*железа/
  };
  const meta=run('D.metadata.coverage'), variants=Object.values(catalog.V);
  assert.equal(meta.foods,Object.keys(catalog.F).length);
@@ -149,14 +153,12 @@ function checkEditorialFoods(){
   const before=html.split('class="actions"')[0].replace(/<[^>]*>/g,'');
   assert(before.includes(guide.paragraphs[0]),id);
   assert.match(guide.paragraphs[0],openings[id],id+' · главное до кнопок');
-  const [first,last]=guide.listRange;
-  assert.equal((html.match(/<li>/g)||[]).length,last-first+1,id+' · число пунктов');
+  assert(guide.plain && before.includes(guide.title+guide.paragraphs.join('')),id);
+  assert(!html.includes('class="kitchen paper"') && !html.includes('С чем сочетать'),id);
   for(const paragraph of guide.paragraphs){
    assert.equal(text.split(paragraph).length,2,id);
-   assert(!/взвесьте|отмерьте|дневник|промойте|на весы|стоит добавить/i.test(paragraph),id);
+   assert(!/взвесьте|отмерьте|дневник|промойте|на весы|стоит добавить|рецепт|салат|соус/i.test(paragraph),id);
   }
-  const pair=html.split('class="kitchen paper"')[1].split('</section>')[0];
-  assert(pair.replace(/<[^>]*>/g,'').includes(guide.paragraphs.at(-1)),id);
   assert(v.topic_ids.every(key=>catalog.T[key].food_relations[id]),id);
  }
  for(const term of ['куркума','молотая куркума','Curcuma longa','финики','финики Деглет Нур']){
@@ -165,9 +167,9 @@ function checkEditorialFoods(){
  }
  const story=id=>catalog.foodGuides[id].paragraphs.join(' ');
  for(const id of [171711,171705,168421])assert.match(story(id),/варфарин/i);
- assert.match(story(171726),/после еды.*другой сорт фиников — Халас/);
+ assert.match(story(171726),/сахара в крови.*диабете/);
  assert.match(story(170187),/аллергии на грецкий орех/);
- assert.match(story(172231),/повреждения печени.*срочно обратиться/);
+ assert.match(story(172231),/Добавки с куркумином.*печень.*в пище/);
  const spice=catalog.V[172231];
  assert.equal(Object.keys(spice.values).length,123);
  assert.equal(catalog.F[172231].group,'Пряности');
@@ -328,7 +330,8 @@ function checkGrains(){
   run("go('food',"+id+");doAction.portion('serv')");
   const html = screen(), text = html.replace(/<[^>]*>/g,'');
   assert.equal((html.match(/<h1>/g)||[]).length,1,id);
-  assert(html.includes(guide.subheads?.[1]||'Чем полезен') && html.includes('С чем сочетать'));
+  if(guide.plain)assert(!html.includes('С чем сочетать'));
+  else assert(html.includes(guide.subheads?.[1]||'Чем полезен') && html.includes('С чем сочетать'));
   assert(!text.includes(v.portion_summary) && !/undefined|NaN|claim_id|\*\*/.test(text),id);
   for(const part of [guide.title,...guide.paragraphs]){
    assert.equal(text.split(part).length,2,id+' · '+part);
@@ -340,7 +343,7 @@ function checkGrains(){
    assert(run('window.atlasBack()') && run('portion')==='serv' && screen()===html,id+' · возврат');
    anchors++;
   }
-  assert(html.split('class="kitchen paper"')[1].split('</section>')[0].includes('data-route="food" data-id="'+partner+'"'));
+  if(!guide.plain)assert(html.split('class="kitchen paper"')[1].split('</section>')[0].includes('data-route="food" data-id="'+partner+'"'));
   const links = html.split('<summary>Материалы и источники</summary>')[1];
   for(const [,url] of guide.sources){
    assert.equal(links.split('href="'+url.replaceAll('&','&amp;')+'"').length,2,id+' · '+url);
@@ -1065,7 +1068,11 @@ assert(!run('diary()').includes('data-do="target"'));
 const partial=run("(()=>{let measured=Object.values(V).find(v=>v.values[1010]>0),unknown=Object.values(V).find(v=>v.values[1010]==null);return metric('1010','Сахароза','г',10,[{vid:measured.id,g:100},{vid:unknown.id,g:100}],1)})()");assert(partial.includes('≥')&&partial.includes('1 из 2'));
 console.log('Passed illustrated mineral and vitamin navigation, cycle merge, crosslinks, isolated targets, four persistent tab surfaces, touch gestures and diary health placement.');
 
-for(const v of rows)assert(run('food('+v.id+')').includes(catalog.foodGuides[v.id]?.subheads?.[1]||'Чем полезен'));
+for(const v of rows){
+ const guide=catalog.foodGuides[v.id];
+ const title=guide?.plain?guide.title:guide?.subheads?.[1]||'Чем полезен';
+ assert(run('food('+v.id+')').includes(title),v.id);
+}
 for(const k of run('Object.keys(vitamins)'))assert(run('vitamin('+JSON.stringify(k)+')').includes('Чем полезен'));
 assert(!run('catalogResults()').includes('<img'));
 for(const [key,p] of Object.entries(run('standardProfiles'))){

@@ -456,22 +456,27 @@ def check_food_guides(browser, only=None):
         # Проверяем, где виден текст и куда ведут ссылки, до перехода к другой статье.
         text = main.inner_text()
         lead = main.locator('.form-label + section.paper:visible')
-        assert lead.locator('h3').inner_text() == guide.get('subheads', {}).get('1', 'Чем полезен'), key
-        count = guide.get('leadCount', 1)
+        plain = guide.get('plain', False)
+        title = guide['title'] if plain else guide.get('subheads', {}).get('1', 'Чем полезен')
+        assert lead.locator('h3').inner_text() == title, key
+        count = len(guide['paragraphs']) if plain else guide.get('leadCount', 1)
         assert lead.locator('p:visible').all_inner_texts() == guide['paragraphs'][:count], key
         assert lead.evaluate('el => el.nextElementSibling.matches(".actions")'), key
         pair = main.locator('section.kitchen:visible')
-        assert pair.locator('p').first.inner_text() == guide['paragraphs'][-1], key
+        if plain:
+            assert main.locator('section.kitchen').count() == 0, key
+        else:
+            assert pair.locator('p').first.inner_text() == guide['paragraphs'][-1], key
         for part in [guide['title'], *guide['paragraphs']]:
             assert text.count(part) == 1, (key, part)
         expected = [link for paragraph in guide['links'] for link in paragraph]
         # После «С чем сочетать» может идти самостоятельная статья о сочетании веществ.
-        article = main.locator('section.paper:is(:has(~ .kitchen), .kitchen)')
+        article = lead if plain else main.locator('section.paper:is(:has(~ .kitchen), .kitchen)')
         actual = article.locator('button.inline-link:visible').evaluate_all(
             'buttons => buttons.map(b => [b.textContent, b.dataset.route, b.dataset.id])')
         assert actual == expected, (key, actual, expected)
         links = main.locator('button.inline-link, .kitchen [data-route="food"], .paper .chip [data-route="food"]')
-        assert links.count() >= sum(map(len, guide['links'])) + 1
+        assert links.count() >= sum(map(len, guide['links'])) + (0 if plain else 1)
         for i in range(links.count()):
             button = links.nth(i)
             dest = button.get_attribute('data-route') + '/' + button.get_attribute('data-id')

@@ -205,7 +205,7 @@ function editorialPlan(route, section) {
     ids.set(id,Array.from(line.matchAll(/\[(\w+)\]/g),m=>m[1]).filter(k=>!archive.has(k)));
   }
   for(const [i,entry] of entries.entries()){
-    if(entry==='вкус' && i===entries.length-1 && route.startsWith('food/'))continue;
+    if(entry==='вкус' && !plan.includes('\nПодача · ') && i===entries.length-1 && route.startsWith('food/'))continue;
     for(const id of entry.split(' ')){
       assert(ids.get(id)?.length,route+' · абзац '+(i+1)+' · проверьте тезис и источник '+id);
     }
@@ -223,7 +223,9 @@ function checkFoodGuides(app) {
     const v = app.V[vid], guide = app.foodGuides[vid], article = researchSection(route);
     assert(article.includes('FDC '+vid+', '+v.form+'. Съедобная порция '+v.portion_g+' г.'),
       route+' · форма или порция');
-    assert(article.includes('Пара food/'+app.kitchen[v.food_id].with+' '),route+' · пара продуктов');
+    if (guide.plain) {
+      assert(article.includes('\nПодача · состав и польза') && !article.includes('Пара food/'),route);
+    } else assert(article.includes('Пара food/'+app.kitchen[v.food_id].with+' '),route+' · пара продуктов');
     const archive = editorialPlan(route,article);
     const basis = article.split('**B · ')[0];
     const refs = new Set(Array.from(basis.matchAll(/\[(\w+)\]/g),m=>m[1]));
@@ -319,7 +321,7 @@ function reportArticleLinks(app, query) {
   let matches = 0;
   for (const [id,guide] of Object.entries(app.foodGuides)) {
     const route = 'food/'+id;
-    const partner = 'food/'+app.kitchen[app.V[id].food_id].with;
+    const partner = guide.plain ? null : 'food/'+app.kitchen[app.V[id].food_id].with;
     const mentions = guide.links.flat().some(([,kind,key])=>kind+'/'+key===query);
     const reasons = [];
     if (query===route) reasons.push('сама карточка');

@@ -146,7 +146,34 @@ class EditorTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             reading.subheadings('Список · 2–4', range(4, 8))
 
+    def test_plain_excludes_old_layout(self):
+        for conflict in ('Список · 2–3', 'До кнопок · 2', 'Заголовок 1 · Начало',
+                         'Переходы. Пара food/123456 (другая форма).', reading.PLAIN_FOOD):
+            with self.subTest(conflict=conflict), self.assertRaises(ValueError):
+                reading.subheadings(reading.PLAIN_FOOD+'\n'+conflict, {1, 3})
+
+    def test_legacy_cannot_finish_new_pass(self):
+        with patch('sys.argv', ['editor.py', 'finish', self.key]), self.assertRaisesRegex(
+                ValueError, 'составе и пользе'):
+            editor.main()
+        self.assertFalse(editor.LEDGER.exists())
+
+    def test_plain_round_trip(self):
+        draft = dict(self.draft, plain=True, list='', paragraphs=self.draft['paragraphs'][:2])
+        editor.write([draft], editor.catalog())
+        exported = editor.draft_for(self.key, self.row)
+        self.assertTrue(exported['plain'])
+        self.assertEqual(exported['paragraphs'], draft['paragraphs'])
+        self.assertNotIn('Пара food/', editor.section(self.key, self.row))
+        for invalid in (dict(exported, leadCount=1), dict(exported, list='2–3'),
+                        dict(exported, paragraphs=self.draft['paragraphs'])):
+            with self.assertRaises(ValueError):
+                editor.write([invalid], editor.catalog())
+        with self.assertRaises(ValueError):
+            reading.subheadings('Подача · состав и польза', range(4, 8))
+
     def test_failed_screen_keeps_ledger_empty(self):
+        self.draft.update(plain=True, list='', paragraphs=self.draft['paragraphs'][:2])
         with patch('sys.argv', ['editor.py', 'write', '--finish']), \
              patch('sys.stdin', io.StringIO(json.dumps([self.draft]))), \
              patch.object(editor, 'generate'), patch.object(editor, 'screen', side_effect=AssertionError):

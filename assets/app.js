@@ -240,12 +240,14 @@ function food(id){
  };
  const money=pi?'<div class="price">'+num(pi.value,2)+' ₸/'+safe(pi.unit)+'</div><small>'+safe((pi.personal?'Моя цена · ':'БНС · ')+pi.place+' · '+pi.date)+'</small>':explain('Можно добавить свою цену за покупку.');
  const nkeys=Object.keys(v.values).sort((a,b)=>+a-+b);
- const kitchen=window.foodKitchen[f.id], partner=F[kitchen.with];
- const synergy=foodSynergy(v);
+ const guide=foodGuides[v.id], plain=guide&&guide.plain;
+ const kitchen=plain?null:window.foodKitchen[f.id], partner=kitchen&&F[kitchen.with];
+ const synergy=plain?{refs:[],html:''}:foodSynergy(v);
  const relevantSources=synergy.refs.concat(...v.interaction_ids.map(k=>k==='fat-a'?['fat','a']:k==='c-fe'?['iron','vitc']:[]));
- const guide=foodGuides[v.id];
  let lead,detail='',pairing;
- if(guide){
+ if(plain){
+  lead=paper(guide.title,guideCopy(guide.paragraphs,guide).join(''));
+ }else if(guide){
   // Читательский текст привязан к съедобной форме. Последний абзац относится к паре.
   const paragraphs=guideCopy(guide.paragraphs,guide);
   const subheads=guide.subheads||{};
@@ -267,7 +269,7 @@ function food(id){
    (v.portion_summary?'<p class="portion-note">'+safe(v.portion_summary)+'</p>':'');
   pairing='<p>'+linkedText(sentences.join('').trim())+'</p>';
  }
- const pair='<section class="kitchen paper"><h2>С чем сочетать</h2>'+pairing+
+ const pair=plain?'':'<section class="kitchen paper"><h2>С чем сочетать</h2>'+pairing+
   listrow(partner.name,'Открыть состав и порцию','food',partner.id,pic(partner))+'</section>';
  const sourceIds=['fdc',...relevantSources];
  if(src)sourceIds.push(src.source);
@@ -277,13 +279,13 @@ function food(id){
   const item=D.sources[key];
   if(item&&!links.has(item.url))links.set(item.url,item.title);
  }
- const references=edablock(D.eda.foods[id]||D.eda.foods[v.food_id])+explain('USDA SR Legacy · FDC '+v.id)+
+ const references=(plain?'':edablock(D.eda.foods[id]||D.eda.foods[v.food_id]))+explain('USDA SR Legacy · FDC '+v.id)+
   '<div class="stack">'+Array.from(links,([url,title])=>link(title,url)).join('')+'</div>';
  return front(f.group,f.name,'food-'+f.id)+'<p class="form-label">'+safe(v.form)+'</p>'+lead
   +'<div class="actions">'+btn('＋ В дневник','eat',id,'primary')+btn(state.shop.some(x=>x.vid==id&&!x.bought)?'В списке покупок ✓':'＋ В покупки','buy',id)+'</div>'
   +btn(state.stars[f.id]?'★ В избранном':'☆ Сохранить продукт','star',f.id,'quiet')
   +(f.variant_ids.length>1?'<h3>Форма продукта</h3><div class="chip">'+f.variant_ids.map(n=>btn(safe(V[n].form),'form',n,n==id?'chosen':'')).join('')+'</div>':'')
-  +detail+pair+(v.editorial_note&&!(guide&&v.id===172475)?more('Подробнее о продукте','<p>'+safe(v.editorial_note)+'</p>'):'')
+  +detail+pair+(!plain&&v.editorial_note&&!(guide&&v.id===172475)?more('Подробнее о продукте','<p>'+safe(v.editorial_note)+'</p>'):'')
   +synergy.html+'<h2>Состав</h2><div class="seg">'+btn('На 100 г','portion','100',portion==='100'?'chosen':'')+btn('Порция '+v.portion_g+' г','portion','serv',portion==='serv'?'chosen':'')+'</div><div class="card">'+[1008,1003,1004,1005,1079].map(amountRow).join('')+'</div>'
   +more('Витамины и минералы',Object.keys(vitamins).map(k=>vitamins[k].fdc_nutrient_id).concat(mineralIds).map(amountRow).join(''))
   +more('Весь доступный состав · '+nkeys.length,nkeys.map(amountRow).join('')+explain('USDA SR Legacy · FDC '+id+'. Углеводы по разности включают клетчатку. Исходные названия отдельных фракций приведены на английском.'))

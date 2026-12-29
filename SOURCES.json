@@ -222,13 +222,15 @@
         "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction и Iron Deficiency. Железо в составе гемоглобина. Концентрация в продукте не определяет клинический диагноз или количество всосавшегося железа. Sources of Iron. Доставка кислорода к тканям и проверка состава конкретной формы пищи по USDA.",
         "SCI-07m-legumes.md": "Introduction и Sources of Iron. Растительное негемовое железо, витамин C и фитаты. Из состава порции нельзя рассчитать поглощённое количество.",
         "ED-01b-fruit.md": "Food, формы железа, роль аскорбиновой кислоты. Реальная доля усвоенного зависит от всей еды и организма.",
-        "SCI-07n-leafy-greens.md": "Введение. Железо в составе гемоглобина и перенос кислорода."
+        "SCI-07n-leafy-greens.md": "Введение. Железо в составе гемоглобина и перенос кислорода.",
+        "ED-01a-foods.md": "TU-4. NIH ODS, Introduction. Роль железа в переносе кислорода гемоглобином. Содержание железа в порошке не равно усвоенному количеству."
       },
       "checked_at_by_package": {
         "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
         "SCI-07m-legumes.md": "2026-12-20",
         "ED-01b-fruit.md": "2026-12-24",
-        "SCI-07n-leafy-greens.md": "2026-12-29"
+        "SCI-07n-leafy-greens.md": "2026-12-29",
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "zinc": {
@@ -303,7 +305,7 @@
         "SCI-07m-legumes.md": "2026-12-29",
         "SCI-07n-leafy-greens.md": "2026-12-29",
         "SCI-07o-vegetables.md": "2026-12-29",
-        "ED-01a-foods.md": "2026-12-23",
+        "ED-01a-foods.md": "2026-12-29",
         "ED-01b-fruit.md": "2026-12-28"
       }
     },
@@ -519,7 +521,7 @@
       "checked_at_by_package": {
         "SCI-07n-leafy-greens.md": "2026-12-29",
         "SCI-07o-vegetables.md": "2026-12-29",
-        "ED-01a-foods.md": "2026-12-23",
+        "ED-01a-foods.md": "2026-12-29",
         "ED-01b-fruit.md": "2026-12-28",
         "SCI-07m-legumes.md": "2026-12-29"
       }
@@ -893,7 +895,7 @@
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-29",
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "dGuideline": {
@@ -996,7 +998,7 @@
         "SCI-07m-legumes.md": "2026-12-29",
         "SCI-07n-leafy-greens.md": "2026-12-29",
         "SCI-07o-vegetables.md": "2026-12-29",
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "odsThiamin": {
@@ -1169,7 +1171,7 @@
       "source_type": "институциональный справочник или руководство",
       "origin": "research/SCI-03b-trace-elements.md",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-14a-copper.md": "2026-12-12 · Introduction, Health Risks, Food, Copper Deficiency, группы риска и ограничения диагностики.",
@@ -1177,7 +1179,7 @@
         "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction. Медь как кофактор ферментов обмена железа, без обещания устранить дефицит."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23",
+        "ED-01a-foods.md": "2026-12-29",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-29"
       }
     },
@@ -1187,7 +1189,7 @@
       "source_type": "институциональный справочник или руководство",
       "origin": "research/SCI-03b-trace-elements.md",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-14a-manganese.md": "2026-12-12 · Introduction, Recommended Intakes, Food, Deficiency, Excess, Interactions. Ферменты, всасывание и выведение, AI и UL США.",
@@ -1195,7 +1197,7 @@
         "ED-01b-fruit.md": "Introduction. Кофактор марганцевой супероксиддисмутазы."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23",
+        "ED-01a-foods.md": "2026-12-29",
         "ED-01b-fruit.md": "2026-12-24"
       }
     },
@@ -1244,7 +1246,7 @@
         "SCI-07i-foods.md": "2026-12-29",
         "SCI-07j-fish.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "cochraneO6": {
@@ -1263,7 +1265,7 @@
       "url": "https://medlineplus.gov/ency/patientinstructions/000785.htm",
       "origin": "research/SCI-04a-omega.md",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-04a-omega.md": "Making Healthy Food Choices",
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
@@ -1274,7 +1276,7 @@
       },
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-19",
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "whoSfa": {
@@ -1411,7 +1413,7 @@
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-29",
         "SCI-07m-legumes.md": "2026-12-29",
-        "ED-01a-foods.md": "2026-12-23",
+        "ED-01a-foods.md": "2026-12-29",
         "ED-01b-fruit.md": "2026-12-24",
         "SCI-07p-grains-bread.md": "2026-12-29",
         "SCI-07o-vegetables.md": "2026-12-29"
@@ -1428,7 +1430,8 @@
         "SCI-14b-carbohydrate-fiber.md": "Summary, What are the different types of carbohydrates? Энергия, гликоген и виды углеводов. Обновлено 25.03.2024.",
         "SCI-07p-grains-bread.md": "Starches and sugars. Пищеварение и глюкоза, различия между сахарами, крахмалом и клетчаткой. При расщеплении крахмала образуется глюкоза, которую клетки используют для получения энергии.",
         "SCI-07o-vegetables.md": "What are carbohydrates? Крахмал картофеля, расщепление усвояемых углеводов до глюкозы и обеспечение клеток энергией. Глюкоза, запас энергии в мышцах и печени.",
-        "SCI-07m-legumes.md": "What are carbohydrates? Горох как источник крахмала, роль глюкозы в снабжении клеток энергией."
+        "SCI-07m-legumes.md": "What are carbohydrates? Горох как источник крахмала, роль глюкозы в снабжении клеток энергией.",
+        "ED-01a-foods.md": "DN-4. MedlinePlus, What are carbohydrates. Сахара как источник энергии, без вывода о скорости усвоения или гликемическом индексе сорта."
       },
       "source_type": "health_education",
       "organization": "MedlinePlus",
@@ -1436,7 +1439,8 @@
       "checked_at_by_package": {
         "SCI-07p-grains-bread.md": "2026-12-29",
         "SCI-07o-vegetables.md": "2026-12-29",
-        "SCI-07m-legumes.md": "2026-12-29"
+        "SCI-07m-legumes.md": "2026-12-29",
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "whoCarb": {
@@ -1761,7 +1765,7 @@
       "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
       "origin": "research/SCI-07a-lentils-and-pepper.md",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-07a-lentils-and-pepper.md": "Healthy eating, carbohydrate counting",
         "SCI-07f-foods.md": "SCI-07f: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
@@ -1775,7 +1779,7 @@
       "checked_location": "Healthy eating, время еды и Carb counting. Пропуск приёма пищи на инсулине или препаратах сульфонилмочевины.",
       "checked_at_by_package": {
         "SCI-10a-diabetes-insulin.md": "2026-12-20",
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "eggFDA": {
@@ -1797,7 +1801,7 @@
       "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
       "origin": "research/SCI-07b-eggs-chickpeas-soy.md",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "scope_by_package": {
         "SCI-07b-eggs-chickpeas-soy.md": "Major food allergens: egg and soybean",
         "SCI-07i-foods.md": "Food Allergies, Major Food Allergens. Рыба, молоко и пшеница. Без переноса правил маркировки США.",
@@ -1815,7 +1819,7 @@
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-07m-legumes.md": "2026-12-20",
         "SCI-07p-grains-bread.md": "2026-12-20",
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "levoMed": {
@@ -2618,7 +2622,7 @@
       "checked_at_by_package": {
         "SCI-09c-kidneys-ckd.md": "2026-12-20",
         "SCI-07o-vegetables.md": "2026-12-29",
-        "ED-01a-foods.md": "2026-12-23",
+        "ED-01a-foods.md": "2026-12-29",
         "ED-01b-fruit.md": "2026-12-28"
       }
     },
@@ -7710,13 +7714,13 @@
       "publication_date": "2026",
       "source_type": "метаанализ",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Резюме и фрагменты издателя, Results, Discussion. Здоровые люди, разные формы, сроки и дозы. 14 испытаний в обзоре, не по каждому исходу.",
       "scope_by_package": {
         "ED-01a-foods.md": "Резюме и фрагменты издателя, Results, Discussion. Здоровые люди, разные формы, сроки и дозы. 14 испытаний в обзоре, не по каждому исходу."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "berryPressure": {
@@ -8003,13 +8007,13 @@
       "publication_date": "2018",
       "source_type": "метаанализ",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Резюме, Results. Холестерин ЛПНП и общий, триглицериды, апоB, давление и вес. Контрольные рационы различались.",
       "scope_by_package": {
         "ED-01a-foods.md": "Резюме, Results. Холестерин ЛПНП и общий, триглицериды, апоB, давление и вес. Контрольные рационы различались."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "walLipids22": {
@@ -8021,13 +8025,13 @@
       "publication_date": "2022",
       "source_type": "метаанализ",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Резюме, 13 РКИ за 2010–2022 годы, ЛПНП и триглицериды. Возможны смещения и общие работы с обзором 2018 года.",
       "scope_by_package": {
         "ED-01a-foods.md": "Резюме, 13 РКИ за 2010–2022 годы, ЛПНП и триглицериды. Возможны смещения и общие работы с обзором 2018 года."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "walBrain": {
@@ -8103,13 +8107,13 @@
       "publication_date": "2025-04",
       "source_type": "справка",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Background, What Have We Learned, Safety. Вид, часть, история, куркуминоиды, пиперин, печень, беременность. Состав добавок разный.",
       "scope_by_package": {
         "ED-01a-foods.md": "Background, What Have We Learned, Safety. Вид, часть, история, куркуминоиды, пиперин, печень, беременность. Состав добавок разный."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "turScent": {
@@ -8186,13 +8190,13 @@
       "publication_date": "2023-08-15",
       "source_type": "предупреждение регулятора",
       "status": "verified",
-      "accessed_at": "2026-12-23",
+      "accessed_at": "2026-12-29",
       "checked_location": "Link with liver injury, Information for consumers. Редкие случаи на фоне препаратов, признаки и срочные действия, граница обычных пищевых количеств.",
       "scope_by_package": {
         "ED-01a-foods.md": "Link with liver injury, Information for consumers. Редкие случаи на фоне препаратов, признаки и срочные действия, граница обычных пищевых количеств."
       },
       "checked_at_by_package": {
-        "ED-01a-foods.md": "2026-12-23"
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "turANSES": {
@@ -9670,10 +9674,12 @@
       "checked_location": "Vitamin C, Function. Образование коллагена, который входит в состав кожи и сосудов.",
       "limitations": "Без вывода о влиянии порции петрушки на состояние кожи или сосудов.",
       "scope_by_package": {
-        "SCI-07n-leafy-greens.md": "Vitamin C, Function. Образование коллагена, который входит в состав кожи и сосудов."
+        "SCI-07n-leafy-greens.md": "Vitamin C, Function. Образование коллагена, который входит в состав кожи и сосудов.",
+        "ED-01a-foods.md": "BL-4. MedlinePlus, Function. Витамин C и образование коллагена кожи и сосудов. Без обещаний эффекта ягод на давление."
       },
       "checked_at_by_package": {
-        "SCI-07n-leafy-greens.md": "2026-12-29"
+        "SCI-07n-leafy-greens.md": "2026-12-29",
+        "ED-01a-foods.md": "2026-12-29"
       }
     },
     "bulbEMA": {

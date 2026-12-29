@@ -45,10 +45,20 @@ def archive_refs(plan, basis):
     return skip
 
 
+PLAIN_FOOD = 'Подача · состав и польза'
+
+
 def subheadings(plan, allowed):
     """Необязательные заголовки C. Номера абзацев B начинаются с единицы."""
+    lines = plan.splitlines()
+    formats = [line for line in lines if line.startswith('Подача')]
+    if formats:
+        if (formats != [PLAIN_FOOD] or 1 not in allowed or 'Пара food/' in plan or
+                any(s.startswith(('Заголовок ', 'Список', 'До кнопок')) for s in lines)):
+            raise ValueError('Проверьте подачу продукта без отдельных разделов и пары')
+        return {'plain': True}
     result = {}
-    for line in plan.splitlines():
+    for line in lines:
         if not line.startswith('Заголовок '):
             continue
         match = re.fullmatch(r'Заголовок ([1-9][0-9]*) · (.+)', line)
