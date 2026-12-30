@@ -48,7 +48,8 @@ function familyPage(id){
 function productNutrition(v){
  // Сравнимые пороги служат только для выбора двух читаемых строк, а не для расчёта процента нормы.
  const priority=[[1162,80,'участвует в образовании коллагена и помогает усваивать железо из растений'],[1087,1000,'нужен костям и мышцам'],[1079,25,'помогает поддерживать регулярную работу кишечника'],[1003,50,'даёт материал для обновления тканей'],[1089,15,'нужно для переноса кислорода кровью'],[1106,800,'важен для зрения в сумерках'],[1114,15,'помогает кишечнику усваивать кальций'],[1090,350,'участвует в работе мышц'],[1178,2.4,'нужен нервной системе и кроветворению'],[1109,15,'помогает защищать жиры в клеточных оболочках'],[1292,40,'встречаются в маслах, семенах и орехах']];
- const picks=priority.filter(([key])=>val(v,key)>0).sort((a,b)=>val(v,b[0])/b[1]-val(v,a[0])/a[1]).slice(0,2);
+ const picks=priority.filter(([key])=>vitFor[key]?prominentVitamin(v,key):val(v,key)>0)
+  .sort((a,b)=>val(v,b[0])/b[1]-val(v,a[0])/a[1]).slice(0,2);
  const list=picks.map(([key,,why])=>'<li>'+nutrientButton(key)+' · '+num(val(v,key)*v.portion_g/100,2)+' '+amountUnit(key)+'<small>'+safe(why.charAt(0).toUpperCase()+why.slice(1))+'.</small></li>').join('');
  return picks.length?paper('Чем полезен','<p>В порции '+v.portion_g+' г</p><ul class="facts">'+list+'</ul>'):'';
 }

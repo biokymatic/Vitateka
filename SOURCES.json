@@ -170,7 +170,7 @@
         "SCI-07i-foods.md": "Introduction и Sources. Бета-каротин среди провитаминов A. Без количественного переноса на морковь или масло.",
         "SCI-07l-eggs-poultry-liver.md": "NIH ODS, Introduction, Recommended Intakes, Sources и Health Risks from Excessive Vitamin A. Ретинол и каротиноиды, RAE, готовый витамин A в печени и риск избытка. Введение также описывает участие ретинола в сумеречном зрении.",
         "SCI-09a-vision-muscles.md": "Introduction и Vitamin A Deficiency. Родопсин, превращение бета-каротина, сумеречное зрение. Функция и дефицит не определяют причину индивидуального симптома.",
-        "SCI-07n-leafy-greens.md": "Introduction. Бета-каротин как предшественник витамина A, различия с лютеином и зеаксантином. Роль витамина A в составе родопсина сетчатки. Введение и раздел о дефиците. Родопсин сетчатки при слабом освещении, иммунная функция.",
+        "SCI-07n-leafy-greens.md": "Introduction. Бета-каротин как предшественник витамина A, различия с лютеином и зеаксантином. Роль витамина A в составе родопсина сетчатки. Введение и раздел о дефиците. Родопсин сетчатки при слабом освещении, иммунная функция. Introduction, ретиноиды, бета-каротин и родопсин.",
         "ED-01b-fruit.md": "Introduction и Recommended Intakes. Провитамины, ретиноловые эквиваленты, родопсин. Без вывода об остроте зрения."
       },
       "checked_at_by_package": {
@@ -178,7 +178,7 @@
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-07l-eggs-poultry-liver.md": "2026-12-29",
         "SCI-09a-vision-muscles.md": "2026-12-20",
-        "SCI-07n-leafy-greens.md": "2026-12-29",
+        "SCI-07n-leafy-greens.md": "2026-12-30",
         "ED-01b-fruit.md": "2026-12-24"
       }
     },
@@ -200,13 +200,13 @@
         "SCI-14b-carotenoids.md": "Abstract, Results и Conclusions. Жир и доступность каротиноидов. 12 РКИ и 27 исследований in vitro.",
         "SCI-07i-foods.md": "PMID 34897461. Резюме, 27 работ in vitro и 12 РКИ. Совместный приём жира и каротиноидов, биодоступность. Без оптимальной дозы заправки или клинического вывода.",
         "SCI-09a-vision-muscles.md": "Резюме Yao и соавт., Results и Conclusions. Усвоение пищевых каротиноидов и жиры. Исход в 12 РКИ отличается от биодоступности in vitro и клинических исходов.",
-        "SCI-07n-leafy-greens.md": "PMID 34897461, 12 рандомизированных исследований и лабораторные работы. Совместное употребление жиров может повысить доступность каротиноидов. Без расчёта усвоенной дозы."
+        "SCI-07n-leafy-greens.md": "PMID 34897461, 12 рандомизированных исследований и лабораторные работы. Совместное употребление жиров может повысить доступность каротиноидов. Без расчёта усвоенной дозы. Заключение метаанализа о присутствии жиров и усвоении каротиноидов."
       },
       "checked_at_by_package": {
         "SCI-14b-carotenoids.md": "2026-12-13",
         "SCI-07i-foods.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
-        "SCI-07n-leafy-greens.md": "2026-12-20"
+        "SCI-07n-leafy-greens.md": "2026-12-30"
       }
     },
     "iron": {
@@ -296,7 +296,7 @@
         "SCI-07e-foods.md": "Introduction, Women capable of becoming pregnant. Фолат в еде и фолиевая кислота",
         "SCI-14a-B9-B12.md": "2026-12-06 · Introduction, Food, Health Risks, Interactions",
         "SCI-07m-legumes.md": "Introduction. Участие фолатов в синтезе ДНК. Пищевые фолаты и фолиевая кислота имеют разные формы. Перед делением клетки синтезируют ДНК.",
-        "SCI-07n-leafy-greens.md": "Introduction, Sources of Folate. Синтез ДНК, деление клеток и различие природных фолатов и фолиевой кислоты.",
+        "SCI-07n-leafy-greens.md": "Introduction, Sources of Folate. Синтез ДНК, деление клеток и различие природных фолатов и фолиевой кислоты. Introduction, синтез ДНК и деление клеток.",
         "SCI-07o-vegetables.md": "Introduction. Синтез ДНК и деление клеток, природные фолаты и фолиевая кислота.",
         "ED-01a-foods.md": "2026-12-23 · Introduction. Синтез ДНК и деление клеток, без подмены фолиевой кислоты пищевыми фолатами.",
         "ED-01b-fruit.md": "Introduction. Фолаты в синтезе нуклеиновых кислот. Без оценки обеспеченности. Таблица пищевых источников. Апельсиновый сок.",
@@ -305,7 +305,7 @@
       },
       "checked_at_by_package": {
         "SCI-07m-legumes.md": "2026-12-29",
-        "SCI-07n-leafy-greens.md": "2026-12-29",
+        "SCI-07n-leafy-greens.md": "2026-12-30",
         "SCI-07o-vegetables.md": "2026-12-29",
         "ED-01a-foods.md": "2026-12-29",
         "ED-01b-fruit.md": "2026-12-28",
@@ -520,14 +520,14 @@
         "SCI-07o-vegetables.md": "Introduction и Sources of Vitamin C. Образование коллагена и снижение содержания при хранении и готовке. Без расчёта потерь для отдельной порции. Иммунная функция, заживление ран и усвоение негемового железа. Введение. Иммунная функция и образование коллагена, потери при приготовлении.",
         "ED-01a-foods.md": "2026-12-23 · Introduction, синтез коллагена, заживление, антиоксидантная функция и иммунная система.",
         "ED-01b-fruit.md": "Введение, коллаген, антиоксидантная роль и всасывание негемового железа. Функция вещества, не действие лимона на простуду. Introduction. Восстановление альфа-токоферола, коллаген при заживлении ран.",
-        "SCI-07m-legumes.md": "NIH ODS, Introduction. Коллаген соединительной ткани и заживление."
+        "SCI-07m-legumes.md": "NIH ODS, Introduction. Коллаген соединительной ткани и заживление. Introduction, коллаген и иммунитет."
       },
       "checked_at_by_package": {
         "SCI-07n-leafy-greens.md": "2026-12-29",
         "SCI-07o-vegetables.md": "2026-12-29",
         "ED-01a-foods.md": "2026-12-29",
         "ED-01b-fruit.md": "2026-12-28",
-        "SCI-07m-legumes.md": "2026-12-29"
+        "SCI-07m-legumes.md": "2026-12-30"
       }
     },
     "eda": {
@@ -993,15 +993,15 @@
       "checked_location": "Introduction; Sources of Food / Food; Deficiency; Health Risks; Interactions where applicable",
       "scope_by_package": {
         "SCI-14a-EK.md": "Introduction, Sources, Deficiency, Health, Risks, Interactions",
-        "SCI-07m-legumes.md": "Introduction, Interactions with Medications. Филлохинон и стабильное поступление витамина K при варфарине. Не распространять на все антикоагулянты.",
-        "SCI-07n-leafy-greens.md": "Introduction, Sources of Vitamin K и Interactions with Medications. Белки свёртывания и костного обмена, жир в блюде и усвоение филлохинона из листьев, постоянство питания при варфарине.",
-        "SCI-07o-vegetables.md": "Introduction и Interactions with Medications. Синтез белков свёртывания крови, филлохинон в зелени и стабильное поступление витамина K при приёме варфарина.",
+        "SCI-07m-legumes.md": "Introduction, Interactions with Medications. Филлохинон и стабильное поступление витамина K при варфарине. Не распространять на все антикоагулянты. Introduction и Warfarin, кости, свёртывание и постоянство питания.",
+        "SCI-07n-leafy-greens.md": "Introduction, Sources of Vitamin K и Interactions with Medications. Белки свёртывания и костного обмена, жир в блюде и усвоение филлохинона из листьев, постоянство питания при варфарине. Introduction и Warfarin, белки свёртывания и стабильность потребления. Introduction и Warfarin, свёртывание и стабильность при лечении антагонистом витамина K.",
+        "SCI-07o-vegetables.md": "Introduction и Interactions with Medications. Синтез белков свёртывания крови, филлохинон в зелени и стабильное поступление витамина K при приёме варфарина. Introduction и Warfarin, белки кости, свёртывание крови и стабильное поступление.",
         "ED-01a-foods.md": "2026-12-23 · Introduction, Interactions with Medications. K1, факторы свёртывания, обмен костной ткани и постоянство потребления при варфарине."
       },
       "checked_at_by_package": {
-        "SCI-07m-legumes.md": "2026-12-29",
-        "SCI-07n-leafy-greens.md": "2026-12-29",
-        "SCI-07o-vegetables.md": "2026-12-29",
+        "SCI-07m-legumes.md": "2026-12-30",
+        "SCI-07n-leafy-greens.md": "2026-12-30",
+        "SCI-07o-vegetables.md": "2026-12-30",
         "ED-01a-foods.md": "2026-12-29"
       }
     },
@@ -1228,11 +1228,15 @@
         "SCI-03b-trace-elements.md": "Introduction / Food / Deficiency / Health Risks from Excessive Intakes",
         "SCI-14a-manganese.md": "2026-12-12 · Introduction, Recommended Intakes, Food, Deficiency, Excess, Interactions. Ферменты, всасывание и выведение, AI и UL США.",
         "ED-01a-foods.md": "2026-12-23 · Introduction. Кофактор ферментов обмена веществ и антиоксидантной защиты. Наличие марганца не доказывает эффект продукта.",
-        "ED-01b-fruit.md": "Introduction. Кофактор марганцевой супероксиддисмутазы."
+        "ED-01b-fruit.md": "Introduction. Кофактор марганцевой супероксиддисмутазы.",
+        "SCI-07m-legumes.md": "Introduction, ферменты и формирование кости.",
+        "SCI-07o-vegetables.md": "Introduction, участие ферментов в образовании кости."
       },
       "checked_at_by_package": {
         "ED-01a-foods.md": "2026-12-29",
-        "ED-01b-fruit.md": "2026-12-24"
+        "ED-01b-fruit.md": "2026-12-24",
+        "SCI-07m-legumes.md": "2026-12-30",
+        "SCI-07o-vegetables.md": "2026-12-30"
       }
     },
     "atlasMolybdenum": {
@@ -1435,7 +1439,7 @@
         "SCI-07h-foods.md": "SCI-07h: установленная функция или пищевой контекст; см. ключ у конкретного тезиса",
         "SCI-14b-carbohydrate-fiber.md": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
         "SCI-07i-foods.md": "What should I eat and drink, whole grains и liquids. Цельнозерновой хлеб, клетчатка и питьё.",
-        "SCI-07m-legumes.md": "What should I eat and drink if I’m constipated? Постепенное увеличение доли клетчатки по переносимости. Без лечебных доз. Жидкость и пищевые волокна для смягчения стула.",
+        "SCI-07m-legumes.md": "What should I eat and drink if I’m constipated? Постепенное увеличение доли клетчатки по переносимости. Без лечебных доз. Жидкость и пищевые волокна для смягчения стула. Волокна и регулярность стула.",
         "ED-01a-foods.md": "2026-12-23 · Fiber, Liquids. Пищевые волокна и жидкость для регулярного мягкого стула. Без гарантии эффекта отдельного плода.",
         "ED-01b-fruit.md": "Eating, Diet & Nutrition for Constipation. Пищевые волокна, жидкость и регулярность стула.",
         "SCI-07p-grains-bread.md": "NIDDK, Fiber. Пищевые волокна и регулярность стула, роль жидкости.",
@@ -1447,7 +1451,7 @@
       "checked_location": "Fiber и Plenty of water. Постепенность изменения количества клетчатки и жидкость. Редакция май 2018.",
       "checked_at_by_package": {
         "SCI-07i-foods.md": "2026-12-29",
-        "SCI-07m-legumes.md": "2026-12-29",
+        "SCI-07m-legumes.md": "2026-12-30",
         "ED-01a-foods.md": "2026-12-29",
         "ED-01b-fruit.md": "2026-12-24",
         "SCI-07p-grains-bread.md": "2026-12-29",
@@ -1628,7 +1632,7 @@
         "SCI-14b-carotenoids.md": "NEI, AREDS/AREDS2, стадии ВМД и состав. Не переносить пользу специальной формулы на первичную профилактику или продукты.",
         "SCI-09a-vision-muscles.md": "Показания к AREDS/AREDS2, каротиноиды сетчатки, результаты добавления омега-3, предостережение для бывших и нынешних курильщиков. Нет основания для первичной профилактики.",
         "ED-01b-fruit.md": "How do lutein and zeaxanthin compare to beta-carotene? Локализация зеаксантина в сетчатке и хрусталике, поглощение части синего света. Без вывода о лечении или остроте зрения.",
-        "SCI-07n-leafy-greens.md": "Макула, фильтрация света, лютеин и зеаксантин.",
+        "SCI-07n-leafy-greens.md": "Макула, фильтрация света, лютеин и зеаксантин. Роли каротиноидов в сетчатке и поглощение синего света. Поглощение света пигментами сетчатки.",
         "SCI-07p-grains-bread.md": "Макулярные пигменты и поглощение синего света."
       },
       "checked_at_by_package": {
@@ -1952,7 +1956,7 @@
         "SCI-07l-eggs-poultry-liver.md": "Linus Pauling Institute, Carotenoids, пигменты макулы. Лютеин и зеаксантин. Без заявления об улучшении зрения от блюда.",
         "SCI-09a-vision-muscles.md": "Summary, Biological Activities. Провитаминная активность и её отсутствие у лютеина и зеаксантина.",
         "SCI-07m-legumes.md": "Summary. Лютеин и зеаксантин отличаются от каротиноидов с провитаминной активностью. Biological Activities, поглощение части синего света лютеином и зеаксантином в центральной области сетчатки.",
-        "SCI-07n-leafy-greens.md": "Carotenoids, Summary и Biological Activities. Лютеин и зеаксантин не служат источниками витамина A. Функции лютеина и зеаксантина в центре сетчатки, роль жира в усвоении каротиноидов.",
+        "SCI-07n-leafy-greens.md": "Carotenoids, Summary и Biological Activities. Лютеин и зеаксантин не служат источниками витамина A. Функции лютеина и зеаксантина в центре сетчатки, роль жира в усвоении каротиноидов. Лютеин и зеаксантин, жёлтые пигменты в сетчатке.",
         "ED-01a-foods.md": "Summary, Biological Activities, Blue light filtering. Бета-каротин и образование витамина A. Лютеин и зеаксантин в центральной части сетчатки."
       },
       "checked_at_by_package": {
@@ -1960,7 +1964,7 @@
         "SCI-07l-eggs-poultry-liver.md": "2026-12-19",
         "SCI-09a-vision-muscles.md": "2026-12-20",
         "SCI-07m-legumes.md": "2026-12-29",
-        "SCI-07n-leafy-greens.md": "2026-12-29",
+        "SCI-07n-leafy-greens.md": "2026-12-30",
         "ED-01a-foods.md": "2026-12-29"
       }
     },
@@ -4628,10 +4632,12 @@
       "checked_location": "Examples of protein functions. Антитела, ферменты, гормоны, актин и ферритин. Редакция 26.03.2021.",
       "scope_by_package": {
         "SCI-14b-protein-fat.md": "Examples of protein functions. Антитела, ферменты, гормоны, актин и ферритин. Редакция 26.03.2021.",
-        "SCI-07m-legumes.md": "What are proteins and what do they do? Аминокислоты в структуре белков, участие белков в работе клеток и строении тканей."
+        "SCI-07m-legumes.md": "What are proteins and what do they do? Аминокислоты в структуре белков, участие белков в работе клеток и строении тканей.",
+        "SCI-07p-grains-bread.md": "MedlinePlus Genetics, What are proteins and what do they do? Последовательность аминокислот определяет структуру белка."
       },
       "checked_at_by_package": {
-        "SCI-07m-legumes.md": "2026-12-29"
+        "SCI-07m-legumes.md": "2026-12-29",
+        "SCI-07p-grains-bread.md": "2026-12-30"
       }
     },
     "proImmune": {
@@ -6844,10 +6850,10 @@
       "checked_location": "Lectins in plant-based foods: Is there a health risk? Opinion 3/2024, английская страница 23.01.2025. В выводах для свежей фасоли рекомендована варка в кипящей воде не менее 30 минут.",
       "limitations": "Отдельная рекомендация BfR для свежей фасоли. Предварительная обработка замороженных продуктов может отличаться. Время варки не гарантирует состав согласно таблице.",
       "scope_by_package": {
-        "SCI-07m-legumes.md": "Lectins in plant-based foods: Is there a health risk? Opinion 3/2024, английская страница 23.01.2025. В выводах для свежей фасоли рекомендована варка в кипящей воде не менее 30 минут."
+        "SCI-07m-legumes.md": "Lectins in plant-based foods: Is there a health risk? Opinion 3/2024, английская страница 23.01.2025. В выводах для свежей фасоли рекомендована варка в кипящей воде не менее 30 минут. Рекомендация BfR для свежей фасоли, кипящая вода и не менее 30 минут."
       },
       "checked_at_by_package": {
-        "SCI-07m-legumes.md": "2026-12-29"
+        "SCI-07m-legumes.md": "2026-12-30"
       }
     },
     "redBeansHC": {
@@ -7361,10 +7367,10 @@
       "checked_location": "Garlic, What Have We Learned? и What Do We Know About Safety? Ограниченные данные о давлении и риск кровотечения при употреблении добавок, особенно с антикоагулянтами и перед операцией.",
       "limitations": "Предостережение о добавках не переносится на обычную приправу.",
       "scope_by_package": {
-        "SCI-07o-vegetables.md": "Garlic, What Have We Learned? и What Do We Know About Safety? Ограниченные данные о давлении и риск кровотечения при употреблении добавок, особенно с антикоагулянтами и перед операцией."
+        "SCI-07o-vegetables.md": "Garlic, What Have We Learned? и What Do We Know About Safety? Ограниченные данные о давлении и риск кровотечения при употреблении добавок, особенно с антикоагулянтами и перед операцией. NCCIH, давление, липиды, простуда, операции, аспирин, антикоагулянты и раздражение кожи."
       },
       "checked_at_by_package": {
-        "SCI-07o-vegetables.md": "2026-12-29"
+        "SCI-07o-vegetables.md": "2026-12-30"
       }
     },
     "oilCDC": {
@@ -7379,10 +7385,10 @@
       "checked_location": "Botulism Prevention, домашние масла с чесноком и зеленью. Охлаждение и утилизация через четыре дня. Обновлено 26 февраля 2026 года.",
       "limitations": "Относится к самодельным смесям. Промышленные продукты хранят по маркировке.",
       "scope_by_package": {
-        "SCI-07o-vegetables.md": "Botulism Prevention, домашние масла с чесноком и зеленью. Охлаждение и утилизация через четыре дня. Обновлено 26 февраля 2026 года."
+        "SCI-07o-vegetables.md": "Botulism Prevention, домашние масла с чесноком и зеленью. Охлаждение и утилизация через четыре дня. Обновлено 26 февраля 2026 года. Refrigerate homemade oils, хранение до четырёх дней."
       },
       "checked_at_by_package": {
-        "SCI-07o-vegetables.md": "2026-12-29"
+        "SCI-07o-vegetables.md": "2026-12-30"
       }
     },
     "leekIL": {
@@ -9574,10 +9580,10 @@
       "checked_location": "PMID 38401741. Прочитана аннотация PubMed, Methods, Results и Conclusion. Слепое повторное введение порошков FODMAP и глюкозы после диетического этапа у ответивших на него пациентов с СРК.",
       "limitations": "Не исследование лука. Не выводить порог порции или распространённость симптомов в общей популяции. Дозы и конфликт интересов по аннотации не установлены.",
       "scope_by_package": {
-        "SCI-07o-vegetables.md": "PMID 38401741. Прочитана аннотация PubMed, Methods, Results и Conclusion. Слепое повторное введение порошков FODMAP и глюкозы после диетического этапа у ответивших на него пациентов с СРК."
+        "SCI-07o-vegetables.md": "PMID 38401741. Прочитана аннотация PubMed, Methods, Results и Conclusion. Слепое повторное введение порошков FODMAP и глюкозы после диетического этапа у ответивших на него пациентов с СРК. Повторное введение очищенных фруктанов у людей с СРК после диеты. Порция овоща не исследовалась."
       },
       "checked_at_by_package": {
-        "SCI-07o-vegetables.md": "2026-12-29"
+        "SCI-07o-vegetables.md": "2026-12-30"
       },
       "doi": "10.1053/j.gastro.2024.02.008",
       "pmid": "38401741"
@@ -9702,10 +9708,10 @@
       "checked_location": "Folic acid in diet, Function. Фолаты участвуют в образовании эритроцитов.",
       "limitations": "Функция витамина. Нет оценки профилактики или лечения анемии зеленью.",
       "scope_by_package": {
-        "SCI-07n-leafy-greens.md": "Folic acid in diet, Function. Фолаты участвуют в образовании эритроцитов."
+        "SCI-07n-leafy-greens.md": "Folic acid in diet, Function. Фолаты участвуют в образовании эритроцитов. Function, образование эритроцитов и синтез ДНК."
       },
       "checked_at_by_package": {
-        "SCI-07n-leafy-greens.md": "2026-12-29"
+        "SCI-07n-leafy-greens.md": "2026-12-30"
       }
     },
     "ascorbateMed": {
@@ -9797,11 +9803,13 @@
       "limitations": "Отдельно взятая порция не позволяет предсказать количество бутирата.",
       "scope_by_package": {
         "SCI-07o-vegetables.md": "Fiber, Resistant starch и Fermentable fibers. Образование устойчивого крахмала при охлаждении, ферментация волокон, бутират как источник энергии для эпителия толстой кишки.",
-        "ED-01a-foods.md": "Раздел о ферментации пищевых волокон и короткоцепочечных жирных кислотах. Бутират как источник энергии для клеток толстой кишки. Без вывода о клиническом действии орехов."
+        "ED-01a-foods.md": "Раздел о ферментации пищевых волокон и короткоцепочечных жирных кислотах. Бутират как источник энергии для клеток толстой кишки. Без вывода о клиническом действии орехов.",
+        "SCI-07m-legumes.md": "Fiber, ферментация волокон и питание клеток стенки толстой кишки."
       },
       "checked_at_by_package": {
         "SCI-07o-vegetables.md": "2026-12-29",
-        "ED-01a-foods.md": "2026-12-29"
+        "ED-01a-foods.md": "2026-12-29",
+        "SCI-07m-legumes.md": "2026-12-30"
       }
     },
     "cooledPotato": {
@@ -10268,10 +10276,12 @@
       "accessed_at": "2026-12-30",
       "checked_location": "Blood Basics, Red Blood Cells. Созревание в костном мозге и перенос кислорода.",
       "scope_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "Blood Basics, Red Blood Cells. Созревание в костном мозге и перенос кислорода."
+        "SCI-07l-eggs-poultry-liver.md": "Blood Basics, Red Blood Cells. Созревание в костном мозге и перенос кислорода.",
+        "SCI-07n-leafy-greens.md": "Red Blood Cells, созревание в костном мозге и перенос кислорода."
       },
       "checked_at_by_package": {
-        "SCI-07l-eggs-poultry-liver.md": "2026-12-30"
+        "SCI-07l-eggs-poultry-liver.md": "2026-12-30",
+        "SCI-07n-leafy-greens.md": "2026-12-30"
       }
     },
     "nerveSignalMed": {
@@ -10437,6 +10447,417 @@
       },
       "checked_at_by_package": {
         "SCI-07p-grains-bread.md": "2026-12-30"
+      }
+    },
+    "epBeanPods": {
+      "title": "Еда Плюс · Фасоль",
+      "organization": "Еда Плюс · А. Тарантул и Т. Елисеева",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/95/282/282",
+      "status": "verified",
+      "source_type": "редакционный обзор",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Различие молодых стручков и зрелых семян, пищевые волокна, опыты с экстрактами и риск сырой фасоли.",
+      "doi": "10.59316/.vi15.95",
+      "publication_date": "2021",
+      "scope_by_package": {
+        "SCI-07m-legumes.md": "Различие молодых стручков и зрелых семян, пищевые волокна, опыты с экстрактами и риск сырой фасоли."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-30"
+      }
+    },
+    "boneMatrixNIAMS": {
+      "title": "Как устроена кость",
+      "organization": "NIAMS",
+      "url": "https://www.niams.nih.gov/health-topics/what-bone",
+      "status": "verified",
+      "source_type": "справочник",
+      "accessed_at": "2026-12-30",
+      "checked_location": "What Is Bone?, коллагеновая основа и минералы костной ткани.",
+      "scope_by_package": {
+        "SCI-07m-legumes.md": "What Is Bone?, коллагеновая основа и минералы костной ткани.",
+        "SCI-07o-vegetables.md": "Bone remodeling, замена старой костной ткани новой."
+      },
+      "checked_at_by_package": {
+        "SCI-07m-legumes.md": "2026-12-30",
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "epGarlicBulb": {
+      "title": "Еда Плюс · Чеснок",
+      "organization": "Еда Плюс · Т. Елисеева и А. Ямпольский",
+      "url": "https://journal.edaplus.info/index.php/journal/issue/download/7/30#page=11",
+      "status": "verified",
+      "source_type": "редакционный обзор",
+      "accessed_at": "2026-12-30",
+      "checked_location": "2019, выпуск 7, с. 11–22. Разрезанный зубчик, бактерицидная активность, сердце, респираторные инфекции, ограничения.",
+      "doi": "10.59316/.vi7.35",
+      "publication_date": "2019",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "2019, выпуск 7, с. 11–22. Разрезанный зубчик, бактерицидная активность, сердце, респираторные инфекции, ограничения."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "alliumFructans": {
+      "title": "Какие овощи содержат фруктаны",
+      "organization": "Muir и соавт. · Journal of Agricultural and Food Chemistry, 2007",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17625872/",
+      "status": "verified",
+      "source_type": "анализ состава",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Резюме, измерены 60 овощей, среди богатых источников чеснок, репчатый лук и основание порея. Диапазон группы не относится к конкретному образцу.",
+      "doi": "10.1021/jf070623x",
+      "pmid": "17625872",
+      "publication_date": "2007",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Резюме, измерены 60 овощей, среди богатых источников чеснок, репчатый лук и основание порея. Диапазон группы не относится к конкретному образцу."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "garlicBreath": {
+      "title": "Почему запах чеснока остаётся в дыхании",
+      "organization": "Suarez и соавт. · American Journal of Physiology, 1999",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9950816/",
+      "status": "verified",
+      "source_type": "исследование у людей",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Резюме, сравнение газов в полости рта и выдыхаемом из лёгких воздухе. Пять человек.",
+      "doi": "10.1152/ajpgi.1999.276.2.G425",
+      "pmid": "9950816",
+      "publication_date": "1999",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Резюме, сравнение газов в полости рта и выдыхаемом из лёгких воздухе. Пять человек."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "garlicCloveLDL": {
+      "title": "Сырой чеснок, две добавки и холестерин ЛПНП",
+      "organization": "Gardner и соавт. · Archives of Internal Medicine, 2007",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17325296/",
+      "status": "verified",
+      "source_type": "исследование у людей",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Резюме. Четыре группы, включая плацебо. ЛПНП через полгода, взрослые с умеренным повышением холестерина.",
+      "doi": "10.1001/archinte.167.4.346",
+      "pmid": "17325296",
+      "publication_date": "2007",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Резюме. Четыре группы, включая плацебо. ЛПНП через полгода, взрослые с умеренным повышением холестерина."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "garlicRiskReview": {
+      "title": "Чеснок и показатели здоровья сердца и сосудов",
+      "organization": "Behrouz и соавт. · Nutrition Reviews, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40580481/",
+      "status": "verified",
+      "source_type": "метаанализ",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Резюме, Data Analysis. Объединены разные формы чеснока, изменения показателей, а не частота сердечно-сосудистых событий.",
+      "doi": "10.1093/nutrit/nuaf090",
+      "pmid": "40580481",
+      "publication_date": "2026",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Резюме, Data Analysis. Объединены разные формы чеснока, изменения показателей, а не частота сердечно-сосудистых событий."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "garlicColdCochrane": {
+      "title": "Помогает ли чеснок при простуде",
+      "organization": "Cochrane",
+      "url": "https://www.cochrane.org/evidence/CD006206_garlic-common-cold",
+      "status": "verified",
+      "source_type": "систематический обзор",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Garlic for the common cold. Поиск по август 2014, одно испытание капсул, сопоставлено с актуальной сводкой NCCIH.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Garlic for the common cold. Поиск по август 2014, одно испытание капсул, сопоставлено с актуальной сводкой NCCIH."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "coldCausesCDC": {
+      "title": "Что вызывает простуду",
+      "organization": "CDC",
+      "url": "https://www.cdc.gov/common-cold/about/index.html",
+      "status": "verified",
+      "source_type": "справочник",
+      "accessed_at": "2026-12-30",
+      "checked_location": "About Common Cold, причины вирусной инфекции верхних дыхательных путей.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "About Common Cold, причины вирусной инфекции верхних дыхательных путей."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "epLeekBase": {
+      "title": "Еда Плюс · Согревающие продукты для борьбы с холодом, стрессом и депрессией",
+      "organization": "Еда Плюс · Н. Ткачёва и Т. Елисеева",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/143/428",
+      "status": "verified",
+      "source_type": "редакционный обзор",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Пункт 11 о порее как источнике пребиотиков. Потребление овоща не приравнивается к лечению.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Пункт 11 о порее как источнике пребиотиков. Потребление овоща не приравнивается к лечению."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "leekBasePU": {
+      "title": "Как устроена белая ножка порея",
+      "organization": "Purdue University",
+      "url": "https://web.ics.purdue.edu/~drhodes/hort410/onions/on00001.htm",
+      "status": "verified",
+      "source_type": "ботанический справочник",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Onion and its Relatives, A. porrum, утолщённые, перекрывающие друг друга основания листьев.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Onion and its Relatives, A. porrum, утолщённые, перекрывающие друг друга основания листьев."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "leekStalkUMN": {
+      "title": "Почему нижняя часть порея белая",
+      "organization": "University of Minnesota Extension",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-leeks",
+      "status": "verified",
+      "source_type": "ботанический справочник",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Growing leeks in home gardens, вид растения, окраска части, скрытой под землёй.",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Growing leeks in home gardens, вид растения, окраска части, скрытой под землёй."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "leekTwoParts": {
+      "title": "Зелёная и белая части порея в лаборатории",
+      "organization": "Bernaert и соавт. · Food Chemistry, 2012",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23107677/",
+      "status": "verified",
+      "source_type": "анализ состава",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Резюме. Сравнение экстрактов двух частей растения у 30 сортов. Антиоксидантная активность в пробирке.",
+      "doi": "10.1016/j.foodchem.2012.02.159",
+      "pmid": "23107677",
+      "publication_date": "2012",
+      "scope_by_package": {
+        "SCI-07o-vegetables.md": "Резюме. Сравнение экстрактов двух частей растения у 30 сортов. Антиоксидантная активность в пробирке."
+      },
+      "checked_at_by_package": {
+        "SCI-07o-vegetables.md": "2026-12-30"
+      }
+    },
+    "epLeafA": {
+      "title": "Еда Плюс · Витамин A (ретинол)",
+      "organization": "Еда Плюс · Т. Елисеева и А. Мироненко",
+      "url": "https://journal.edaplus.info/index.php/journal/article/download/258/736/736",
+      "status": "verified",
+      "source_type": "редакционный обзор",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Статья на украинском, с. 6. Сочетания с латуком и усвоение каротиноидов. Не относится к дозам добавок.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Статья на украинском, с. 6. Сочетания с латуком и усвоение каротиноидов. Не относится к дозам добавок."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "romaineArizona": {
+      "title": "Чем ромэн отличается от других видов латука",
+      "organization": "University of Arizona Extension",
+      "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/attachment/WinterLettuce.pdf",
+      "status": "verified",
+      "source_type": "ботанический справочник",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Winter Lettuce, раздел Romaine or Cos, цвет внутренних и наружных листьев и хрустящая центральная жилка.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Winter Lettuce, раздел Romaine or Cos, цвет внутренних и наружных листьев и хрустящая центральная жилка."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "romaineOil": {
+      "title": "Как жиры влияют на усвоение каротиноидов из свежих овощей",
+      "organization": "Brown и соавт. · American Journal of Clinical Nutrition, 2004",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15277161/",
+      "status": "verified",
+      "source_type": "исследование у людей",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Резюме, Design и Results. Одинаковый набор овощей с разным количеством масла, появление каротиноидов в хиломикронах. В смесь входил ромэн.",
+      "doi": "10.1093/ajcn/80.2.396",
+      "pmid": "15277161",
+      "publication_date": "2004",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Резюме, Design и Results. Одинаковый набор овощей с разным количеством масла, появление каротиноидов в хиломикронах. В смесь входил ромэн."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "rodCellsRetina": {
+      "title": "Почему в сумерках мы хуже различаем цвета",
+      "organization": "StatPearls · NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK542332/?report=reader",
+      "status": "verified",
+      "source_type": "анатомический справочник",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Anatomy, Head and Neck: Retina. Чувствительность палочек при слабом свете и роль колбочек в цветовом зрении.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Anatomy, Head and Neck: Retina. Чувствительность палочек при слабом свете и роль колбочек в цветовом зрении."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "epArugulaLeaf": {
+      "title": "Еда Плюс · Руккола",
+      "organization": "Еда Плюс",
+      "url": "https://edaplus.info/produce/arugula.html",
+      "status": "verified",
+      "source_type": "редакционный обзор",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Разделы о свойствах и ограничениях. Изучены темы о вкусе, зрении, витамине K и сосудах. Разграничены зелень, семена и масло.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Разделы о свойствах и ограничениях. Изучены темы о вкусе, зрении, витамине K и сосудах. Разграничены зелень, семена и масло."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "rocketFlavor": {
+      "title": "Из-за чего руккола острая и горьковатая",
+      "organization": "Pasini и соавт. · Journal of the Science of Food and Agriculture, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21725983/",
+      "status": "verified",
+      "source_type": "сенсорное исследование",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Резюме. Восприятие остроты и горечи у 37 образцов разных видов Eruca и Diplotaxis, связь с глюкозинолатами.",
+      "doi": "10.1002/jsfa.4535",
+      "pmid": "21725983",
+      "publication_date": "2011",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Резюме. Восприятие остроты и горечи у 37 образцов разных видов Eruca и Diplotaxis, связь с глюкозинолатами."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "rocketMyrosinase": {
+      "title": "Что происходит при повреждении листа рукколы",
+      "organization": "Molecules · PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8707835/",
+      "status": "verified",
+      "source_type": "анализ состава",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Effect of Plasma Activated Water on Selected Chemical Compounds of Rocket-Salad (Eruca sativa Mill.) Leaves. Механизм действия мирозиназы на глюкозинолаты при измельчении.",
+      "doi": "10.3390/molecules26247691",
+      "pmid": "34946772",
+      "publication_date": "2021",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Effect of Plasma Activated Water on Selected Chemical Compounds of Rocket-Salad (Eruca sativa Mill.) Leaves. Механизм действия мирозиназы на глюкозинолаты при измельчении."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "rocketTasteUW": {
+      "title": "Почему руккола напоминает горчицу",
+      "organization": "University of Wisconsin Extension",
+      "url": "https://hort.extension.wisc.edu/articles/arugula/",
+      "status": "verified",
+      "source_type": "ботанический справочник",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Arugula, Eruca sativa, вкус молодых и старых листьев.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Arugula, Eruca sativa, вкус молодых и старых листьев."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "glucosinolatesNCI": {
+      "title": "Соединения серы в крестоцветных",
+      "organization": "National Cancer Institute",
+      "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/diet/cruciferous-vegetables-fact-sheet",
+      "status": "verified",
+      "source_type": "справочник",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Glucosinolates, содержащие серу соединения, их расщепление при жевании. Не основание для обещаний профилактики рака.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Glucosinolates, содержащие серу соединения, их расщепление при жевании. Не основание для обещаний профилактики рака."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "nitrateNHLBI": {
+      "title": "Путь пищевых нитратов от листа до сосудов",
+      "organization": "NHLBI · Journal of the American Heart Association",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015377/",
+      "status": "verified",
+      "source_type": "обзор механизмов",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Dietary Nitrate and the Epidemiology of Cardiovascular Disease. Всасывание, слюнные железы, бактерии во рту, образование нитритов и оксида азота.",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Dietary Nitrate and the Epidemiology of Cardiovascular Disease. Всасывание, слюнные железы, бактерии во рту, образование нитритов и оксида азота."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "rocketDrinkBP": {
+      "title": "Что происходит с давлением после напитка из рукколы",
+      "organization": "Jonvik и соавт. · Journal of Nutrition, 2016",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27075914/",
+      "status": "verified",
+      "source_type": "исследование у людей",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Резюме. Изменение систолического давления относительно исходного через 150 минут после напитка, содержащего 800 мг нитрата.",
+      "doi": "10.3945/jn.116.229807",
+      "pmid": "27075914",
+      "publication_date": "2016",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Резюме. Изменение систолического давления относительно исходного через 150 минут после напитка, содержащего 800 мг нитрата."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
+      }
+    },
+    "leafDietBP": {
+      "title": "Листовая зелень и давление в течение пяти недель",
+      "organization": "Sundqvist и соавт. · American Journal of Clinical Nutrition, 2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32091599/",
+      "status": "verified",
+      "source_type": "исследование у людей",
+      "accessed_at": "2026-12-30",
+      "checked_location": "Резюме. Листовые овощи, не только руккола. Не выявлено межгруппового различия в изменении среднесуточного систолического давления.",
+      "doi": "10.1093/ajcn/nqaa024",
+      "pmid": "32091599",
+      "publication_date": "2020",
+      "scope_by_package": {
+        "SCI-07n-leafy-greens.md": "Резюме. Листовые овощи, не только руккола. Не выявлено межгруппового различия в изменении среднесуточного систолического давления."
+      },
+      "checked_at_by_package": {
+        "SCI-07n-leafy-greens.md": "2026-12-30"
       }
     }
   },

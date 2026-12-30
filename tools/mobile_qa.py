@@ -371,7 +371,7 @@ def capture_guides(browser, output, cards, *, topics=False):
             p.evaluate("""full => {
                 for(const d of document.querySelectorAll('main details')) {
                     const t=d.querySelector('summary').textContent.trim();
-                    if(full || !/^(Витамины и минералы|Весь доступный состав)/.test(t)) d.open=true;
+                    if(full || !/^(Витамины и минералы|Витамины|Минералы|Подробный состав)$/.test(t)) d.open=true;
                 }
                 window.scrollTo(0, 0);
             }""", full)
@@ -499,7 +499,17 @@ def check_food_guides(browser, only=None):
         section.click()
         urls = main.locator('details[open] a').evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')
         assert all(urls.count(url) == 1 for _, url in guide['sources'])
-        main.locator('details > summary').filter(has_text='Весь доступный состав').click()
+        details = main.locator('details:has(#all-fields)')
+        details.locator('summary').click()
+        toggle = details.get_by_role('checkbox', name='Все значения USDA')
+        assert not toggle.is_checked()
+        assert details.locator('[data-source-only]:visible').count() == 0
+        raw_count = p.evaluate('key=>Object.keys(V[key].values).length', key)
+        toggle.check()
+        assert details.locator('.line:visible').count() == raw_count, key
+        toggle.uncheck()
+        assert details.locator('[data-source-only]:visible').count() == 0
+        toggle.check()
         if key in FRUIT_FOODS:
             energy = main.locator('.line').filter(has_text='Энергия в килоджоулях')
             expected = {'171722': '95,5', '167746': '24,2', '169105': '200,7'}

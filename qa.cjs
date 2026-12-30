@@ -129,9 +129,9 @@ function checkGarden(){
  console.log('ED-01 · пять карточек, связи, предупреждения, порции, нули и пропуски проверены.');
 }
 
-// ED-01a и ED-01c. Проверка выбранных форм проходит отдельно от полного прогона.
+// ED-01a, ED-01c и ED-01d. Проверка выбранных форм проходит отдельно от полного прогона.
 function checkEditorialFoods(){
- const forms=[171711,171705,171726,170187,172231,168421,168626,168871,168928,168933];
+ const forms=[171711,171705,171726,170187,172231,168421,168626,168871,168928,168933,169141,169230,169246,169247,169387];
  const openings={
   171711:/Витамин C.*иммунитет.*коллаген/,
   171705:/ненасыщенных жиров.*холестерина/,
@@ -142,7 +142,12 @@ function checkEditorialFoods(){
   168626:/железом.*B12.*планировании беременности.*исключить.*ретинола/,
   168871:/проса.*магний.*глютена/,
   168928:/крахмал.*белок.*спагетти/,
-  168933:/крахмал.*B1.*B3.*твёрдой пшеницы/
+  168933:/крахмал.*энергию.*твёрдой пшеницы.*аминокислоты/,
+  169141:/створки.*клетчатки.*витамин K1/,
+  169230:/зубчик.*аллицин.*фруктан/,
+  169246:/кольца.*фруктаны.*бактерий/,
+  169247:/жилк.*бета-каротина.*сетчатке.*фолаты/,
+  169387:/горчицы.*оксид азота.*сосудам.*витамин K1/
  };
  const meta=run('D.metadata.coverage'), variants=Object.values(catalog.V);
  assert.equal(meta.foods,Object.keys(catalog.F).length);
@@ -187,9 +192,13 @@ function checkEditorialFoods(){
  assert.match(story(171705),/моркови.*бета-каротина.*витамина A/);
  assert.match(story(171726),/Аджва.*Деглет Нур/);
  assert.match(story(170187),/ДГК.*память.*разницы/);
- for(const key of ['C','K','E','B1','B2','B6']){
-  assert(catalog.foodGuides[171711].links.flat().some(([,p,k])=>p==='vit' && k===key),key);
+ const vitaminLinks=id=>catalog.foodGuides[id].links.flat().filter(([,p])=>p==='vit').map(([,p,k])=>k).sort().join();
+ for(const [id,expected] of [[168933,''],[171711,'C,K'],[171705,'A,B9,K'],[171726,''],[171722,''],[169105,'C']]){
+  // В статье об авокадо A относится к каротину моркови.
+  assert.equal(vitaminLinks(id),expected,id);
  }
+ for(const id of [168933,171722,171726])assert.doesNotMatch(story(id),/витамин|фолат|\bB[1-9]/i);
+ assert.doesNotMatch(story(171711),/витамин[а-я]* E|\bB[126]\b/i);
  const spice=catalog.V[172231];
  assert.equal(Object.keys(spice.values).length,123);
  assert.equal(catalog.F[172231].group,'Пряности');
@@ -232,7 +241,45 @@ function checkEditorialFoods(){
  for(const [vid,key] of [[168871,1009],[168933,1009],[168933,2000],[168933,1123]]){
   checkTotal([{vid,g:100}],key,0,0);
  }
- console.log('ED-01a, ED-01c · '+forms.length+' food guides, articles, links, warnings, portions and missing fields passed.');
+ // ED-01d. Отбор по обычной порции, независимо от режима таблицы и личного профиля.
+ const prominent=run('prominentVitamin');
+ const vitaminRows=section=>[...section.matchAll(/data-route="vit" data-id="([^"]+)"/g)].map(m=>m[1]).sort().join();
+ const originalPortion=run('portion');
+ try{
+  for(const mode of ['100','serv']){
+   run("portion='"+mode+"'");
+   for(const v of variants){
+    const html=catalog.food(v.id);
+    const summary=html.match(/<summary>(?:Витамины и минералы|Витамины|Минералы)<\/summary>(.*?)<\/details>/s)?.[1]||'';
+    const details=html.split('id="all-fields"')[1].split('<div class="card tint">')[0];
+    const visible=details.replace(/<div class="line" data-source-only>.*?<\/div>/gs,'');
+    const expected=Object.entries(catalog.vitamins).filter(([,item])=>prominent(v,item.fdc_nutrient_id)).map(([key])=>key).sort().join();
+    assert.equal(vitaminRows(summary),expected,v.id);
+    assert.equal(vitaminRows(visible),expected,v.id);
+    assert.equal((details.match(/class="line"/g)||[]).length,Object.keys(v.values).length,v.id);
+   }
+  }
+ }finally{run("portion="+JSON.stringify(originalPortion))}
+ for(const [id,expected] of [[169141,'C,K'],[169230,''],[169246,'K'],[169247,'A,B9,K'],[169387,'K']]){
+  const v=catalog.V[id];
+  const picked=Object.entries(catalog.vitamins).filter(([,item])=>prominent(v,item.fdc_nutrient_id));
+  assert.equal(picked.map(([k])=>k).sort().join(),expected,id);
+  assert.equal(vitaminLinks(id),expected,id);
+  if(id!==169230)assert.match(story(id),/варфарин/);
+ }
+ for(const [value,visible] of [[undefined,false],[0,false],[8.999,false],[9,true]]){
+  assert.equal(prominent({portion_g:100,values:{1162:value}},1162),visible);
+ }
+ assert(!prominent({portion_g:100,values:{1106:500}},1106));
+ assert(!prominent({portion_g:100,values:{1177:150}},1177));
+ assert(!prominent({portion_g:100,values:{1167:0.01,1210:1}},1167));
+ assert.match(story(169141),/Сырые стручки.*30 минут/);
+ assert.match(story(169230),/сырой чеснок.*добавок.*кровотечения.*ботулизма.*четыре дня/);
+ assert.match(story(169387),/напитка.*горсти листьев.*пять недель/);
+ checkPortion(169230,3,'C',0.936);
+ checkPortion(169247,40,'A',348.4);
+ checkPortion(169387,20,'K',21.72);
+ console.log('ED-01a, ED-01c, ED-01d · '+forms.length+' food guides, articles, links, warnings, portions and missing fields passed.');
 }
 // ED-01b. Сахара целого плода, а не расчёт напитка по плодам.
 function checkFruitAndDrinks(){
@@ -241,7 +288,7 @@ function checkFruitAndDrinks(){
   167746:[['иммунитета','железо','коллаген','цитрат','эриоцитрин'],['epLemonFruit','immuneAC','lmIronC','lmTrial','acidEnamel'],/иммун/],
   169105:[['бета-криптоксантин','ретиналь','зеаксантин','пектин','бутират'],['epMandarinFruit','mtRod','mtWall','mtPect','satPig','cholineODS','mtBone'],/сумерках/],
   171722:[['проантоцианидины','посевом мочи','урсоловая кислота','пеонидина','пока неизвестно'],
-          ['epCranberryJuice','crPrevent','crPac','crWax','crGuide','crUTI','crKidney','crMemory','crFlow'],/клетчатки.*кишечнику.*витамины C и E/],
+          ['epCranberryJuice','crPrevent','crPac','crWax','crGuide','crUTI','crKidney','crMemory','crFlow'],/клетчатки.*кишечнику.*проантоцианидины.*лаборатории/],
   juice:[['отжима','клетчатки','фолаты','свободным сахарам'],['epOrangeJuice','juForm','juApple','juPig','juMedNHS','juMedFDA','whoSugars'],/фруктовый сок.*клетчатки/],
   sweetdrinks:[['сахароза','кариеса','фруктозу','печень'],['epDashDrinks','sdBite','sdDecay','sdLiver','sdT2'],/добавленный сахар/]
  };

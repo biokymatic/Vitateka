@@ -246,19 +246,41 @@ function amountUnit(id){
  return id===1106?'мкг RAE':unit[(field&&field.unit||'').toUpperCase()]||'';
 }
 function mineralOrVit(id){return vitFor[id]?['vit',vitFor[id]]:['nut',id]}
+// Редакционный отбор одинаков при просмотре на 100 г и на порцию.
+// Берём большую из двух взрослых величин РК 19–50 лет. Профиль дневника не нужен.
+function prominentVitamin(v,id){
+ const key=vitFor[id], raw=val(v,id);
+ if(!key || !(raw>0))return false;
+ const refs=D.kz_vitamin_reference.daily_values, i=vitRef[key];
+ const daily=Math.max(refs[standardProfiles.f30.micro][i],refs[standardProfiles.m30.micro][i]);
+ // Для A нужны РЭ, для B9 учитываем форму фолатов. В строке ниацина
+ // показан только сам ниацин, без пересчёта триптофана из дневника.
+ const value=key==='B3'?raw:amtFor(v,key);
+ return value!=null && value*v.portion_g>=10*daily;
+}
+// Отдельные формы, добавленные витамины и дубли в других единицах
+// доступны вместе с исходными измерениями. Пигменты — самостоятельные вещества.
+const vitaminDetails=new Set([1104,1105,1110,1111,1112,1125,1126,1127,1128,1129,1130,1131,
+ 1183,1184,1186,1187,1190,1242,1246]);
 function food(id){
  const v=V[id],f=F[v.food_id],pi=priceInfo(v),src=D.prices[v.price_observation_id],factor=portion==='100'?1:v.portion_g/100;
- const amountRow=n=>{
+ const amountRow=(n,sourceOnly=false)=>{
   const nm=translations[n]||D.nutrient_dictionary[n].name;
   const selector=Object.prototype.hasOwnProperty.call(minerals,n)||vitFor[n]||core.includes(+n)||extraNutrients.includes(+n);
   const dest=selector?mineralOrVit(n):null;
   const label=dest?route(safe(nm)+'\u00a0›',dest[0],dest[1],'quiet'):'<span>'+safe(nm)+'</span>';
   const value=val(v,n)==null?'нет данных':num(val(v,n)*factor,3)+' '+amountUnit(+n);
   const note=+n===1013 && +id===170379 ? broccoliLactoseHelp() : '';
-  return '<div class="line">'+label+'<span class="num">'+safe(value)+'</span></div>'+note;
+  return '<div class="line"'+(sourceOnly?' data-source-only':'')+'>'+label+'<span class="num">'+safe(value)+'</span></div>'+note;
  };
  const money=pi?'<div class="price">'+num(pi.value,2)+' ₸/'+safe(pi.unit)+'</div><small>'+safe((pi.personal?'Моя цена · ':'БНС · ')+pi.place+' · '+pi.date)+'</small>':explain('Можно добавить свою цену за покупку.');
  const nkeys=Object.keys(v.values).sort((a,b)=>+a-+b);
+ const vitaminIds=Object.values(vitamins).map(item=>item.fdc_nutrient_id).filter(n=>prominentVitamin(v,n));
+ const mineralsHere=mineralIds.filter(n=>val(v,n)>0);
+ const microTitle=vitaminIds.length?(mineralsHere.length?'Витамины и минералы':'Витамины'):'Минералы';
+ const microRows=vitaminIds.concat(mineralsHere).map(n=>amountRow(n)).join('');
+ const fields=nkeys.map(n=>amountRow(n,vitFor[n]?!vitaminIds.includes(+n):vitaminDetails.has(+n) || val(v,n)===0)).join('');
+ const showAll='<input type="checkbox" id="all-fields"><label for="all-fields">Все значения USDA · '+nkeys.length+'</label>';
  const guide=foodGuides[v.id], plain=guide&&guide.plain;
  const kitchen=plain?null:window.foodKitchen[f.id], partner=kitchen&&F[kitchen.with];
  const synergy=plain?{refs:[],html:''}:foodSynergy(v);
@@ -302,9 +324,9 @@ function food(id){
   +btn(state.stars[f.id]?'★ В избранном':'☆ Сохранить продукт','star',f.id,'quiet')
   +(f.variant_ids.length>1?'<h3>Форма продукта</h3><div class="chip">'+f.variant_ids.map(n=>btn(safe(V[n].form),'form',n,n==id?'chosen':'')).join('')+'</div>':'')
   +detail+pair+(!plain&&v.editorial_note&&!(guide&&v.id===172475)?more('Подробнее о продукте','<p>'+safe(v.editorial_note)+'</p>'):'')
-  +synergy.html+'<h2>Состав</h2><div class="seg">'+btn('На 100 г','portion','100',portion==='100'?'chosen':'')+btn('Порция '+v.portion_g+' г','portion','serv',portion==='serv'?'chosen':'')+'</div><div class="card">'+[1008,1003,1004,1005,1079].map(amountRow).join('')+'</div>'
-  +more('Витамины и минералы',Object.keys(vitamins).map(k=>vitamins[k].fdc_nutrient_id).concat(mineralIds).map(amountRow).join(''))
-  +more('Весь доступный состав · '+nkeys.length,nkeys.map(amountRow).join('')+explain('USDA SR Legacy · FDC '+id+'. Углеводы по разности включают клетчатку. Исходные названия отдельных фракций приведены на английском.'))
+  +synergy.html+'<h2>Состав</h2><div class="seg">'+btn('На 100 г','portion','100',portion==='100'?'chosen':'')+btn('Порция '+v.portion_g+' г','portion','serv',portion==='serv'?'chosen':'')+'</div><div class="card">'+[1008,1003,1004,1005,1079].map(n=>amountRow(n)).join('')+'</div>'
+  +(microRows?more(microTitle,microRows):'')
+  +more('Подробный состав',showAll+fields+explain('USDA SR Legacy · FDC '+id+'. Углеводы по разности включают клетчатку. Исходные названия отдельных фракций приведены на английском.'))
   +'<div class="card tint"><h3>Цена при покупке</h3>'+money
   +'<div class="actions">'+btn(pi?'Изменить цену':'Добавить цену','price',id)+'</div>'+(src?'<small>'+safe(v.price_basis||src.item)+(pi&&pi.personal?' · БНС: '+src.price_kzt+' ₸/'+src.unit+' ('+src.period+')':'')+'</small>':'')+'</div><h2>Диеты и темы</h2>'+v.topic_ids.map(k=>listrow(T[k].title,T[k].food_relations[id],'topic',k)).join('')
   +more('Материалы и источники',references);
