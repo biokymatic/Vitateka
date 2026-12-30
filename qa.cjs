@@ -129,15 +129,20 @@ function checkGarden(){
  console.log('ED-01 · пять карточек, связи, предупреждения, порции, нули и пропуски проверены.');
 }
 
-// ED-01a. Проверка выбранных форм проходит отдельно от полного прогона.
+// ED-01a и ED-01c. Проверка выбранных форм проходит отдельно от полного прогона.
 function checkEditorialFoods(){
- const forms=[171711,171705,171726,170187,172231];
+ const forms=[171711,171705,171726,170187,172231,168421,168626,168871,168928,168933];
  const openings={
   171711:/Витамин C.*иммунитет.*коллаген/,
   171705:/ненасыщенных жиров.*холестерина/,
   171726:/сахароза.*энерги/,
   170187:/омега-3.*холестерина/,
-  172231:/куркумин.*марганец/
+  172231:/куркумин.*марганец/,
+  168421:/кальцием.*костей.*лютеин.*витамин A/i,
+  168626:/железом.*B12.*планировании беременности.*исключить.*ретинола/,
+  168871:/проса.*магний.*глютена/,
+  168928:/крахмал.*белок.*спагетти/,
+  168933:/крахмал.*B1.*B3.*твёрдой пшеницы/
  };
  const meta=run('D.metadata.coverage'), variants=Object.values(catalog.V);
  assert.equal(meta.foods,Object.keys(catalog.F).length);
@@ -199,7 +204,35 @@ function checkEditorialFoods(){
  checkPortion(172231,1,1089,0.55);
  checkTotal([{vid:172231,g:1}],1009,0,0);
  checkTotal([{vid:172231,g:1},{vid:171711,g:100}],1079,2.627);
- console.log('ED-01a · five food guides, catalog counts, queries, portions and missing fields passed.');
+ // ED-01c. Для сока и листьев, разных форм печени и сухой крупы границы вывода различаются.
+ assert.match(story(168421),/сок кейла.*для сравнения.*свежих листьев/);
+ assert.match(story(168626),/сырой печени.*полностью приготовлена/);
+ assert.match(story(168871),/целиакии.*«без глютена»/);
+ assert.match(story(168928),/здоровых взрослых.*двух часов.*кускуса/);
+ for(const id of [168928,168933])assert.match(story(id),/глютен.*целиакии.*аллергии на пшеницу/);
+ for(const [id,targets] of [
+  [168421,['topic/vision','topic/heart','nut/1087']],
+  [168626,['food/169451','vit/B12','nut/1098','nut/1180']],
+  [168871,['food/172421','nut/1214','topic/muscles']],
+  [168928,['food/169700','nut/1103','topic/insulin']],
+  [168933,['food/172217','nut/1013','food/168421']]
+ ]){
+  const guide=catalog.foodGuides[id];
+  const links=new Set(guide.links.flat().map(([,kind,key])=>kind+'/'+key));
+  for(const target of targets)assert(links.has(target),id+' → '+target);
+  assert(guide.sources.every(([label])=>!label.includes('Health Professional Fact Sheet')),id);
+ }
+ checkPortion(168421,50,1087,127);
+ checkPortion(168626,50,1180,213);
+ checkPortion(168626,50,1105,4714);
+ checkPortion(168871,150,1214,0.1005);
+ checkPortion(172421,100,1214,0.63);
+ checkPortion(168928,150,1103,39.6);
+ checkPortion(168933,40,1177,28.8);
+ for(const [vid,key] of [[168871,1009],[168933,1009],[168933,2000],[168933,1123]]){
+  checkTotal([{vid,g:100}],key,0,0);
+ }
+ console.log('ED-01a, ED-01c · '+forms.length+' food guides, articles, links, warnings, portions and missing fields passed.');
 }
 // ED-01b. Сахара целого плода, а не расчёт напитка по плодам.
 function checkFruitAndDrinks(){

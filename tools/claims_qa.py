@@ -125,8 +125,12 @@ class ClaimChecks(unittest.TestCase):
         self.reject(pkg, lambda s: s.replace('| 2000 | Сахара всего | г | пропуск | пропуск |',
                                              '| 2000 | Сахара всего | г | 0 | 0 |', 1),
                     'food/168933 · поле 2000 · на 100 г')
-        self.reject(pkg, lambda s: s.replace('Пара food/172217', 'Пара food/171284', 1),
-                    'food/168933 · пара продуктов')
+        # В статье о манке ссылка на молоко теперь в тексте. Ошибочную форму
+        # и возврат к обязательной паре проверяем независимо друг от друга.
+        self.reject(pkg, lambda s: s.replace('food/172217', 'food/171284', 1),
+                    'food/168933 · переход food/172217')
+        self.reject(pkg, lambda s: s.replace('food/172217', 'Пара food/172217', 1),
+                    'food/168933')
 
     def test_diabetes_topics(self):
         for key, topic in [('168928', 't2'), ('168871', 'insulin')]:

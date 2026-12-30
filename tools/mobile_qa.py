@@ -684,7 +684,15 @@ def check_topic_guides(browser, only=None):
             for paragraph in guide[part].split('\n\n'):
                 assert before.count(paragraph) == 1, (key, paragraph)
         links = main.locator('button[data-route]')
-        assert links.count() == sum(map(len, guide['links'])) + len(guide['food_order']) + len(guide['related'])
+        # «По теме» показывает и обратные переходы, например от диабета
+        # к сладким напиткам. Одна и та же пара даёт одну кнопку.
+        related = set(guide['related'])
+        related.update(other for other, g in guides.items() if key in g['related'])
+        expected = [f'{route}/{dest}' for row in guide['links'] for _, route, dest in row]
+        expected.extend('food/' + vid for vid in guide['food_order'])
+        expected.extend('topic/' + dest for dest in related)
+        actual = links.evaluate_all("items => items.map(b => b.dataset.route + '/' + b.dataset.id)")
+        assert sorted(actual) == sorted(expected), (key, actual, expected)
         for i in range(links.count()):
             button = links.nth(i)
             route = button.get_attribute('data-route')
@@ -693,7 +701,9 @@ def check_topic_guides(browser, only=None):
             assert p.evaluate('current.p+"/"+current.id') == route+'/'+dest
             if route == 'food':
                 main.locator('[data-do="portion"][data-id="serv"]').click()
-                main.locator(f'[data-route="topic"][data-id="{key}"]').click()
+                # Ссылка внутри статьи может вести на ту же тему. Здесь нужен
+                # обратный переход из списка под составом продукта.
+                main.locator(f'.listbtn[data-route="topic"][data-id="{key}"]').click()
                 assert main.inner_text() == before
                 assert p.evaluate("window.atlasBack() && current.p==='food' && portion==='serv'")
             assert p.evaluate('window.atlasBack()')
